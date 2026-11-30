@@ -37,6 +37,7 @@
 #define SYS_geteuid 107
 #define SYS_getegid 108
 #define SYS_getpid 39
+#define SYS_kill 62
 #define SYS_getppid 110
 #define SYS_getpwnam_r 124
 #define SYS_getpwuid_r 168

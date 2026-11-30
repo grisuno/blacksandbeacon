@@ -67,7 +67,7 @@ BEACON_V1   = $(BUILD_DIR)/beacon-v1
 BEACON_V2   = $(BUILD_DIR)/beacon-v2
 BEACON_V3   = $(BUILD_DIR)/beacon-v3
 
-BOFS        = whoami is_sudo cat userenum suid_enum
+BOFS        = whoami is_sudo cat userenum suid_enum desktop_vnc
 BOF_OBJS    = $(addprefix $(BOF_OUT)/,$(addsuffix .x64.o,$(BOFS)))
 
 .PHONY: all help beacon beacon-v1 beacon-v2 beacon-v3 all-beacons bofs \
@@ -161,6 +161,7 @@ bof-is_sudo: $(BOF_OUT)/is_sudo.x64.o
 bof-cat: $(BOF_OUT)/cat.x64.o
 bof-userenum: $(BOF_OUT)/userenum.x64.o
 bof-suid_enum: $(BOF_OUT)/suid_enum.x64.o
+bof-desktop_vnc: $(BOF_OUT)/desktop_vnc.x64.o
 
 $(BOF_OUT)/%.x64.o: bof/%/bof.c bof/include/beacon_api.h bof/include/syscalls.h | $(BOF_OUT)
 	$(CC) -c $(BOF_CFLAGS) -I bof/include -o $@ $<
