@@ -75,9 +75,8 @@ This community groups 17 file(s) rooted at `tests` with dominant language py (co
 - [taint high] `c2/server.py` -> `c2/server.py` via `subprocess` (0 hops)
 - [taint high] `c2/server.py` -> `include/config_py.py` via `subprocess` (1 hops)
 - [taint high] `tests/test_c2_beacon_bof_integration.py` -> `tests/test_c2_beacon_bof_integration.py` via `subprocess` (0 hops)
-- [taint high] `tests/test_c2_beacon_bof_integration.py` -> `c2/server.py` via `subprocess` (1 hops)
 - [taint high] `tests/test_c2_beacon_bof_integration.py` -> `include/config_py.py` via `subprocess` (1 hops)
-- [taint high] `tests/test_certificate_pinning.py` -> `tests/test_certificate_pinning.py` via `subprocess` (0 hops)
+- [taint high] `tests/test_c2_beacon_bof_integration.py` -> `c2/server.py` via `subprocess` (1 hops)
 - [dataflow UNCHECKED_ALLOC] `c2/server.py:995` `serve` `sock`: Result of allocator stored in `sock` is never checked against NULL.
 
 ## Open Questions

@@ -19,21 +19,21 @@
   - `CALLBACK_OUTPUT` (macro, line 24) `#define CALLBACK_OUTPUT`
   - `CALLBACK_ERROR` (macro, line 25) `#define CALLBACK_ERROR`
   - `CALLBACK_OUTPUT_OEM` (macro, line 26) `#define CALLBACK_OUTPUT_OEM`
-- Imported by: `bof/cat/bof.c`, `bof/is_sudo/bof.c`, `bof/suid_enum/bof.c`, `bof/userenum/bof.c`, `bof/whoami/bof.c`
+- Imported by: `bof/cat/bof.c`, `bof/desktop_vnc/bof.c`, `bof/is_sudo/bof.c`, `bof/suid_enum/bof.c`, `bof/userenum/bof.c`, `bof/whoami/bof.c`
 
 ## bof/include/syscalls.h
 - Doc: bsf_strlen: } static inline long syscall4(long n, long a1, long a2, long a3, long a4) { long...
 - Layer: utility
 - Language: h
 - Symbols:
-  - `syscall0` (function, line 49) `static inline long syscall0(long n)`
-  - `syscall1` (function, line 56) `static inline long syscall1(long n, long a1)`
-  - `syscall2` (function, line 63) `static inline long syscall2(long n, long a1, long a2)`
-  - `syscall3` (function, line 70) `static inline long syscall3(long n, long a1, long a2, long a3)`
-  - `syscall4` (function, line 80) `static inline long syscall4(long n, long a1, long a2, long a3, long a4)`
-  - `bsf_strlen` (function, line 92) `static inline size_t bsf_strlen(const char *s)`
-  - `bsf_strcmp` (function, line 101) `static inline int bsf_strcmp(const char *a, const char *b)`
-  - `bsf_memcmp` (function, line 112) `static inline int bsf_memcmp(const void *p1, const void *p2, size_t n)`
+  - `syscall0` (function, line 50) `static inline long syscall0(long n)`
+  - `syscall1` (function, line 57) `static inline long syscall1(long n, long a1)`
+  - `syscall2` (function, line 64) `static inline long syscall2(long n, long a1, long a2)`
+  - `syscall3` (function, line 71) `static inline long syscall3(long n, long a1, long a2, long a3)`
+  - `syscall4` (function, line 81) `static inline long syscall4(long n, long a1, long a2, long a3, long a4)`
+  - `bsf_strlen` (function, line 93) `static inline size_t bsf_strlen(const char *s)`
+  - `bsf_strcmp` (function, line 102) `static inline int bsf_strcmp(const char *a, const char *b)`
+  - `bsf_memcmp` (function, line 113) `static inline int bsf_memcmp(const void *p1, const void *p2, size_t n)`
   - `BSB_BOF_SYSCALLS_H` (macro, line 12) `#define BSB_BOF_SYSCALLS_H`
   - `SYS_read` (macro, line 17) `#define SYS_read`
   - `SYS_write` (macro, line 18) `#define SYS_write`
@@ -58,10 +58,11 @@
   - `SYS_geteuid` (macro, line 37) `#define SYS_geteuid`
   - `SYS_getegid` (macro, line 38) `#define SYS_getegid`
   - `SYS_getpid` (macro, line 39) `#define SYS_getpid`
-  - `SYS_getppid` (macro, line 40) `#define SYS_getppid`
-  - `SYS_getpwnam_r` (macro, line 41) `#define SYS_getpwnam_r`
-  - `SYS_getpwuid_r` (macro, line 42) `#define SYS_getpwuid_r`
-  - `SYS_openat` (macro, line 43) `#define SYS_openat`
-  - `SYS_clone` (macro, line 44) `#define SYS_clone`
-  - `AT_FDCWD` (macro, line 47) `#define AT_FDCWD`
-- Imported by: `bof/cat/bof.c`, `bof/is_sudo/bof.c`, `bof/suid_enum/bof.c`, `bof/userenum/bof.c`, `bof/whoami/bof.c`
+  - `SYS_kill` (macro, line 40) `#define SYS_kill`
+  - `SYS_getppid` (macro, line 41) `#define SYS_getppid`
+  - `SYS_getpwnam_r` (macro, line 42) `#define SYS_getpwnam_r`
+  - `SYS_getpwuid_r` (macro, line 43) `#define SYS_getpwuid_r`
+  - `SYS_openat` (macro, line 44) `#define SYS_openat`
+  - `SYS_clone` (macro, line 45) `#define SYS_clone`
+  - `AT_FDCWD` (macro, line 48) `#define AT_FDCWD`
+- Imported by: `bof/cat/bof.c`, `bof/desktop_vnc/bof.c`, `bof/is_sudo/bof.c`, `bof/suid_enum/bof.c`, `bof/userenum/bof.c`, `bof/whoami/bof.c`

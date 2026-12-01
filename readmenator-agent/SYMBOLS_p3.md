@@ -3,6 +3,56 @@ Previous: [SYMBOLS_p2.md](SYMBOLS_p2.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `strcmp` | function | `issudo.c:40` | `static int strcmp(const char *s1, const char *s2)` |
+| `syscall1` | function | `issudo.c:32` | `static inline long syscall1(long n, long a1)` |
+| `syscall3` | function | `issudo.c:22` | `static inline long syscall3(long n, long a1, long a2, long a3)` |
+| `BeaconOutput` | function | `legacy/beacon3.c:213` | `void BeaconOutput(int type, const char *data, int len)` |
+| `BeaconPrintf` | function | `legacy/beacon3.c:196` | `void BeaconPrintf(int type, const char *fmt, ...)` |
+| `C2_URL` | macro | `legacy/beacon3.c:33` | `#define C2_URL` |
+| `CLIENT_ID` | macro | `legacy/beacon3.c:34` | `#define CLIENT_ID` |
+| `MALEABLE` | macro | `legacy/beacon3.c:35` | `#define MALEABLE` |
+| `MemoryStruct` | struct | `legacy/beacon3.c:52` | `` |
+| `RunELF` | function | `legacy/beacon3.c:584` | `int RunELF(const char *functionname, unsigned char *elf_data, uint32_t filesize,            unsig...` |
+| `SymbolResolver` | struct | `legacy/beacon3.c:69` | `` |
+| `Trampoline` | struct | `legacy/beacon3.c:60` | `` |
+| `TrampolineCache` | struct | `legacy/beacon3.c:76` | `` |
+| `USER_AGENTS_COUNT` | macro | `legacy/beacon3.c:36` | `#define USER_AGENTS_COUNT` |
+| `WriteMemoryCallback` | function | `legacy/beacon3.c:324` | `static size_t WriteMemoryCallback(void *contents, size_t size, size_t nmemb, void *userp)` |
+| `_GNU_SOURCE` | macro | `legacy/beacon3.c:1` | `#define _GNU_SOURCE` |
+| `__attribute__` | function | `legacy/beacon3.c:145` | `static void __attribute__((noinline)) call_bof_isolated(bof_func_t func, char *args,             ...` |
+| `aes256_cfb_decrypt` | function | `legacy/beacon3.c:514` | `unsigned char *aes256_cfb_decrypt(const unsigned char *key, const unsigned char *iv,             ...` |
+| `aes256_cfb_encrypt` | function | `legacy/beacon3.c:480` | `unsigned char *aes256_cfb_encrypt(const unsigned char *key, const unsigned char *iv,             ...` |
+| `base64_decode` | function | `legacy/beacon3.c:454` | `unsigned char *base64_decode(const char *input, int *len)` |
+| `base64_encode` | function | `legacy/beacon3.c:436` | `char *base64_encode(const unsigned char *input, int len)` |
+| `cleanup_trampolines` | function | `legacy/beacon3.c:268` | `static void cleanup_trampolines(void)` |
+| `create_trampoline` | function | `legacy/beacon3.c:227` | `static void *create_trampoline(void *target)` |
+| `download_bof` | function | `legacy/beacon3.c:1118` | `unsigned char *download_bof(const char *url, size_t *out_size)` |
+| `exec_cmd` | function | `legacy/beacon3.c:550` | `char *exec_cmd(const char *cmd, int *out_len)` |
+| `get_local_ips` | function | `legacy/beacon3.c:1083` | `char *get_local_ips()` |
+| `get_or_create_trampoline` | function | `legacy/beacon3.c:286` | `static void *get_or_create_trampoline(void *target)` |
+| `https_request` | function | `legacy/beacon3.c:342` | `char *https_request(const char *url, const char *method, const char *post_data)` |
+| `main` | function | `legacy/beacon3.c:1187` | `int main()` |
+| `page_align` | function | `legacy/beacon3.c:576` | `static size_t page_align(size_t size)` |
+| `run_bof_and_capture` | function | `legacy/beacon3.c:1141` | `char *run_bof_and_capture(unsigned char *elf_data, uint32_t filesize, char *args, int arglen,    ...` |
+| `BeaconOutput` | function | `legacy/beacon5.c:256` | `void BeaconOutput(int type, const char *data, int len)` |
+| `BeaconPrintf` | function | `legacy/beacon5.c:239` | `void BeaconPrintf(int type, const char *fmt, ...)` |
+| `C2_URL` | macro | `legacy/beacon5.c:42` | `#define C2_URL` |
+| `CLIENT_ID` | macro | `legacy/beacon5.c:43` | `#define CLIENT_ID` |
+| `DISCOVERY_INTERVAL` | macro | `legacy/beacon5.c:38` | `#define DISCOVERY_INTERVAL` |
+| `DISCOVERY_PORT` | macro | `legacy/beacon5.c:37` | `#define DISCOVERY_PORT` |
+| `MALEABLE` | macro | `legacy/beacon5.c:44` | `#define MALEABLE` |
+| `MAX_PEERS` | macro | `legacy/beacon5.c:36` | `#define MAX_PEERS` |
+| `MAX_TTL` | macro | `legacy/beacon5.c:39` | `#define MAX_TTL` |
+| `MESH_MSG_SIZE` | macro | `legacy/beacon5.c:40` | `#define MESH_MSG_SIZE` |
+| `MemoryStruct` | struct | `legacy/beacon5.c:61` | `` |
+| `RunELF` | function | `legacy/beacon5.c:627` | `int RunELF(const char *functionname, unsigned char *elf_data, uint32_t filesize,            unsig...` |
+| `SymbolResolver` | struct | `legacy/beacon5.c:111` | `` |
+| `Trampoline` | struct | `legacy/beacon5.c:102` | `` |
+| `TrampolineCache` | struct | `legacy/beacon5.c:118` | `` |
+| `USER_AGENTS_COUNT` | macro | `legacy/beacon5.c:45` | `#define USER_AGENTS_COUNT` |
+| `WriteMemoryCallback` | function | `legacy/beacon5.c:367` | `static size_t WriteMemoryCallback(void *contents, size_t size, size_t nmemb, void *userp)` |
+| `_GNU_SOURCE` | macro | `legacy/beacon5.c:1` | `#define _GNU_SOURCE` |
+| `__attribute__` | function | `legacy/beacon5.c:188` | `static void __attribute__((noinline)) call_bof_isolated(bof_func_t func, char *args,             ...` |
 | `aes256_cfb_decrypt` | function | `legacy/beacon5.c:557` | `unsigned char *aes256_cfb_decrypt(const unsigned char *key, const unsigned char *iv,             ...` |
 | `aes256_cfb_encrypt` | function | `legacy/beacon5.c:523` | `unsigned char *aes256_cfb_encrypt(const unsigned char *key, const unsigned char *iv,             ...` |
 | `base64_decode` | function | `legacy/beacon5.c:497` | `unsigned char *base64_decode(const char *input, int *len)` |
@@ -385,6 +435,7 @@ Previous: [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `test_upload_dir_config_exists` | method | `tests/test_bof_path_traversal.py:28` | `def test_upload_dir_config_exists(self)` |
 | `test_upload_dir_symlink_escape_prevented` | method | `tests/test_bof_path_traversal.py:138` | `def test_upload_dir_symlink_escape_prevented(self)` |
 | `test_url_encoded_traversal_rejected` | method | `tests/test_bof_path_traversal.py:101` | `def test_url_encoded_traversal_rejected(self)` |
+| `test_bof_bss_and_data_remain_writable` | function | `tests/test_bof_writable_sections.py:65` | `def test_bof_bss_and_data_remain_writable(tmp_path)` |
 | `TestC2BeaconBOFIntegration` | class | `tests/test_c2_beacon_bof_integration.py:34` | `class TestC2BeaconBOFIntegration` |
 | `_free_port` | method | `tests/test_c2_beacon_bof_integration.py:76` | `def _free_port(self)` |
 | `_run_server` | method | `tests/test_c2_beacon_bof_integration.py:283` | `def _run_server(self, cfg, state)` |
@@ -445,56 +496,5 @@ Previous: [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `test_cert_fingerprint_loads_from_config` | function | `tests/test_certificate_pinning_c.c:29` | `static void test_cert_fingerprint_loads_from_config(void **state)` |
 | `test_network_struct_has_fingerprint_field` | function | `tests/test_certificate_pinning_c.c:82` | `static void test_network_struct_has_fingerprint_field(void **state)` |
 | `compile_harness` | function | `tests/test_config.py:25` | `def compile_harness()` |
-| `main` | function | `tests/test_config.py:187` | `def main()` |
-| `run_harness` | function | `tests/test_config.py:46` | `def run_harness(config_text)` |
-| `test_bad_hex_key` | function | `tests/test_config.py:172` | `def test_bad_hex_key()` |
-| `test_default_load` | function | `tests/test_config.py:63` | `def test_default_load()` |
-| `test_missing_file` | function | `tests/test_config.py:104` | `def test_missing_file()` |
-| `test_overrides` | function | `tests/test_config.py:81` | `def test_overrides()` |
-| `test_search_order_env_wins` | function | `tests/test_config.py:112` | `def test_search_order_env_wins()` |
-| `test_search_order_falls_back_to_cwd_default` | function | `tests/test_config.py:137` | `def test_search_order_falls_back_to_cwd_default()` |
-| `compile_harness` | function | `tests/test_crypto.py:27` | `def compile_harness()` |
-| `main` | function | `tests/test_crypto.py:167` | `def main()` |
-| `run` | function | `tests/test_crypto.py:59` | `def run(plaintext, key_hex)` |
-| `test_block_boundary` | function | `tests/test_crypto.py:72` | `def test_block_boundary()` |
-| `test_c_replay_encrypt_python_decrypt` | function | `tests/test_crypto.py:136` | `def test_c_replay_encrypt_python_decrypt()` |
-| `test_known_ciphertext` | function | `tests/test_crypto.py:83` | `def test_known_ciphertext()` |
-| `test_longer_than_block` | function | `tests/test_crypto.py:77` | `def test_longer_than_block()` |
-| `test_python_can_decrypt_c_ciphertext` | function | `tests/test_crypto.py:104` | `def test_python_can_decrypt_c_ciphertext()` |
-| `test_short` | function | `tests/test_crypto.py:68` | `def test_short()` |
-| `TestExecveCommandExecution` | class | `tests/test_execve_command.py:25` | `class TestExecveCommandExecution` |
-| `TestExecveMutationResistance` | class | `tests/test_execve_command.py:57` | `class TestExecveMutationResistance` |
-| `test_argv_array_not_string` | method | `tests/test_execve_command.py:71` | `def test_argv_array_not_string(self)` |
-| `test_command_with_arguments` | method | `tests/test_execve_command.py:34` | `def test_command_with_arguments(self)` |
-| `test_no_popen_call` | method | `tests/test_execve_command.py:67` | `def test_no_popen_call(self)` |
-| `test_no_system_call` | method | `tests/test_execve_command.py:60` | `def test_no_system_call(self)` |
-| `test_non_existent_command` | method | `tests/test_execve_command.py:42` | `def test_non_existent_command(self)` |
-| `test_quoted_arguments` | method | `tests/test_execve_command.py:38` | `def test_quoted_arguments(self)` |
-| `test_shell_metacharacters_escaped` | method | `tests/test_execve_command.py:77` | `def test_shell_metacharacters_escaped(self)` |
-| `test_shell_metacharacters_not_interpreted` | method | `tests/test_execve_command.py:50` | `def test_shell_metacharacters_not_interpreted(self)` |
-| `test_simple_command_execution` | method | `tests/test_execve_command.py:28` | `def test_simple_command_execution(self)` |
-| `test_stderr_capture` | method | `tests/test_execve_command.py:46` | `def test_stderr_capture(self)` |
-| `TestHKDFConfigIntegration` | class | `tests/test_hkdf_key_derivation.py:159` | `class TestHKDFConfigIntegration` |
-| `TestHKDFDerivation` | class | `tests/test_hkdf_key_derivation.py:87` | `class TestHKDFDerivation` |
-| `TestHKDFKeyDerivationConfig` | class | `tests/test_hkdf_key_derivation.py:24` | `class TestHKDFKeyDerivationConfig` |
-| `TestHKDFMutationResistance` | class | `tests/test_hkdf_key_derivation.py:220` | `class TestHKDFMutationResistance` |
-| `test_c_and_python_derive_same_keys` | method | `tests/test_hkdf_key_derivation.py:196` | `def test_c_and_python_derive_same_keys(self)` |
-| `test_config_loads_aes_key_hex_backward_compat` | method | `tests/test_hkdf_key_derivation.py:40` | `def test_config_loads_aes_key_hex_backward_compat(self)` |
-| `test_config_loads_master_key_hex` | method | `tests/test_hkdf_key_derivation.py:27` | `def test_config_loads_master_key_hex(self)` |
-| `test_config_rejects_missing_both_keys` | method | `tests/test_hkdf_key_derivation.py:53` | `def test_config_rejects_missing_both_keys(self)` |
-| `test_config_validates_master_key_hex_hex_chars` | method | `tests/test_hkdf_key_derivation.py:75` | `def test_config_validates_master_key_hex_hex_chars(self)` |
-| `test_config_validates_master_key_hex_length` | method | `tests/test_hkdf_key_derivation.py:64` | `def test_config_validates_master_key_hex_length(self)` |
-| `test_hkdf_derives_encryption_and_hmac_keys` | method | `tests/test_hkdf_key_derivation.py:90` | `def test_hkdf_derives_encryption_and_hmac_keys(self)` |
-| `test_hkdf_deterministic` | method | `tests/test_hkdf_key_derivation.py:123` | `def test_hkdf_deterministic(self)` |
-| `test_hkdf_different_info_produces_different_keys` | method | `tests/test_hkdf_key_derivation.py:137` | `def test_hkdf_different_info_produces_different_keys(self)` |
-| `test_info_strings_are_enc_and_hmac_not_mutated` | method | `tests/test_hkdf_key_derivation.py:238` | `def test_info_strings_are_enc_and_hmac_not_mutated(self)` |
-| `test_key_length_is_32_bytes_not_mutated` | method | `tests/test_hkdf_key_derivation.py:263` | `def test_key_length_is_32_bytes_not_mutated(self)` |
-| `test_load_config_derives_from_aes_key_when_no_master_key` | method | `tests/test_hkdf_key_derivation.py:180` | `def test_load_config_derives_from_aes_key_when_no_master_key(self)` |
-| `test_load_config_returns_derived_keys_when_master_key_present` | method | `tests/test_hkdf_key_derivation.py:162` | `def test_load_config_returns_derived_keys_when_master_key_present(self)` |
-| `test_salt_is_constant_not_mutated` | method | `tests/test_hkdf_key_derivation.py:223` | `def test_salt_is_constant_not_mutated(self)` |
-| `test_sha256_not_mutated_to_sha1_or_md5` | method | `tests/test_hkdf_key_derivation.py:277` | `def test_sha256_not_mutated_to_sha1_or_md5(self)` |
-| `assert_memory_equal` | function | `tests/test_hkdf_key_derivation_c.c:207` | `assert_memory_equal(crypto.master_key, (uint8_t[BSB_AES_KEY_BYTES])` |
-| `assert_memory_equal` | function | `tests/test_hkdf_key_derivation_c.c:208` | `assert_memory_equal(crypto.encryption_key, (uint8_t[BSB_AES_KEY_BYTES])` |
-| `assert_memory_equal` | function | `tests/test_hkdf_key_derivation_c.c:209` | `assert_memory_equal(crypto.hmac_key, (uint8_t[BSB_AES_KEY_BYTES])` |
 
 Next: [SYMBOLS_p4.md](SYMBOLS_p4.md)

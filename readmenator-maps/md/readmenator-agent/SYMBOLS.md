@@ -116,6 +116,55 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md), [SYMBOLS_p3.md]
 | `size_t` | type_alias | `bof/cat/cat.c:7` | `typedef unsigned long size_t;` |
 | `ssize_t` | type_alias | `bof/cat/cat.c:8` | `typedef long ssize_t;` |
 | `syscall3` | function | `bof/cat/cat.c:21` | `static inline long syscall3(long n, long a1, long a2, long a3)` |
+| `BeaconOutput` | function | `bof/desktop_vnc/bof.c:50` | `extern void BeaconOutput(int type, const char *data, int len);` |
+| `BeaconPrintf` | function | `bof/desktop_vnc/bof.c:51` | `extern void BeaconPrintf(int type, const char *fmt, ...);` |
+| `DVNC_CHUNK` | macro | `bof/desktop_vnc/bof.c:39` | `#define DVNC_CHUNK` |
+| `DVNC_DEFAULT_PORT` | macro | `bof/desktop_vnc/bof.c:37` | `#define DVNC_DEFAULT_PORT` |
+| `DVNC_DEFAULT_SCALE` | macro | `bof/desktop_vnc/bof.c:36` | `#define DVNC_DEFAULT_SCALE` |
+| `DVNC_MAX_B64` | macro | `bof/desktop_vnc/bof.c:38` | `#define DVNC_MAX_B64` |
+| `DVNC_PID_FILE` | macro | `bof/desktop_vnc/bof.c:40` | `#define DVNC_PID_FILE` |
+| `MSG_NOSIGNAL_FLAG` | macro | `bof/desktop_vnc/bof.c:41` | `#define MSG_NOSIGNAL_FLAG` |
+| `RTLD_NOW_GLOBAL` | macro | `bof/desktop_vnc/bof.c:42` | `#define RTLD_NOW_GLOBAL` |
+| `X11Api` | struct | `bof/desktop_vnc/bof.c:117` | `` |
+| `XALL_PLANES` | macro | `bof/desktop_vnc/bof.c:44` | `#define XALL_PLANES` |
+| `XWA_HEIGHT_OFF` | macro | `bof/desktop_vnc/bof.c:137` | `#define XWA_HEIGHT_OFF` |
+| `XWA_WIDTH_OFF` | macro | `bof/desktop_vnc/bof.c:136` | `#define XWA_WIDTH_OFF` |
+| `XZ_PIXMAP` | macro | `bof/desktop_vnc/bof.c:43` | `#define XZ_PIXMAP` |
+| `b64_encode` | function | `bof/desktop_vnc/bof.c:164` | `static void b64_encode(const unsigned char *src, int len, char *dst, int *out_len)` |
+| `build_header` | function | `bof/desktop_vnc/bof.c:385` | `static void build_header(char *header, int size, int out_w, int out_h, int scale)` |
+| `dlsym` | function | `bof/desktop_vnc/bof.c:49` | `extern void *dlsym(void *, const char *);` |
+| `emit_b64` | function | `bof/desktop_vnc/bof.c:194` | `static void emit_b64(const unsigned char *data, int len, const char *header)` |
+| `go` | function | `bof/desktop_vnc/bof.c:1090` | `void go(char *args, int alen)` |
+| `go_serve` | function | `bof/desktop_vnc/bof.c:876` | `static void go_serve(const char *args)` |
+| `go_snap` | function | `bof/desktop_vnc/bof.c:442` | `static void go_snap(const char *args)` |
+| `go_stop` | function | `bof/desktop_vnc/bof.c:1051` | `static void go_stop(void)` |
+| `gray_from_pixel` | function | `bof/desktop_vnc/bof.c:359` | `static void gray_from_pixel(unsigned long pixel, int depth, int *r, int *g, int *b)` |
+| `long` | function | `bof/desktop_vnc/bof.c:66` | `typedef unsigned long (*str_len_t)(const char *);` |
+| `parse_tokens` | function | `bof/desktop_vnc/bof.c:241` | `static void parse_tokens(const char *args, char tokens[8][48], int *token_count)` |
+| `pick_display` | function | `bof/desktop_vnc/bof.c:287` | `static void pick_display(char *display_spec, int size, const char *display_arg)` |
+| `put_u16` | function | `bof/desktop_vnc/bof.c:581` | `static void put_u16(char *dst, int value)` |
+| `put_u32` | function | `bof/desktop_vnc/bof.c:587` | `static void put_u32(char *dst, int value)` |
+| `resolve_libc` | function | `bof/desktop_vnc/bof.c:98` | `static void resolve_libc(void)` |
+| `rfb_handshake` | function | `bof/desktop_vnc/bof.c:595` | `static void rfb_handshake(int client, int frame_w, int frame_h)` |
+| `rfb_key_event` | function | `bof/desktop_vnc/bof.c:761` | `static void rfb_key_event(vnc_state_t *st, const char *msg)` |
+| `rfb_pointer_event` | function | `bof/desktop_vnc/bof.c:729` | `static void rfb_pointer_event(vnc_state_t *st, const char *msg, unsigned char *prev_mask)` |
+| `rgb565_capture` | function | `bof/desktop_vnc/bof.c:640` | `static int rgb565_capture(vnc_state_t *st)` |
+| `rle_gray` | function | `bof/desktop_vnc/bof.c:224` | `static int rle_gray(unsigned char *dst, int dst_max, const unsigned char *gray, int count)` |
+| `root_geometry` | function | `bof/desktop_vnc/bof.c:343` | `static int root_geometry(vnc_state_t *st)` |
+| `rows_differ` | function | `bof/desktop_vnc/bof.c:668` | `static int rows_differ(const unsigned short *a, const unsigned short *b, int words)` |
+| `send_framebuffer_update` | function | `bof/desktop_vnc/bof.c:678` | `static void send_framebuffer_update(int client, vnc_state_t *st, int incremental)` |
+| `serve_client` | function | `bof/desktop_vnc/bof.c:800` | `static void serve_client(int client, vnc_state_t *st)` |
+| `sock_recv_fill` | function | `bof/desktop_vnc/bof.c:568` | `static int sock_recv_fill(int sock, char *buffer, int len)` |
+| `sock_send_all` | function | `bof/desktop_vnc/bof.c:555` | `static int sock_send_all(int sock, const char *data, int len)` |
+| `sockaddr_bsb` | struct | `bof/desktop_vnc/bof.c:69` | `` |
+| `sym` | function | `bof/desktop_vnc/bof.c:93` | `static void *sym(const char *name)` |
+| `token_display` | function | `bof/desktop_vnc/bof.c:277` | `static const char *token_display(const char tokens[8][48], int token_count)` |
+| `token_int` | function | `bof/desktop_vnc/bof.c:260` | `static int token_int(const char *token, int fallback)` |
+| `u16` | type_alias | `bof/desktop_vnc/bof.c:47` | `typedef unsigned short u16;` |
+| `u32` | type_alias | `bof/desktop_vnc/bof.c:45` | `typedef unsigned int u32;` |
+| `vnc_server_loop` | function | `bof/desktop_vnc/bof.c:862` | `static void vnc_server_loop(vnc_state_t *st)` |
+| `vnc_state_t` | struct | `bof/desktop_vnc/bof.c:321` | `` |
+| `x11_load` | function | `bof/desktop_vnc/bof.c:141` | `static void x11_load(void)` |
 | `BSB_BOF_BEACON_API_H` | macro | `bof/include/beacon_api.h:17` | `#define BSB_BOF_BEACON_API_H` |
 | `BeaconDataExtract` | function | `bof/include/beacon_api.h:42` | `char *BeaconDataExtract(datap *parser, int *size);` |
 | `BeaconDataInt` | function | `bof/include/beacon_api.h:39` | `int BeaconDataInt(datap *parser);` |
@@ -130,11 +179,11 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md), [SYMBOLS_p3.md]
 | `buffer` | function | `bof/include/beacon_api.h:45` | `* takes a raw byte buffer (len may be 0 for strlen-style strings * but the buffer must still be NUL-terminated). */...` |
 | `datap` | struct | `bof/include/beacon_api.h:30` | `` |
 | `go` | function | `bof/include/beacon_api.h:10` | `* * BOFs MUST export a function with this exact signature: * * void go(char *args, int alen);` |
-| `AT_FDCWD` | macro | `bof/include/syscalls.h:47` | `#define AT_FDCWD` |
+| `AT_FDCWD` | macro | `bof/include/syscalls.h:48` | `#define AT_FDCWD` |
 | `BSB_BOF_SYSCALLS_H` | macro | `bof/include/syscalls.h:12` | `#define BSB_BOF_SYSCALLS_H` |
 | `SYS_access` | macro | `bof/include/syscalls.h:28` | `#define SYS_access` |
 | `SYS_brk` | macro | `bof/include/syscalls.h:26` | `#define SYS_brk` |
-| `SYS_clone` | macro | `bof/include/syscalls.h:44` | `#define SYS_clone` |
+| `SYS_clone` | macro | `bof/include/syscalls.h:45` | `#define SYS_clone` |
 | `SYS_close` | macro | `bof/include/syscalls.h:20` | `#define SYS_close` |
 | `SYS_dup2` | macro | `bof/include/syscalls.h:30` | `#define SYS_dup2` |
 | `SYS_execve` | macro | `bof/include/syscalls.h:32` | `#define SYS_execve` |
@@ -145,29 +194,30 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md), [SYMBOLS_p3.md]
 | `SYS_geteuid` | macro | `bof/include/syscalls.h:37` | `#define SYS_geteuid` |
 | `SYS_getgid` | macro | `bof/include/syscalls.h:36` | `#define SYS_getgid` |
 | `SYS_getpid` | macro | `bof/include/syscalls.h:39` | `#define SYS_getpid` |
-| `SYS_getppid` | macro | `bof/include/syscalls.h:40` | `#define SYS_getppid` |
-| `SYS_getpwnam_r` | macro | `bof/include/syscalls.h:41` | `#define SYS_getpwnam_r` |
-| `SYS_getpwuid_r` | macro | `bof/include/syscalls.h:42` | `#define SYS_getpwuid_r` |
+| `SYS_getppid` | macro | `bof/include/syscalls.h:41` | `#define SYS_getppid` |
+| `SYS_getpwnam_r` | macro | `bof/include/syscalls.h:42` | `#define SYS_getpwnam_r` |
+| `SYS_getpwuid_r` | macro | `bof/include/syscalls.h:43` | `#define SYS_getpwuid_r` |
 | `SYS_getuid` | macro | `bof/include/syscalls.h:35` | `#define SYS_getuid` |
 | `SYS_ioctl` | macro | `bof/include/syscalls.h:27` | `#define SYS_ioctl` |
+| `SYS_kill` | macro | `bof/include/syscalls.h:40` | `#define SYS_kill` |
 | `SYS_lseek` | macro | `bof/include/syscalls.h:23` | `#define SYS_lseek` |
 | `SYS_mmap` | macro | `bof/include/syscalls.h:24` | `#define SYS_mmap` |
 | `SYS_munmap` | macro | `bof/include/syscalls.h:25` | `#define SYS_munmap` |
 | `SYS_open` | macro | `bof/include/syscalls.h:19` | `#define SYS_open` |
-| `SYS_openat` | macro | `bof/include/syscalls.h:43` | `#define SYS_openat` |
+| `SYS_openat` | macro | `bof/include/syscalls.h:44` | `#define SYS_openat` |
 | `SYS_pipe` | macro | `bof/include/syscalls.h:29` | `#define SYS_pipe` |
 | `SYS_read` | macro | `bof/include/syscalls.h:17` | `#define SYS_read` |
 | `SYS_stat` | macro | `bof/include/syscalls.h:21` | `#define SYS_stat` |
 | `SYS_wait4` | macro | `bof/include/syscalls.h:34` | `#define SYS_wait4` |
 | `SYS_write` | macro | `bof/include/syscalls.h:18` | `#define SYS_write` |
-| `bsf_memcmp` | function | `bof/include/syscalls.h:112` | `static inline int bsf_memcmp(const void *p1, const void *p2, size_t n)` |
-| `bsf_strcmp` | function | `bof/include/syscalls.h:101` | `static inline int bsf_strcmp(const char *a, const char *b)` |
-| `bsf_strlen` | function | `bof/include/syscalls.h:92` | `static inline size_t bsf_strlen(const char *s)` |
-| `syscall0` | function | `bof/include/syscalls.h:49` | `static inline long syscall0(long n)` |
-| `syscall1` | function | `bof/include/syscalls.h:56` | `static inline long syscall1(long n, long a1)` |
-| `syscall2` | function | `bof/include/syscalls.h:63` | `static inline long syscall2(long n, long a1, long a2)` |
-| `syscall3` | function | `bof/include/syscalls.h:70` | `static inline long syscall3(long n, long a1, long a2, long a3)` |
-| `syscall4` | function | `bof/include/syscalls.h:80` | `static inline long syscall4(long n, long a1, long a2, long a3, long a4)` |
+| `bsf_memcmp` | function | `bof/include/syscalls.h:113` | `static inline int bsf_memcmp(const void *p1, const void *p2, size_t n)` |
+| `bsf_strcmp` | function | `bof/include/syscalls.h:102` | `static inline int bsf_strcmp(const char *a, const char *b)` |
+| `bsf_strlen` | function | `bof/include/syscalls.h:93` | `static inline size_t bsf_strlen(const char *s)` |
+| `syscall0` | function | `bof/include/syscalls.h:50` | `static inline long syscall0(long n)` |
+| `syscall1` | function | `bof/include/syscalls.h:57` | `static inline long syscall1(long n, long a1)` |
+| `syscall2` | function | `bof/include/syscalls.h:64` | `static inline long syscall2(long n, long a1, long a2)` |
+| `syscall3` | function | `bof/include/syscalls.h:71` | `static inline long syscall3(long n, long a1, long a2, long a3)` |
+| `syscall4` | function | `bof/include/syscalls.h:81` | `static inline long syscall4(long n, long a1, long a2, long a3, long a4)` |
 | `go` | function | `bof/is_sudo/bof.c:74` | `void go(char *args, int alen)` |
 | `user_in_group` | function | `bof/is_sudo/bof.c:15` | `static int user_in_group(const char *group, const char *username, char *filebuf, long filesize)` |
 | `AT_FDCWD` | macro | `bof/is_sudo/is_sudo.c:20` | `#define AT_FDCWD` |
@@ -446,55 +496,5 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md), [SYMBOLS_p3.md]
 | `git_commit_and_branch` | function | `contract_agent.py:275` | `def git_commit_and_branch(contract_name)` |
 | `main` | function | `contract_agent.py:316` | `def main()` |
 | `make_target` | function | `contract_agent.py:37` | `def make_target(target)` |
-| `process_contract` | function | `contract_agent.py:289` | `def process_contract(contract_name, body)` |
-| `run_asan` | function | `contract_agent.py:256` | `def run_asan()` |
-| `run_c_tests` | function | `contract_agent.py:223` | `def run_c_tests()` |
-| `run_cmd` | function | `contract_agent.py:23` | `def run_cmd(cmd, cwd)` |
-| `run_mutation_testing` | function | `contract_agent.py:233` | `def run_mutation_testing()` |
-| `run_python_tests` | function | `contract_agent.py:213` | `def run_python_tests()` |
-| `run_qa` | function | `contract_agent.py:266` | `def run_qa()` |
-| `write_c_test` | function | `contract_agent.py:141` | `def write_c_test(contract_name, body)` |
-| `write_implementation_stub` | function | `contract_agent.py:179` | `def write_implementation_stub(contract_name)` |
-| `write_python_test` | function | `contract_agent.py:96` | `def write_python_test(contract_name, body)` |
-| `write_spec` | function | `contract_agent.py:62` | `def write_spec(contract_name, body)` |
-| `command_injector` | function | `gopher_c2.py:152` | `def command_injector()` |
-| `decrypt_data` | function | `gopher_c2.py:40` | `def decrypt_data(b64_data)` |
-| `encrypt_data` | function | `gopher_c2.py:30` | `def encrypt_data(data)` |
-| `handle_client` | function | `gopher_c2.py:49` | `def handle_client(conn, addr)` |
-| `main` | function | `gopher_c2.py:143` | `def main()` |
-| `AES_CBC_decrypt_buffer` | function | `include/aes.c:552` | `void AES_CBC_decrypt_buffer(struct AES_ctx *ctx, uint8_t *buf, size_t length)` |
-| `AES_CBC_encrypt_buffer` | function | `include/aes.c:537` | `void AES_CBC_encrypt_buffer(struct AES_ctx *ctx, uint8_t *buf, size_t length)` |
-| `AES_CTR_xcrypt_buffer` | function | `include/aes.c:572` | `void AES_CTR_xcrypt_buffer(struct AES_ctx *ctx, uint8_t *buf, size_t length)` |
-| `AES_ECB_decrypt` | function | `include/aes.c:518` | `void AES_ECB_decrypt(const struct AES_ctx *ctx, uint8_t *buf)` |
-| `AES_ECB_encrypt` | function | `include/aes.c:512` | `void AES_ECB_encrypt(const struct AES_ctx *ctx, uint8_t *buf)` |
-| `AES_ctx_set_iv` | function | `include/aes.c:264` | `void AES_ctx_set_iv(struct AES_ctx *ctx, const uint8_t *iv)` |
-| `AES_init_ctx` | function | `include/aes.c:254` | `void AES_init_ctx(struct AES_ctx *ctx, const uint8_t *key)` |
-| `AES_init_ctx_iv` | function | `include/aes.c:259` | `void AES_init_ctx_iv(struct AES_ctx *ctx, const uint8_t *key, const uint8_t *iv)` |
-| `AddRoundKey` | function | `include/aes.c:272` | `static void AddRoundKey(uint8_t round, state_t *state, const uint8_t *RoundKey)` |
-| `BLOCKLEN` | macro | `include/aes.c:9` | `#define BLOCKLEN` |
-| `Cipher` | function | `include/aes.c:455` | `static void Cipher(state_t *state, const uint8_t *RoundKey)` |
-| `InvCipher` | function | `include/aes.c:482` | `static void InvCipher(state_t *state, const uint8_t *RoundKey)` |
-| `InvMixColumns` | function | `include/aes.c:389` | `static void InvMixColumns(state_t *state)` |
-| `InvShiftRows` | function | `include/aes.c:425` | `static void InvShiftRows(state_t *state)` |
-| `InvSubBytes` | function | `include/aes.c:413` | `static void InvSubBytes(state_t *state)` |
-| `KEYLEN_256` | macro | `include/aes.c:7` | `#define KEYLEN_256` |
-| `KeyExpansion` | function | `include/aes.c:181` | `static void KeyExpansion(uint8_t *RoundKey, const uint8_t *Key)` |
-| `MULTIPLY_AS_A_FUNCTION` | macro | `include/aes.c:101` | `#define MULTIPLY_AS_A_FUNCTION` |
-| `MixColumns` | function | `include/aes.c:335` | `static void MixColumns(state_t *state)` |
-| `Multiply` | function | `include/aes.c:363` | `static uint8_t Multiply(uint8_t x, uint8_t y)` |
-| `Multiply` | macro | `include/aes.c:371` | `#define Multiply(x, y)` |
-| `Nb` | macro | `include/aes.c:5` | `#define Nb` |
-| `Nb` | macro | `include/aes.c:84` | `#define Nb` |
-| `Nk` | macro | `include/aes.c:87` | `#define Nk` |
-| `Nk` | macro | `include/aes.c:90` | `#define Nk` |
-| `Nk` | macro | `include/aes.c:93` | `#define Nk` |
-| `Nr` | macro | `include/aes.c:88` | `#define Nr` |
-| `Nr` | macro | `include/aes.c:91` | `#define Nr` |
-| `Nr` | macro | `include/aes.c:94` | `#define Nr` |
-| `RKLENGTH` | macro | `include/aes.c:8` | `#define RKLENGTH` |
-| `ShiftRows` | function | `include/aes.c:301` | `static void ShiftRows(state_t *state)` |
-| `SubBytes` | function | `include/aes.c:286` | `static void SubBytes(state_t *state)` |
-| `XorWithIv` | function | `include/aes.c:528` | `static void XorWithIv(uint8_t *buf, const uint8_t *Iv)` |
-| `__attribute__` | function | `include/aes.c:11` | `static __attribute__((unused)) uint8_t getSBoxValue(uint8_t num)` |
 
 Next: [SYMBOLS_p2.md](SYMBOLS_p2.md)

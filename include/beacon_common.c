@@ -395,10 +395,13 @@ http_response_t https_request(const bsb_config_t *cfg, const char *url, const ch
      * (verified empirically: pinning dead-on-arrival without this). */
     if (cfg->network.cert_fingerprint_sha256[0] != '\0')
     {
+#if LIBCURL_VERSION_NUM >= 0x072700
         char pin_buf[128];
         bsb_curl_pin_format(cfg->network.cert_fingerprint_sha256, pin_buf, sizeof(pin_buf));
-#ifdef CURLOPT_PINNEDPUBLICKEY
         curl_easy_setopt(curl, CURLOPT_PINNEDPUBLICKEY, pin_buf);
+#else
+        curl_easy_cleanup(curl);
+        return resp;
 #endif
     }
 
@@ -1225,7 +1228,12 @@ int RunELF(const char *functionname, unsigned char *elf_data, uint32_t filesize,
     {
         if (sections[i])
         {
-            if (mprotect(sections[i], aligned_sizes[i], PROT_READ | PROT_EXEC) != 0)
+            int section_prot = PROT_READ;
+            if (shdr[i].sh_flags & SHF_EXECINSTR)
+                section_prot |= PROT_EXEC;
+            if (shdr[i].sh_flags & SHF_WRITE)
+                section_prot |= PROT_WRITE;
+            if (mprotect(sections[i], aligned_sizes[i], section_prot) != 0)
             {
                 goto cleanup;
             }

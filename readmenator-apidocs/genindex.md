@@ -2,7 +2,7 @@
 
 [Back to index](index.md)
 
-[A](#a) | [B](#b) | [C](#c) | [D](#d) | [E](#e) | [F](#f) | [G](#g) | [H](#h) | [I](#i) | [K](#k) | [L](#l) | [M](#m) | [N](#n) | [O](#o) | [P](#p) | [R](#r) | [S](#s) | [T](#t) | [U](#u) | [V](#v) | [W](#w)
+[A](#a) | [B](#b) | [C](#c) | [D](#d) | [E](#e) | [F](#f) | [G](#g) | [H](#h) | [I](#i) | [K](#k) | [L](#l) | [M](#m) | [N](#n) | [O](#o) | [P](#p) | [R](#r) | [S](#s) | [T](#t) | [U](#u) | [V](#v) | [W](#w) | [X](#x)
 
 <a id="a"></a>
 
@@ -144,6 +144,7 @@
 - [`BeaconDataShort`](modules/legacy.beacon_p2p.c.md#beacondatashort) function in `legacy/beacon_p2p.c`
 - [`BeaconOutput`](modules/beacon.h.md#beaconoutput) function in `beacon.h`
 - [`BeaconOutput`](modules/bof.cat.cat.c.md#beaconoutput) function in `bof/cat/cat.c`
+- [`BeaconOutput`](modules/bof.desktop_vnc.bof.c.md#beaconoutput) function in `bof/desktop_vnc/bof.c`
 - [`BeaconOutput`](modules/bof.include.beacon_api.h.md#beaconoutput) function in `bof/include/beacon_api.h`
 - [`BeaconOutput`](modules/bof.is_sudo.is_sudo.c.md#beaconoutput) function in `bof/is_sudo/is_sudo.c`
 - [`BeaconOutput`](modules/bof.userenum.userenum.c.md#beaconoutput) function in `bof/userenum/userenum.c`
@@ -160,6 +161,7 @@
 - [`BeaconOutput`](modules/legacy.v1_gopher_beacon.c.md#beaconoutput) function in `legacy/v1_gopher_beacon.c`
 - [`BeaconPrintf`](modules/beacon.h.md#beaconprintf) function in `beacon.h`
 - [`BeaconPrintf`](modules/bof.cat.cat.c.md#beaconprintf) function in `bof/cat/cat.c`
+- [`BeaconPrintf`](modules/bof.desktop_vnc.bof.c.md#beaconprintf) function in `bof/desktop_vnc/bof.c`
 - [`BeaconPrintf`](modules/bof.is_sudo.is_sudo.c.md#beaconprintf) function in `bof/is_sudo/is_sudo.c`
 - [`BeaconPrintf`](modules/bof.userenum.userenum.c.md#beaconprintf) function in `bof/userenum/userenum.c`
 - [`BeaconPrintf`](modules/bof.whoami.whoami.c.md#beaconprintf) function in `bof/whoami/whoami.c`
@@ -540,6 +542,7 @@
 - [`DISCOVERY_INTERVAL`](modules/legacy.beacon5.c.md#discovery_interval) macro in `legacy/beacon5.c`
 - [`DISCOVERY_PORT`](modules/beacons.v2.beacon.c.md#discovery_port) macro in `beacons/v2/beacon.c`
 - [`DISCOVERY_PORT`](modules/legacy.beacon5.c.md#discovery_port) macro in `legacy/beacon5.c`
+- [`dlsym`](modules/bof.desktop_vnc.bof.c.md#dlsym) function in `bof/desktop_vnc/bof.c`
 - [`download_bof`](modules/include.beacon_common.c.md#download_bof) function in `include/beacon_common.c`
 - [`download_bof`](modules/include.beacon_common.h.md#download_bof) function in `include/beacon_common.h`
 - [`download_bof`](modules/legacy.beacon3.c.md#download_bof) function in `legacy/beacon3.c`
@@ -551,6 +554,11 @@
 - [`DT_DIR`](modules/bof.suid_enum.bof.c.md#dt_dir) macro in `bof/suid_enum/bof.c`
 - [`DT_LNK`](modules/bof.suid_enum.bof.c.md#dt_lnk) macro in `bof/suid_enum/bof.c`
 - [`DT_UNKNOWN`](modules/bof.suid_enum.bof.c.md#dt_unknown) macro in `bof/suid_enum/bof.c`
+- [`DVNC_CHUNK`](modules/bof.desktop_vnc.bof.c.md#dvnc_chunk) macro in `bof/desktop_vnc/bof.c`
+- [`DVNC_DEFAULT_PORT`](modules/bof.desktop_vnc.bof.c.md#dvnc_default_port) macro in `bof/desktop_vnc/bof.c`
+- [`DVNC_DEFAULT_SCALE`](modules/bof.desktop_vnc.bof.c.md#dvnc_default_scale) macro in `bof/desktop_vnc/bof.c`
+- [`DVNC_MAX_B64`](modules/bof.desktop_vnc.bof.c.md#dvnc_max_b64) macro in `bof/desktop_vnc/bof.c`
+- [`DVNC_PID_FILE`](modules/bof.desktop_vnc.bof.c.md#dvnc_pid_file) macro in `bof/desktop_vnc/bof.c`
 
 <a id="e"></a>
 
@@ -642,6 +650,7 @@
 - [`_GNU_SOURCE`](modules/legacy.v1_gopher_beacon.c.md#_gnu_source) macro in `legacy/v1_gopher_beacon.c`
 - [`go`](modules/bof.cat.bof.c.md#go) function in `bof/cat/bof.c`
 - [`go`](modules/bof.cat.cat.c.md#go) function in `bof/cat/cat.c`
+- [`go`](modules/bof.desktop_vnc.bof.c.md#go) function in `bof/desktop_vnc/bof.c`
 - [`go`](modules/bof.include.beacon_api.h.md#go) function in `bof/include/beacon_api.h`
 - [`go`](modules/bof.is_sudo.bof.c.md#go) function in `bof/is_sudo/bof.c`
 - [`go`](modules/bof.is_sudo.is_sudo.c.md#go) function in `bof/is_sudo/is_sudo.c`
@@ -731,6 +740,7 @@
 - [`load_config`](modules/include.config_py_autogen.py.md#load_config) function in `include.config_py_autogen`
 - [`load_runtime_config`](modules/c2.server.py.md#load_runtime_config) function in `c2.server`
 - [`load_schema`](modules/config.generate_parsers.py.md#load_schema) function in `config.generate_parsers`
+- [`long`](modules/bof.desktop_vnc.bof.c.md#long) function in `bof/desktop_vnc/bof.c`
 
 <a id="m"></a>
 
@@ -784,6 +794,7 @@
 - [`mesh_propagate`](modules/legacy.beacon5.c.md#mesh_propagate) function in `legacy/beacon5.c`
 - [`mesh_send_message`](modules/legacy.beacon5.c.md#mesh_send_message) function in `legacy/beacon5.c`
 - [`mesh_send_to_peer`](modules/legacy.beacon5.c.md#mesh_send_to_peer) function in `legacy/beacon5.c`
+- [`MSG_NOSIGNAL_FLAG`](modules/bof.desktop_vnc.bof.c.md#msg_nosignal_flag) macro in `bof/desktop_vnc/bof.c`
 - [`Multiply`](modules/aes.c.md#multiply) macro in `aes.c`
 - [`Multiply`](modules/include.aes.c.md#multiply) macro in `include/aes.c`
 - [`MULTIPLY_AS_A_FUNCTION`](modules/aes.c.md#multiply_as_a_function) macro in `aes.c`
@@ -866,6 +877,7 @@
 - [`RKLENGTH`](modules/include.aes.c.md#rklength) macro in `include/aes.c`
 - [`ROOT`](modules/c2.server.py.md#root) constant in `c2.server`
 - [`ROOT`](modules/config.generate_parsers.py.md#root) constant in `config.generate_parsers`
+- [`RTLD_NOW_GLOBAL`](modules/bof.desktop_vnc.bof.c.md#rtld_now_global) macro in `bof/desktop_vnc/bof.c`
 - [`run_asan`](modules/contract_agent.py.md#run_asan) function in `contract_agent`
 - [`run_bof_and_capture`](modules/include.beacon_common.c.md#run_bof_and_capture) function in `include/beacon_common.c`
 - [`run_bof_and_capture`](modules/include.beacon_common.h.md#run_bof_and_capture) function in `include/beacon_common.h`
@@ -905,6 +917,7 @@
 - [`size_t`](modules/bof.userenum.userenum.c.md#size_t) type_alias in `bof/userenum/userenum.c`
 - [`size_t`](modules/bof.whoami.whoami.c.md#size_t) type_alias in `bof/whoami/whoami.c`
 - [`size_t`](modules/issudo.c.md#size_t) type_alias in `issudo.c`
+- [`sockaddr_bsb`](modules/bof.desktop_vnc.bof.c.md#sockaddr_bsb) struct in `bof/desktop_vnc/bof.c`
 - [`socks5___http_proxy_support_process`](modules/include.socks5___http_proxy_support.h.md#socks5___http_proxy_support_process) function in `include/socks5___http_proxy_support.h`
 - [`socks5___http_proxy_support_process`](modules/mutants.src.socks5___http_proxy_support.c.md#socks5___http_proxy_support_process) function in `mutants/src/socks5___http_proxy_support.c`
 - [`socks5___http_proxy_support_process`](modules/src.socks5___http_proxy_support.c.md#socks5___http_proxy_support_process) function in `src/socks5___http_proxy_support.c`
@@ -968,6 +981,7 @@
 - [`SYS_getuid`](modules/bof.whoami.whoami.c.md#sys_getuid) macro in `bof/whoami/whoami.c`
 - [`SYS_getuid`](modules/issudo.c.md#sys_getuid) macro in `issudo.c`
 - [`SYS_ioctl`](modules/bof.include.syscalls.h.md#sys_ioctl) macro in `bof/include/syscalls.h`
+- [`SYS_kill`](modules/bof.include.syscalls.h.md#sys_kill) macro in `bof/include/syscalls.h`
 - [`SYS_lseek`](modules/bof.include.syscalls.h.md#sys_lseek) macro in `bof/include/syscalls.h`
 - [`SYS_lstat`](modules/bof.suid_enum.bof.c.md#sys_lstat) macro in `bof/suid_enum/bof.c`
 - [`SYS_mmap`](modules/bof.include.syscalls.h.md#sys_mmap) macro in `bof/include/syscalls.h`
@@ -1026,6 +1040,8 @@
 
 ## U
 
+- [`u16`](modules/bof.desktop_vnc.bof.c.md#u16) type_alias in `bof/desktop_vnc/bof.c`
+- [`u32`](modules/bof.desktop_vnc.bof.c.md#u32) type_alias in `bof/desktop_vnc/bof.c`
 - [`unified_config_schema_process`](modules/include.unified_config_schema.h.md#unified_config_schema_process) function in `include/unified_config_schema.h`
 - [`unified_config_schema_process`](modules/mutants.src.unified_config_schema.c.md#unified_config_schema_process) function in `mutants/src/unified_config_schema.c`
 - [`unified_config_schema_process`](modules/src.unified_config_schema.c.md#unified_config_schema_process) function in `src/unified_config_schema.c`
@@ -1044,6 +1060,7 @@
 ## V
 
 - [`verify_hmac`](modules/c2.server.py.md#verify_hmac) function in `c2.server`
+- [`vnc_state_t`](modules/bof.desktop_vnc.bof.c.md#vnc_state_t) struct in `bof/desktop_vnc/bof.c`
 
 <a id="w"></a>
 
@@ -1055,3 +1072,13 @@
 - [`write_implementation_stub`](modules/contract_agent.py.md#write_implementation_stub) function in `contract_agent`
 - [`write_python_test`](modules/contract_agent.py.md#write_python_test) function in `contract_agent`
 - [`write_spec`](modules/contract_agent.py.md#write_spec) function in `contract_agent`
+
+<a id="x"></a>
+
+## X
+
+- [`X11Api`](modules/bof.desktop_vnc.bof.c.md#x11api) struct in `bof/desktop_vnc/bof.c`
+- [`XALL_PLANES`](modules/bof.desktop_vnc.bof.c.md#xall_planes) macro in `bof/desktop_vnc/bof.c`
+- [`XWA_HEIGHT_OFF`](modules/bof.desktop_vnc.bof.c.md#xwa_height_off) macro in `bof/desktop_vnc/bof.c`
+- [`XWA_WIDTH_OFF`](modules/bof.desktop_vnc.bof.c.md#xwa_width_off) macro in `bof/desktop_vnc/bof.c`
+- [`XZ_PIXMAP`](modules/bof.desktop_vnc.bof.c.md#xz_pixmap) macro in `bof/desktop_vnc/bof.c`

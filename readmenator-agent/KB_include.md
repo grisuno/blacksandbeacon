@@ -131,50 +131,50 @@ Pages: [KB_include.md](KB_include.md), [KB_include_p2.md](KB_include_p2.md)
   - `CALLBACK_OUTPUT_OEM` (macro, line 11) `#define CALLBACK_OUTPUT_OEM`
 
 ## include/beacon_common.c
-- Doc: MemoryStruct: size_t new_cap = g_cache_capacity ? g_cache_capacity * 2 : 8; TrampolineCache *tmp...
+- Doc: BSB_OLD_LIBCURL_COMPAT: old-toolchain guards applied by bof_delivery.
 - Layer: utility
 - Language: c
 - Symbols:
-  - `MemoryStruct` (struct, line 297)
-  - `bsb_output_meta_t` (struct, line 43)
-  - `bsb_output_init` (function, line 109) `int bsb_output_init(size_t capacity)`
-  - `bsb_output_cleanup` (function, line 135) `void bsb_output_cleanup(void)`
-  - `bsb_output_reset` (function, line 149) `void bsb_output_reset(void)`
-  - `BeaconPrintf` (function, line 159) `void BeaconPrintf(int type, const char *fmt, ...)`
-  - `BeaconOutput` (function, line 175) `void BeaconOutput(int type, const char *data, int len)`
-  - `mmap_near` (function, line 193) `static void *mmap_near(void *near_hint, size_t len, int prot)`
-  - `create_trampoline` (function, line 211) `void *create_trampoline(void *target, void *near_hint)`
-  - `cleanup_trampolines` (function, line 249) `void cleanup_trampolines(void)`
-  - `get_or_create_trampoline` (function, line 266) `void *get_or_create_trampoline(void *target, void *near_hint)`
-  - `WriteMemoryCallback` (function, line 303) `static size_t WriteMemoryCallback(void *contents, size_t size, size_t nmemb, void *userp)`
-  - `bsb_curl_pin_format` (function, line 330) `static void bsb_curl_pin_format(const char *in, char *out, size_t outsz)`
-  - `https_request` (function, line 367) `http_response_t https_request(const bsb_config_t *cfg, const char *url, const char *method,
+  - `MemoryStruct` (struct, line 298)
+  - `bsb_output_meta_t` (struct, line 44)
+  - `bsb_output_init` (function, line 110) `int bsb_output_init(size_t capacity)`
+  - `bsb_output_cleanup` (function, line 136) `void bsb_output_cleanup(void)`
+  - `bsb_output_reset` (function, line 150) `void bsb_output_reset(void)`
+  - `BeaconPrintf` (function, line 160) `void BeaconPrintf(int type, const char *fmt, ...)`
+  - `BeaconOutput` (function, line 176) `void BeaconOutput(int type, const char *data, int len)`
+  - `mmap_near` (function, line 194) `static void *mmap_near(void *near_hint, size_t len, int prot)`
+  - `create_trampoline` (function, line 212) `void *create_trampoline(void *target, void *near_hint)`
+  - `cleanup_trampolines` (function, line 250) `void cleanup_trampolines(void)`
+  - `get_or_create_trampoline` (function, line 267) `void *get_or_create_trampoline(void *target, void *near_hint)`
+  - `WriteMemoryCallback` (function, line 304) `static size_t WriteMemoryCallback(void *contents, size_t size, size_t nmemb, void *userp)`
+  - `bsb_curl_pin_format` (function, line 331) `static void bsb_curl_pin_format(const char *in, char *out, size_t outsz)`
+  - `https_request` (function, line 368) `http_response_t https_request(const bsb_config_t *cfg, const char *url, const char *method,
      ...`
-  - `base64_encode` (function, line 451) `char *base64_encode(const unsigned char *input, int len)`
-  - `base64_decode` (function, line 468) `unsigned char *base64_decode(const char *input, int *len)`
-  - `bsb_generate_secure_iv` (function, line 498) `int bsb_generate_secure_iv(unsigned char *iv_out)`
-  - `_is_unreserved` (function, line 523) `static int _is_unreserved(unsigned char c)`
-  - `url_encode` (function, line 529) `char *url_encode(const char *in, size_t in_len, size_t *out_len)`
-  - `parse_cmd_to_argv` (function, line 561) `static char **parse_cmd_to_argv(const char *cmd, int *out_argc)`
-  - `free_argv` (function, line 637) `static void free_argv(char **argv)`
-  - `exec_cmd` (function, line 648) `char *exec_cmd(const char *cmd, int *out_len)`
-  - `bsb_backoff_init` (function, line 789) `void bsb_backoff_init(bsb_backoff_t *bo, int base, int max)`
-  - `bsb_backoff_next` (function, line 796) `int bsb_backoff_next(bsb_backoff_t *bo)`
-  - `bsb_backoff_reset` (function, line 807) `void bsb_backoff_reset(bsb_backoff_t *bo)`
-  - `get_local_ips` (function, line 813) `char *get_local_ips(void)`
-  - `download_bof` (function, line 848) `unsigned char *download_bof(const bsb_config_t *cfg, const char *url, size_t *out_size)`
-  - `init_function_pointers` (function, line 880) `static void init_function_pointers(void)`
-  - `page_align` (function, line 930) `static size_t page_align(size_t size)`
-  - `bof_crash_exit` (function, line 938) `static void bof_crash_exit(int sig)`
-  - `__attribute__` (function, line 943) `static void __attribute__((noinline)) call_bof_isolated(bof_func_t func, char *args,
+  - `base64_encode` (function, line 459) `char *base64_encode(const unsigned char *input, int len)`
+  - `base64_decode` (function, line 476) `unsigned char *base64_decode(const char *input, int *len)`
+  - `bsb_generate_secure_iv` (function, line 506) `int bsb_generate_secure_iv(unsigned char *iv_out)`
+  - `_is_unreserved` (function, line 531) `static int _is_unreserved(unsigned char c)`
+  - `url_encode` (function, line 537) `char *url_encode(const char *in, size_t in_len, size_t *out_len)`
+  - `parse_cmd_to_argv` (function, line 569) `static char **parse_cmd_to_argv(const char *cmd, int *out_argc)`
+  - `free_argv` (function, line 645) `static void free_argv(char **argv)`
+  - `exec_cmd` (function, line 656) `char *exec_cmd(const char *cmd, int *out_len)`
+  - `bsb_backoff_init` (function, line 797) `void bsb_backoff_init(bsb_backoff_t *bo, int base, int max)`
+  - `bsb_backoff_next` (function, line 804) `int bsb_backoff_next(bsb_backoff_t *bo)`
+  - `bsb_backoff_reset` (function, line 815) `void bsb_backoff_reset(bsb_backoff_t *bo)`
+  - `get_local_ips` (function, line 821) `char *get_local_ips(void)`
+  - `download_bof` (function, line 856) `unsigned char *download_bof(const bsb_config_t *cfg, const char *url, size_t *out_size)`
+  - `init_function_pointers` (function, line 888) `static void init_function_pointers(void)`
+  - `page_align` (function, line 938) `static size_t page_align(size_t size)`
+  - `bof_crash_exit` (function, line 946) `static void bof_crash_exit(int sig)`
+  - `__attribute__` (function, line 951) `static void __attribute__((noinline)) call_bof_isolated(bof_func_t func, char *args,
             ...`
-  - `RunELF` (function, line 969) `int RunELF(const char *functionname, unsigned char *elf_data, uint32_t filesize,
+  - `RunELF` (function, line 994) `int RunELF(const char *functionname, unsigned char *elf_data, uint32_t filesize,
            unsig...`
-  - `run_bof_and_capture` (function, line 1271) `char *run_bof_and_capture(unsigned char *elf_data, uint32_t filesize, char *args, int arglen,
+  - `run_bof_and_capture` (function, line 1301) `char *run_bof_and_capture(unsigned char *elf_data, uint32_t filesize, char *args, int arglen,
    ...`
-  - `rand` (function, line 378) `* rand() % 0 raise SIGFPE and kill the beacon. Fall back to a * neutral default instead. */ if (cfg->network.count >...`
-  - `fault` (function, line 949) `* fault (SIGSEGV inside BeaconPrintf). We save the original %rsp in * a scratch slot we own below the current stack...`
-  - `_GNU_SOURCE` (macro, line 9) `#define _GNU_SOURCE`
+  - `rand` (function, line 379) `* rand() % 0 raise SIGFPE and kill the beacon. Fall back to a * neutral default instead. */ if (cfg->network.count >...`
+  - `fault` (function, line 957) `* fault (SIGSEGV inside BeaconPrintf). We save the original %rsp in * a scratch slot we own below the current stack...`
+  - `_GNU_SOURCE` (macro, line 10) `#define _GNU_SOURCE`
 - Depends on: `include/aes.h`, `include/beacon_common.h`, `include/cJSON.h`
 
 ## include/beacon_common.c_extraction.h

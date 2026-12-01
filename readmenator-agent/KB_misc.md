@@ -42,6 +42,62 @@
   - `_GNU_SOURCE` (macro, line 12) `#define _GNU_SOURCE`
 - Depends on: `include/beacon_common.h`
 
+## bof/desktop_vnc/bof.c
+- Doc: u32: define DVNC_DEFAULT_SCALE 50 define DVNC_DEFAULT_PORT 5900 define DVNC_MAX_B64 (180 * 1024)...
+- Layer: utility
+- Language: c
+- Symbols:
+  - `sockaddr_bsb` (struct, line 69)
+  - `X11Api` (struct, line 117)
+  - `vnc_state_t` (struct, line 321)
+  - `u32` (type_alias, line 45) `typedef unsigned int u32;`
+  - `u16` (type_alias, line 47) `typedef unsigned short u16;`
+  - `sym` (function, line 93) `static void *sym(const char *name)`
+  - `resolve_libc` (function, line 98) `static void resolve_libc(void)`
+  - `x11_load` (function, line 141) `static void x11_load(void)`
+  - `b64_encode` (function, line 164) `static void b64_encode(const unsigned char *src, int len, char *dst, int *out_len)`
+  - `emit_b64` (function, line 194) `static void emit_b64(const unsigned char *data, int len, const char *header)`
+  - `rle_gray` (function, line 224) `static int rle_gray(unsigned char *dst, int dst_max, const unsigned char *gray, int count)`
+  - `parse_tokens` (function, line 241) `static void parse_tokens(const char *args, char tokens[8][48], int *token_count)`
+  - `token_int` (function, line 260) `static int token_int(const char *token, int fallback)`
+  - `token_display` (function, line 277) `static const char *token_display(const char tokens[8][48], int token_count)`
+  - `pick_display` (function, line 287) `static void pick_display(char *display_spec, int size, const char *display_arg)`
+  - `root_geometry` (function, line 343) `static int root_geometry(vnc_state_t *st)`
+  - `gray_from_pixel` (function, line 359) `static void gray_from_pixel(unsigned long pixel, int depth, int *r, int *g, int *b)`
+  - `build_header` (function, line 385) `static void build_header(char *header, int size, int out_w, int out_h, int scale)`
+  - `go_snap` (function, line 442) `static void go_snap(const char *args)`
+  - `sock_send_all` (function, line 555) `static int sock_send_all(int sock, const char *data, int len)`
+  - `sock_recv_fill` (function, line 568) `static int sock_recv_fill(int sock, char *buffer, int len)`
+  - `put_u16` (function, line 581) `static void put_u16(char *dst, int value)`
+  - `put_u32` (function, line 587) `static void put_u32(char *dst, int value)`
+  - `rfb_handshake` (function, line 595) `static void rfb_handshake(int client, int frame_w, int frame_h)`
+  - `rgb565_capture` (function, line 640) `static int rgb565_capture(vnc_state_t *st)`
+  - `rows_differ` (function, line 668) `static int rows_differ(const unsigned short *a, const unsigned short *b, int words)`
+  - `send_framebuffer_update` (function, line 678) `static void send_framebuffer_update(int client, vnc_state_t *st, int incremental)`
+  - `rfb_pointer_event` (function, line 729) `static void rfb_pointer_event(vnc_state_t *st, const char *msg, unsigned char *prev_mask)`
+  - `rfb_key_event` (function, line 761) `static void rfb_key_event(vnc_state_t *st, const char *msg)`
+  - `serve_client` (function, line 800) `static void serve_client(int client, vnc_state_t *st)`
+  - `vnc_server_loop` (function, line 862) `static void vnc_server_loop(vnc_state_t *st)`
+  - `go_serve` (function, line 876) `static void go_serve(const char *args)`
+  - `go_stop` (function, line 1051) `static void go_stop(void)`
+  - `go` (function, line 1090) `void go(char *args, int alen)`
+  - `dlsym` (function, line 49) `extern void *dlsym(void *, const char *);`
+  - `BeaconOutput` (function, line 50) `extern void BeaconOutput(int type, const char *data, int len);`
+  - `BeaconPrintf` (function, line 51) `extern void BeaconPrintf(int type, const char *fmt, ...);`
+  - `long` (function, line 66) `typedef unsigned long (*str_len_t)(const char *);`
+  - `DVNC_DEFAULT_SCALE` (macro, line 36) `#define DVNC_DEFAULT_SCALE`
+  - `DVNC_DEFAULT_PORT` (macro, line 37) `#define DVNC_DEFAULT_PORT`
+  - `DVNC_MAX_B64` (macro, line 38) `#define DVNC_MAX_B64`
+  - `DVNC_CHUNK` (macro, line 39) `#define DVNC_CHUNK`
+  - `DVNC_PID_FILE` (macro, line 40) `#define DVNC_PID_FILE`
+  - `MSG_NOSIGNAL_FLAG` (macro, line 41) `#define MSG_NOSIGNAL_FLAG`
+  - `RTLD_NOW_GLOBAL` (macro, line 42) `#define RTLD_NOW_GLOBAL`
+  - `XZ_PIXMAP` (macro, line 43) `#define XZ_PIXMAP`
+  - `XALL_PLANES` (macro, line 44) `#define XALL_PLANES`
+  - `XWA_WIDTH_OFF` (macro, line 136) `#define XWA_WIDTH_OFF`
+  - `XWA_HEIGHT_OFF` (macro, line 137) `#define XWA_HEIGHT_OFF`
+- Depends on: `bof/include/beacon_api.h`, `bof/include/syscalls.h`
+
 ## bof/suid_enum/bof.c
 - Doc: linux_stat: #include "beacon_api.h" #include "syscalls.h" /* getdents64 syscall number (x86_64)...
 - Layer: utility

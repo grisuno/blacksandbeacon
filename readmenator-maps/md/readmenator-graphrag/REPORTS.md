@@ -1,19 +1,19 @@
 # GraphRAG Community Reports
 
-Entities: 1901 | Relationships: 4313 | Communities: 26 | Themes: 24 | Text units: 1698
+Entities: 1954 | Relationships: 4383 | Communities: 26 | Themes: 24 | Text units: 1752
 
 Query with `readmenator . ask "<question>"` (local: BM25 + Personalized PageRank; global: map-reduce over these reports) or the MCP tool `readmenator.graphrag`.
 
 ## Project overview (`root`, root, rating 7.0)
 
-179 files in 26 communities and 24 themes. Highest-impact communities: unassigned files (7.0), c2 (3.9), legacy (3.0). God nodes: cJSON.h, c2/server.py, aes.h, include/beacon_common.h, include/cJSON.c.
+181 files in 26 communities and 24 themes. Highest-impact communities: unassigned files (7.0), c2 (3.8), legacy (2.9). God nodes: cJSON.h, c2/server.py, aes.h, include/beacon_common.h, include/cJSON.c.
 
 - [unassigned files] rating 7.0: `app.py` ranks 1 by PageRank, 0 importers, 0 symbols: Autor: Gris Iscomeback Correo electrónico: grisiscomeback[at]gmail[dot]com Fecha de creación: xx/xx/xxxx Licencia: GPL v3  Descripción:
-- [c2] rating 3.9: `include/config_py.py` ranks 1 by PageRank, 9 importers, 3 symbols: Python loader for BSB JSON config files.
-- [legacy] rating 3.0: `include/beacon_common.h` ranks 1 by PageRank, 5 importers, 58 symbols: http_response_t: -- HTTP response wrapper --- https_request now returns a proper struct instead of the * broken full+8 pointer trick that leaked memory.
-- [include: config] rating 1.6: `include/config.h` ranks 1 by PageRank, 6 importers, 21 symbols: bsb_config_load: Load config from path.
-- [bof/include] rating 1.2: `bof/include/beacon_api.h` ranks 1 by PageRank, 5 importers, 14 symbols: datap: Argument parser.
-- [include: aes] rating 1.1: `include/aes_cfb.h` ranks 1 by PageRank, 3 importers, 3 symbols.
+- [c2] rating 3.8: `include/config_py.py` ranks 1 by PageRank, 9 importers, 3 symbols: Python loader for BSB JSON config files.
+- [legacy] rating 2.9: `include/beacon_common.h` ranks 1 by PageRank, 5 importers, 58 symbols: http_response_t: -- HTTP response wrapper --- https_request now returns a proper struct instead of the * broken full+8 pointer trick that leaked memory.
+- [include: config] rating 1.5: `include/config.h` ranks 1 by PageRank, 6 importers, 21 symbols: bsb_config_load: Load config from path.
+- [bof/include] rating 1.4: `bof/include/beacon_api.h` ranks 1 by PageRank, 6 importers, 14 symbols: datap: Argument parser.
+- [include: aes] rating 1.0: `include/aes_cfb.h` ranks 1 by PageRank, 3 importers, 3 symbols.
 - [mutants/src: bof_streaming_(large_outputs)] rating 0.5: `include/bof_streaming_(large_outputs).h` ranks 1 by PageRank, 2 importers, 2 symbols.
 - [mutants/src: c2_rest_api] rating 0.5: `include/c2_rest_api.h` ranks 1 by PageRank, 2 importers, 2 symbols.
 - Key entities: file:bof/is_sudo/is_sudo.c, file:issudo.c, file:c2/server.py, file:tests/test_replay_protection.py, file:cJSON.c, file:include/cJSON.c
@@ -22,7 +22,7 @@ Query with `readmenator . ask "<question>"` (local: BM25 + Personalized PageRank
 
 ## unassigned files (`t0`, theme, rating 7.0)
 
-Theme of 1 communities and 64 files: unassigned files (64 files, rating 7.0).
+Theme of 1 communities and 65 files: unassigned files (65 files, rating 7.0).
 
 - [unassigned files] `app.py` ranks 1 by PageRank, 0 importers, 0 symbols: Autor: Gris Iscomeback Correo electrónico: grisiscomeback[at]gmail[dot]com Fecha de creación: xx/xx/xxxx Licencia: GPL v3  Descripción:
 - [unassigned files] `bof/cat/cat.c` ranks 2 by PageRank, 0 importers, 12 symbols: — LazyOwn RedTeam BOF (Linux/x64) gcc -c -nostdlib -fPIC -m64 -O2 cat.c -o cat.x64.o  Tipos
@@ -30,9 +30,9 @@ Theme of 1 communities and 64 files: unassigned files (64 files, rating 7.0).
 - Children: c25
 - Theme rating = highest child community rating.
 
-## c2 (`t2`, theme, rating 3.9)
+## c2 (`t2`, theme, rating 3.8)
 
-Theme of 1 communities and 17 files: c2 (17 files, rating 3.9).
+Theme of 1 communities and 17 files: c2 (17 files, rating 3.8).
 
 - [c2] `include/config_py.py` ranks 1 by PageRank, 9 importers, 3 symbols: Python loader for BSB JSON config files.
 - [c2] `c2/server.py` ranks 2 by PageRank, 15 importers, 33 symbols: Black Sand Beacon C2 Server  Gopher-style command and control server for Black Sand Beacon agents.
@@ -40,9 +40,9 @@ Theme of 1 communities and 17 files: c2 (17 files, rating 3.9).
 - Children: c1
 - Theme rating = highest child community rating.
 
-## legacy + include: config +1 (`t1`, theme, rating 3.0)
+## legacy + include: config +1 (`t1`, theme, rating 2.9)
 
-Theme of 3 communities and 32 files: legacy (20 files, rating 3.0); include: config (6 files, rating 1.6); include: aes (6 files, rating 1.1).
+Theme of 3 communities and 32 files: legacy (20 files, rating 2.9); include: config (6 files, rating 1.5); include: aes (6 files, rating 1.0).
 
 - [legacy] `include/beacon_common.h` ranks 1 by PageRank, 5 importers, 58 symbols: http_response_t: -- HTTP response wrapper --- https_request now returns a proper struct instead of the * broken full+8 pointer trick that leaked memory.
 - [legacy] `include/cJSON.h` ranks 2 by PageRank, 2 importers, 40 symbols: cJSON: #define cJSON_Invalid (0) #define cJSON_False (1 << 0) #define cJSON_True (1 << 1) #define cJSON_NULL (1 << 2) #define cJSON_Number (1 << 3) #define cJSON_String (1 << 4) #define cJSON_Array (1 << 5) #define cJSON_Object (1 << 6)...
@@ -54,13 +54,13 @@ Theme of 3 communities and 32 files: legacy (20 files, rating 3.0); include: con
 - Children: c0, c4, c3
 - Theme rating = highest child community rating.
 
-## bof/include (`t3`, theme, rating 1.2)
+## bof/include (`t3`, theme, rating 1.4)
 
-Theme of 1 communities and 7 files: bof/include (7 files, rating 1.2).
+Theme of 1 communities and 8 files: bof/include (8 files, rating 1.4).
 
-- [bof/include] `bof/include/beacon_api.h` ranks 1 by PageRank, 5 importers, 14 symbols: datap: Argument parser.
-- [bof/include] `bof/include/syscalls.h` ranks 2 by PageRank, 5 importers, 38 symbols: bsf_strlen: } static inline long syscall4(long n, long a1, long a2, long a3, long a4) { long ret; register long r10 __asm__("r10") = a4; __asm__ volatile("syscall" : "=a"(ret) : "a"(n), "D"(a1), "S"(a2), "d"(a3), "r"(r10) : "rcx"...
-- Key entities: file:bof/include/syscalls.h, file:bof/include/beacon_api.h
+- [bof/include] `bof/include/beacon_api.h` ranks 1 by PageRank, 6 importers, 14 symbols: datap: Argument parser.
+- [bof/include] `bof/include/syscalls.h` ranks 2 by PageRank, 6 importers, 39 symbols: bsf_strlen: } static inline long syscall4(long n, long a1, long a2, long a3, long a4) { long ret; register long r10 __asm__("r10") = a4; __asm__ volatile("syscall" : "=a"(ret) : "a"(n), "D"(a1), "S"(a2), "d"(a3), "r"(r10) : "rcx"...
+- Key entities: file:bof/desktop_vnc/bof.c, file:bof/include/syscalls.h
 - Children: c2
 - Theme rating = highest child community rating.
 
@@ -266,49 +266,49 @@ Theme of 1 communities and 2 files: include: config_autogen (2 files, rating 0.3
 
 ## unassigned files (`c25`, community, rating 7.0)
 
-64 files under mutants/tests (py 37, c 24, sh 2, h 1), mostly testing. Core file app.py (PageRank 0.0039, imported by 0 files): Autor: Gris Iscomeback Correo electrónico: grisiscomeback[at]gmail[dot]com Fecha de creación: xx/xx/xxxx Licencia: GPL v3  Descripción: Key abstractions: NULL, CALLBACK_OUTPUT, size_t, ssize_t, BeaconPrintf, BeaconOutput.
+65 files under mutants/tests (py 38, c 24, sh 2, h 1), mostly testing. Core file app.py (PageRank 0.0039, imported by 0 files): Autor: Gris Iscomeback Correo electrónico: grisiscomeback[at]gmail[dot]com Fecha de creación: xx/xx/xxxx Licencia: GPL v3  Descripción: Key abstractions: NULL, CALLBACK_OUTPUT, size_t, ssize_t, BeaconPrintf, BeaconOutput.
 
 - `app.py` ranks 1 by PageRank, 0 importers, 0 symbols: Autor: Gris Iscomeback Correo electrónico: grisiscomeback[at]gmail[dot]com Fecha de creación: xx/xx/xxxx Licencia: GPL v3  Descripción:
 - `bof/cat/cat.c` ranks 2 by PageRank, 0 importers, 12 symbols: — LazyOwn RedTeam BOF (Linux/x64) gcc -c -nostdlib -fPIC -m64 -O2 cat.c -o cat.x64.o  Tipos
 - `bof/is_sudo/is_sudo.c` ranks 3 by PageRank, 0 importers, 17 symbols: — LazyOwn RedTeam BOF (Linux/x64) gcc -c -nostdlib -fPIC -m64 -O2 is_sudo.c -o is_sudo.x64.o  Tipos
 - Hotspot `c2/stage_payload.py`: 3 symbols, 11 connections (score 0.16).
 - Hotspot `mutants/tests/test_crypto.py`: 8 symbols, 9 connections (score 0.15).
-- Taint: 10 paths reach this group via subprocess, urllib.request.
+- Taint: 11 paths reach this group via subprocess, urllib.request.
 - Dataflow: 1 INFERRED issues (first: UNCHECKED_ALLOC in main).
-- Key entities: file:bof/is_sudo/is_sudo.c, file:issudo.c, file:bof/whoami/whoami.c, file:bof/userenum/userenum.c, file:include/beacon.h, file:bof/cat/cat.c, file:tests/test_execve_command.py, file:contract_agent.py
+- Key entities: file:bof/is_sudo/is_sudo.c, file:issudo.c, file:bof/whoami/whoami.c, file:include/beacon.h, file:bof/userenum/userenum.c, file:bof/cat/cat.c, file:tests/test_execve_command.py, file:contract_agent.py
 - Rating 7.0/10 = 7 x PageRank share 1.00 + 3 x risk 0.00. Internal imports: 0.
 
-## c2 (`c1`, community, rating 3.9)
+## c2 (`c1`, community, rating 3.8)
 
-17 files under tests (py 17), mostly testing. Core file include/config_py.py (PageRank 0.0449, imported by 9 files): Python loader for BSB JSON config files. Key abstractions: load_config, C2State, load_runtime_config, compute_hmac, verify_hmac, encrypt_data.
+17 files under tests (py 17), mostly testing. Core file include/config_py.py (PageRank 0.0444, imported by 9 files): Python loader for BSB JSON config files. Key abstractions: load_config, C2State, load_runtime_config, compute_hmac, verify_hmac, encrypt_data.
 
 - `include/config_py.py` ranks 1 by PageRank, 9 importers, 3 symbols: Python loader for BSB JSON config files.
 - `c2/server.py` ranks 2 by PageRank, 15 importers, 33 symbols: Black Sand Beacon C2 Server  Gopher-style command and control server for Black Sand Beacon agents.
 - `c2/__init__.py` ranks 3 by PageRank, 2 importers, 0 symbols.
 - Hotspot `c2/server.py`: 33 symbols, 44 connections (score 0.71).
 - Hotspot `tests/test_hkdf_key_derivation.py`: 19 symbols, 32 connections (score 0.50).
-- Taint: 6 paths reach this group via subprocess.
+- Taint: 5 paths reach this group via subprocess.
 - Dataflow: 1 INFERRED issues (first: UNCHECKED_ALLOC in serve).
 - Key entities: file:c2/server.py, file:tests/test_replay_protection.py, file:tests/test_certificate_pinning.py, file:tests/test_stage.py, file:tests/test_hkdf_key_derivation.py, file:tests/test_iv_generation.py, file:mutants/tests/test_certificate_pinning.py, file:tests/test_bof_path_traversal.py
-- Rating 3.9/10 = 7 x PageRank share 0.56 + 3 x risk 0.00. Internal imports: 26.
+- Rating 3.8/10 = 7 x PageRank share 0.55 + 3 x risk 0.00. Internal imports: 26.
 
-## legacy (`c0`, community, rating 3.0)
+## legacy (`c0`, community, rating 2.9)
 
-20 files under legacy (c 15, h 5), mostly utility. Core file include/beacon_common.h (PageRank 0.0184, imported by 5 files): http_response_t: -- HTTP response wrapper --- https_request now returns a proper struct instead of the * broken full+8 pointer trick that leaked memory. Key abstractions: http_response_t, Trampoline, SymbolResolver, TrampolineCache, bsb_backoff_t, BEACON_COMMON_H. Depends on include: aes (1), include: config (1).
+20 files under legacy (c 15, h 5), mostly utility. Core file include/beacon_common.h (PageRank 0.0182, imported by 5 files): http_response_t: -- HTTP response wrapper --- https_request now returns a proper struct instead of the * broken full+8 pointer trick that leaked memory. Key abstractions: http_response_t, Trampoline, SymbolResolver, TrampolineCache, bsb_backoff_t, BEACON_COMMON_H. Depends on include: aes (1), include: config (1).
 
 - `include/beacon_common.h` ranks 1 by PageRank, 5 importers, 58 symbols: http_response_t: -- HTTP response wrapper --- https_request now returns a proper struct instead of the * broken full+8 pointer trick that leaked memory.
 - `include/cJSON.h` ranks 2 by PageRank, 2 importers, 40 symbols: cJSON: #define cJSON_Invalid (0) #define cJSON_False (1 << 0) #define cJSON_True (1 << 1) #define cJSON_NULL (1 << 2) #define cJSON_Number (1 << 3) #define cJSON_String (1 << 4) #define cJSON_Array (1 << 5) #define cJSON_Object (1 << 6)...
 - `aes.h` ranks 3 by PageRank, 1 importers, 21 symbols: #define the macros below to 1/0 to enable/disable the mode of operation.
 - Hotspot `legacy/beacon_p2p.c`: 49 symbols, 30 connections (score 0.57).
 - Hotspot `legacy/beacon5.c`: 44 symbols, 31 connections (score 0.56).
-- Dataflow: 45 INFERRED issues (first: UNCHECKED_ALLOC in report_result).
+- Dataflow: 43 INFERRED issues (first: UNCHECKED_ALLOC in report_result).
 - Surprising bridge: bof.c <-> config.c (7 hops across communities).
-- Key entities: file:cJSON.c, file:include/cJSON.c, file:include/beacon_common.h, file:legacy/beacon_p2p.c, file:legacy/beacon5.c, file:include/beacon_common.c, file:aes.c, file:cJSON.h
-- Rating 3.0/10 = 7 x PageRank share 0.43 + 3 x risk 0.00. Internal imports: 10.
+- Key entities: file:cJSON.c, file:include/cJSON.c, file:include/beacon_common.h, file:legacy/beacon_p2p.c, file:legacy/beacon5.c, file:include/beacon_common.c, file:aes.c, file:legacy/beacon6.c
+- Rating 2.9/10 = 7 x PageRank share 0.42 + 3 x risk 0.00. Internal imports: 10.
 
-## include: config (`c4`, community, rating 1.6)
+## include: config (`c4`, community, rating 1.5)
 
-6 files under tests (c 5, h 1), mostly infrastructure. Core file include/config.h (PageRank 0.0363, imported by 6 files): bsb_config_load: Load config from path. Key abstractions: bsb_c2_t, bsb_crypto_t, bsb_timing_t, bsb_network_t, bsb_bof_t, bsb_backoff_config_t. Used by legacy (1).
+6 files under tests (c 5, h 1), mostly infrastructure. Core file include/config.h (PageRank 0.0359, imported by 6 files): bsb_config_load: Load config from path. Key abstractions: bsb_c2_t, bsb_crypto_t, bsb_timing_t, bsb_network_t, bsb_bof_t, bsb_backoff_config_t. Used by legacy (1).
 
 - `include/config.h` ranks 1 by PageRank, 6 importers, 21 symbols: bsb_config_load: Load config from path.
 - `include/config.c` ranks 2 by PageRank, 0 importers, 28 symbols: slurp: declared in the schema.
@@ -318,23 +318,24 @@ Theme of 1 communities and 2 files: include: config_autogen (2 files, rating 0.3
 - Dataflow: 1 INFERRED issues (first: DEAD_STORE in binary_dir).
 - Surprising bridge: bof.c <-> config.c (7 hops across communities).
 - Key entities: file:include/config.c, file:include/config.h, file:tests/test_hkdf_key_derivation_c.c, file:tests/test_certificate_pinning_c.c, file:mutants/tests/config_harness.c, file:tests/config_harness.c, sym:include/config.c::HKDF_INFO_ENC@289, sym:include/config.c::HKDF_INFO_HMAC@290
-- Rating 1.6/10 = 7 x PageRank share 0.22 + 3 x risk 0.00. Internal imports: 5.
+- Rating 1.5/10 = 7 x PageRank share 0.22 + 3 x risk 0.00. Internal imports: 5.
 
-## bof/include (`c2`, community, rating 1.2)
+## bof/include (`c2`, community, rating 1.4)
 
-7 files under bof/include (c 5, h 2), mostly utility. Core file bof/include/beacon_api.h (PageRank 0.0123, imported by 5 files): datap: Argument parser. Key abstractions: datap, go, BSB_BOF_BEACON_API_H, CALLBACK_OUTPUT, CALLBACK_ERROR, CALLBACK_OUTPUT_OEM.
+8 files under bof/include (c 6, h 2), mostly utility. Core file bof/include/beacon_api.h (PageRank 0.0138, imported by 6 files): datap: Argument parser. Key abstractions: datap, go, BSB_BOF_BEACON_API_H, CALLBACK_OUTPUT, CALLBACK_ERROR, CALLBACK_OUTPUT_OEM.
 
-- `bof/include/beacon_api.h` ranks 1 by PageRank, 5 importers, 14 symbols: datap: Argument parser.
-- `bof/include/syscalls.h` ranks 2 by PageRank, 5 importers, 38 symbols: bsf_strlen: } static inline long syscall4(long n, long a1, long a2, long a3, long a4) { long ret; register long r10 __asm__("r10") = a4; __asm__ volatile("syscall" : "=a"(ret) : "a"(n), "D"(a1), "S"(a2), "d"(a3), "r"(r10) : "rcx"...
+- `bof/include/beacon_api.h` ranks 1 by PageRank, 6 importers, 14 symbols: datap: Argument parser.
+- `bof/include/syscalls.h` ranks 2 by PageRank, 6 importers, 39 symbols: bsf_strlen: } static inline long syscall4(long n, long a1, long a2, long a3, long a4) { long ret; register long r10 __asm__("r10") = a4; __asm__ volatile("syscall" : "=a"(ret) : "a"(n), "D"(a1), "S"(a2), "d"(a3), "r"(r10) : "rcx"...
 - `bof/cat/bof.c` ranks 3 by PageRank, 0 importers, 1 symbols.
-- Hotspot `bof/include/syscalls.h`: 38 symbols, 6 connections (score 0.20).
-- Hotspot `bof/include/beacon_api.h`: 14 symbols, 8 connections (score 0.15).
-- Key entities: file:bof/include/syscalls.h, file:bof/include/beacon_api.h, file:bof/suid_enum/bof.c, file:bof/is_sudo/bof.c, file:bof/userenum/bof.c, file:bof/cat/bof.c, file:bof/whoami/bof.c, sym:bof/include/syscalls.h::AT_FDCWD@47
-- Rating 1.2/10 = 7 x PageRank share 0.18 + 3 x risk 0.00. Internal imports: 10.
+- Hotspot `bof/include/syscalls.h`: 39 symbols, 7 connections (score 0.22).
+- Hotspot `bof/desktop_vnc/bof.c`: 49 symbols, 4 connections (score 0.21).
+- Dataflow: 2 INFERRED issues (first: DEAD_STORE in rfb_pointer_event).
+- Key entities: file:bof/desktop_vnc/bof.c, file:bof/include/syscalls.h, file:bof/include/beacon_api.h, file:bof/suid_enum/bof.c, file:bof/is_sudo/bof.c, file:bof/userenum/bof.c, file:bof/cat/bof.c, file:bof/whoami/bof.c
+- Rating 1.4/10 = 7 x PageRank share 0.20 + 3 x risk 0.00. Internal imports: 12.
 
-## include: aes (`c3`, community, rating 1.1)
+## include: aes (`c3`, community, rating 1.0)
 
-6 files under include (c 4, h 2), mostly utility. Core file include/aes_cfb.h (PageRank 0.0123, imported by 3 files). Key abstractions: BSB_AES_CFB_H, aes256_cfb_encrypt, aes256_cfb_decrypt, AES_ctx, CBC, ECB. Used by legacy (1).
+6 files under include (c 4, h 2), mostly utility. Core file include/aes_cfb.h (PageRank 0.0121, imported by 3 files). Key abstractions: BSB_AES_CFB_H, aes256_cfb_encrypt, aes256_cfb_decrypt, AES_ctx, CBC, ECB. Used by legacy (1).
 
 - `include/aes_cfb.h` ranks 1 by PageRank, 3 importers, 3 symbols.
 - `include/aes.h` ranks 2 by PageRank, 3 importers, 21 symbols: #define the macros below to 1/0 to enable/disable the mode of operation.
@@ -343,11 +344,11 @@ Theme of 1 communities and 2 files: include: config_autogen (2 files, rating 0.3
 - Hotspot `include/aes.h`: 21 symbols, 5 connections (score 0.14).
 - Dataflow: 2 INFERRED issues (first: UNCHECKED_ALLOC in aes256_cfb_encrypt).
 - Key entities: file:include/aes.c, file:include/aes.h, file:include/aes_cfb.c, file:include/aes_cfb.h, file:mutants/tests/crypto_harness.c, file:tests/crypto_harness.c, sym:include/aes.c::AES_CBC_decrypt_buffer@552, sym:include/aes.c::AES_CBC_encrypt_buffer@537
-- Rating 1.1/10 = 7 x PageRank share 0.15 + 3 x risk 0.00. Internal imports: 5.
+- Rating 1.0/10 = 7 x PageRank share 0.15 + 3 x risk 0.00. Internal imports: 5.
 
 ## mutants/src: bof_streaming_(large_outputs) (`c10`, community, rating 0.5)
 
-3 files under mutants/src (c 2, h 1), mostly utility. Core file include/bof_streaming_(large_outputs).h (PageRank 0.0106, imported by 2 files). Key abstractions: BOF_STREAMING_, bof_streaming_, bof_streaming_, bof_streaming_.
+3 files under mutants/src (c 2, h 1), mostly utility. Core file include/bof_streaming_(large_outputs).h (PageRank 0.0105, imported by 2 files). Key abstractions: BOF_STREAMING_, bof_streaming_, bof_streaming_, bof_streaming_.
 
 - `include/bof_streaming_(large_outputs).h` ranks 1 by PageRank, 2 importers, 2 symbols.
 - `mutants/src/bof_streaming_(large_outputs).c` ranks 2 by PageRank, 0 importers, 1 symbols: Auto-generated implementation for contract: BOF Streaming (Large Outputs)
@@ -359,7 +360,7 @@ Theme of 1 communities and 2 files: include: config_autogen (2 files, rating 0.3
 
 ## mutants/src: c2_rest_api (`c11`, community, rating 0.5)
 
-3 files under mutants/src (c 2, h 1), mostly presentation. Core file include/c2_rest_api.h (PageRank 0.0106, imported by 2 files). Key abstractions: C2_REST_API_H, c2_rest_api_process, c2_rest_api_process, c2_rest_api_process.
+3 files under mutants/src (c 2, h 1), mostly presentation. Core file include/c2_rest_api.h (PageRank 0.0105, imported by 2 files). Key abstractions: C2_REST_API_H, c2_rest_api_process, c2_rest_api_process, c2_rest_api_process.
 
 - `include/c2_rest_api.h` ranks 1 by PageRank, 2 importers, 2 symbols.
 - `mutants/src/c2_rest_api.c` ranks 2 by PageRank, 0 importers, 1 symbols: Auto-generated implementation for contract: C2 REST API
@@ -371,7 +372,7 @@ Theme of 1 communities and 2 files: include: config_autogen (2 files, rating 0.3
 
 ## mutants/src: certificate_pinning___tofu (`c12`, community, rating 0.5)
 
-3 files under mutants/src (c 2, h 1), mostly utility. Core file include/certificate_pinning___tofu.h (PageRank 0.0106, imported by 2 files). Key abstractions: CERTIFICATE_PINNING___TOFU_H, certificate_pinning___tofu_process, certificate_pinning___tofu_process, certificate_pinning___tofu_process.
+3 files under mutants/src (c 2, h 1), mostly utility. Core file include/certificate_pinning___tofu.h (PageRank 0.0105, imported by 2 files). Key abstractions: CERTIFICATE_PINNING___TOFU_H, certificate_pinning___tofu_process, certificate_pinning___tofu_process, certificate_pinning___tofu_process.
 
 - `include/certificate_pinning___tofu.h` ranks 1 by PageRank, 2 importers, 2 symbols.
 - `mutants/src/certificate_pinning___tofu.c` ranks 2 by PageRank, 0 importers, 1 symbols: Auto-generated implementation for contract: Certificate Pinning / TOFU
@@ -383,7 +384,7 @@ Theme of 1 communities and 2 files: include: config_autogen (2 files, rating 0.3
 
 ## mutants/src: command_execution_via_execve (`c13`, community, rating 0.5)
 
-3 files under mutants/src (c 2, h 1), mostly utility. Core file include/command_execution_via_execve.h (PageRank 0.0106, imported by 2 files). Key abstractions: COMMAND_EXECUTION_VIA_EXECVE_H, command_execution_via_execve_process, command_execution_via_execve_process, command_execution_via_execve_process.
+3 files under mutants/src (c 2, h 1), mostly utility. Core file include/command_execution_via_execve.h (PageRank 0.0105, imported by 2 files). Key abstractions: COMMAND_EXECUTION_VIA_EXECVE_H, command_execution_via_execve_process, command_execution_via_execve_process, command_execution_via_execve_process.
 
 - `include/command_execution_via_execve.h` ranks 1 by PageRank, 2 importers, 2 symbols.
 - `mutants/src/command_execution_via_execve.c` ranks 2 by PageRank, 0 importers, 1 symbols: Auto-generated implementation for contract: Command Execution via execve
@@ -396,7 +397,7 @@ Theme of 1 communities and 2 files: include: config_autogen (2 files, rating 0.3
 
 ## mutants/src: containerized_build_+_sbom (`c14`, community, rating 0.5)
 
-3 files under mutants/src (c 2, h 1), mostly infrastructure. Core file include/containerized_build_+_sbom.h (PageRank 0.0106, imported by 2 files). Key abstractions: CONTAINERIZED_BUILD_.
+3 files under mutants/src (c 2, h 1), mostly infrastructure. Core file include/containerized_build_+_sbom.h (PageRank 0.0105, imported by 2 files). Key abstractions: CONTAINERIZED_BUILD_.
 
 - `include/containerized_build_+_sbom.h` ranks 1 by PageRank, 2 importers, 1 symbols.
 - `mutants/src/containerized_build_+_sbom.c` ranks 2 by PageRank, 0 importers, 0 symbols: Auto-generated implementation for contract: Containerized Build + SBOM
@@ -408,7 +409,7 @@ Theme of 1 communities and 2 files: include: config_autogen (2 files, rating 0.3
 
 ## mutants/src: hkdf_key_derivation (`c15`, community, rating 0.5)
 
-3 files under mutants/src (c 2, h 1), mostly utility. Core file include/hkdf_key_derivation.h (PageRank 0.0106, imported by 2 files). Key abstractions: HKDF_KEY_DERIVATION_H, hkdf_key_derivation_process, hkdf_key_derivation_process, hkdf_key_derivation_process.
+3 files under mutants/src (c 2, h 1), mostly utility. Core file include/hkdf_key_derivation.h (PageRank 0.0105, imported by 2 files). Key abstractions: HKDF_KEY_DERIVATION_H, hkdf_key_derivation_process, hkdf_key_derivation_process, hkdf_key_derivation_process.
 
 - `include/hkdf_key_derivation.h` ranks 1 by PageRank, 2 importers, 2 symbols.
 - `mutants/src/hkdf_key_derivation.c` ranks 2 by PageRank, 0 importers, 1 symbols: Auto-generated implementation for contract: HKDF Key Derivation
@@ -420,7 +421,7 @@ Theme of 1 communities and 2 files: include: config_autogen (2 files, rating 0.3
 
 ## mutants/src: iv_generation_with_entropy_verification (`c16`, community, rating 0.5)
 
-3 files under mutants/src (c 2, h 1), mostly utility. Core file include/iv_generation_with_entropy_verification.h (PageRank 0.0106, imported by 2 files). Key abstractions: IV_GENERATION_WITH_ENTROPY_VERIFICATION_H, iv_generation_with_entropy_verification_process, iv_generation_with_entropy_verification_process, iv_generation_with_entropy_verification_process.
+3 files under mutants/src (c 2, h 1), mostly utility. Core file include/iv_generation_with_entropy_verification.h (PageRank 0.0105, imported by 2 files). Key abstractions: IV_GENERATION_WITH_ENTROPY_VERIFICATION_H, iv_generation_with_entropy_verification_process, iv_generation_with_entropy_verification_process, iv_generation_with_entropy_verification_process.
 
 - `include/iv_generation_with_entropy_verification.h` ranks 1 by PageRank, 2 importers, 2 symbols.
 - `mutants/src/iv_generation_with_entropy_verification.c` ranks 2 by PageRank, 0 importers, 1 symbols: Auto-generated implementation for contract: IV Generation with Entropy Verification
@@ -432,7 +433,7 @@ Theme of 1 communities and 2 files: include: config_autogen (2 files, rating 0.3
 
 ## mutants/src: mutation_testing_integration (`c17`, community, rating 0.5)
 
-3 files under mutants/src (c 2, h 1), mostly testing. Core file include/mutation_testing_integration.h (PageRank 0.0106, imported by 2 files). Key abstractions: MUTATION_TESTING_INTEGRATION_H, mutation_testing_integration_process, mutation_testing_integration_process, mutation_testing_integration_process.
+3 files under mutants/src (c 2, h 1), mostly testing. Core file include/mutation_testing_integration.h (PageRank 0.0105, imported by 2 files). Key abstractions: MUTATION_TESTING_INTEGRATION_H, mutation_testing_integration_process, mutation_testing_integration_process, mutation_testing_integration_process.
 
 - `include/mutation_testing_integration.h` ranks 1 by PageRank, 2 importers, 2 symbols.
 - `mutants/src/mutation_testing_integration.c` ranks 2 by PageRank, 0 importers, 1 symbols: Auto-generated implementation for contract: Mutation Testing Integration
@@ -444,7 +445,7 @@ Theme of 1 communities and 2 files: include: config_autogen (2 files, rating 0.3
 
 ## mutants/src: pre-commit_+_ci_hardening (`c18`, community, rating 0.5)
 
-3 files under mutants/src (c 2, h 1), mostly utility. Core file include/pre-commit_+_ci_hardening.h (PageRank 0.0106, imported by 2 files). Key abstractions: PRE.
+3 files under mutants/src (c 2, h 1), mostly utility. Core file include/pre-commit_+_ci_hardening.h (PageRank 0.0105, imported by 2 files). Key abstractions: PRE.
 
 - `include/pre-commit_+_ci_hardening.h` ranks 1 by PageRank, 2 importers, 1 symbols.
 - `mutants/src/pre-commit_+_ci_hardening.c` ranks 2 by PageRank, 0 importers, 0 symbols: Auto-generated implementation for contract: Pre-commit + CI Hardening
@@ -456,7 +457,7 @@ Theme of 1 communities and 2 files: include: config_autogen (2 files, rating 0.3
 
 ## mutants/src: replay_protection (`c19`, community, rating 0.5)
 
-3 files under mutants/src (c 2, h 1), mostly utility. Core file include/replay_protection.h (PageRank 0.0106, imported by 2 files). Key abstractions: REPLAY_PROTECTION_H, replay_protection_process, replay_protection_process, replay_protection_process.
+3 files under mutants/src (c 2, h 1), mostly utility. Core file include/replay_protection.h (PageRank 0.0105, imported by 2 files). Key abstractions: REPLAY_PROTECTION_H, replay_protection_process, replay_protection_process, replay_protection_process.
 
 - `include/replay_protection.h` ranks 1 by PageRank, 2 importers, 2 symbols.
 - `mutants/src/replay_protection.c` ranks 2 by PageRank, 0 importers, 1 symbols: Auto-generated implementation for contract: Replay Protection
@@ -468,7 +469,7 @@ Theme of 1 communities and 2 files: include: config_autogen (2 files, rating 0.3
 
 ## mutants/src: socks5___http_proxy_support (`c20`, community, rating 0.5)
 
-3 files under mutants/src (c 2, h 1), mostly presentation. Core file include/socks5___http_proxy_support.h (PageRank 0.0106, imported by 2 files). Key abstractions: SOCKS5___HTTP_PROXY_SUPPORT_H, socks5___http_proxy_support_process, socks5___http_proxy_support_process, socks5___http_proxy_support_process.
+3 files under mutants/src (c 2, h 1), mostly presentation. Core file include/socks5___http_proxy_support.h (PageRank 0.0105, imported by 2 files). Key abstractions: SOCKS5___HTTP_PROXY_SUPPORT_H, socks5___http_proxy_support_process, socks5___http_proxy_support_process, socks5___http_proxy_support_process.
 
 - `include/socks5___http_proxy_support.h` ranks 1 by PageRank, 2 importers, 2 symbols.
 - `mutants/src/socks5___http_proxy_support.c` ranks 2 by PageRank, 0 importers, 1 symbols: Auto-generated implementation for contract: SOCKS5 / HTTP Proxy Support
@@ -480,7 +481,7 @@ Theme of 1 communities and 2 files: include: config_autogen (2 files, rating 0.3
 
 ## mutants/src: structured_jsonl_logging (`c21`, community, rating 0.5)
 
-3 files under mutants/src (c 2, h 1), mostly infrastructure. Core file include/structured_jsonl_logging.h (PageRank 0.0106, imported by 2 files). Key abstractions: STRUCTURED_JSONL_LOGGING_H, structured_jsonl_logging_process, structured_jsonl_logging_process, structured_jsonl_logging_process.
+3 files under mutants/src (c 2, h 1), mostly infrastructure. Core file include/structured_jsonl_logging.h (PageRank 0.0105, imported by 2 files). Key abstractions: STRUCTURED_JSONL_LOGGING_H, structured_jsonl_logging_process, structured_jsonl_logging_process, structured_jsonl_logging_process.
 
 - `include/structured_jsonl_logging.h` ranks 1 by PageRank, 2 importers, 2 symbols.
 - `mutants/src/structured_jsonl_logging.c` ranks 2 by PageRank, 0 importers, 1 symbols: Auto-generated implementation for contract: Structured JSONL Logging
@@ -492,7 +493,7 @@ Theme of 1 communities and 2 files: include: config_autogen (2 files, rating 0.3
 
 ## mutants/src: tls_client_certificate_authentication (`c22`, community, rating 0.5)
 
-3 files under mutants/src (c 2, h 1), mostly infrastructure. Core file include/tls_client_certificate_authentication.h (PageRank 0.0106, imported by 2 files). Key abstractions: TLS_CLIENT_CERTIFICATE_AUTHENTICATION_H, tls_client_certificate_authentication_process, tls_client_certificate_authentication_process, tls_client_certificate_authentication_process.
+3 files under mutants/src (c 2, h 1), mostly infrastructure. Core file include/tls_client_certificate_authentication.h (PageRank 0.0105, imported by 2 files). Key abstractions: TLS_CLIENT_CERTIFICATE_AUTHENTICATION_H, tls_client_certificate_authentication_process, tls_client_certificate_authentication_process, tls_client_certificate_authentication_process.
 
 - `include/tls_client_certificate_authentication.h` ranks 1 by PageRank, 2 importers, 2 symbols.
 - `mutants/src/tls_client_certificate_authentication.c` ranks 2 by PageRank, 0 importers, 1 symbols: Auto-generated implementation for contract: TLS Client Certificate Authentication
@@ -504,7 +505,7 @@ Theme of 1 communities and 2 files: include: config_autogen (2 files, rating 0.3
 
 ## mutants/src: unified_config_schema (`c23`, community, rating 0.5)
 
-3 files under mutants/src (c 2, h 1), mostly infrastructure. Core file include/unified_config_schema.h (PageRank 0.0106, imported by 2 files). Key abstractions: UNIFIED_CONFIG_SCHEMA_H, unified_config_schema_process, unified_config_schema_process, unified_config_schema_process.
+3 files under mutants/src (c 2, h 1), mostly infrastructure. Core file include/unified_config_schema.h (PageRank 0.0105, imported by 2 files). Key abstractions: UNIFIED_CONFIG_SCHEMA_H, unified_config_schema_process, unified_config_schema_process, unified_config_schema_process.
 
 - `include/unified_config_schema.h` ranks 1 by PageRank, 2 importers, 2 symbols.
 - `mutants/src/unified_config_schema.c` ranks 2 by PageRank, 0 importers, 1 symbols: Auto-generated implementation for contract: Unified Config Schema
@@ -516,7 +517,7 @@ Theme of 1 communities and 2 files: include: config_autogen (2 files, rating 0.3
 
 ## mutants/src: async_i_o_for_beacon (`c5`, community, rating 0.5)
 
-3 files under mutants/src (c 2, h 1), mostly utility. Core file include/async_i_o_for_beacon.h (PageRank 0.0106, imported by 2 files). Key abstractions: ASYNC_I_O_FOR_BEACON_H, async_i_o_for_beacon_process, async_i_o_for_beacon_process, async_i_o_for_beacon_process.
+3 files under mutants/src (c 2, h 1), mostly utility. Core file include/async_i_o_for_beacon.h (PageRank 0.0105, imported by 2 files). Key abstractions: ASYNC_I_O_FOR_BEACON_H, async_i_o_for_beacon_process, async_i_o_for_beacon_process, async_i_o_for_beacon_process.
 
 - `include/async_i_o_for_beacon.h` ranks 1 by PageRank, 2 importers, 2 symbols.
 - `mutants/src/async_i_o_for_beacon.c` ranks 2 by PageRank, 0 importers, 1 symbols: Auto-generated implementation for contract: Async I/O for Beacon
@@ -528,7 +529,7 @@ Theme of 1 communities and 2 files: include: config_autogen (2 files, rating 0.3
 
 ## mutants/src: beacon_common.c_extraction (`c6`, community, rating 0.5)
 
-3 files under mutants/src (c 2, h 1), mostly utility. Core file include/beacon_common.c_extraction.h (PageRank 0.0106, imported by 2 files). Key abstractions: BEACON_COMMON.
+3 files under mutants/src (c 2, h 1), mostly utility. Core file include/beacon_common.c_extraction.h (PageRank 0.0105, imported by 2 files). Key abstractions: BEACON_COMMON.
 
 - `include/beacon_common.c_extraction.h` ranks 1 by PageRank, 2 importers, 1 symbols.
 - `mutants/src/beacon_common.c_extraction.c` ranks 2 by PageRank, 0 importers, 0 symbols: Auto-generated implementation for contract: beacon_common.c Extraction
@@ -540,7 +541,7 @@ Theme of 1 communities and 2 files: include: config_autogen (2 files, rating 0.3
 
 ## mutants/src: beacon_heartbeat___health_endpoint (`c7`, community, rating 0.5)
 
-3 files under mutants/src (c 2, h 1), mostly presentation. Core file include/beacon_heartbeat___health_endpoint.h (PageRank 0.0106, imported by 2 files). Key abstractions: BEACON_HEARTBEAT___HEALTH_ENDPOINT_H, beacon_heartbeat___health_endpoint_process, beacon_heartbeat___health_endpoint_process, beacon_heartbeat___health_endpoint_process.
+3 files under mutants/src (c 2, h 1), mostly presentation. Core file include/beacon_heartbeat___health_endpoint.h (PageRank 0.0105, imported by 2 files). Key abstractions: BEACON_HEARTBEAT___HEALTH_ENDPOINT_H, beacon_heartbeat___health_endpoint_process, beacon_heartbeat___health_endpoint_process, beacon_heartbeat___health_endpoint_process.
 
 - `include/beacon_heartbeat___health_endpoint.h` ranks 1 by PageRank, 2 importers, 2 symbols.
 - `mutants/src/beacon_heartbeat___health_endpoint.c` ranks 2 by PageRank, 0 importers, 1 symbols: Auto-generated implementation for contract: Beacon Heartbeat / Health Endpoint
@@ -552,7 +553,7 @@ Theme of 1 communities and 2 files: include: config_autogen (2 files, rating 0.3
 
 ## mutants/src: bof_api_versioning (`c8`, community, rating 0.5)
 
-3 files under mutants/src (c 2, h 1), mostly presentation. Core file include/bof_api_versioning.h (PageRank 0.0106, imported by 2 files). Key abstractions: BOF_API_VERSIONING_H, bof_api_versioning_process, bof_api_versioning_process, bof_api_versioning_process.
+3 files under mutants/src (c 2, h 1), mostly presentation. Core file include/bof_api_versioning.h (PageRank 0.0105, imported by 2 files). Key abstractions: BOF_API_VERSIONING_H, bof_api_versioning_process, bof_api_versioning_process, bof_api_versioning_process.
 
 - `include/bof_api_versioning.h` ranks 1 by PageRank, 2 importers, 2 symbols.
 - `mutants/src/bof_api_versioning.c` ranks 2 by PageRank, 0 importers, 1 symbols: Auto-generated implementation for contract: BOF API Versioning
@@ -564,7 +565,7 @@ Theme of 1 communities and 2 files: include: config_autogen (2 files, rating 0.3
 
 ## mutants/src: bof_path_traversal_hardening (`c9`, community, rating 0.5)
 
-3 files under mutants/src (c 2, h 1), mostly utility. Core file include/bof_path_traversal_hardening.h (PageRank 0.0106, imported by 2 files). Key abstractions: BOF_PATH_TRAVERSAL_HARDENING_H, bof_path_traversal_hardening_process, bof_path_traversal_hardening_process, bof_path_traversal_hardening_process.
+3 files under mutants/src (c 2, h 1), mostly utility. Core file include/bof_path_traversal_hardening.h (PageRank 0.0105, imported by 2 files). Key abstractions: BOF_PATH_TRAVERSAL_HARDENING_H, bof_path_traversal_hardening_process, bof_path_traversal_hardening_process, bof_path_traversal_hardening_process.
 
 - `include/bof_path_traversal_hardening.h` ranks 1 by PageRank, 2 importers, 2 symbols.
 - `mutants/src/bof_path_traversal_hardening.c` ranks 2 by PageRank, 0 importers, 1 symbols: Auto-generated implementation for contract: BOF Path Traversal Hardening
@@ -576,7 +577,7 @@ Theme of 1 communities and 2 files: include: config_autogen (2 files, rating 0.3
 
 ## include: config_autogen (`c24`, community, rating 0.3)
 
-2 files under include (c 1, h 1), mostly infrastructure. Core file include/config_autogen.h (PageRank 0.0073, imported by 1 files): bsb_config_load: } bsb_server_t; typedef struct { bsb_c2_t c2; bsb_crypto_t crypto; bsb_timing_t timing; bsb_network_t network; bsb_bof_t bof; bsb_backoff_t backoff; bsb_server_t server; char path[512]; } bsb_config_t; /* Load config... Key abstractions: bsb_c2_t, bsb_crypto_t, bsb_timing_t, bsb_network_t, bsb_bof_t, bsb_backoff_t.
+2 files under include (c 1, h 1), mostly infrastructure. Core file include/config_autogen.h (PageRank 0.0072, imported by 1 files): bsb_config_load: } bsb_server_t; typedef struct { bsb_c2_t c2; bsb_crypto_t crypto; bsb_timing_t timing; bsb_network_t network; bsb_bof_t bof; bsb_backoff_t backoff; bsb_server_t server; char path[512]; } bsb_config_t; /* Load config... Key abstractions: bsb_c2_t, bsb_crypto_t, bsb_timing_t, bsb_network_t, bsb_bof_t, bsb_backoff_t.
 
 - `include/config_autogen.h` ranks 1 by PageRank, 1 importers, 12 symbols: bsb_config_load: } bsb_server_t; typedef struct { bsb_c2_t c2; bsb_crypto_t crypto; bsb_timing_t timing; bsb_network_t network; bsb_bof_t bof; bsb_backoff_t backoff; bsb_server_t server; char path[512]; } bsb_config_t; /* Load config...
 - `include/config_autogen.c` ranks 2 by PageRank, 0 importers, 18 symbols: slurp: Auto-generated C config parser from config/schema.json DO NOT EDIT MANUALLY - run config/generate_parsers.py to regenerate  #define _POSIX_C_SOURCE 200809L #include "config_autogen.h" #include <stdio.h> #include <stdlib.h>...

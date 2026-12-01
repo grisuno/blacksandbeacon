@@ -1,6 +1,8 @@
 # `include/beacon_common.c`
 
-> Source: [include/beacon_common.c:1](../../include/beacon_common.c#L1) | language `c` | coverage 70.4% | [API index](../index.md)
+> Source: [include/beacon_common.c:1](../../include/beacon_common.c#L1) | language `c` | coverage 74.1% | [API index](../index.md)
+
+BSB_OLD_LIBCURL_COMPAT: old-toolchain guards applied by bof_delivery.
 
 ## Contents
 
@@ -36,6 +38,7 @@ flowchart LR
     n_include_beacon_common_c__bsb_output_reset(["bsb_output_reset"])
     n_include_beacon_common_c__cleanup_trampolines(["cleanup_trampolines"])
     n_include_beacon_common_c__run_bof_and_capture(["run_bof_and_capture"])
+    n_bof_desktop_vnc_bof_c__dlsym["bof.dlsym"]
     n_include_beacon_common_c__get_or_create_trampoline --> n_include_beacon_common_c__create_trampoline
     n_include_beacon_common_c__https_request --> n_include_beacon_common_c__rand
     n_include_beacon_common_c__download_bof --> n_include_beacon_common_c__base64_decode
@@ -46,6 +49,7 @@ flowchart LR
     n_include_beacon_common_c__RunELF --> n_include_beacon_common_c__get_or_create_trampoline
     n_include_beacon_common_c__run_bof_and_capture --> n_include_beacon_common_c__RunELF
     n_include_beacon_common_c__run_bof_and_capture --> n_include_beacon_common_c__bsb_output_reset
+    n_include_beacon_common_c__RunELF -.-> n_bof_desktop_vnc_bof_c__dlsym
 ```
 
 ## Structs
@@ -54,7 +58,7 @@ flowchart LR
 
 ### `bsb_output_meta_t`
 
-`struct` | [include/beacon_common.c:43](../../include/beacon_common.c#L43)
+`struct` | [include/beacon_common.c:44](../../include/beacon_common.c#L44)
 
 ```c
 typedef struct
@@ -68,7 +72,7 @@ BOFs run forked: buffer and length live in MAP_SHARED memory so the parent can r
 
 ### `MemoryStruct`
 
-`struct` | [include/beacon_common.c:297](../../include/beacon_common.c#L297)
+`struct` | [include/beacon_common.c:298](../../include/beacon_common.c#L298)
 
 ```c
 struct MemoryStruct
@@ -84,7 +88,7 @@ struct MemoryStruct
 
 ### `bsb_output_init`
 
-`function` | [include/beacon_common.c:109](../../include/beacon_common.c#L109)
+`function` | [include/beacon_common.c:110](../../include/beacon_common.c#L110)
 
 ```c
 int bsb_output_init(size_t capacity)
@@ -106,7 +110,7 @@ int bsb_output_init(size_t capacity)
 
 ### `bsb_output_cleanup`
 
-`function` | [include/beacon_common.c:135](../../include/beacon_common.c#L135)
+`function` | [include/beacon_common.c:136](../../include/beacon_common.c#L136)
 
 ```c
 void bsb_output_cleanup(void)
@@ -124,7 +128,7 @@ Call at beacon shutdown.
 
 ### `bsb_output_reset`
 
-`function` | [include/beacon_common.c:149](../../include/beacon_common.c#L149)
+`function` | [include/beacon_common.c:150](../../include/beacon_common.c#L150)
 
 ```c
 void bsb_output_reset(void)
@@ -142,7 +146,7 @@ Reset the output buffer for a new BOF execution.
 
 ### `BeaconPrintf`
 
-`function` | [include/beacon_common.c:159](../../include/beacon_common.c#L159)
+`function` | [include/beacon_common.c:160](../../include/beacon_common.c#L160)
 
 ```c
 void BeaconPrintf(int type, const char *fmt, ...)
@@ -164,7 +168,7 @@ void BeaconPrintf(int type, const char *fmt, ...)
 
 ### `BeaconOutput`
 
-`function` | [include/beacon_common.c:175](../../include/beacon_common.c#L175)
+`function` | [include/beacon_common.c:176](../../include/beacon_common.c#L176)
 
 ```c
 void BeaconOutput(int type, const char *data, int len)
@@ -190,7 +194,7 @@ Beacon API: raw output capture (called by BOFs).
 
 ### `create_trampoline`
 
-`function` | [include/beacon_common.c:211](../../include/beacon_common.c#L211)
+`function` | [include/beacon_common.c:212](../../include/beacon_common.c#L212)
 
 ```c
 void *create_trampoline(void *target, void *near_hint)
@@ -217,7 +221,7 @@ Trampoline management
 
 ### `cleanup_trampolines`
 
-`function` | [include/beacon_common.c:249](../../include/beacon_common.c#L249)
+`function` | [include/beacon_common.c:250](../../include/beacon_common.c#L250)
 
 ```c
 void cleanup_trampolines(void)
@@ -231,7 +235,7 @@ void cleanup_trampolines(void)
 
 ### `get_or_create_trampoline`
 
-`function` | [include/beacon_common.c:266](../../include/beacon_common.c#L266)
+`function` | [include/beacon_common.c:267](../../include/beacon_common.c#L267)
 
 ```c
 void *get_or_create_trampoline(void *target, void *near_hint)
@@ -256,7 +260,7 @@ void *get_or_create_trampoline(void *target, void *near_hint)
 
 ### `https_request`
 
-`function` | [include/beacon_common.c:367](../../include/beacon_common.c#L367)
+`function` | [include/beacon_common.c:368](../../include/beacon_common.c#L368)
 
 ```c
 http_response_t https_request(const bsb_config_t *cfg, const char *url, const char *method, const char *post_data)
@@ -289,7 +293,7 @@ Returns a struct with the response body, length, and status code. On error, data
 
 ### `rand`
 
-`function` | [include/beacon_common.c:378](../../include/beacon_common.c#L378)
+`function` | [include/beacon_common.c:379](../../include/beacon_common.c#L379)
 
 ```c
 * rand() % 0 raise SIGFPE and kill the beacon. Fall back to a * neutral default instead. */ if (cfg->network.count > 0 && cfg->network.user_agents[0][0] != '\0') curl_easy_setopt(curl, CURLOPT_USERAGE
@@ -305,7 +309,7 @@ Returns a struct with the response body, length, and status code. On error, data
 
 ### `base64_encode`
 
-`function` | [include/beacon_common.c:451](../../include/beacon_common.c#L451)
+`function` | [include/beacon_common.c:459](../../include/beacon_common.c#L459)
 
 ```c
 char *base64_encode(const unsigned char *input, int len)
@@ -328,7 +332,7 @@ char *base64_encode(const unsigned char *input, int len)
 
 ### `base64_decode`
 
-`function` | [include/beacon_common.c:468](../../include/beacon_common.c#L468)
+`function` | [include/beacon_common.c:476](../../include/beacon_common.c#L476)
 
 ```c
 unsigned char *base64_decode(const char *input, int *len)
@@ -351,7 +355,7 @@ unsigned char *base64_decode(const char *input, int *len)
 
 ### `bsb_generate_secure_iv`
 
-`function` | [include/beacon_common.c:498](../../include/beacon_common.c#L498)
+`function` | [include/beacon_common.c:506](../../include/beacon_common.c#L506)
 
 ```c
 int bsb_generate_secure_iv(unsigned char *iv_out)
@@ -375,7 +379,7 @@ Tries OpenSSL RAND_bytes first, falls back to getrandom(2). Returns 1 on success
 
 ### `url_encode`
 
-`function` | [include/beacon_common.c:529](../../include/beacon_common.c#L529)
+`function` | [include/beacon_common.c:537](../../include/beacon_common.c#L537)
 
 ```c
 char *url_encode(const char *in, size_t in_len, size_t *out_len)
@@ -401,7 +405,7 @@ URL percent-encoding (RFC 3986 unreserved set)
 
 ### `exec_cmd`
 
-`function` | [include/beacon_common.c:648](../../include/beacon_common.c#L648)
+`function` | [include/beacon_common.c:656](../../include/beacon_common.c#L656)
 
 ```c
 char *exec_cmd(const char *cmd, int *out_len)
@@ -426,7 +430,7 @@ Returns malloc'd buffer with combined output (caller frees). On error, returns N
 
 ### `bsb_backoff_init`
 
-`function` | [include/beacon_common.c:789](../../include/beacon_common.c#L789)
+`function` | [include/beacon_common.c:797](../../include/beacon_common.c#L797)
 
 ```c
 void bsb_backoff_init(bsb_backoff_t *bo, int base, int max)
@@ -448,7 +452,7 @@ void bsb_backoff_init(bsb_backoff_t *bo, int base, int max)
 
 ### `bsb_backoff_next`
 
-`function` | [include/beacon_common.c:796](../../include/beacon_common.c#L796)
+`function` | [include/beacon_common.c:804](../../include/beacon_common.c#L804)
 
 ```c
 int bsb_backoff_next(bsb_backoff_t *bo)
@@ -468,7 +472,7 @@ int bsb_backoff_next(bsb_backoff_t *bo)
 
 ### `bsb_backoff_reset`
 
-`function` | [include/beacon_common.c:807](../../include/beacon_common.c#L807)
+`function` | [include/beacon_common.c:815](../../include/beacon_common.c#L815)
 
 ```c
 void bsb_backoff_reset(bsb_backoff_t *bo)
@@ -486,7 +490,7 @@ void bsb_backoff_reset(bsb_backoff_t *bo)
 
 ### `get_local_ips`
 
-`function` | [include/beacon_common.c:813](../../include/beacon_common.c#L813)
+`function` | [include/beacon_common.c:821](../../include/beacon_common.c#L821)
 
 ```c
 char *get_local_ips(void)
@@ -502,7 +506,7 @@ char *get_local_ips(void)
 
 ### `download_bof`
 
-`function` | [include/beacon_common.c:848](../../include/beacon_common.c#L848)
+`function` | [include/beacon_common.c:856](../../include/beacon_common.c#L856)
 
 ```c
 unsigned char *download_bof(const bsb_config_t *cfg, const char *url, size_t *out_size)
@@ -528,7 +532,7 @@ unsigned char *download_bof(const bsb_config_t *cfg, const char *url, size_t *ou
 
 ### `fault`
 
-`function` | [include/beacon_common.c:949](../../include/beacon_common.c#L949)
+`function` | [include/beacon_common.c:957](../../include/beacon_common.c#L957)
 
 ```c
 * fault (SIGSEGV inside BeaconPrintf). We save the original %rsp in * a scratch slot we own below the current stack pointer, align, call, * then restore. Callee-saved registers are restored by the BOF
@@ -548,7 +552,7 @@ unsigned char *download_bof(const bsb_config_t *cfg, const char *url, size_t *ou
 
 ### `RunELF`
 
-`function` | [include/beacon_common.c:969](../../include/beacon_common.c#L969)
+`function` | [include/beacon_common.c:994](../../include/beacon_common.c#L994)
 
 ```c
 int RunELF(const char *functionname, unsigned char *elf_data, uint32_t filesize, unsigned char *argumentdata, int argumentSize)
@@ -572,7 +576,7 @@ Loads a position-independent ELF object into memory, resolves symbols, applies r
 
 > **Inherited:** Documentation from [`RunELF`](#runelf) (include/beacon_common.h:164).
 
-*Calls:* [`BeaconOutput`](#beaconoutput), [`bsb_output_reset`](#bsb_output_reset), [`cleanup_trampolines`](#cleanup_trampolines), [`get_or_create_trampoline`](#get_or_create_trampoline)
+*Calls:* [`dlsym`](bof.desktop_vnc.bof.c.md#dlsym), [`BeaconOutput`](#beaconoutput), [`bsb_output_reset`](#bsb_output_reset), [`cleanup_trampolines`](#cleanup_trampolines), [`get_or_create_trampoline`](#get_or_create_trampoline)
 
 *Called by:* [`run_bof_and_capture`](#run_bof_and_capture)
 
@@ -582,7 +586,7 @@ Loads a position-independent ELF object into memory, resolves symbols, applies r
 
 ### `run_bof_and_capture`
 
-`function` | [include/beacon_common.c:1271](../../include/beacon_common.c#L1271)
+`function` | [include/beacon_common.c:1301](../../include/beacon_common.c#L1301)
 
 ```c
 char *run_bof_and_capture(unsigned char *elf_data, uint32_t filesize, char *args, int arglen, int *out_len)
@@ -616,7 +620,7 @@ Returns malloc'd string (caller frees). On error or empty output, returns strdup
 
 ### `_GNU_SOURCE`
 
-`macro` | [include/beacon_common.c:9](../../include/beacon_common.c#L9)
+`macro` | [include/beacon_common.c:10](../../include/beacon_common.c#L10)
 
 ```c
 #define _GNU_SOURCE

@@ -2,10 +2,10 @@
  "schema_version": 1,
  "format": "jsonl",
  "meta": {
-  "modules": 106,
-  "entities": 1053,
+  "modules": 107,
+  "entities": 1076,
   "languages": {
-   "c": 64,
+   "c": 65,
    "h": 30,
    "py": 10,
    "sh": 2
@@ -14,22 +14,22 @@
    "class": 1,
    "constant": 39,
    "constructor": 1,
-   "function": 499,
-   "macro": 298,
-   "module": 106,
-   "struct": 71,
-   "type_alias": 12,
+   "function": 504,
+   "macro": 310,
+   "module": 107,
+   "struct": 74,
+   "type_alias": 14,
    "variable": 26
   },
   "truncated": false,
-  "skipped_files": 73,
+  "skipped_files": 74,
   "privacy_mode": false
  },
  "coverage": {
   "overall": {
-   "documented": 362,
-   "total": 988,
-   "percent": 36.6
+   "documented": 367,
+   "total": 1011,
+   "percent": 36.3
   },
   "by_kind": {
    "class": {
@@ -43,29 +43,29 @@
     "percent": 0.0
    },
    "function": {
-    "documented": 202,
-    "total": 499,
+    "documented": 204,
+    "total": 504,
     "percent": 40.5
    },
    "macro": {
-    "documented": 69,
-    "total": 298,
-    "percent": 23.2
+    "documented": 70,
+    "total": 310,
+    "percent": 22.6
    },
    "module": {
-    "documented": 52,
-    "total": 106,
-    "percent": 49.1
+    "documented": 53,
+    "total": 107,
+    "percent": 49.5
    },
    "struct": {
     "documented": 33,
-    "total": 71,
-    "percent": 46.5
+    "total": 74,
+    "percent": 44.6
    },
    "type_alias": {
-    "documented": 5,
-    "total": 12,
-    "percent": 41.7
+    "documented": 6,
+    "total": 14,
+    "percent": 42.9
    }
   },
   "by_module": {
@@ -119,6 +119,11 @@
     "total": 12,
     "percent": 66.7
    },
+   "bof/desktop_vnc/bof.c": {
+    "documented": 4,
+    "total": 22,
+    "percent": 18.2
+   },
    "bof/include/beacon_api.h": {
     "documented": 4,
     "total": 14,
@@ -126,8 +131,8 @@
    },
    "bof/include/syscalls.h": {
     "documented": 5,
-    "total": 38,
-    "percent": 13.2
+    "total": 39,
+    "percent": 12.8
    },
    "bof/is_sudo/bof.c": {
     "documented": 0,
@@ -240,9 +245,9 @@
     "percent": 46.2
    },
    "include/beacon_common.c": {
-    "documented": 19,
+    "documented": 20,
     "total": 27,
-    "percent": 70.4
+    "percent": 74.1
    },
    "include/beacon_common.c_extraction.h": {
     "documented": 0,
@@ -653,6 +658,11 @@
    "entities": 12
   },
   {
+   "uid": "bof/desktop_vnc/bof.c",
+   "path": "modules/bof.desktop_vnc.bof.c.jsonl",
+   "entities": 22
+  },
+  {
    "uid": "bof/include/beacon_api.h",
    "path": "modules/bof.include.beacon_api.h.jsonl",
    "entities": 14
@@ -660,7 +670,7 @@
   {
    "uid": "bof/include/syscalls.h",
    "path": "modules/bof.include.syscalls.h.jsonl",
-   "entities": 38
+   "entities": 39
   },
   {
    "uid": "bof/is_sudo/bof.c",
@@ -1135,7 +1145,7 @@
  ],
  "warnings": {
   "path": "warnings.jsonl",
-  "total": 625
+  "total": 643
  },
  "usage": [
   "grep -h '\"name\":\"<Name>\"' readmenator-apidocs/api/modules/*.jsonl",

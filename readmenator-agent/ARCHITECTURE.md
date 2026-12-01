@@ -9,6 +9,8 @@
 - `bof.c` -> `beacon.h`
 - `bof/cat/bof.c` -> `bof/include/beacon_api.h`
 - `bof/cat/bof.c` -> `bof/include/syscalls.h`
+- `bof/desktop_vnc/bof.c` -> `bof/include/beacon_api.h`
+- `bof/desktop_vnc/bof.c` -> `bof/include/syscalls.h`
 - `bof/is_sudo/bof.c` -> `bof/include/beacon_api.h`
 - `bof/is_sudo/bof.c` -> `bof/include/syscalls.h`
 - `bof/suid_enum/bof.c` -> `bof/include/beacon_api.h`
@@ -223,6 +225,7 @@
 - `tests/test_beacon_build.py` -> os, pathlib, subprocess, sys
 - `tests/test_bof_compile.py` -> pathlib, re, subprocess, sys
 - `tests/test_bof_path_traversal.py` -> base64, json, os, pathlib, pytest, sys, tempfile, unicodedata
+- `tests/test_bof_writable_sections.py` -> pathlib, pytest, shutil, subprocess
 - `tests/test_c2_beacon_bof_integration.py` -> cryptography.hazmat.backends, cryptography.hazmat.primitives, cryptography.hazmat.primitives.kdf.hkdf, csv, json, os, pathlib, select, shutil, socket, subprocess, sys, tempfile, threading, time
 - `tests/test_c2_http_e2e.py` -> base64, cryptography.hazmat.backends, cryptography.hazmat.primitives.ciphers, csv, json, os, pathlib, socket, sys, tempfile, threading, time
 - `tests/test_c2_server.py` -> base64, json, pathlib, sys, tempfile, time

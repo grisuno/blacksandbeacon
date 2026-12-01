@@ -12,8 +12,9 @@
 | `bof.c` | - | root | 1 | 0 |
 | `bof/cat/bof.c` | - | cat | 1 | 0 |
 | `bof/cat/cat.c` | — LazyOwn RedTeam BOF (Linux/x64) gcc -c -nostdlib -fPIC -m64 -O2 cat.c -o cat.x64.o  Tipos | cat | 12 | 0 |
-| `bof/include/beacon_api.h` | datap: Argument parser. | bof_include | 14 | 5 |
-| `bof/include/syscalls.h` | bsf_strlen: } static inline long syscall4(long n, long a1, long a2, long a3, long a4) { long... | bof_include | 38 | 5 |
+| `bof/desktop_vnc/bof.c` | u32: define DVNC_DEFAULT_SCALE 50 define DVNC_DEFAULT_PORT 5900 define DVNC_MAX_B64 (180 * 1024)... | misc | 49 | 0 |
+| `bof/include/beacon_api.h` | datap: Argument parser. | bof_include | 14 | 6 |
+| `bof/include/syscalls.h` | bsf_strlen: } static inline long syscall4(long n, long a1, long a2, long a3, long a4) { long... | bof_include | 39 | 6 |
 | `bof/is_sudo/bof.c` | - | is_sudo | 2 | 0 |
 | `bof/is_sudo/is_sudo.c` | — LazyOwn RedTeam BOF (Linux/x64) gcc -c -nostdlib -fPIC -m64 -O2 is_sudo.c -o is_sudo.x64.o  Tipos | is_sudo | 17 | 0 |
 | `bof/suid_enum/bof.c` | linux_stat: #include "beacon_api.h" #include "syscalls.h" /* getdents64 syscall number (x86_64)... | misc | 15 | 0 |
@@ -36,7 +37,7 @@
 | `include/aes_cfb.h` | - | include | 3 | 3 |
 | `include/async_i_o_for_beacon.h` | - | include | 2 | 2 |
 | `include/beacon.h` | Tipos de callback  Estructura para parsing de datos (opcional, para comandos complejos) | include | 13 | 0 |
-| `include/beacon_common.c` | MemoryStruct: size_t new_cap = g_cache_capacity ? g_cache_capacity * 2 : 8; TrampolineCache *tmp... | include | 36 | 0 |
+| `include/beacon_common.c` | BSB_OLD_LIBCURL_COMPAT: old-toolchain guards applied by bof_delivery. | include | 36 | 0 |
 | `include/beacon_common.c_extraction.h` | - | include | 1 | 2 |
 | `include/beacon_common.h` | http_response_t: -- HTTP response wrapper --- https_request now returns a proper struct instead... | include | 58 | 5 |
 | `include/beacon_heartbeat___health_endpoint.h` | - | include | 2 | 2 |
@@ -165,6 +166,7 @@
 | `tests/test_beacon_build.py` | Sanity build test: compile the v1 beacon against include/config.c and verify the binary links... | tests | 8 | 0 |
 | `tests/test_bof_compile.py` | Verify every BOF compiles with the BOF build flags. | tests | 7 | 0 |
 | `tests/test_bof_path_traversal.py` | Tests for BOF Path Traversal Hardening (Contract: BOF Path Traversal Hardening)  BDD Scenarios: 1. | tests | 18 | 0 |
+| `tests/test_bof_writable_sections.py` | Regression coverage for writable BOF data and BSS sections. | tests | 1 | 0 |
 | `tests/test_c2_beacon_bof_integration.py` | End-to-end integration test: C2 Server + Beacon + BOF execution. | tests | 10 | 0 |
 | `tests/test_c2_http_e2e.py` | End-to-end test: a real HTTP/1.1 client talks to a real TCP socket bound by server.serve(), and... | tests | 9 | 0 |
 | `tests/test_c2_server.py` | Unit tests for the C2 server dispatcher. | tests | 11 | 0 |

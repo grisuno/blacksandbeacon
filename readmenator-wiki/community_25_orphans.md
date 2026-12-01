@@ -1,10 +1,10 @@
 # orphans
 
-*Community 25 | 64 files | cohesion 0.00*
+*Community 25 | 65 files | cohesion 0.00*
 
 ## Definition
 
-This community groups 64 file(s) rooted at `mutants/tests` with dominant language py (cohesion 0.00). Central symbols: `AT_FDCWD`, `BEACON_API_H`, `BeaconDataExtract`, `BeaconDataInt`, `BeaconDataLength`, `BeaconDataParse`, `BeaconDataPtr`, `BeaconDataShort`. Core file: `bof/is_sudo/is_sudo.c` (17 symbols). Documented purpose: Autor: Gris Iscomeback Correo electrónico: grisiscomeback[at]gmail[dot]com Fecha de creación: xx/xx/xxxx Licencia: GPL v3  Descripción:.
+This community groups 65 file(s) rooted at `mutants/tests` with dominant language py (cohesion 0.00). Central symbols: `AT_FDCWD`, `BEACON_API_H`, `BeaconDataExtract`, `BeaconDataInt`, `BeaconDataLength`, `BeaconDataParse`, `BeaconDataPtr`, `BeaconDataShort`. Core file: `bof/is_sudo/is_sudo.c` (17 symbols). Documented purpose: Autor: Gris Iscomeback Correo electrónico: grisiscomeback[at]gmail[dot]com Fecha de creación: xx/xx/xxxx Licencia: GPL v3  Descripción:.
 
 ## Files
 
@@ -25,13 +25,13 @@ This community groups 64 file(s) rooted at `mutants/tests` with dominant languag
 | `contract_agent.py` | py | utility | 17 | yes |
 | `gopher_c2.py` | py | utility | 5 | no |
 
-### `tests` (5 files)
+### `tests` (6 files)
 
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
 | `tests/test_beacon_build.py` | py | testing | 8 | yes |
 | `tests/test_bof_compile.py` | py | testing | 7 | yes |
-| `tests/test_config.py` | py | testing | 9 | yes |
+| `tests/test_bof_writable_sections.py` | py | testing | 1 | yes |
 
 ### `c2` (2 files)
 
@@ -83,7 +83,7 @@ This community groups 64 file(s) rooted at `mutants/tests` with dominant languag
 |------|----------|-------|---------|-----|
 | `scripts/mutation_test_c.py` | py | testing | 6 | yes |
 
-*... and 44 more files in this community.*
+*... and 45 more files in this community.*
 
 
 ## Key Symbols
@@ -140,6 +140,7 @@ This community groups 64 file(s) rooted at `mutants/tests` with dominant languag
 - [taint high] `scripts/mutation_test_c.py` -> `scripts/mutation_test_c.py` via `subprocess` (0 hops)
 - [taint high] `tests/test_beacon_build.py` -> `tests/test_beacon_build.py` via `subprocess` (0 hops)
 - [taint high] `tests/test_bof_compile.py` -> `tests/test_bof_compile.py` via `subprocess` (0 hops)
+- [taint high] `tests/test_bof_writable_sections.py` -> `tests/test_bof_writable_sections.py` via `subprocess` (0 hops)
 - [dataflow UNCHECKED_ALLOC] `gopher_c2.py:145` `main` `sock`: Result of allocator stored in `sock` is never checked against NULL.
 
 ## Open Questions
@@ -171,4 +172,4 @@ This community groups 64 file(s) rooted at `mutants/tests` with dominant languag
 - `mutants/tests/test_beacon_common.c_extraction.py`
 - `mutants/tests/test_beacon_common.c_extraction_c.c`
 - `mutants/tests/test_beacon_heartbeat___health_endpoint.py`
-- *... and 44 more*
+- *... and 45 more*

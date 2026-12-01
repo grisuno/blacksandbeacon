@@ -220,7 +220,7 @@ Syscall numbers - x86_64 Linux ABI.
 
 Special fd value meaning "current working directory".
 
-> **Inherited:** Documentation from [`AT_FDCWD`](#at_fdcwd) (bof/include/syscalls.h:47).
+> **Inherited:** Documentation from [`AT_FDCWD`](#at_fdcwd) (bof/include/syscalls.h:48).
 
 *Calls:* [`syscall3`](bof.include.syscalls.h.md#syscall3)
 

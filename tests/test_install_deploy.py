@@ -4,7 +4,7 @@ End-to-end test for the "make beacon && ./build/beacon" workflow.
 After `make clean && make beacon bofs`, the operator expects:
   - build/beacon          runnable binary (mode 0755)
   - build/config.json     operator-only (mode 0600)
-  - build/bof/*.x64.o     5 BOFs ready to copy to the C2
+  - build/bof/*.x64.o     6 BOFs ready to copy to the C2
 
 Running the binary from any CWD should pick up
 build/config.json (the binary-relative search path).
@@ -91,6 +91,7 @@ def test_staged_bofs_are_present():
     build = ROOT / "build" / "bof"
     expected = {
         "cat.x64.o",
+        "desktop_vnc.x64.o",
         "is_sudo.x64.o",
         "suid_enum.x64.o",
         "userenum.x64.o",

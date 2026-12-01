@@ -62,6 +62,7 @@ Project types nested under the project types they derive from. External bases ar
 - [`size_t`](modules/bof.userenum.userenum.c.md#size_t) type_alias in `bof/userenum/userenum.c`
 - [`size_t`](modules/bof.whoami.whoami.c.md#size_t) type_alias in `bof/whoami/whoami.c`
 - [`size_t`](modules/issudo.c.md#size_t) type_alias in `issudo.c`
+- [`sockaddr_bsb`](modules/bof.desktop_vnc.bof.c.md#sockaddr_bsb) struct in `bof/desktop_vnc/bof.c`
 - [`ssize_t`](modules/bof.cat.cat.c.md#ssize_t) type_alias in `bof/cat/cat.c`
 - [`ssize_t`](modules/bof.is_sudo.is_sudo.c.md#ssize_t) type_alias in `bof/is_sudo/is_sudo.c`
 - [`ssize_t`](modules/bof.userenum.userenum.c.md#ssize_t) type_alias in `bof/userenum/userenum.c`
@@ -88,3 +89,7 @@ Project types nested under the project types they derive from. External bases ar
 - [`TrampolineCache`](modules/legacy.beacon_p2p.c.md#trampolinecache) struct in `legacy/beacon_p2p.c`
 - [`TrampolineCache`](modules/legacy.gopher_beacon.c.md#trampolinecache) struct in `legacy/gopher_beacon.c`
 - [`TrampolineCache`](modules/legacy.v1_gopher_beacon.c.md#trampolinecache) struct in `legacy/v1_gopher_beacon.c`
+- [`u16`](modules/bof.desktop_vnc.bof.c.md#u16) type_alias in `bof/desktop_vnc/bof.c`
+- [`u32`](modules/bof.desktop_vnc.bof.c.md#u32) type_alias in `bof/desktop_vnc/bof.c`
+- [`vnc_state_t`](modules/bof.desktop_vnc.bof.c.md#vnc_state_t) struct in `bof/desktop_vnc/bof.c`
+- [`X11Api`](modules/bof.desktop_vnc.bof.c.md#x11api) struct in `bof/desktop_vnc/bof.c`

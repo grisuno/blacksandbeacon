@@ -1,6 +1,6 @@
 # Documentation Coverage
 
-Overall: **36.6%** (362 of 988 public modules, types, and callables). Data members are excluded from the ratio.
+Overall: **36.3%** (367 of 1011 public modules, types, and callables). Data members are excluded from the ratio.
 
 [Back to index](index.md)
 
@@ -10,11 +10,11 @@ Overall: **36.6%** (362 of 988 public modules, types, and callables). Data membe
 |---|---|---|---|
 | class | 1 | 1 | 100.0% |
 | constructor | 0 | 1 | 0.0% |
-| function | 202 | 499 | 40.5% |
-| macro | 69 | 298 | 23.2% |
-| module | 52 | 106 | 49.1% |
-| struct | 33 | 71 | 46.5% |
-| type_alias | 5 | 12 | 41.7% |
+| function | 204 | 504 | 40.5% |
+| macro | 70 | 310 | 22.6% |
+| module | 53 | 107 | 49.5% |
+| struct | 33 | 74 | 44.6% |
+| type_alias | 6 | 14 | 42.9% |
 
 ## By module (lowest first)
 
@@ -48,7 +48,8 @@ Overall: **36.6%** (362 of 988 public modules, types, and callables). Data membe
 | [`cJSON.c`](modules/cJSON.c.md) | 6 | 89 | 6.7% |
 | [`include/cJSON.c`](modules/include.cJSON.c.md) | 6 | 89 | 6.7% |
 | [`beacons/v2/beacon.c`](modules/beacons.v2.beacon.c.md) | 1 | 10 | 10.0% |
-| [`bof/include/syscalls.h`](modules/bof.include.syscalls.h.md) | 5 | 38 | 13.2% |
+| [`bof/include/syscalls.h`](modules/bof.include.syscalls.h.md) | 5 | 39 | 12.8% |
+| [`bof/desktop_vnc/bof.c`](modules/bof.desktop_vnc.bof.c.md) | 4 | 22 | 18.2% |
 | [`include/config.h`](modules/include.config.h.md) | 4 | 21 | 19.0% |
 | [`cJSON.h`](modules/cJSON.h.md) | 8 | 40 | 20.0% |
 | [`include/cJSON.h`](modules/include.cJSON.h.md) | 8 | 40 | 20.0% |
@@ -111,7 +112,7 @@ Overall: **36.6%** (362 of 988 public modules, types, and callables). Data membe
 | [`c2.stage_payload`](modules/c2.stage_payload.py.md) | 2 | 3 | 66.7% |
 | [`include/config_autogen.c`](modules/include.config_autogen.c.md) | 2 | 3 | 66.7% |
 | [`include/beacon_common.h`](modules/include.beacon_common.h.md) | 23 | 34 | 67.6% |
-| [`include/beacon_common.c`](modules/include.beacon_common.c.md) | 19 | 27 | 70.4% |
+| [`include/beacon_common.c`](modules/include.beacon_common.c.md) | 20 | 27 | 74.1% |
 | [`config.generate_parsers`](modules/config.generate_parsers.py.md) | 6 | 8 | 75.0% |
 | [`contract_agent`](modules/contract_agent.py.md) | 14 | 18 | 77.8% |
 | [`c2.server`](modules/c2.server.py.md) | 26 | 27 | 96.3% |
@@ -131,7 +132,7 @@ Overall: **36.6%** (362 of 988 public modules, types, and callables). Data membe
 
 DOC001 undocumented public item, DOC002 parameter not documented, DOC003 documented parameter missing from the signature (stale doc), DOC004 return value not documented, DOC005 raised exception not documented.
 
-DOC001: 625
+DOC001: 643
 
 - DOC001 `aes.c:5` macro Nb is not documented
 - DOC001 `aes.c:7` macro KEYLEN_256 is not documented
@@ -193,6 +194,24 @@ DOC001: 625
 - DOC001 `bof/cat/cat.c:8` type_alias ssize_t is not documented
 - DOC001 `bof/cat/cat.c:17` macro SYS_close is not documented
 - DOC001 `bof/cat/cat.c:31` function go is not documented
+- DOC001 `bof/desktop_vnc/bof.c:1` module bof/desktop_vnc/bof.c is not documented
+- DOC001 `bof/desktop_vnc/bof.c:36` macro DVNC_DEFAULT_SCALE is not documented
+- DOC001 `bof/desktop_vnc/bof.c:37` macro DVNC_DEFAULT_PORT is not documented
+- DOC001 `bof/desktop_vnc/bof.c:38` macro DVNC_MAX_B64 is not documented
+- DOC001 `bof/desktop_vnc/bof.c:39` macro DVNC_CHUNK is not documented
+- DOC001 `bof/desktop_vnc/bof.c:40` macro DVNC_PID_FILE is not documented
+- DOC001 `bof/desktop_vnc/bof.c:41` macro MSG_NOSIGNAL_FLAG is not documented
+- DOC001 `bof/desktop_vnc/bof.c:42` macro RTLD_NOW_GLOBAL is not documented
+- DOC001 `bof/desktop_vnc/bof.c:43` macro XZ_PIXMAP is not documented
+- DOC001 `bof/desktop_vnc/bof.c:44` macro XALL_PLANES is not documented
+- DOC001 `bof/desktop_vnc/bof.c:47` type_alias u16 is not documented
+- DOC001 `bof/desktop_vnc/bof.c:49` function dlsym is not documented
+- DOC001 `bof/desktop_vnc/bof.c:66` function long is not documented
+- DOC001 `bof/desktop_vnc/bof.c:69` struct sockaddr_bsb is not documented
+- DOC001 `bof/desktop_vnc/bof.c:117` struct X11Api is not documented
+- DOC001 `bof/desktop_vnc/bof.c:137` macro XWA_HEIGHT_OFF is not documented
+- DOC001 `bof/desktop_vnc/bof.c:321` struct vnc_state_t is not documented
+- DOC001 `bof/desktop_vnc/bof.c:1090` function go is not documented
 - DOC001 `bof/include/beacon_api.h:1` module bof/include/beacon_api.h is not documented
 - DOC001 `bof/include/beacon_api.h:10` function go is not documented
 - DOC001 `bof/include/beacon_api.h:25` macro CALLBACK_ERROR is not documented
@@ -226,16 +245,17 @@ DOC001: 625
 - DOC001 `bof/include/syscalls.h:37` macro SYS_geteuid is not documented
 - DOC001 `bof/include/syscalls.h:38` macro SYS_getegid is not documented
 - DOC001 `bof/include/syscalls.h:39` macro SYS_getpid is not documented
-- DOC001 `bof/include/syscalls.h:40` macro SYS_getppid is not documented
-- DOC001 `bof/include/syscalls.h:41` macro SYS_getpwnam_r is not documented
-- DOC001 `bof/include/syscalls.h:42` macro SYS_getpwuid_r is not documented
-- DOC001 `bof/include/syscalls.h:43` macro SYS_openat is not documented
-- DOC001 `bof/include/syscalls.h:44` macro SYS_clone is not documented
-- DOC001 `bof/include/syscalls.h:49` function syscall0 is not documented
-- DOC001 `bof/include/syscalls.h:56` function syscall1 is not documented
-- DOC001 `bof/include/syscalls.h:63` function syscall2 is not documented
-- DOC001 `bof/include/syscalls.h:70` function syscall3 is not documented
-- DOC001 `bof/include/syscalls.h:80` function syscall4 is not documented
+- DOC001 `bof/include/syscalls.h:40` macro SYS_kill is not documented
+- DOC001 `bof/include/syscalls.h:41` macro SYS_getppid is not documented
+- DOC001 `bof/include/syscalls.h:42` macro SYS_getpwnam_r is not documented
+- DOC001 `bof/include/syscalls.h:43` macro SYS_getpwuid_r is not documented
+- DOC001 `bof/include/syscalls.h:44` macro SYS_openat is not documented
+- DOC001 `bof/include/syscalls.h:45` macro SYS_clone is not documented
+- DOC001 `bof/include/syscalls.h:50` function syscall0 is not documented
+- DOC001 `bof/include/syscalls.h:57` function syscall1 is not documented
+- DOC001 `bof/include/syscalls.h:64` function syscall2 is not documented
+- DOC001 `bof/include/syscalls.h:71` function syscall3 is not documented
+- DOC001 `bof/include/syscalls.h:81` function syscall4 is not documented
 - DOC001 `bof/is_sudo/bof.c:1` module bof/is_sudo/bof.c is not documented
 - DOC001 `bof/is_sudo/bof.c:74` function go is not documented
 - DOC001 `bof/is_sudo/is_sudo.c:1` module bof/is_sudo/is_sudo.c is not documented
@@ -435,14 +455,13 @@ DOC001: 625
 - DOC001 `include/beacon.h:25` function BeaconDataShort is not documented
 - DOC001 `include/beacon.h:26` function BeaconDataLength is not documented
 - DOC001 `include/beacon.h:27` function BeaconDataExtract is not documented
-- DOC001 `include/beacon_common.c:1` module include/beacon_common.c is not documented
-- DOC001 `include/beacon_common.c:249` function cleanup_trampolines is not documented
-- DOC001 `include/beacon_common.c:266` function get_or_create_trampoline is not documented
-- DOC001 `include/beacon_common.c:378` function rand is not documented
-- DOC001 `include/beacon_common.c:468` function base64_decode is not documented
-- DOC001 `include/beacon_common.c:796` function bsb_backoff_next is not documented
-- DOC001 `include/beacon_common.c:807` function bsb_backoff_reset is not documented
-- DOC001 `include/beacon_common.c:949` function fault is not documented
+- DOC001 `include/beacon_common.c:250` function cleanup_trampolines is not documented
+- DOC001 `include/beacon_common.c:267` function get_or_create_trampoline is not documented
+- DOC001 `include/beacon_common.c:379` function rand is not documented
+- DOC001 `include/beacon_common.c:476` function base64_decode is not documented
+- DOC001 `include/beacon_common.c:804` function bsb_backoff_next is not documented
+- DOC001 `include/beacon_common.c:815` function bsb_backoff_reset is not documented
+- DOC001 `include/beacon_common.c:957` function fault is not documented
 - DOC001 `include/beacon_common.c_extraction.h:1` module include/beacon_common.c_extraction.h is not documented
 - DOC001 `include/beacon_common.c_extraction.h:2` macro BEACON_COMMON is not documented
 - DOC001 `include/beacon_common.h:1` module include/beacon_common.h is not documented
@@ -615,22 +634,4 @@ DOC001: 625
 - DOC001 `include/config_autogen.h:35` struct bsb_network_t is not documented
 - DOC001 `include/config_autogen.h:42` struct bsb_bof_t is not documented
 - DOC001 `include/config_autogen.h:47` struct bsb_backoff_t is not documented
-- DOC001 `include/config_autogen.h:52` struct bsb_server_t is not documented
-- DOC001 `include/config_autogen.h:57` struct bsb_config_t is not documented
-- DOC001 `include/containerized_build_+_sbom.h:1` module include/containerized_build_+_sbom.h is not documented
-- DOC001 `include/containerized_build_+_sbom.h:2` macro CONTAINERIZED_BUILD_ is not documented
-- DOC001 `include/hkdf_key_derivation.h:1` module include/hkdf_key_derivation.h is not documented
-- DOC001 `include/hkdf_key_derivation.h:4` function hkdf_key_derivation_process is not documented
-- DOC001 `include/iv_generation_with_entropy_verification.h:1` module include/iv_generation_with_entropy_verification.h is not documented
-- DOC001 `include/iv_generation_with_entropy_verification.h:4` function iv_generation_with_entropy_verification_process is not documented
-- DOC001 `include/pre-commit_+_ci_hardening.h:1` module include/pre-commit_+_ci_hardening.h is not documented
-- DOC001 `include/pre-commit_+_ci_hardening.h:2` macro PRE is not documented
-- DOC001 `include/replay_protection.h:1` module include/replay_protection.h is not documented
-- DOC001 `include/replay_protection.h:4` function replay_protection_process is not documented
-- DOC001 `include/socks5___http_proxy_support.h:1` module include/socks5___http_proxy_support.h is not documented
-- DOC001 `include/socks5___http_proxy_support.h:4` function socks5___http_proxy_support_process is not documented
-- DOC001 `include/structured_jsonl_logging.h:1` module include/structured_jsonl_logging.h is not documented
-- DOC001 `include/structured_jsonl_logging.h:4` function structured_jsonl_logging_process is not documented
-- DOC001 `include/tls_client_certificate_authentication.h:1` module include/tls_client_certificate_authentication.h is not documented
-- DOC001 `include/tls_client_certificate_authentication.h:4` function tls_client_certificate_authentication_process is not documented
-- ... 125 more in `api/warnings.jsonl`
+- ... 143 more in `api/warnings.jsonl`

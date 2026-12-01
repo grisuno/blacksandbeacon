@@ -24,7 +24,7 @@ beacons groups 3 files (c) around _GNU_SOURCE, report_result, execute_command, m
 
 ## include (1.2)
 
-include groups 4 files (c, h) around BEACON_COMMON_H, _GNU_SOURCE, BSB_OUTPUT_BUFFER_DEFAULT, BSB_OUTPUT_TRUNCATION_MARKER, http_response_t. MemoryStruct: size_t new_cap = g_cache_capacity ? g_cache_capacity * 2 : 8...
+include groups 4 files (c, h) around BEACON_COMMON_H, _GNU_SOURCE, BSB_OUTPUT_BUFFER_DEFAULT, BSB_OUTPUT_TRUNCATION_MARKER, http_response_t. BSB_OLD_LIBCURL_COMPAT: old-toolchain guards applied by bof_delivery.
 
 ## legacy (1.3)
 

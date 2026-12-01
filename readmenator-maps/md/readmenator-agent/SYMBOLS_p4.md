@@ -3,6 +3,57 @@ Previous: [SYMBOLS_p3.md](SYMBOLS_p3.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `main` | function | `tests/test_config.py:187` | `def main()` |
+| `run_harness` | function | `tests/test_config.py:46` | `def run_harness(config_text)` |
+| `test_bad_hex_key` | function | `tests/test_config.py:172` | `def test_bad_hex_key()` |
+| `test_default_load` | function | `tests/test_config.py:63` | `def test_default_load()` |
+| `test_missing_file` | function | `tests/test_config.py:104` | `def test_missing_file()` |
+| `test_overrides` | function | `tests/test_config.py:81` | `def test_overrides()` |
+| `test_search_order_env_wins` | function | `tests/test_config.py:112` | `def test_search_order_env_wins()` |
+| `test_search_order_falls_back_to_cwd_default` | function | `tests/test_config.py:137` | `def test_search_order_falls_back_to_cwd_default()` |
+| `compile_harness` | function | `tests/test_crypto.py:27` | `def compile_harness()` |
+| `main` | function | `tests/test_crypto.py:167` | `def main()` |
+| `run` | function | `tests/test_crypto.py:59` | `def run(plaintext, key_hex)` |
+| `test_block_boundary` | function | `tests/test_crypto.py:72` | `def test_block_boundary()` |
+| `test_c_replay_encrypt_python_decrypt` | function | `tests/test_crypto.py:136` | `def test_c_replay_encrypt_python_decrypt()` |
+| `test_known_ciphertext` | function | `tests/test_crypto.py:83` | `def test_known_ciphertext()` |
+| `test_longer_than_block` | function | `tests/test_crypto.py:77` | `def test_longer_than_block()` |
+| `test_python_can_decrypt_c_ciphertext` | function | `tests/test_crypto.py:104` | `def test_python_can_decrypt_c_ciphertext()` |
+| `test_short` | function | `tests/test_crypto.py:68` | `def test_short()` |
+| `TestExecveCommandExecution` | class | `tests/test_execve_command.py:25` | `class TestExecveCommandExecution` |
+| `TestExecveMutationResistance` | class | `tests/test_execve_command.py:57` | `class TestExecveMutationResistance` |
+| `test_argv_array_not_string` | method | `tests/test_execve_command.py:71` | `def test_argv_array_not_string(self)` |
+| `test_command_with_arguments` | method | `tests/test_execve_command.py:34` | `def test_command_with_arguments(self)` |
+| `test_no_popen_call` | method | `tests/test_execve_command.py:67` | `def test_no_popen_call(self)` |
+| `test_no_system_call` | method | `tests/test_execve_command.py:60` | `def test_no_system_call(self)` |
+| `test_non_existent_command` | method | `tests/test_execve_command.py:42` | `def test_non_existent_command(self)` |
+| `test_quoted_arguments` | method | `tests/test_execve_command.py:38` | `def test_quoted_arguments(self)` |
+| `test_shell_metacharacters_escaped` | method | `tests/test_execve_command.py:77` | `def test_shell_metacharacters_escaped(self)` |
+| `test_shell_metacharacters_not_interpreted` | method | `tests/test_execve_command.py:50` | `def test_shell_metacharacters_not_interpreted(self)` |
+| `test_simple_command_execution` | method | `tests/test_execve_command.py:28` | `def test_simple_command_execution(self)` |
+| `test_stderr_capture` | method | `tests/test_execve_command.py:46` | `def test_stderr_capture(self)` |
+| `TestHKDFConfigIntegration` | class | `tests/test_hkdf_key_derivation.py:159` | `class TestHKDFConfigIntegration` |
+| `TestHKDFDerivation` | class | `tests/test_hkdf_key_derivation.py:87` | `class TestHKDFDerivation` |
+| `TestHKDFKeyDerivationConfig` | class | `tests/test_hkdf_key_derivation.py:24` | `class TestHKDFKeyDerivationConfig` |
+| `TestHKDFMutationResistance` | class | `tests/test_hkdf_key_derivation.py:220` | `class TestHKDFMutationResistance` |
+| `test_c_and_python_derive_same_keys` | method | `tests/test_hkdf_key_derivation.py:196` | `def test_c_and_python_derive_same_keys(self)` |
+| `test_config_loads_aes_key_hex_backward_compat` | method | `tests/test_hkdf_key_derivation.py:40` | `def test_config_loads_aes_key_hex_backward_compat(self)` |
+| `test_config_loads_master_key_hex` | method | `tests/test_hkdf_key_derivation.py:27` | `def test_config_loads_master_key_hex(self)` |
+| `test_config_rejects_missing_both_keys` | method | `tests/test_hkdf_key_derivation.py:53` | `def test_config_rejects_missing_both_keys(self)` |
+| `test_config_validates_master_key_hex_hex_chars` | method | `tests/test_hkdf_key_derivation.py:75` | `def test_config_validates_master_key_hex_hex_chars(self)` |
+| `test_config_validates_master_key_hex_length` | method | `tests/test_hkdf_key_derivation.py:64` | `def test_config_validates_master_key_hex_length(self)` |
+| `test_hkdf_derives_encryption_and_hmac_keys` | method | `tests/test_hkdf_key_derivation.py:90` | `def test_hkdf_derives_encryption_and_hmac_keys(self)` |
+| `test_hkdf_deterministic` | method | `tests/test_hkdf_key_derivation.py:123` | `def test_hkdf_deterministic(self)` |
+| `test_hkdf_different_info_produces_different_keys` | method | `tests/test_hkdf_key_derivation.py:137` | `def test_hkdf_different_info_produces_different_keys(self)` |
+| `test_info_strings_are_enc_and_hmac_not_mutated` | method | `tests/test_hkdf_key_derivation.py:238` | `def test_info_strings_are_enc_and_hmac_not_mutated(self)` |
+| `test_key_length_is_32_bytes_not_mutated` | method | `tests/test_hkdf_key_derivation.py:263` | `def test_key_length_is_32_bytes_not_mutated(self)` |
+| `test_load_config_derives_from_aes_key_when_no_master_key` | method | `tests/test_hkdf_key_derivation.py:180` | `def test_load_config_derives_from_aes_key_when_no_master_key(self)` |
+| `test_load_config_returns_derived_keys_when_master_key_present` | method | `tests/test_hkdf_key_derivation.py:162` | `def test_load_config_returns_derived_keys_when_master_key_present(self)` |
+| `test_salt_is_constant_not_mutated` | method | `tests/test_hkdf_key_derivation.py:223` | `def test_salt_is_constant_not_mutated(self)` |
+| `test_sha256_not_mutated_to_sha1_or_md5` | method | `tests/test_hkdf_key_derivation.py:277` | `def test_sha256_not_mutated_to_sha1_or_md5(self)` |
+| `assert_memory_equal` | function | `tests/test_hkdf_key_derivation_c.c:207` | `assert_memory_equal(crypto.master_key, (uint8_t[BSB_AES_KEY_BYTES])` |
+| `assert_memory_equal` | function | `tests/test_hkdf_key_derivation_c.c:208` | `assert_memory_equal(crypto.encryption_key, (uint8_t[BSB_AES_KEY_BYTES])` |
+| `assert_memory_equal` | function | `tests/test_hkdf_key_derivation_c.c:209` | `assert_memory_equal(crypto.hmac_key, (uint8_t[BSB_AES_KEY_BYTES])` |
 | `main` | function | `tests/test_hkdf_key_derivation_c.c:212` | `int main(void)` |
 | `test_aes_key_hex_backward_compat` | function | `tests/test_hkdf_key_derivation_c.c:55` | `static void test_aes_key_hex_backward_compat(void **state)` |
 | `test_crypto_struct_has_new_fields` | function | `tests/test_hkdf_key_derivation_c.c:200` | `static void test_crypto_struct_has_new_fields(void **state)` |
@@ -11,11 +62,11 @@ Previous: [SYMBOLS_p3.md](SYMBOLS_p3.md)
 | `test_key_separation` | function | `tests/test_hkdf_key_derivation_c.c:139` | `static void test_key_separation(void **state)` |
 | `test_master_key_hex_loads_from_config` | function | `tests/test_hkdf_key_derivation_c.c:19` | `static void test_master_key_hex_loads_from_config(void **state)` |
 | `test_missing_both_keys_fails` | function | `tests/test_hkdf_key_derivation_c.c:90` | `static void test_missing_both_keys_fails(void **state)` |
-| `main` | function | `tests/test_install_deploy.py:129` | `def main()` |
+| `main` | function | `tests/test_install_deploy.py:130` | `def main()` |
 | `make_all` | function | `tests/test_install_deploy.py:23` | `def make_all()` |
 | `run_beacon` | function | `tests/test_install_deploy.py:29` | `def run_beacon(binary, cwd)` |
 | `test_build_beacon_lands_alongside_config` | function | `tests/test_install_deploy.py:56` | `def test_build_beacon_lands_alongside_config()` |
-| `test_clean_removes_everything` | function | `tests/test_install_deploy.py:103` | `def test_clean_removes_everything()` |
+| `test_clean_removes_everything` | function | `tests/test_install_deploy.py:104` | `def test_clean_removes_everything()` |
 | `test_staged_beacon_runs_from_any_cwd` | function | `tests/test_install_deploy.py:75` | `def test_staged_beacon_runs_from_any_cwd()` |
 | `test_staged_bofs_are_present` | function | `tests/test_install_deploy.py:90` | `def test_staged_bofs_are_present()` |
 | `test_staged_files_have_correct_modes` | function | `tests/test_install_deploy.py:67` | `def test_staged_files_have_correct_modes()` |

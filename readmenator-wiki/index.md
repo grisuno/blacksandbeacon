@@ -1,13 +1,13 @@
 # Second Brain
 
-*Last synthesized: 2026-11-13 | 179 files | 26 concept pages | offline, zero tokens*
+*Last synthesized: 2026-12-01 | 181 files | 26 concept pages | offline, zero tokens*
 
 > Raw sources -> readmenator wiki -> links (Karpathy LLM Wiki Pattern, deterministic).
 > Start here, then open one community page. Prefer grep over full reads.
 
 ## Vault Overview
 
-The codebase centres on `cJSON.h`, `server.py`, `aes.h`. Architecturally it is 4 layers, dominant utility (73 files) across 26 import-based communities. Recorded risk surface: 0 security findings and 0 dependency cycles.
+The codebase centres on `cJSON.h`, `server.py`, `aes.h`. Architecturally it is 4 layers, dominant utility (74 files) across 26 import-based communities. Recorded risk surface: 0 security findings and 0 dependency cycles.
 
 Surprising tissue lives between legacy, c2, bof/include: 2 extracted cross-community imports and 18 inferred bridges. Follow `connections.json` sorted by strength before refactoring.
 
@@ -17,14 +17,14 @@ Open work clusters around documentation (58% file coverage), 0 security findings
 
 | Metric | Value |
 |--------|-------|
-| Files | 179 |
-| Symbols | 1590 |
-| Resolved imports | 97 |
+| Files | 181 |
+| Symbols | 1641 |
+| Resolved imports | 99 |
 | Languages | c, h, py, sh |
 | Communities | 26 |
-| Doc coverage | 58% (103/179 files) |
+| Doc coverage | 58% (105/181 files) |
 | Security findings | 0 |
-| Estimated read cost | ~32318 tokens (chars/4, offline so $0) |
+| Estimated read cost | ~32593 tokens (chars/4, offline so $0) |
 
 ## Reading Order
 
@@ -41,7 +41,7 @@ readmenator query "<question>" --target blacksandbeacon
 
 - [legacy (20 files, cohesion 0.89)](./community_0_legacy.md)
 - [c2 (17 files, cohesion 1.00)](./community_1_c2.md)
-- [bof/include (7 files, cohesion 1.00)](./community_2_bof_include.md)
+- [bof/include (8 files, cohesion 1.00)](./community_2_bof_include.md)
 - [include: aes (6 files, cohesion 0.62)](./community_3_include_aes.md)
 - [include: config (6 files, cohesion 0.83)](./community_4_include_config.md)
 - [mutants/src: async_i_o_for_beacon (3 files, cohesion 1.00)](./community_5_mutants_src_async_i_o_for_beacon.md)
@@ -64,7 +64,7 @@ readmenator query "<question>" --target blacksandbeacon
 - [mutants/src: tls_client_certificate_authentication (3 files, cohesion 1.00)](./community_22_mutants_src_tls_client_certificate_authentication.md)
 - [mutants/src: unified_config_schema (3 files, cohesion 1.00)](./community_23_mutants_src_unified_config_schema.md)
 - [include: config_autogen (2 files, cohesion 1.00)](./community_24_include_config_autogen.md)
-- [orphans (64 files, cohesion 0.00)](./community_25_orphans.md)
+- [orphans (65 files, cohesion 0.00)](./community_25_orphans.md)
 
 ## God Nodes
 

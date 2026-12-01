@@ -1,10 +1,10 @@
 # blacksandbeacon API Reference
 
-> Generated offline by readmenator: 106 modules, 1053 documented entities, documentation coverage 36.6% (362/988 public items). Deterministic, zero tokens: signatures from source, docs parsed from Google, NumPy, reST, Javadoc/JSDoc/Doxygen, C# XML, and Rustdoc comments.
+> Generated offline by readmenator: 107 modules, 1076 documented entities, documentation coverage 36.3% (367/1011 public items). Deterministic, zero tokens: signatures from source, docs parsed from Google, NumPy, reST, Javadoc/JSDoc/Doxygen, C# XML, and Rustdoc comments.
 
 Navigate: [Interactive architecture and flows](flows.html) | [Architecture and flows (Mermaid)](architecture.md) | [Class hierarchy](classes.md) | [General index](genindex.md) | [Coverage and warnings](COVERAGE.md) | [`api/index.json`](api/index.json) | [HTML browser](index.html)
 
-Languages: c (64), h (30), py (10), sh (2)
+Languages: c (65), h (30), py (10), sh (2)
 
 ## Modules
 
@@ -50,12 +50,18 @@ Languages: c (64), h (30), py (10), sh (2)
 | [`bof/cat/bof.c`](modules/bof.cat.bof.c.md) |  | 0 | 1 | 0.0% |
 | [`bof/cat/cat.c`](modules/bof.cat.cat.c.md) |  | 2 | 9 | 66.7% |
 
+### `bof/desktop_vnc`
+
+| Module | Summary | Types | Callables | Coverage |
+|---|---|---|---|---|
+| [`bof/desktop_vnc/bof.c`](modules/bof.desktop_vnc.bof.c.md) |  | 5 | 16 | 18.2% |
+
 ### `bof/include`
 
 | Module | Summary | Types | Callables | Coverage |
 |---|---|---|---|---|
 | [`bof/include/beacon_api.h`](modules/bof.include.beacon_api.h.md) |  | 1 | 12 | 28.6% |
-| [`bof/include/syscalls.h`](modules/bof.include.syscalls.h.md) |  | 0 | 37 | 13.2% |
+| [`bof/include/syscalls.h`](modules/bof.include.syscalls.h.md) |  | 0 | 38 | 12.8% |
 
 ### `bof/is_sudo`
 
@@ -109,7 +115,7 @@ Languages: c (64), h (30), py (10), sh (2)
 | [`include/aes_cfb.h`](modules/include.aes_cfb.h.md) |  | 0 | 2 | 33.3% |
 | [`include/async_i_o_for_beacon.h`](modules/include.async_i_o_for_beacon.h.md) |  | 0 | 1 | 0.0% |
 | [`include/beacon.h`](modules/include.beacon.h.md) | beacon_api.h Tipos de callback Estructura para parsing de datos (opcional, para comandos complejos) | 1 | 11 | 46.2% |
-| [`include/beacon_common.c`](modules/include.beacon_common.c.md) |  | 2 | 24 | 70.4% |
+| [`include/beacon_common.c`](modules/include.beacon_common.c.md) | BSB_OLD_LIBCURL_COMPAT: old-toolchain guards applied by bof_delivery. | 2 | 24 | 74.1% |
 | [`include/beacon_common.c_extraction.h`](modules/include.beacon_common.c_extraction.h.md) |  | 0 | 1 | 0.0% |
 | [`include/beacon_common.h`](modules/include.beacon_common.h.md) |  | 5 | 28 | 67.6% |
 | [`include/beacon_heartbeat___health_endpoint.h`](modules/include.beacon_heartbeat___health_endpoint.h.md) |  | 0 | 1 | 0.0% |

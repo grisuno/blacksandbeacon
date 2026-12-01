@@ -25,6 +25,7 @@ graph LR
     mutants_src_tls_client_certificate_authentication["mutants/src: tls_client_certificate_authentication"]
     mutants_src_unified_config_schema["mutants/src: unified_config_schema"]
     include_config_autogen["include: config_autogen"]
+    legacy -- "calls into" --> bof_include
     legacy -- "depends on" --> include_aes
     legacy -- "depends on" --> include_config
     include_aes -- "calls into" --> legacy
@@ -37,7 +38,7 @@ graph LR
 
 ## Details
 
-Static architecture map of 179 files (c, h, py, sh) in 25 components: legacy, c2, bof/include, include: aes, include: config, mutants/src: async_i_o_for_beacon, mutants/src: beacon_common.c_extraction, mutants/src: beacon_heartbeat___health_endpoint. Structure is extracted statically without LLM calls; component prose may be enriched locally.
+Static architecture map of 181 files (c, h, py, sh) in 25 components: legacy, c2, bof/include, include: aes, include: config, mutants/src: async_i_o_for_beacon, mutants/src: beacon_common.c_extraction, mutants/src: beacon_heartbeat___health_endpoint. Structure is extracted statically without LLM calls; component prose may be enriched locally.
 
 ### legacy (1)
 
@@ -71,7 +72,7 @@ c2 groups 17 files (py) around _derive_keys, _deep_merge, load_config, _random_f
 
 ### bof/include (3)
 
-bof/include groups 7 files (c, h) around go, BSB_BOF_BEACON_API_H, CALLBACK_OUTPUT, CALLBACK_ERROR, CALLBACK_OUTPUT_OEM. datap: Argument parser.
+bof/include groups 8 files (c, h) around go, BSB_BOF_BEACON_API_H, CALLBACK_OUTPUT, CALLBACK_ERROR, CALLBACK_OUTPUT_OEM. u32: define DVNC_DEFAULT_SCALE 50 define DVNC_DEFAULT_PORT 5900 define DVNC_MAX_B64...
 
 **Related Classes/Methods**:
 

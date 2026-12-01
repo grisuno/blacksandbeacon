@@ -3,6 +3,56 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `process_contract` | function | `contract_agent.py:289` | `def process_contract(contract_name, body)` |
+| `run_asan` | function | `contract_agent.py:256` | `def run_asan()` |
+| `run_c_tests` | function | `contract_agent.py:223` | `def run_c_tests()` |
+| `run_cmd` | function | `contract_agent.py:23` | `def run_cmd(cmd, cwd)` |
+| `run_mutation_testing` | function | `contract_agent.py:233` | `def run_mutation_testing()` |
+| `run_python_tests` | function | `contract_agent.py:213` | `def run_python_tests()` |
+| `run_qa` | function | `contract_agent.py:266` | `def run_qa()` |
+| `write_c_test` | function | `contract_agent.py:141` | `def write_c_test(contract_name, body)` |
+| `write_implementation_stub` | function | `contract_agent.py:179` | `def write_implementation_stub(contract_name)` |
+| `write_python_test` | function | `contract_agent.py:96` | `def write_python_test(contract_name, body)` |
+| `write_spec` | function | `contract_agent.py:62` | `def write_spec(contract_name, body)` |
+| `command_injector` | function | `gopher_c2.py:152` | `def command_injector()` |
+| `decrypt_data` | function | `gopher_c2.py:40` | `def decrypt_data(b64_data)` |
+| `encrypt_data` | function | `gopher_c2.py:30` | `def encrypt_data(data)` |
+| `handle_client` | function | `gopher_c2.py:49` | `def handle_client(conn, addr)` |
+| `main` | function | `gopher_c2.py:143` | `def main()` |
+| `AES_CBC_decrypt_buffer` | function | `include/aes.c:552` | `void AES_CBC_decrypt_buffer(struct AES_ctx *ctx, uint8_t *buf, size_t length)` |
+| `AES_CBC_encrypt_buffer` | function | `include/aes.c:537` | `void AES_CBC_encrypt_buffer(struct AES_ctx *ctx, uint8_t *buf, size_t length)` |
+| `AES_CTR_xcrypt_buffer` | function | `include/aes.c:572` | `void AES_CTR_xcrypt_buffer(struct AES_ctx *ctx, uint8_t *buf, size_t length)` |
+| `AES_ECB_decrypt` | function | `include/aes.c:518` | `void AES_ECB_decrypt(const struct AES_ctx *ctx, uint8_t *buf)` |
+| `AES_ECB_encrypt` | function | `include/aes.c:512` | `void AES_ECB_encrypt(const struct AES_ctx *ctx, uint8_t *buf)` |
+| `AES_ctx_set_iv` | function | `include/aes.c:264` | `void AES_ctx_set_iv(struct AES_ctx *ctx, const uint8_t *iv)` |
+| `AES_init_ctx` | function | `include/aes.c:254` | `void AES_init_ctx(struct AES_ctx *ctx, const uint8_t *key)` |
+| `AES_init_ctx_iv` | function | `include/aes.c:259` | `void AES_init_ctx_iv(struct AES_ctx *ctx, const uint8_t *key, const uint8_t *iv)` |
+| `AddRoundKey` | function | `include/aes.c:272` | `static void AddRoundKey(uint8_t round, state_t *state, const uint8_t *RoundKey)` |
+| `BLOCKLEN` | macro | `include/aes.c:9` | `#define BLOCKLEN` |
+| `Cipher` | function | `include/aes.c:455` | `static void Cipher(state_t *state, const uint8_t *RoundKey)` |
+| `InvCipher` | function | `include/aes.c:482` | `static void InvCipher(state_t *state, const uint8_t *RoundKey)` |
+| `InvMixColumns` | function | `include/aes.c:389` | `static void InvMixColumns(state_t *state)` |
+| `InvShiftRows` | function | `include/aes.c:425` | `static void InvShiftRows(state_t *state)` |
+| `InvSubBytes` | function | `include/aes.c:413` | `static void InvSubBytes(state_t *state)` |
+| `KEYLEN_256` | macro | `include/aes.c:7` | `#define KEYLEN_256` |
+| `KeyExpansion` | function | `include/aes.c:181` | `static void KeyExpansion(uint8_t *RoundKey, const uint8_t *Key)` |
+| `MULTIPLY_AS_A_FUNCTION` | macro | `include/aes.c:101` | `#define MULTIPLY_AS_A_FUNCTION` |
+| `MixColumns` | function | `include/aes.c:335` | `static void MixColumns(state_t *state)` |
+| `Multiply` | function | `include/aes.c:363` | `static uint8_t Multiply(uint8_t x, uint8_t y)` |
+| `Multiply` | macro | `include/aes.c:371` | `#define Multiply(x, y)` |
+| `Nb` | macro | `include/aes.c:5` | `#define Nb` |
+| `Nb` | macro | `include/aes.c:84` | `#define Nb` |
+| `Nk` | macro | `include/aes.c:87` | `#define Nk` |
+| `Nk` | macro | `include/aes.c:90` | `#define Nk` |
+| `Nk` | macro | `include/aes.c:93` | `#define Nk` |
+| `Nr` | macro | `include/aes.c:88` | `#define Nr` |
+| `Nr` | macro | `include/aes.c:91` | `#define Nr` |
+| `Nr` | macro | `include/aes.c:94` | `#define Nr` |
+| `RKLENGTH` | macro | `include/aes.c:8` | `#define RKLENGTH` |
+| `ShiftRows` | function | `include/aes.c:301` | `static void ShiftRows(state_t *state)` |
+| `SubBytes` | function | `include/aes.c:286` | `static void SubBytes(state_t *state)` |
+| `XorWithIv` | function | `include/aes.c:528` | `static void XorWithIv(uint8_t *buf, const uint8_t *Iv)` |
+| `__attribute__` | function | `include/aes.c:11` | `static __attribute__((unused)) uint8_t getSBoxValue(uint8_t num)` |
 | `__attribute__` | function | `include/aes.c:35` | `static __attribute__((unused)) uint8_t getSBoxInvert(uint8_t num)` |
 | `__attribute__` | function | `include/aes.c:59` | `static __attribute__((unused)) uint8_t Td0(int x)` |
 | `__attribute__` | function | `include/aes.c:63` | `static __attribute__((unused)) uint8_t Td1(int x)` |
@@ -55,42 +105,42 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `CALLBACK_OUTPUT` | macro | `include/beacon.h:9` | `#define CALLBACK_OUTPUT` |
 | `CALLBACK_OUTPUT_OEM` | macro | `include/beacon.h:11` | `#define CALLBACK_OUTPUT_OEM` |
 | `datap` | struct | `include/beacon.h:14` | `` |
-| `BeaconOutput` | function | `include/beacon_common.c:175` | `void BeaconOutput(int type, const char *data, int len)` |
-| `BeaconPrintf` | function | `include/beacon_common.c:159` | `void BeaconPrintf(int type, const char *fmt, ...)` |
-| `MemoryStruct` | struct | `include/beacon_common.c:297` | `` |
-| `RunELF` | function | `include/beacon_common.c:969` | `int RunELF(const char *functionname, unsigned char *elf_data, uint32_t filesize,            unsig...` |
-| `WriteMemoryCallback` | function | `include/beacon_common.c:303` | `static size_t WriteMemoryCallback(void *contents, size_t size, size_t nmemb, void *userp)` |
-| `_GNU_SOURCE` | macro | `include/beacon_common.c:9` | `#define _GNU_SOURCE` |
-| `__attribute__` | function | `include/beacon_common.c:943` | `static void __attribute__((noinline)) call_bof_isolated(bof_func_t func, char *args,             ...` |
-| `_is_unreserved` | function | `include/beacon_common.c:523` | `static int _is_unreserved(unsigned char c)` |
-| `base64_decode` | function | `include/beacon_common.c:468` | `unsigned char *base64_decode(const char *input, int *len)` |
-| `base64_encode` | function | `include/beacon_common.c:451` | `char *base64_encode(const unsigned char *input, int len)` |
-| `bof_crash_exit` | function | `include/beacon_common.c:938` | `static void bof_crash_exit(int sig)` |
-| `bsb_backoff_init` | function | `include/beacon_common.c:789` | `void bsb_backoff_init(bsb_backoff_t *bo, int base, int max)` |
-| `bsb_backoff_next` | function | `include/beacon_common.c:796` | `int bsb_backoff_next(bsb_backoff_t *bo)` |
-| `bsb_backoff_reset` | function | `include/beacon_common.c:807` | `void bsb_backoff_reset(bsb_backoff_t *bo)` |
-| `bsb_curl_pin_format` | function | `include/beacon_common.c:330` | `static void bsb_curl_pin_format(const char *in, char *out, size_t outsz)` |
-| `bsb_generate_secure_iv` | function | `include/beacon_common.c:498` | `int bsb_generate_secure_iv(unsigned char *iv_out)` |
-| `bsb_output_cleanup` | function | `include/beacon_common.c:135` | `void bsb_output_cleanup(void)` |
-| `bsb_output_init` | function | `include/beacon_common.c:109` | `int bsb_output_init(size_t capacity)` |
-| `bsb_output_meta_t` | struct | `include/beacon_common.c:43` | `` |
-| `bsb_output_reset` | function | `include/beacon_common.c:149` | `void bsb_output_reset(void)` |
-| `cleanup_trampolines` | function | `include/beacon_common.c:249` | `void cleanup_trampolines(void)` |
-| `create_trampoline` | function | `include/beacon_common.c:211` | `void *create_trampoline(void *target, void *near_hint)` |
-| `download_bof` | function | `include/beacon_common.c:848` | `unsigned char *download_bof(const bsb_config_t *cfg, const char *url, size_t *out_size)` |
-| `exec_cmd` | function | `include/beacon_common.c:648` | `char *exec_cmd(const char *cmd, int *out_len)` |
-| `fault` | function | `include/beacon_common.c:949` | `* fault (SIGSEGV inside BeaconPrintf). We save the original %rsp in * a scratch slot we own below the current stack...` |
-| `free_argv` | function | `include/beacon_common.c:637` | `static void free_argv(char **argv)` |
-| `get_local_ips` | function | `include/beacon_common.c:813` | `char *get_local_ips(void)` |
-| `get_or_create_trampoline` | function | `include/beacon_common.c:266` | `void *get_or_create_trampoline(void *target, void *near_hint)` |
-| `https_request` | function | `include/beacon_common.c:367` | `http_response_t https_request(const bsb_config_t *cfg, const char *url, const char *method,      ...` |
-| `init_function_pointers` | function | `include/beacon_common.c:880` | `static void init_function_pointers(void)` |
-| `mmap_near` | function | `include/beacon_common.c:193` | `static void *mmap_near(void *near_hint, size_t len, int prot)` |
-| `page_align` | function | `include/beacon_common.c:930` | `static size_t page_align(size_t size)` |
-| `parse_cmd_to_argv` | function | `include/beacon_common.c:561` | `static char **parse_cmd_to_argv(const char *cmd, int *out_argc)` |
-| `rand` | function | `include/beacon_common.c:378` | `* rand() % 0 raise SIGFPE and kill the beacon. Fall back to a * neutral default instead. */ if (cfg->network.count >...` |
-| `run_bof_and_capture` | function | `include/beacon_common.c:1271` | `char *run_bof_and_capture(unsigned char *elf_data, uint32_t filesize, char *args, int arglen,    ...` |
-| `url_encode` | function | `include/beacon_common.c:529` | `char *url_encode(const char *in, size_t in_len, size_t *out_len)` |
+| `BeaconOutput` | function | `include/beacon_common.c:176` | `void BeaconOutput(int type, const char *data, int len)` |
+| `BeaconPrintf` | function | `include/beacon_common.c:160` | `void BeaconPrintf(int type, const char *fmt, ...)` |
+| `MemoryStruct` | struct | `include/beacon_common.c:298` | `` |
+| `RunELF` | function | `include/beacon_common.c:994` | `int RunELF(const char *functionname, unsigned char *elf_data, uint32_t filesize,            unsig...` |
+| `WriteMemoryCallback` | function | `include/beacon_common.c:304` | `static size_t WriteMemoryCallback(void *contents, size_t size, size_t nmemb, void *userp)` |
+| `_GNU_SOURCE` | macro | `include/beacon_common.c:10` | `#define _GNU_SOURCE` |
+| `__attribute__` | function | `include/beacon_common.c:951` | `static void __attribute__((noinline)) call_bof_isolated(bof_func_t func, char *args,             ...` |
+| `_is_unreserved` | function | `include/beacon_common.c:531` | `static int _is_unreserved(unsigned char c)` |
+| `base64_decode` | function | `include/beacon_common.c:476` | `unsigned char *base64_decode(const char *input, int *len)` |
+| `base64_encode` | function | `include/beacon_common.c:459` | `char *base64_encode(const unsigned char *input, int len)` |
+| `bof_crash_exit` | function | `include/beacon_common.c:946` | `static void bof_crash_exit(int sig)` |
+| `bsb_backoff_init` | function | `include/beacon_common.c:797` | `void bsb_backoff_init(bsb_backoff_t *bo, int base, int max)` |
+| `bsb_backoff_next` | function | `include/beacon_common.c:804` | `int bsb_backoff_next(bsb_backoff_t *bo)` |
+| `bsb_backoff_reset` | function | `include/beacon_common.c:815` | `void bsb_backoff_reset(bsb_backoff_t *bo)` |
+| `bsb_curl_pin_format` | function | `include/beacon_common.c:331` | `static void bsb_curl_pin_format(const char *in, char *out, size_t outsz)` |
+| `bsb_generate_secure_iv` | function | `include/beacon_common.c:506` | `int bsb_generate_secure_iv(unsigned char *iv_out)` |
+| `bsb_output_cleanup` | function | `include/beacon_common.c:136` | `void bsb_output_cleanup(void)` |
+| `bsb_output_init` | function | `include/beacon_common.c:110` | `int bsb_output_init(size_t capacity)` |
+| `bsb_output_meta_t` | struct | `include/beacon_common.c:44` | `` |
+| `bsb_output_reset` | function | `include/beacon_common.c:150` | `void bsb_output_reset(void)` |
+| `cleanup_trampolines` | function | `include/beacon_common.c:250` | `void cleanup_trampolines(void)` |
+| `create_trampoline` | function | `include/beacon_common.c:212` | `void *create_trampoline(void *target, void *near_hint)` |
+| `download_bof` | function | `include/beacon_common.c:856` | `unsigned char *download_bof(const bsb_config_t *cfg, const char *url, size_t *out_size)` |
+| `exec_cmd` | function | `include/beacon_common.c:656` | `char *exec_cmd(const char *cmd, int *out_len)` |
+| `fault` | function | `include/beacon_common.c:957` | `* fault (SIGSEGV inside BeaconPrintf). We save the original %rsp in * a scratch slot we own below the current stack...` |
+| `free_argv` | function | `include/beacon_common.c:645` | `static void free_argv(char **argv)` |
+| `get_local_ips` | function | `include/beacon_common.c:821` | `char *get_local_ips(void)` |
+| `get_or_create_trampoline` | function | `include/beacon_common.c:267` | `void *get_or_create_trampoline(void *target, void *near_hint)` |
+| `https_request` | function | `include/beacon_common.c:368` | `http_response_t https_request(const bsb_config_t *cfg, const char *url, const char *method,      ...` |
+| `init_function_pointers` | function | `include/beacon_common.c:888` | `static void init_function_pointers(void)` |
+| `mmap_near` | function | `include/beacon_common.c:194` | `static void *mmap_near(void *near_hint, size_t len, int prot)` |
+| `page_align` | function | `include/beacon_common.c:938` | `static size_t page_align(size_t size)` |
+| `parse_cmd_to_argv` | function | `include/beacon_common.c:569` | `static char **parse_cmd_to_argv(const char *cmd, int *out_argc)` |
+| `rand` | function | `include/beacon_common.c:379` | `* rand() % 0 raise SIGFPE and kill the beacon. Fall back to a * neutral default instead. */ if (cfg->network.count >...` |
+| `run_bof_and_capture` | function | `include/beacon_common.c:1301` | `char *run_bof_and_capture(unsigned char *elf_data, uint32_t filesize, char *args, int arglen,    ...` |
+| `url_encode` | function | `include/beacon_common.c:537` | `char *url_encode(const char *in, size_t in_len, size_t *out_len)` |
 | `BEACON_COMMON` | macro | `include/beacon_common.c_extraction.h:2` | `#define BEACON_COMMON` |
 | `BEACON_COMMON_H` | macro | `include/beacon_common.h:13` | `#define BEACON_COMMON_H` |
 | `BSB_OUTPUT_BUFFER_DEFAULT` | macro | `include/beacon_common.h:26` | `#define BSB_OUTPUT_BUFFER_DEFAULT` |
@@ -446,55 +496,5 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `go` | function | `issudo.c:121` | `void go(char *args, int alen)` |
 | `size_t` | type_alias | `issudo.c:6` | `typedef unsigned long size_t;` |
 | `ssize_t` | type_alias | `issudo.c:7` | `typedef long ssize_t;` |
-| `strcmp` | function | `issudo.c:40` | `static int strcmp(const char *s1, const char *s2)` |
-| `syscall1` | function | `issudo.c:32` | `static inline long syscall1(long n, long a1)` |
-| `syscall3` | function | `issudo.c:22` | `static inline long syscall3(long n, long a1, long a2, long a3)` |
-| `BeaconOutput` | function | `legacy/beacon3.c:213` | `void BeaconOutput(int type, const char *data, int len)` |
-| `BeaconPrintf` | function | `legacy/beacon3.c:196` | `void BeaconPrintf(int type, const char *fmt, ...)` |
-| `C2_URL` | macro | `legacy/beacon3.c:33` | `#define C2_URL` |
-| `CLIENT_ID` | macro | `legacy/beacon3.c:34` | `#define CLIENT_ID` |
-| `MALEABLE` | macro | `legacy/beacon3.c:35` | `#define MALEABLE` |
-| `MemoryStruct` | struct | `legacy/beacon3.c:52` | `` |
-| `RunELF` | function | `legacy/beacon3.c:584` | `int RunELF(const char *functionname, unsigned char *elf_data, uint32_t filesize,            unsig...` |
-| `SymbolResolver` | struct | `legacy/beacon3.c:69` | `` |
-| `Trampoline` | struct | `legacy/beacon3.c:60` | `` |
-| `TrampolineCache` | struct | `legacy/beacon3.c:76` | `` |
-| `USER_AGENTS_COUNT` | macro | `legacy/beacon3.c:36` | `#define USER_AGENTS_COUNT` |
-| `WriteMemoryCallback` | function | `legacy/beacon3.c:324` | `static size_t WriteMemoryCallback(void *contents, size_t size, size_t nmemb, void *userp)` |
-| `_GNU_SOURCE` | macro | `legacy/beacon3.c:1` | `#define _GNU_SOURCE` |
-| `__attribute__` | function | `legacy/beacon3.c:145` | `static void __attribute__((noinline)) call_bof_isolated(bof_func_t func, char *args,             ...` |
-| `aes256_cfb_decrypt` | function | `legacy/beacon3.c:514` | `unsigned char *aes256_cfb_decrypt(const unsigned char *key, const unsigned char *iv,             ...` |
-| `aes256_cfb_encrypt` | function | `legacy/beacon3.c:480` | `unsigned char *aes256_cfb_encrypt(const unsigned char *key, const unsigned char *iv,             ...` |
-| `base64_decode` | function | `legacy/beacon3.c:454` | `unsigned char *base64_decode(const char *input, int *len)` |
-| `base64_encode` | function | `legacy/beacon3.c:436` | `char *base64_encode(const unsigned char *input, int len)` |
-| `cleanup_trampolines` | function | `legacy/beacon3.c:268` | `static void cleanup_trampolines(void)` |
-| `create_trampoline` | function | `legacy/beacon3.c:227` | `static void *create_trampoline(void *target)` |
-| `download_bof` | function | `legacy/beacon3.c:1118` | `unsigned char *download_bof(const char *url, size_t *out_size)` |
-| `exec_cmd` | function | `legacy/beacon3.c:550` | `char *exec_cmd(const char *cmd, int *out_len)` |
-| `get_local_ips` | function | `legacy/beacon3.c:1083` | `char *get_local_ips()` |
-| `get_or_create_trampoline` | function | `legacy/beacon3.c:286` | `static void *get_or_create_trampoline(void *target)` |
-| `https_request` | function | `legacy/beacon3.c:342` | `char *https_request(const char *url, const char *method, const char *post_data)` |
-| `main` | function | `legacy/beacon3.c:1187` | `int main()` |
-| `page_align` | function | `legacy/beacon3.c:576` | `static size_t page_align(size_t size)` |
-| `run_bof_and_capture` | function | `legacy/beacon3.c:1141` | `char *run_bof_and_capture(unsigned char *elf_data, uint32_t filesize, char *args, int arglen,    ...` |
-| `BeaconOutput` | function | `legacy/beacon5.c:256` | `void BeaconOutput(int type, const char *data, int len)` |
-| `BeaconPrintf` | function | `legacy/beacon5.c:239` | `void BeaconPrintf(int type, const char *fmt, ...)` |
-| `C2_URL` | macro | `legacy/beacon5.c:42` | `#define C2_URL` |
-| `CLIENT_ID` | macro | `legacy/beacon5.c:43` | `#define CLIENT_ID` |
-| `DISCOVERY_INTERVAL` | macro | `legacy/beacon5.c:38` | `#define DISCOVERY_INTERVAL` |
-| `DISCOVERY_PORT` | macro | `legacy/beacon5.c:37` | `#define DISCOVERY_PORT` |
-| `MALEABLE` | macro | `legacy/beacon5.c:44` | `#define MALEABLE` |
-| `MAX_PEERS` | macro | `legacy/beacon5.c:36` | `#define MAX_PEERS` |
-| `MAX_TTL` | macro | `legacy/beacon5.c:39` | `#define MAX_TTL` |
-| `MESH_MSG_SIZE` | macro | `legacy/beacon5.c:40` | `#define MESH_MSG_SIZE` |
-| `MemoryStruct` | struct | `legacy/beacon5.c:61` | `` |
-| `RunELF` | function | `legacy/beacon5.c:627` | `int RunELF(const char *functionname, unsigned char *elf_data, uint32_t filesize,            unsig...` |
-| `SymbolResolver` | struct | `legacy/beacon5.c:111` | `` |
-| `Trampoline` | struct | `legacy/beacon5.c:102` | `` |
-| `TrampolineCache` | struct | `legacy/beacon5.c:118` | `` |
-| `USER_AGENTS_COUNT` | macro | `legacy/beacon5.c:45` | `#define USER_AGENTS_COUNT` |
-| `WriteMemoryCallback` | function | `legacy/beacon5.c:367` | `static size_t WriteMemoryCallback(void *contents, size_t size, size_t nmemb, void *userp)` |
-| `_GNU_SOURCE` | macro | `legacy/beacon5.c:1` | `#define _GNU_SOURCE` |
-| `__attribute__` | function | `legacy/beacon5.c:188` | `static void __attribute__((noinline)) call_bof_isolated(bof_func_t func, char *args,             ...` |
 
 Next: [SYMBOLS_p3.md](SYMBOLS_p3.md)

@@ -368,6 +368,7 @@
         "beacons/v2/beacon.c",
         "beacons/v3/beacon.c",
         "bof/cat/cat.c",
+        "bof/desktop_vnc/bof.c",
         "bof/include/beacon_api.h",
         "bof/is_sudo/is_sudo.c",
         "bof/suid_enum/bof.c",
@@ -420,7 +421,7 @@
         "tests/test_replay_protection.py",
         "tests/test_stage.py"
       ],
-      "mentions": 328,
+      "mentions": 330,
       "confidence": "EXTRACTED"
     },
     {
@@ -429,6 +430,7 @@
         "bof.c",
         "bof/cat/bof.c",
         "bof/cat/cat.c",
+        "bof/desktop_vnc/bof.c",
         "bof/include/beacon_api.h",
         "bof/include/syscalls.h",
         "bof/is_sudo/bof.c",
@@ -474,12 +476,13 @@
         "tests/test_beacon_build.py",
         "tests/test_bof_compile.py",
         "tests/test_bof_path_traversal.py",
+        "tests/test_bof_writable_sections.py",
         "tests/test_c2_beacon_bof_integration.py",
         "tests/test_c2_server.py",
         "tests/test_certificate_pinning.py",
         "tests/test_install_deploy.py"
       ],
-      "mentions": 217,
+      "mentions": 226,
       "confidence": "EXTRACTED"
     },
     {
@@ -715,6 +718,42 @@
       "confidence": "EXTRACTED"
     },
     {
+      "name": "output",
+      "files": [
+        "beacon.h",
+        "bof/cat/cat.c",
+        "bof/desktop_vnc/bof.c",
+        "bof/include/beacon_api.h",
+        "bof/is_sudo/is_sudo.c",
+        "bof/suid_enum/bof.c",
+        "bof/userenum/userenum.c",
+        "bof/whoami/whoami.c",
+        "cJSON.c",
+        "include/beacon.h",
+        "include/beacon_common.c",
+        "include/beacon_common.h",
+        "include/cJSON.c",
+        "issudo.c",
+        "legacy/beacon3.c",
+        "legacy/beacon5.c",
+        "legacy/beacon6.c",
+        "legacy/beacon_p2p.c",
+        "legacy/gopher_beacon.c",
+        "legacy/v1_gopher_beacon.c",
+        "mutants/tests/test_bof_compile.py",
+        "mutants/tests/test_config.py",
+        "mutants/tests/test_install_deploy.py",
+        "tests/test_bof_compile.py",
+        "tests/test_c2_beacon_bof_integration.py",
+        "tests/test_certificate_pinning.py",
+        "tests/test_config.py",
+        "tests/test_execve_command.py",
+        "tests/test_install_deploy.py"
+      ],
+      "mentions": 153,
+      "confidence": "EXTRACTED"
+    },
+    {
       "name": "bdd",
       "files": [
         "contract_agent.py",
@@ -751,41 +790,6 @@
       "confidence": "EXTRACTED"
     },
     {
-      "name": "output",
-      "files": [
-        "beacon.h",
-        "bof/cat/cat.c",
-        "bof/include/beacon_api.h",
-        "bof/is_sudo/is_sudo.c",
-        "bof/suid_enum/bof.c",
-        "bof/userenum/userenum.c",
-        "bof/whoami/whoami.c",
-        "cJSON.c",
-        "include/beacon.h",
-        "include/beacon_common.c",
-        "include/beacon_common.h",
-        "include/cJSON.c",
-        "issudo.c",
-        "legacy/beacon3.c",
-        "legacy/beacon5.c",
-        "legacy/beacon6.c",
-        "legacy/beacon_p2p.c",
-        "legacy/gopher_beacon.c",
-        "legacy/v1_gopher_beacon.c",
-        "mutants/tests/test_bof_compile.py",
-        "mutants/tests/test_config.py",
-        "mutants/tests/test_install_deploy.py",
-        "tests/test_bof_compile.py",
-        "tests/test_c2_beacon_bof_integration.py",
-        "tests/test_certificate_pinning.py",
-        "tests/test_config.py",
-        "tests/test_execve_command.py",
-        "tests/test_install_deploy.py"
-      ],
-      "mentions": 152,
-      "confidence": "EXTRACTED"
-    },
-    {
       "name": "run",
       "files": [
         "c2/server.py",
@@ -808,6 +812,7 @@
         "mutants/tests/test_install_deploy.py",
         "scripts/mutation_test_c.py",
         "tests/test_beacon_build.py",
+        "tests/test_bof_writable_sections.py",
         "tests/test_c2_beacon_bof_integration.py",
         "tests/test_c2_http_e2e.py",
         "tests/test_certificate_pinning.py",
@@ -816,13 +821,14 @@
         "tests/test_install_deploy.py",
         "tests/test_runtime_random.py"
       ],
-      "mentions": 63,
+      "mentions": 64,
       "confidence": "EXTRACTED"
     },
     {
       "name": "api",
       "files": [
         "beacon.h",
+        "bof/desktop_vnc/bof.c",
         "bof/include/beacon_api.h",
         "bof/suid_enum/bof.c",
         "include/beacon.h",
@@ -849,7 +855,40 @@
         "tests/test_beacon_build.py",
         "tests/test_bof_compile.py"
       ],
-      "mentions": 64,
+      "mentions": 65,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "key",
+      "files": [
+        "aes.c",
+        "aes.h",
+        "bof/desktop_vnc/bof.c",
+        "c2/server.py",
+        "include/aes.c",
+        "include/aes.h",
+        "include/config.c",
+        "include/config.h",
+        "include/config_py.py",
+        "include/config_py_autogen.py",
+        "include/hkdf_key_derivation.h",
+        "mutants/src/hkdf_key_derivation.c",
+        "mutants/tests/test_c2_http_e2e.py",
+        "mutants/tests/test_config.py",
+        "mutants/tests/test_crypto.py",
+        "mutants/tests/test_hkdf_key_derivation.py",
+        "mutants/tests/test_hkdf_key_derivation_c.c",
+        "src/hkdf_key_derivation.c",
+        "tests/test_c2_http_e2e.py",
+        "tests/test_certificate_pinning.py",
+        "tests/test_config.py",
+        "tests/test_crypto.py",
+        "tests/test_hkdf_key_derivation.py",
+        "tests/test_hkdf_key_derivation_c.c",
+        "tests/test_runtime_random.py",
+        "tests/test_stage.py"
+      ],
+      "mentions": 164,
       "confidence": "EXTRACTED"
     },
     {
@@ -883,38 +922,6 @@
         "tests/test_stage.py"
       ],
       "mentions": 38,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "key",
-      "files": [
-        "aes.c",
-        "aes.h",
-        "c2/server.py",
-        "include/aes.c",
-        "include/aes.h",
-        "include/config.c",
-        "include/config.h",
-        "include/config_py.py",
-        "include/config_py_autogen.py",
-        "include/hkdf_key_derivation.h",
-        "mutants/src/hkdf_key_derivation.c",
-        "mutants/tests/test_c2_http_e2e.py",
-        "mutants/tests/test_config.py",
-        "mutants/tests/test_crypto.py",
-        "mutants/tests/test_hkdf_key_derivation.py",
-        "mutants/tests/test_hkdf_key_derivation_c.c",
-        "src/hkdf_key_derivation.c",
-        "tests/test_c2_http_e2e.py",
-        "tests/test_certificate_pinning.py",
-        "tests/test_config.py",
-        "tests/test_crypto.py",
-        "tests/test_hkdf_key_derivation.py",
-        "tests/test_hkdf_key_derivation_c.c",
-        "tests/test_runtime_random.py",
-        "tests/test_stage.py"
-      ],
-      "mentions": 163,
       "confidence": "EXTRACTED"
     },
     {
@@ -1073,6 +1080,64 @@
       "confidence": "EXTRACTED"
     },
     {
+      "name": "server",
+      "files": [
+        "bof/desktop_vnc/bof.c",
+        "c2/server.py",
+        "c2/stage_oneliner.sh",
+        "c2/stage_payload.py",
+        "include/beacon_common.h",
+        "include/config_autogen.c",
+        "include/config_autogen.h",
+        "include/config_py.py",
+        "legacy/beacon_p2p.c",
+        "mutants/tests/test_c2_http_e2e.py",
+        "mutants/tests/test_c2_server.py",
+        "mutants/tests/test_certificate_pinning.py",
+        "mutants/tests/test_crypto.py",
+        "tests/test_bof_path_traversal.py",
+        "tests/test_c2_beacon_bof_integration.py",
+        "tests/test_c2_http_e2e.py",
+        "tests/test_c2_server.py",
+        "tests/test_certificate_pinning.py",
+        "tests/test_crypto.py",
+        "tests/test_replay_protection.py",
+        "tests/test_runtime_random.py",
+        "tests/test_stage.py"
+      ],
+      "mentions": 98,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "build",
+      "files": [
+        "bof/desktop_vnc/bof.c",
+        "c2/server.py",
+        "cJSON.c",
+        "contract_agent.py",
+        "include/cJSON.c",
+        "include/containerized_build_+_sbom.h",
+        "install.sh",
+        "mutants/src/containerized_build_+_sbom.c",
+        "mutants/tests/test_beacon_build.py",
+        "mutants/tests/test_bof_compile.py",
+        "mutants/tests/test_config.py",
+        "mutants/tests/test_containerized_build_+_sbom.py",
+        "mutants/tests/test_containerized_build_+_sbom_c.c",
+        "mutants/tests/test_crypto.py",
+        "mutants/tests/test_install_deploy.py",
+        "src/containerized_build_+_sbom.c",
+        "tests/test_beacon_build.py",
+        "tests/test_bof_compile.py",
+        "tests/test_config.py",
+        "tests/test_crypto.py",
+        "tests/test_install_deploy.py",
+        "tests/test_stage.py"
+      ],
+      "mentions": 70,
+      "confidence": "EXTRACTED"
+    },
+    {
       "name": "decrypt",
       "files": [
         "aes.c",
@@ -1160,62 +1225,6 @@
       "confidence": "EXTRACTED"
     },
     {
-      "name": "server",
-      "files": [
-        "c2/server.py",
-        "c2/stage_oneliner.sh",
-        "c2/stage_payload.py",
-        "include/beacon_common.h",
-        "include/config_autogen.c",
-        "include/config_autogen.h",
-        "include/config_py.py",
-        "legacy/beacon_p2p.c",
-        "mutants/tests/test_c2_http_e2e.py",
-        "mutants/tests/test_c2_server.py",
-        "mutants/tests/test_certificate_pinning.py",
-        "mutants/tests/test_crypto.py",
-        "tests/test_bof_path_traversal.py",
-        "tests/test_c2_beacon_bof_integration.py",
-        "tests/test_c2_http_e2e.py",
-        "tests/test_c2_server.py",
-        "tests/test_certificate_pinning.py",
-        "tests/test_crypto.py",
-        "tests/test_replay_protection.py",
-        "tests/test_runtime_random.py",
-        "tests/test_stage.py"
-      ],
-      "mentions": 97,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "build",
-      "files": [
-        "c2/server.py",
-        "cJSON.c",
-        "contract_agent.py",
-        "include/cJSON.c",
-        "include/containerized_build_+_sbom.h",
-        "install.sh",
-        "mutants/src/containerized_build_+_sbom.c",
-        "mutants/tests/test_beacon_build.py",
-        "mutants/tests/test_bof_compile.py",
-        "mutants/tests/test_config.py",
-        "mutants/tests/test_containerized_build_+_sbom.py",
-        "mutants/tests/test_containerized_build_+_sbom_c.c",
-        "mutants/tests/test_crypto.py",
-        "mutants/tests/test_install_deploy.py",
-        "src/containerized_build_+_sbom.c",
-        "tests/test_beacon_build.py",
-        "tests/test_bof_compile.py",
-        "tests/test_config.py",
-        "tests/test_crypto.py",
-        "tests/test_install_deploy.py",
-        "tests/test_stage.py"
-      ],
-      "mentions": 69,
-      "confidence": "EXTRACTED"
-    },
-    {
       "name": "command",
       "files": [
         "beacons/v1/beacon.c",
@@ -1244,6 +1253,34 @@
       "confidence": "EXTRACTED"
     },
     {
+      "name": "client",
+      "files": [
+        "bof/desktop_vnc/bof.c",
+        "c2/server.py",
+        "gopher_c2.py",
+        "include/beacon_common.c",
+        "include/beacon_common.h",
+        "include/config.h",
+        "include/tls_client_certificate_authentication.h",
+        "legacy/beacon3.c",
+        "legacy/beacon5.c",
+        "legacy/beacon6.c",
+        "legacy/beacon_p2p.c",
+        "legacy/gopher_beacon.c",
+        "legacy/v1_gopher_beacon.c",
+        "mutants/src/tls_client_certificate_authentication.c",
+        "mutants/tests/test_c2_http_e2e.py",
+        "mutants/tests/test_tls_client_certificate_authentication.py",
+        "mutants/tests/test_tls_client_certificate_authentication_c.c",
+        "src/tls_client_certificate_authentication.c",
+        "tests/test_c2_http_e2e.py",
+        "tests/test_replay_protection.py",
+        "tests/test_runtime_random.py"
+      ],
+      "mentions": 46,
+      "confidence": "EXTRACTED"
+    },
+    {
       "name": "error",
       "files": [
         "beacon.h",
@@ -1269,6 +1306,33 @@
         "tests/test_replay_protection.py"
       ],
       "mentions": 46,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "bsb",
+      "files": [
+        "bof/desktop_vnc/bof.c",
+        "bof/include/beacon_api.h",
+        "bof/include/syscalls.h",
+        "c2/server.py",
+        "c2/stage_oneliner.sh",
+        "c2/stage_payload.py",
+        "include/aes_cfb.h",
+        "include/beacon_common.c",
+        "include/beacon_common.h",
+        "include/config.c",
+        "include/config.h",
+        "include/config_autogen.c",
+        "include/config_autogen.h",
+        "include/config_py.py",
+        "include/config_py_autogen.py",
+        "mutants/tests/test_config.py",
+        "tests/test_certificate_pinning_c.c",
+        "tests/test_config.py",
+        "tests/test_hkdf_key_derivation_c.c",
+        "tests/test_iv_generation_c.c"
+      ],
+      "mentions": 178,
       "confidence": "EXTRACTED"
     },
     {
@@ -1326,33 +1390,6 @@
       "confidence": "EXTRACTED"
     },
     {
-      "name": "client",
-      "files": [
-        "c2/server.py",
-        "gopher_c2.py",
-        "include/beacon_common.c",
-        "include/beacon_common.h",
-        "include/config.h",
-        "include/tls_client_certificate_authentication.h",
-        "legacy/beacon3.c",
-        "legacy/beacon5.c",
-        "legacy/beacon6.c",
-        "legacy/beacon_p2p.c",
-        "legacy/gopher_beacon.c",
-        "legacy/v1_gopher_beacon.c",
-        "mutants/src/tls_client_certificate_authentication.c",
-        "mutants/tests/test_c2_http_e2e.py",
-        "mutants/tests/test_tls_client_certificate_authentication.py",
-        "mutants/tests/test_tls_client_certificate_authentication_c.c",
-        "src/tls_client_certificate_authentication.c",
-        "tests/test_c2_http_e2e.py",
-        "tests/test_replay_protection.py",
-        "tests/test_runtime_random.py"
-      ],
-      "mentions": 45,
-      "confidence": "EXTRACTED"
-    },
-    {
       "name": "json",
       "files": [
         "c2/server.py",
@@ -1376,32 +1413,6 @@
         "tests/test_runtime_random.py"
       ],
       "mentions": 220,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "bsb",
-      "files": [
-        "bof/include/beacon_api.h",
-        "bof/include/syscalls.h",
-        "c2/server.py",
-        "c2/stage_oneliner.sh",
-        "c2/stage_payload.py",
-        "include/aes_cfb.h",
-        "include/beacon_common.c",
-        "include/beacon_common.h",
-        "include/config.c",
-        "include/config.h",
-        "include/config_autogen.c",
-        "include/config_autogen.h",
-        "include/config_py.py",
-        "include/config_py_autogen.py",
-        "mutants/tests/test_config.py",
-        "tests/test_certificate_pinning_c.c",
-        "tests/test_config.py",
-        "tests/test_hkdf_key_derivation_c.c",
-        "tests/test_iv_generation_c.c"
-      ],
-      "mentions": 176,
       "confidence": "EXTRACTED"
     },
     {
@@ -1586,6 +1597,56 @@
       "confidence": "EXTRACTED"
     },
     {
+      "name": "int",
+      "files": [
+        "beacon.h",
+        "bof/desktop_vnc/bof.c",
+        "bof/include/beacon_api.h",
+        "bof/include/syscalls.h",
+        "cJSON.h",
+        "include/beacon.h",
+        "include/beacon_common.c",
+        "include/beacon_common.h",
+        "include/cJSON.h",
+        "include/config.c",
+        "include/config.h",
+        "include/config_autogen.c",
+        "include/config_autogen.h",
+        "legacy/beacon6.c",
+        "legacy/beacon_p2p.c",
+        "tests/test_certificate_pinning_c.c",
+        "tests/test_hkdf_key_derivation_c.c",
+        "tests/test_iv_generation_c.c"
+      ],
+      "mentions": 65,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "printf",
+      "files": [
+        "beacon.h",
+        "bof/cat/cat.c",
+        "bof/desktop_vnc/bof.c",
+        "bof/is_sudo/is_sudo.c",
+        "bof/userenum/userenum.c",
+        "bof/whoami/whoami.c",
+        "include/beacon.h",
+        "include/beacon_common.c",
+        "include/beacon_common.h",
+        "issudo.c",
+        "legacy/beacon3.c",
+        "legacy/beacon5.c",
+        "legacy/beacon6.c",
+        "legacy/beacon_p2p.c",
+        "legacy/gopher_beacon.c",
+        "legacy/v1_gopher_beacon.c",
+        "mutants/tests/test_bof_compile.py",
+        "tests/test_bof_compile.py"
+      ],
+      "mentions": 27,
+      "confidence": "EXTRACTED"
+    },
+    {
       "name": "when",
       "files": [
         "c2/server.py",
@@ -1610,30 +1671,6 @@
       "confidence": "EXTRACTED"
     },
     {
-      "name": "int",
-      "files": [
-        "beacon.h",
-        "bof/include/beacon_api.h",
-        "bof/include/syscalls.h",
-        "cJSON.h",
-        "include/beacon.h",
-        "include/beacon_common.c",
-        "include/beacon_common.h",
-        "include/cJSON.h",
-        "include/config.c",
-        "include/config.h",
-        "include/config_autogen.c",
-        "include/config_autogen.h",
-        "legacy/beacon6.c",
-        "legacy/beacon_p2p.c",
-        "tests/test_certificate_pinning_c.c",
-        "tests/test_hkdf_key_derivation_c.c",
-        "tests/test_iv_generation_c.c"
-      ],
-      "mentions": 64,
-      "confidence": "EXTRACTED"
-    },
-    {
       "name": "via",
       "files": [
         "bof/include/beacon_api.h",
@@ -1655,30 +1692,6 @@
         "tests/test_install_deploy.py"
       ],
       "mentions": 33,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "printf",
-      "files": [
-        "beacon.h",
-        "bof/cat/cat.c",
-        "bof/is_sudo/is_sudo.c",
-        "bof/userenum/userenum.c",
-        "bof/whoami/whoami.c",
-        "include/beacon.h",
-        "include/beacon_common.c",
-        "include/beacon_common.h",
-        "issudo.c",
-        "legacy/beacon3.c",
-        "legacy/beacon5.c",
-        "legacy/beacon6.c",
-        "legacy/beacon_p2p.c",
-        "legacy/gopher_beacon.c",
-        "legacy/v1_gopher_beacon.c",
-        "mutants/tests/test_bof_compile.py",
-        "tests/test_bof_compile.py"
-      ],
-      "mentions": 26,
       "confidence": "EXTRACTED"
     },
     {
@@ -1729,6 +1742,29 @@
       "confidence": "EXTRACTED"
     },
     {
+      "name": "parse",
+      "files": [
+        "beacon.h",
+        "bof/desktop_vnc/bof.c",
+        "bof/include/beacon_api.h",
+        "cJSON.c",
+        "cJSON.h",
+        "include/beacon.h",
+        "include/beacon_common.c",
+        "include/cJSON.c",
+        "include/cJSON.h",
+        "include/config.c",
+        "include/config_autogen.c",
+        "legacy/beacon_p2p.c",
+        "mutants/tests/test_c2_http_e2e.py",
+        "mutants/tests/test_config.py",
+        "tests/test_c2_http_e2e.py",
+        "tests/test_config.py"
+      ],
+      "mentions": 68,
+      "confidence": "EXTRACTED"
+    },
+    {
       "name": "length",
       "files": [
         "beacon.h",
@@ -1749,29 +1785,6 @@
         "tests/test_iv_generation_c.c"
       ],
       "mentions": 56,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "url",
-      "files": [
-        "c2/server.py",
-        "c2/stage_oneliner.sh",
-        "c2/stage_payload.py",
-        "include/beacon_common.c",
-        "include/beacon_common.h",
-        "include/config.h",
-        "legacy/beacon3.c",
-        "legacy/beacon5.c",
-        "legacy/beacon6.c",
-        "legacy/beacon_p2p.c",
-        "mutants/tests/test_c2_http_e2e.py",
-        "tests/test_bof_path_traversal.py",
-        "tests/test_c2_http_e2e.py",
-        "tests/test_certificate_pinning.py",
-        "tests/test_runtime_random.py",
-        "tests/test_stage.py"
-      ],
-      "mentions": 35,
       "confidence": "EXTRACTED"
     }
   ],
@@ -1948,6 +1961,25 @@
       ]
     },
     {
+      "source": "bof",
+      "target": "include",
+      "verb": "depends_on",
+      "strength": 0.6,
+      "confidence": "INFERRED",
+      "evidence": [
+        "bof/cat/bof.c->bof/include/beacon_api.h",
+        "bof/cat/bof.c->bof/include/syscalls.h",
+        "bof/desktop_vnc/bof.c->bof/include/beacon_api.h",
+        "bof/desktop_vnc/bof.c->bof/include/syscalls.h",
+        "bof/is_sudo/bof.c->bof/include/beacon_api.h",
+        "bof/is_sudo/bof.c->bof/include/syscalls.h",
+        "bof/suid_enum/bof.c->bof/include/beacon_api.h",
+        "bof/suid_enum/bof.c->bof/include/syscalls.h",
+        "bof/userenum/bof.c->bof/include/beacon_api.h",
+        "bof/userenum/bof.c->bof/include/syscalls.h"
+      ]
+    },
+    {
       "source": "mutants",
       "target": "include",
       "verb": "depends_on",
@@ -1967,27 +1999,46 @@
       ]
     },
     {
-      "source": "bof",
+      "source": "beacon",
       "target": "include",
       "verb": "depends_on",
-      "strength": 0.56,
+      "strength": 0.53,
+      "confidence": "INFERRED",
+      "evidence": [
+        "beacons/v1/beacon.c->include/beacon_common.h",
+        "beacons/v2/beacon.c->include/beacon_common.h",
+        "beacons/v3/beacon.c->include/beacon_common.h",
+        "bof/desktop_vnc/bof.c->bof/include/beacon_api.h",
+        "bof/desktop_vnc/bof.c->bof/include/syscalls.h",
+        "bof/suid_enum/bof.c->bof/include/beacon_api.h",
+        "bof/suid_enum/bof.c->bof/include/syscalls.h",
+        "c2/server.py->include/config_py.py",
+        "include/beacon_common.c->include/aes.h",
+        "include/beacon_common.c->include/beacon_common.h"
+      ]
+    },
+    {
+      "source": "bof",
+      "target": "bsb",
+      "verb": "depends_on",
+      "strength": 0.53,
       "confidence": "INFERRED",
       "evidence": [
         "bof/cat/bof.c->bof/include/beacon_api.h",
         "bof/cat/bof.c->bof/include/syscalls.h",
+        "bof/desktop_vnc/bof.c->bof/include/beacon_api.h",
+        "bof/desktop_vnc/bof.c->bof/include/syscalls.h",
         "bof/is_sudo/bof.c->bof/include/beacon_api.h",
         "bof/is_sudo/bof.c->bof/include/syscalls.h",
         "bof/suid_enum/bof.c->bof/include/beacon_api.h",
         "bof/suid_enum/bof.c->bof/include/syscalls.h",
         "bof/userenum/bof.c->bof/include/beacon_api.h",
-        "bof/userenum/bof.c->bof/include/syscalls.h",
-        "bof/whoami/bof.c->bof/include/beacon_api.h",
-        "bof/whoami/bof.c->bof/include/syscalls.h"
+        "bof/userenum/bof.c->bof/include/syscalls.h"
       ]
     },
     {
       "source": "beacon",
-      "target": "include",
+      "target": "bsb",
       "verb": "depends_on",
       "strength": 0.49,
       "confidence": "INFERRED",
@@ -1995,32 +2046,13 @@
         "beacons/v1/beacon.c->include/beacon_common.h",
         "beacons/v2/beacon.c->include/beacon_common.h",
         "beacons/v3/beacon.c->include/beacon_common.h",
+        "bof/desktop_vnc/bof.c->bof/include/beacon_api.h",
+        "bof/desktop_vnc/bof.c->bof/include/syscalls.h",
         "bof/suid_enum/bof.c->bof/include/beacon_api.h",
         "bof/suid_enum/bof.c->bof/include/syscalls.h",
         "c2/server.py->include/config_py.py",
-        "include/beacon_common.c->include/aes.h",
         "include/beacon_common.c->include/beacon_common.h",
-        "include/beacon_common.c->include/cJSON.h",
         "include/beacon_common.h->include/config.h"
-      ]
-    },
-    {
-      "source": "bof",
-      "target": "bsb",
-      "verb": "depends_on",
-      "strength": 0.49,
-      "confidence": "INFERRED",
-      "evidence": [
-        "bof/cat/bof.c->bof/include/beacon_api.h",
-        "bof/cat/bof.c->bof/include/syscalls.h",
-        "bof/is_sudo/bof.c->bof/include/beacon_api.h",
-        "bof/is_sudo/bof.c->bof/include/syscalls.h",
-        "bof/suid_enum/bof.c->bof/include/beacon_api.h",
-        "bof/suid_enum/bof.c->bof/include/syscalls.h",
-        "bof/userenum/bof.c->bof/include/beacon_api.h",
-        "bof/userenum/bof.c->bof/include/syscalls.h",
-        "bof/whoami/bof.c->bof/include/beacon_api.h",
-        "bof/whoami/bof.c->bof/include/syscalls.h"
       ]
     },
     {
@@ -2082,7 +2114,7 @@
     },
     {
       "source": "beacon",
-      "target": "bsb",
+      "target": "returns",
       "verb": "depends_on",
       "strength": 0.44,
       "confidence": "INFERRED",
@@ -2090,7 +2122,7 @@
         "beacons/v1/beacon.c->include/beacon_common.h",
         "beacons/v2/beacon.c->include/beacon_common.h",
         "beacons/v3/beacon.c->include/beacon_common.h",
-        "bof/suid_enum/bof.c->bof/include/beacon_api.h",
+        "bof/desktop_vnc/bof.c->bof/include/syscalls.h",
         "bof/suid_enum/bof.c->bof/include/syscalls.h",
         "c2/server.py->include/config_py.py",
         "include/beacon_common.c->include/beacon_common.h",
@@ -2119,20 +2151,20 @@
       ]
     },
     {
-      "source": "beacon",
-      "target": "returns",
+      "source": "server",
+      "target": "bsb",
       "verb": "depends_on",
-      "strength": 0.42,
+      "strength": 0.44,
       "confidence": "INFERRED",
       "evidence": [
-        "beacons/v1/beacon.c->include/beacon_common.h",
-        "beacons/v2/beacon.c->include/beacon_common.h",
-        "beacons/v3/beacon.c->include/beacon_common.h",
-        "bof/suid_enum/bof.c->bof/include/syscalls.h",
+        "bof/desktop_vnc/bof.c->bof/include/beacon_api.h",
+        "bof/desktop_vnc/bof.c->bof/include/syscalls.h",
         "c2/server.py->include/config_py.py",
-        "include/beacon_common.c->include/beacon_common.h",
         "include/beacon_common.h->include/config.h",
+        "include/config_autogen.c->include/config_autogen.h",
+        "mutants/tests/test_c2_server.py->c2/server.py",
         "mutants/tests/test_certificate_pinning.py->include/config_py.py",
+        "tests/test_bof_path_traversal.py->c2/server.py",
         "tests/test_c2_beacon_bof_integration.py->c2/server.py",
         "tests/test_c2_beacon_bof_integration.py->include/config_py.py"
       ]
@@ -2157,6 +2189,25 @@
       ]
     },
     {
+      "source": "server",
+      "target": "returns",
+      "verb": "depends_on",
+      "strength": 0.42,
+      "confidence": "INFERRED",
+      "evidence": [
+        "bof/desktop_vnc/bof.c->bof/include/syscalls.h",
+        "c2/server.py->include/config_py.py",
+        "include/beacon_common.h->include/config.h",
+        "include/config_autogen.c->include/config_autogen.h",
+        "mutants/tests/test_c2_server.py->c2/server.py",
+        "mutants/tests/test_certificate_pinning.py->include/config_py.py",
+        "tests/test_bof_path_traversal.py->c2/server.py",
+        "tests/test_c2_beacon_bof_integration.py->c2/server.py",
+        "tests/test_c2_beacon_bof_integration.py->include/config_py.py",
+        "tests/test_c2_http_e2e.py->c2/server.py"
+      ]
+    },
+    {
       "source": "beacon",
       "target": "config",
       "verb": "depends_on",
@@ -2173,6 +2224,44 @@
         "tests/test_c2_beacon_bof_integration.py->c2/server.py",
         "tests/test_c2_beacon_bof_integration.py->include/config_py.py",
         "tests/test_c2_http_e2e.py->c2/server.py"
+      ]
+    },
+    {
+      "source": "bof",
+      "target": "int",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "bof.c->beacon.h",
+        "bof/cat/bof.c->bof/include/beacon_api.h",
+        "bof/cat/bof.c->bof/include/syscalls.h",
+        "bof/desktop_vnc/bof.c->bof/include/beacon_api.h",
+        "bof/desktop_vnc/bof.c->bof/include/syscalls.h",
+        "bof/is_sudo/bof.c->bof/include/beacon_api.h",
+        "bof/is_sudo/bof.c->bof/include/syscalls.h",
+        "bof/suid_enum/bof.c->bof/include/beacon_api.h",
+        "bof/suid_enum/bof.c->bof/include/syscalls.h",
+        "bof/userenum/bof.c->bof/include/beacon_api.h"
+      ]
+    },
+    {
+      "source": "bof",
+      "target": "returns",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "bof/cat/bof.c->bof/include/syscalls.h",
+        "bof/desktop_vnc/bof.c->bof/include/syscalls.h",
+        "bof/is_sudo/bof.c->bof/include/syscalls.h",
+        "bof/suid_enum/bof.c->bof/include/syscalls.h",
+        "bof/userenum/bof.c->bof/include/syscalls.h",
+        "bof/whoami/bof.c->bof/include/syscalls.h",
+        "c2/server.py->include/config_py.py",
+        "include/beacon_common.c->include/beacon_common.h",
+        "include/beacon_common.h->include/config.h",
+        "include/config.c->include/config.h"
       ]
     },
     {
@@ -2348,45 +2437,7 @@
     },
     {
       "source": "server",
-      "target": "bsb",
-      "verb": "depends_on",
-      "strength": 0.4,
-      "confidence": "INFERRED",
-      "evidence": [
-        "c2/server.py->include/config_py.py",
-        "include/beacon_common.h->include/config.h",
-        "include/config_autogen.c->include/config_autogen.h",
-        "mutants/tests/test_c2_server.py->c2/server.py",
-        "mutants/tests/test_certificate_pinning.py->include/config_py.py",
-        "tests/test_bof_path_traversal.py->c2/server.py",
-        "tests/test_c2_beacon_bof_integration.py->c2/server.py",
-        "tests/test_c2_beacon_bof_integration.py->include/config_py.py",
-        "tests/test_c2_http_e2e.py->c2/server.py",
-        "tests/test_c2_server.py->c2/server.py"
-      ]
-    },
-    {
-      "source": "server",
       "target": "config",
-      "verb": "depends_on",
-      "strength": 0.4,
-      "confidence": "INFERRED",
-      "evidence": [
-        "c2/server.py->include/config_py.py",
-        "include/beacon_common.h->include/config.h",
-        "include/config_autogen.c->include/config_autogen.h",
-        "mutants/tests/test_c2_server.py->c2/server.py",
-        "mutants/tests/test_certificate_pinning.py->include/config_py.py",
-        "tests/test_bof_path_traversal.py->c2/server.py",
-        "tests/test_c2_beacon_bof_integration.py->c2/server.py",
-        "tests/test_c2_beacon_bof_integration.py->include/config_py.py",
-        "tests/test_c2_http_e2e.py->c2/server.py",
-        "tests/test_c2_server.py->c2/server.py"
-      ]
-    },
-    {
-      "source": "server",
-      "target": "returns",
       "verb": "depends_on",
       "strength": 0.4,
       "confidence": "INFERRED",
@@ -2420,25 +2471,6 @@
         "tests/test_c2_beacon_bof_integration.py->include/config_py.py",
         "tests/test_c2_http_e2e.py->c2/server.py",
         "tests/test_certificate_pinning.py->c2/server.py"
-      ]
-    },
-    {
-      "source": "bof",
-      "target": "returns",
-      "verb": "depends_on",
-      "strength": 0.38,
-      "confidence": "INFERRED",
-      "evidence": [
-        "bof/cat/bof.c->bof/include/syscalls.h",
-        "bof/is_sudo/bof.c->bof/include/syscalls.h",
-        "bof/suid_enum/bof.c->bof/include/syscalls.h",
-        "bof/userenum/bof.c->bof/include/syscalls.h",
-        "bof/whoami/bof.c->bof/include/syscalls.h",
-        "c2/server.py->include/config_py.py",
-        "include/beacon_common.c->include/beacon_common.h",
-        "include/beacon_common.h->include/config.h",
-        "include/config.c->include/config.h",
-        "include/config_autogen.c->include/config_autogen.h"
       ]
     },
     {
@@ -2500,6 +2532,25 @@
     },
     {
       "source": "server",
+      "target": "beacon",
+      "verb": "depends_on",
+      "strength": 0.38,
+      "confidence": "INFERRED",
+      "evidence": [
+        "bof/desktop_vnc/bof.c->bof/include/beacon_api.h",
+        "c2/server.py->include/config_py.py",
+        "mutants/tests/test_c2_server.py->c2/server.py",
+        "mutants/tests/test_certificate_pinning.py->include/config_py.py",
+        "tests/test_bof_path_traversal.py->c2/server.py",
+        "tests/test_c2_beacon_bof_integration.py->c2/server.py",
+        "tests/test_c2_beacon_bof_integration.py->include/config_py.py",
+        "tests/test_c2_http_e2e.py->c2/server.py",
+        "tests/test_c2_server.py->c2/server.py",
+        "tests/test_certificate_pinning.py->c2/server.py"
+      ]
+    },
+    {
+      "source": "server",
       "target": "key",
       "verb": "depends_on",
       "strength": 0.38,
@@ -2515,6 +2566,25 @@
         "tests/test_c2_http_e2e.py->c2/server.py",
         "tests/test_c2_server.py->c2/server.py",
         "tests/test_certificate_pinning.py->c2/server.py"
+      ]
+    },
+    {
+      "source": "beacon",
+      "target": "bof",
+      "verb": "depends_on",
+      "strength": 0.36,
+      "confidence": "INFERRED",
+      "evidence": [
+        "beacons/v1/beacon.c->include/beacon_common.h",
+        "beacons/v2/beacon.c->include/beacon_common.h",
+        "beacons/v3/beacon.c->include/beacon_common.h",
+        "bof/desktop_vnc/bof.c->bof/include/beacon_api.h",
+        "bof/desktop_vnc/bof.c->bof/include/syscalls.h",
+        "bof/suid_enum/bof.c->bof/include/beacon_api.h",
+        "bof/suid_enum/bof.c->bof/include/syscalls.h",
+        "include/beacon_common.c->include/beacon_common.h",
+        "include/beacon_common.h->include/config.h",
+        "tests/test_c2_beacon_bof_integration.py->c2/server.py"
       ]
     },
     {
@@ -2556,22 +2626,41 @@
       ]
     },
     {
+      "source": "beacon",
+      "target": "parse",
+      "verb": "consumes",
+      "strength": 0.36,
+      "confidence": "INFERRED",
+      "evidence": [
+        "beacons/v1/beacon.c->cJSON.h",
+        "beacons/v2/beacon.c->cJSON.h",
+        "beacons/v3/beacon.c->cJSON.h",
+        "include/beacon_common.c->cJSON.h",
+        "legacy/beacon3.c->beacon.h",
+        "legacy/beacon3.c->cJSON.h",
+        "legacy/beacon5.c->beacon.h",
+        "legacy/beacon5.c->cJSON.h",
+        "legacy/beacon6.c->beacon.h",
+        "legacy/beacon6.c->cJSON.h"
+      ]
+    },
+    {
       "source": "bof",
-      "target": "int",
+      "target": "beacon",
       "verb": "depends_on",
       "strength": 0.36,
       "confidence": "INFERRED",
       "evidence": [
         "bof.c->beacon.h",
         "bof/cat/bof.c->bof/include/beacon_api.h",
-        "bof/cat/bof.c->bof/include/syscalls.h",
+        "bof/desktop_vnc/bof.c->bof/include/beacon_api.h",
         "bof/is_sudo/bof.c->bof/include/beacon_api.h",
-        "bof/is_sudo/bof.c->bof/include/syscalls.h",
         "bof/suid_enum/bof.c->bof/include/beacon_api.h",
-        "bof/suid_enum/bof.c->bof/include/syscalls.h",
         "bof/userenum/bof.c->bof/include/beacon_api.h",
-        "bof/userenum/bof.c->bof/include/syscalls.h",
-        "bof/whoami/bof.c->bof/include/beacon_api.h"
+        "bof/whoami/bof.c->bof/include/beacon_api.h",
+        "c2/server.py->include/config_py.py",
+        "include/beacon_common.c->include/beacon_common.h",
+        "mutants/tests/test_c2_server.py->c2/server.py"
       ]
     },
     {
@@ -2709,25 +2798,6 @@
     },
     {
       "source": "server",
-      "target": "beacon",
-      "verb": "depends_on",
-      "strength": 0.36,
-      "confidence": "INFERRED",
-      "evidence": [
-        "c2/server.py->include/config_py.py",
-        "mutants/tests/test_c2_server.py->c2/server.py",
-        "mutants/tests/test_certificate_pinning.py->include/config_py.py",
-        "tests/test_bof_path_traversal.py->c2/server.py",
-        "tests/test_c2_beacon_bof_integration.py->c2/server.py",
-        "tests/test_c2_beacon_bof_integration.py->include/config_py.py",
-        "tests/test_c2_http_e2e.py->c2/server.py",
-        "tests/test_c2_server.py->c2/server.py",
-        "tests/test_certificate_pinning.py->c2/server.py",
-        "tests/test_certificate_pinning.py->include/config_py.py"
-      ]
-    },
-    {
-      "source": "server",
       "target": "derived",
       "verb": "depends_on",
       "strength": 0.36,
@@ -2804,6 +2874,25 @@
     },
     {
       "source": "beacon",
+      "target": "error",
+      "verb": "depends_on",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "beacons/v1/beacon.c->include/beacon_common.h",
+        "beacons/v2/beacon.c->include/beacon_common.h",
+        "beacons/v3/beacon.c->include/beacon_common.h",
+        "bof/desktop_vnc/bof.c->bof/include/beacon_api.h",
+        "bof/suid_enum/bof.c->bof/include/beacon_api.h",
+        "c2/server.py->include/config_py.py",
+        "include/beacon_common.c->include/beacon_common.h",
+        "include/beacon_common.c->include/cJSON.h",
+        "include/beacon_common.h->include/config.h",
+        "mutants/tests/test_certificate_pinning.py->include/config_py.py"
+      ]
+    },
+    {
+      "source": "beacon",
       "target": "process",
       "verb": "depends_on",
       "strength": 0.33,
@@ -2823,21 +2912,21 @@
     },
     {
       "source": "bof",
-      "target": "beacon",
+      "target": "error",
       "verb": "depends_on",
       "strength": 0.33,
       "confidence": "INFERRED",
       "evidence": [
         "bof.c->beacon.h",
         "bof/cat/bof.c->bof/include/beacon_api.h",
+        "bof/desktop_vnc/bof.c->bof/include/beacon_api.h",
         "bof/is_sudo/bof.c->bof/include/beacon_api.h",
         "bof/suid_enum/bof.c->bof/include/beacon_api.h",
         "bof/userenum/bof.c->bof/include/beacon_api.h",
         "bof/whoami/bof.c->bof/include/beacon_api.h",
         "c2/server.py->include/config_py.py",
         "include/beacon_common.c->include/beacon_common.h",
-        "mutants/tests/test_c2_server.py->c2/server.py",
-        "tests/test_bof_path_traversal.py->c2/server.py"
+        "include/beacon_common.c->include/cJSON.h"
       ]
     },
     {
@@ -3031,6 +3120,25 @@
       ]
     },
     {
+      "source": "get",
+      "target": "parse",
+      "verb": "consumes",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cJSON.c->cJSON.h",
+        "include/beacon_common.c->cJSON.h",
+        "include/cJSON.c->cJSON.h",
+        "legacy/beacon3.c->beacon.h",
+        "legacy/beacon3.c->cJSON.h",
+        "legacy/beacon5.c->beacon.h",
+        "legacy/beacon5.c->cJSON.h",
+        "legacy/beacon6.c->beacon.h",
+        "legacy/beacon6.c->cJSON.h",
+        "legacy/beacon_p2p.c->beacon.h"
+      ]
+    },
+    {
       "source": "must",
       "target": "derived",
       "verb": "depends_on",
@@ -3128,6 +3236,25 @@
     {
       "source": "output",
       "target": "int",
+      "verb": "consumes",
+      "strength": 0.33,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cJSON.c->cJSON.h",
+        "include/beacon_common.c->cJSON.h",
+        "include/cJSON.c->cJSON.h",
+        "legacy/beacon3.c->beacon.h",
+        "legacy/beacon3.c->cJSON.h",
+        "legacy/beacon5.c->beacon.h",
+        "legacy/beacon5.c->cJSON.h",
+        "legacy/beacon6.c->beacon.h",
+        "legacy/beacon6.c->cJSON.h",
+        "legacy/beacon_p2p.c->beacon.h"
+      ]
+    },
+    {
+      "source": "output",
+      "target": "parse",
       "verb": "consumes",
       "strength": 0.33,
       "confidence": "INFERRED",
@@ -3393,44 +3520,6 @@
     },
     {
       "source": "beacon",
-      "target": "bof",
-      "verb": "depends_on",
-      "strength": 0.31,
-      "confidence": "INFERRED",
-      "evidence": [
-        "beacons/v1/beacon.c->include/beacon_common.h",
-        "beacons/v2/beacon.c->include/beacon_common.h",
-        "beacons/v3/beacon.c->include/beacon_common.h",
-        "bof/suid_enum/bof.c->bof/include/beacon_api.h",
-        "bof/suid_enum/bof.c->bof/include/syscalls.h",
-        "include/beacon_common.c->include/beacon_common.h",
-        "include/beacon_common.h->include/config.h",
-        "tests/test_c2_beacon_bof_integration.py->c2/server.py",
-        "tests/test_c2_http_e2e.py->c2/server.py",
-        "tests/test_certificate_pinning.py->c2/server.py"
-      ]
-    },
-    {
-      "source": "beacon",
-      "target": "error",
-      "verb": "depends_on",
-      "strength": 0.31,
-      "confidence": "INFERRED",
-      "evidence": [
-        "beacons/v1/beacon.c->include/beacon_common.h",
-        "beacons/v2/beacon.c->include/beacon_common.h",
-        "beacons/v3/beacon.c->include/beacon_common.h",
-        "bof/suid_enum/bof.c->bof/include/beacon_api.h",
-        "c2/server.py->include/config_py.py",
-        "include/beacon_common.c->include/beacon_common.h",
-        "include/beacon_common.c->include/cJSON.h",
-        "include/beacon_common.h->include/config.h",
-        "mutants/tests/test_certificate_pinning.py->include/config_py.py",
-        "tests/test_c2_beacon_bof_integration.py->include/config_py.py"
-      ]
-    },
-    {
-      "source": "beacon",
       "target": "key",
       "verb": "depends_on",
       "strength": 0.31,
@@ -3469,26 +3558,26 @@
     },
     {
       "source": "bof",
-      "target": "error",
-      "verb": "depends_on",
+      "target": "int",
+      "verb": "consumes",
       "strength": 0.31,
       "confidence": "INFERRED",
       "evidence": [
         "bof.c->beacon.h",
-        "bof/cat/bof.c->bof/include/beacon_api.h",
-        "bof/is_sudo/bof.c->bof/include/beacon_api.h",
-        "bof/suid_enum/bof.c->bof/include/beacon_api.h",
-        "bof/userenum/bof.c->bof/include/beacon_api.h",
-        "bof/whoami/bof.c->bof/include/beacon_api.h",
-        "c2/server.py->include/config_py.py",
-        "include/beacon_common.c->include/beacon_common.h",
-        "include/beacon_common.c->include/cJSON.h",
-        "include/beacon_common.h->include/config.h"
+        "include/beacon_common.c->cJSON.h",
+        "legacy/beacon3.c->beacon.h",
+        "legacy/beacon3.c->cJSON.h",
+        "legacy/beacon5.c->beacon.h",
+        "legacy/beacon5.c->cJSON.h",
+        "legacy/beacon6.c->beacon.h",
+        "legacy/beacon6.c->cJSON.h",
+        "legacy/beacon_p2p.c->beacon.h",
+        "legacy/beacon_p2p.c->cJSON.h"
       ]
     },
     {
       "source": "bof",
-      "target": "int",
+      "target": "parse",
       "verb": "consumes",
       "strength": 0.31,
       "confidence": "INFERRED",
@@ -3599,94 +3688,18 @@
         "tests/test_c2_http_e2e.py->c2/server.py",
         "tests/test_c2_server.py->c2/server.py"
       ]
-    },
-    {
-      "source": "command",
-      "target": "server",
-      "verb": "depends_on",
-      "strength": 0.31,
-      "confidence": "INFERRED",
-      "evidence": [
-        "beacons/v1/beacon.c->include/beacon_common.h",
-        "beacons/v2/beacon.c->include/beacon_common.h",
-        "beacons/v3/beacon.c->include/beacon_common.h",
-        "c2/server.py->include/config_py.py",
-        "include/beacon_common.c->include/beacon_common.h",
-        "mutants/tests/test_c2_server.py->c2/server.py",
-        "tests/test_c2_beacon_bof_integration.py->c2/server.py",
-        "tests/test_c2_beacon_bof_integration.py->include/config_py.py",
-        "tests/test_c2_http_e2e.py->c2/server.py",
-        "tests/test_c2_server.py->c2/server.py"
-      ]
-    },
-    {
-      "source": "config",
-      "target": "bof",
-      "verb": "depends_on",
-      "strength": 0.31,
-      "confidence": "INFERRED",
-      "evidence": [
-        "include/beacon_common.h->include/config.h",
-        "include/config.c->include/config.h",
-        "include/config_autogen.c->include/config_autogen.h",
-        "mutants/tests/config_harness.c->include/config.h",
-        "tests/config_harness.c->include/config.h",
-        "tests/test_bof_path_traversal.py->c2/server.py",
-        "tests/test_c2_beacon_bof_integration.py->c2/server.py",
-        "tests/test_certificate_pinning.py->c2/server.py",
-        "tests/test_certificate_pinning_c.c->include/config.h",
-        "tests/test_hkdf_key_derivation_c.c->include/config.h"
-      ]
-    },
-    {
-      "source": "config",
-      "target": "path",
-      "verb": "depends_on",
-      "strength": 0.31,
-      "confidence": "INFERRED",
-      "evidence": [
-        "include/beacon_common.h->include/config.h",
-        "include/config.c->include/config.h",
-        "include/config_autogen.c->include/config_autogen.h",
-        "mutants/tests/config_harness.c->include/config.h",
-        "tests/config_harness.c->include/config.h",
-        "tests/test_bof_path_traversal.py->c2/server.py",
-        "tests/test_c2_beacon_bof_integration.py->c2/server.py",
-        "tests/test_certificate_pinning.py->c2/server.py",
-        "tests/test_certificate_pinning_c.c->include/config.h",
-        "tests/test_hkdf_key_derivation_c.c->include/config.h"
-      ]
-    },
-    {
-      "source": "include",
-      "target": "aes",
-      "verb": "depends_on",
-      "strength": 0.31,
-      "confidence": "INFERRED",
-      "evidence": [
-        "include/aes.c->include/aes.h",
-        "include/aes_cfb.c->include/aes.h",
-        "include/aes_cfb.c->include/aes_cfb.h",
-        "include/beacon_common.c->include/aes.h",
-        "include/beacon_common.c->include/beacon_common.h",
-        "include/beacon_common.h->include/config.h",
-        "include/config.c->include/config.h",
-        "tests/test_c2_http_e2e.py->c2/server.py",
-        "tests/test_certificate_pinning_c.c->include/config.h",
-        "tests/test_crypto.py->c2/server.py"
-      ]
     }
   ],
   "dialectic": [
     "Thesis: `aes` centralizes 24 files; Antithesis: `bytes` pulls 19 files with 10 shared (Jaccard 0.30); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?",
-    "Thesis: `aes` centralizes 24 files; Antithesis: `client` pulls 20 files with 11 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `aes` centralizes 24 files; Antithesis: `client` pulls 21 files with 11 shared (Jaccard 0.32); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
     "Thesis: `aes` centralizes 24 files; Antithesis: `decrypt` pulls 22 files with 19 shared (Jaccard 0.70); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
     "Thesis: `aes` centralizes 24 files; Antithesis: `encrypt` pulls 22 files with 18 shared (Jaccard 0.64); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
     "Thesis: `aes` centralizes 24 files; Antithesis: `get` pulls 24 files with 12 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
-    "Thesis: `aes` centralizes 24 files; Antithesis: `key` pulls 25 files with 13 shared (Jaccard 0.36); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `aes` centralizes 24 files; Antithesis: `key` pulls 26 files with 13 shared (Jaccard 0.35); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
     "Thesis: `aes` centralizes 24 files; Antithesis: `returns` pulls 19 files with 10 shared (Jaccard 0.30); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
-    "Thesis: `aes` centralizes 24 files; Antithesis: `run` pulls 27 files with 12 shared (Jaccard 0.31); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
-    "Thesis: `aes` centralizes 24 files; Antithesis: `url` pulls 16 files with 10 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
-    "Thesis: `api` centralizes 26 files; Antithesis: `bof` pulls 52 files with 19 shared (Jaccard 0.32); Synthesis: should they merge, split by layer, or keep `bridges` explicit?"
+    "Thesis: `aes` centralizes 24 files; Antithesis: `run` pulls 28 files with 12 shared (Jaccard 0.30); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `api` centralizes 27 files; Antithesis: `bof` pulls 54 files with 20 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `api` centralizes 27 files; Antithesis: `output` pulls 29 files with 15 shared (Jaccard 0.37); Synthesis: should they merge, split by layer, or keep `bridges` explicit?"
   ]
 }

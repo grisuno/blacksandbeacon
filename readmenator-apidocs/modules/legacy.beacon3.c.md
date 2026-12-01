@@ -41,6 +41,7 @@ flowchart LR
     n_legacy_beacon3_c__exec_cmd(["exec_cmd"])
     n_legacy_beacon3_c__get_local_ips(["get_local_ips"])
     n_include_beacon_common_c__rand["beacon_common.rand"]
+    n_bof_desktop_vnc_bof_c__dlsym["bof.dlsym"]
     n_legacy_beacon3_c__download_bof --> n_legacy_beacon3_c__https_request
     n_legacy_beacon3_c__run_bof_and_capture --> n_legacy_beacon3_c__RunELF
     n_legacy_beacon3_c__main --> n_legacy_beacon3_c__aes256_cfb_decrypt
@@ -53,6 +54,7 @@ flowchart LR
     n_legacy_beacon3_c__main --> n_legacy_beacon3_c__https_request
     n_legacy_beacon3_c__main --> n_legacy_beacon3_c__run_bof_and_capture
     n_legacy_beacon3_c__https_request -.-> n_include_beacon_common_c__rand
+    n_legacy_beacon3_c__RunELF -.-> n_bof_desktop_vnc_bof_c__dlsym
 ```
 
 ## Structs
@@ -341,6 +343,8 @@ Loads a position-independent ELF object into memory, resolves symbols, applies r
 **Returns:** `int`
 
 > **Inherited:** Documentation from [`RunELF`](#runelf) (include/beacon_common.h:164).
+
+*Calls:* [`dlsym`](bof.desktop_vnc.bof.c.md#dlsym)
 
 *Called by:* [`run_bof_and_capture`](#run_bof_and_capture)
 

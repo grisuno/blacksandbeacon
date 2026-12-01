@@ -1,6 +1,76 @@
 # API (page 2 of 3)
 Previous: [API.md](API.md)
 
+## include/beacon_common.c
+Depends on: `include/aes.h`, `include/beacon_common.h`, `include/cJSON.h`
+- `bsb_output_init` (function) `include/beacon_common.c:110` `int bsb_output_init(size_t capacity)` -- {"BeaconPrintf", &g_BeaconPrintf_ptr}, {"BeaconOutput", &g_BeaconOutput_ptr}, {"socket", &g_socket_ptr}, {"connect"...
+- `bsb_output_cleanup` (function) `include/beacon_common.c:136` `void bsb_output_cleanup(void)`
+- `bsb_output_reset` (function) `include/beacon_common.c:150` `void bsb_output_reset(void)`
+- `BeaconPrintf` (function) `include/beacon_common.c:160` `void BeaconPrintf(int type, const char *fmt, ...)` -- g_beacon_output = NULL; g_out_meta = NULL; } void bsb_output_reset(void) { if (g_beacon_output && g_out_meta) {...
+- `BeaconOutput` (function) `include/beacon_common.c:176` `void BeaconOutput(int type, const char *data, int len)`
+- `mmap_near` (function) `include/beacon_common.c:194` `static void *mmap_near(void *near_hint, size_t len, int prot)` -- mmap a code page near `near_hint` so PC32 relocations stay within the * +-2GB displacement range; falls back to an...
+- `create_trampoline` (function) `include/beacon_common.c:212` `void *create_trampoline(void *target, void *near_hint)`
+- `cleanup_trampolines` (function) `include/beacon_common.c:250` `void cleanup_trampolines(void)`
+- `get_or_create_trampoline` (function) `include/beacon_common.c:267` `void *get_or_create_trampoline(void *target, void *near_hint)`
+- `WriteMemoryCallback` (function) `include/beacon_common.c:304` `static size_t WriteMemoryCallback(void *contents, size_t size, size_t nmemb, void *userp)`
+- `bsb_curl_pin_format` (function) `include/beacon_common.c:331` `static void bsb_curl_pin_format(const char *in, char *out, size_t outsz)`
+- `https_request` (function) `include/beacon_common.c:368` `http_response_t https_request(const bsb_config_t *cfg, const char *url, const char *method,
+     ...`
+- `rand` (function) `include/beacon_common.c:379` `* rand() % 0 raise SIGFPE and kill the beacon. Fall back to a * neutral default instead. */ if (cfg->network.count >...`
+- `base64_encode` (function) `include/beacon_common.c:459` `char *base64_encode(const unsigned char *input, int len)` -- curl_easy_cleanup(curl); return resp; } long http_code = 0; curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE...
+- `base64_decode` (function) `include/beacon_common.c:476` `unsigned char *base64_decode(const char *input, int *len)`
+- `bsb_generate_secure_iv` (function) `include/beacon_common.c:506` `int bsb_generate_secure_iv(unsigned char *iv_out)` -- Generates a cryptographically secure 16-byte IV.
+- `url_encode` (function) `include/beacon_common.c:537` `char *url_encode(const char *in, size_t in_len, size_t *out_len)`
+- `parse_cmd_to_argv` (function) `include/beacon_common.c:569` `static char **parse_cmd_to_argv(const char *cmd, int *out_argc)` -- Parse command string into argv array.
+- `free_argv` (function) `include/beacon_common.c:645` `static void free_argv(char **argv)`
+- `exec_cmd` (function) `include/beacon_common.c:656` `char *exec_cmd(const char *cmd, int *out_len)` -- Execute command via execve (no shell) and capture stdout+stderr.
+- `bsb_backoff_init` (function) `include/beacon_common.c:797` `void bsb_backoff_init(bsb_backoff_t *bo, int base, int max)` -- if (total == 0) { free(buffer); out_len = 0; return strdup(""); } buffer[total] = '\0'; out_len = (int)total; return...
+- `bsb_backoff_next` (function) `include/beacon_common.c:804` `int bsb_backoff_next(bsb_backoff_t *bo)`
+- `bsb_backoff_reset` (function) `include/beacon_common.c:815` `void bsb_backoff_reset(bsb_backoff_t *bo)`
+- `get_local_ips` (function) `include/beacon_common.c:821` `char *get_local_ips(void)` -- bo->current_seconds *= 2; if (bo->current_seconds > bo->max_seconds) { bo->current_seconds = bo->max_seconds; }...
+- `download_bof` (function) `include/beacon_common.c:856` `unsigned char *download_bof(const bsb_config_t *cfg, const char *url, size_t *out_size)` -- if (addr->sin_family == AF_INET && strcmp(ifr[i].ifr_name, "lo") != 0) { char ip[INET_ADDRSTRLEN]...
+- `init_function_pointers` (function) `include/beacon_common.c:888` `static void init_function_pointers(void)` -- int decoded_len = 0; unsigned char *decoded = base64_decode(resp.data, &decoded_len); free(resp.data); if (!decoded...
+- `page_align` (function) `include/beacon_common.c:938` `static size_t page_align(size_t size)`
+- `bof_crash_exit` (function) `include/beacon_common.c:946` `static void bof_crash_exit(int sig)`
+- `fault` (function) `include/beacon_common.c:957` `* fault (SIGSEGV inside BeaconPrintf). We save the original %rsp in * a scratch slot we own below the current stack...`
+- `RunELF` (function) `include/beacon_common.c:994` `int RunELF(const char *functionname, unsigned char *elf_data, uint32_t filesize,
+           unsig...`
+- `run_bof_and_capture` (function) `include/beacon_common.c:1301` `char *run_bof_and_capture(unsigned char *elf_data, uint32_t filesize, char *args, int arglen,
+   ...`
+
+## include/beacon_common.h
+Depends on: `include/config.h`
+Imported by: `beacons/v1/beacon.c`, `beacons/v2/beacon.c`, `beacons/v3/beacon.c`, `include/beacon_common.c`, `tests/test_iv_generation_c.c`
+- `bsb_output_init` (function) `include/beacon_common.h:96` `int bsb_output_init(size_t capacity);` -- Initialize the output buffer.
+- `bsb_output_cleanup` (function) `include/beacon_common.h:99` `void bsb_output_cleanup(void);` -- Initialize the output buffer.
+- `bsb_output_reset` (function) `include/beacon_common.h:102` `void bsb_output_reset(void);` -- Initialize the output buffer.
+- `BeaconPrintf` (function) `include/beacon_common.h:105` `void BeaconPrintf(int type, const char *fmt, ...);` -- Initialize the output buffer.
+- `BeaconOutput` (function) `include/beacon_common.h:108` `void BeaconOutput(int type, const char *data, int len);` -- Initialize the output buffer.
+- `create_trampoline` (function) `include/beacon_common.h:111` `void *create_trampoline(void *target, void *near_hint);` -- /* Free the output buffer.
+- `cleanup_trampolines` (function) `include/beacon_common.h:112` `void cleanup_trampolines(void);`
+- `get_or_create_trampoline` (function) `include/beacon_common.h:113` `void *get_or_create_trampoline(void *target, void *near_hint);`
+- `https_request` (function) `include/beacon_common.h:119` `http_response_t https_request(const bsb_config_t *cfg, const char *url, const char *method, const char *post_data);` -- HTTP client: performs GET or POST request.
+- `base64_encode` (function) `include/beacon_common.h:123` `char *base64_encode(const unsigned char *input, int len);` -- HTTP client: performs GET or POST request.
+- `base64_decode` (function) `include/beacon_common.h:124` `unsigned char *base64_decode(const char *input, int *len);`
+- `url_encode` (function) `include/beacon_common.h:127` `char *url_encode(const char *in, size_t in_len, size_t *out_len);` -- HTTP client: performs GET or POST request.
+- `bsb_generate_secure_iv` (function) `include/beacon_common.h:131` `int bsb_generate_secure_iv(unsigned char *iv_out);` -- Secure IV generation: tries RAND_bytes, falls back to getrandom(2). * Returns 1 on success, 0 on failure (fail-closed).
+- `aes256_cfb_encrypt` (function) `include/beacon_common.h:134` `unsigned char *aes256_cfb_encrypt(const unsigned char *key, const unsigned char *iv, const unsigned char *plaintext...` -- Secure IV generation: tries RAND_bytes, falls back to getrandom(2). * Returns 1 on success, 0 on failure...
+- `aes256_cfb_decrypt` (function) `include/beacon_common.h:136` `unsigned char *aes256_cfb_decrypt(const unsigned char *key, const unsigned char *iv, const unsigned char...`
+- `aes256_cfb_encrypt_replay` (function) `include/beacon_common.h:142` `unsigned char *aes256_cfb_encrypt_replay(const unsigned char *key, const unsigned char *iv, const unsigned char...` -- Replay-protected encryption: prepends counter (8 bytes LE) and timestamp (8 bytes LE) to plaintext before AES-CFB...
+- `aes256_cfb_decrypt_replay` (function) `include/beacon_common.h:150` `unsigned char *aes256_cfb_decrypt_replay(const unsigned char *key, const unsigned char *iv, const unsigned char...` -- Replay-protected decryption: decrypts ciphertext, extracts counter and timestamp.
+- `buffer` (function) `include/beacon_common.h:156` `* buffer (caller frees). On error, returns NULL. */ char *exec_cmd(const char *cmd, int *out_len);`
+- `RunELF` (function) `include/beacon_common.h:164` `int RunELF(const char *functionname, unsigned char *elf_data, uint32_t filesize, unsigned char *argumentdata, int...` -- ELF BOF loader.
+- `download_bof` (function) `include/beacon_common.h:169` `unsigned char *download_bof(const bsb_config_t *cfg, const char *url, size_t *out_size);` -- Download a BOF from the C2 server.
+- `run_bof_and_capture` (function) `include/beacon_common.h:173` `char *run_bof_and_capture(unsigned char *elf_data, uint32_t filesize, char *args, int arglen, int *out_len);` -- Execute a BOF and capture its output.
+- `get_local_ips` (function) `include/beacon_common.h:178` `char *get_local_ips(void);` -- Get local IP addresses as a comma-separated string.
+- `bsb_backoff_init` (function) `include/beacon_common.h:189` `void bsb_backoff_init(bsb_backoff_t *bo, int base, int max);`
+- `bsb_backoff_next` (function) `include/beacon_common.h:190` `int bsb_backoff_next(bsb_backoff_t *bo);`
+- `bsb_backoff_reset` (function) `include/beacon_common.h:191` `void bsb_backoff_reset(bsb_backoff_t *bo);`
+
+## include/beacon_heartbeat___health_endpoint.h
+Imported by: `mutants/src/beacon_heartbeat___health_endpoint.c`, `src/beacon_heartbeat___health_endpoint.c`
+- `beacon_heartbeat___health_endpoint_process` (function) `include/beacon_heartbeat___health_endpoint.h:4` `bool beacon_heartbeat___health_endpoint_process(void);`
+
 ## include/bof_api_versioning.h
 Imported by: `mutants/src/bof_api_versioning.c`, `src/bof_api_versioning.c`
 - `bof_api_versioning_process` (function) `include/bof_api_versioning.h:4` `bool bof_api_versioning_process(void);`
@@ -408,91 +478,6 @@ Imported by: `mutants/src/unified_config_schema.c`, `src/unified_config_schema.c
 - `run_bof_and_capture` (function) `legacy/gopher_beacon.c:1147` `char *run_bof_and_capture(unsigned char *elf_data, uint32_t filesize, char *args, int arglen,
    ...` -- === RUN BOF AND CAPTURE ===
 - `main` (function) `legacy/gopher_beacon.c:1193` `int main()` -- === MAIN ===
-
-## legacy/v1_gopher_beacon.c
-- `BeaconPrintf` (function) `legacy/v1_gopher_beacon.c:193` `void BeaconPrintf(int type, const char *fmt, ...)` -- === BEACON API ===
-- `BeaconOutput` (function) `legacy/v1_gopher_beacon.c:210` `void BeaconOutput(int type, const char *data, int len)`
-- `create_trampoline` (function) `legacy/v1_gopher_beacon.c:224` `static void *create_trampoline(void *target)` -- === CRATE TRAPOLINE ===
-- `cleanup_trampolines` (function) `legacy/v1_gopher_beacon.c:265` `static void cleanup_trampolines(void)` -- === CLEAN TRAMPOLINE ===
-- `get_or_create_trampoline` (function) `legacy/v1_gopher_beacon.c:283` `static void *get_or_create_trampoline(void *target)`
-- `WriteMemoryCallback` (function) `legacy/v1_gopher_beacon.c:321` `static size_t WriteMemoryCallback(void *contents, size_t size, size_t nmemb, void *userp)` -- === CURL WRITE CALLBACK ===
-- `gopher_request` (function) `legacy/v1_gopher_beacon.c:339` `char *gopher_request(const char *host, int port, const char *selector, const char *method,
-      ...` -- === GOPHER REQUEST () ===
-- `base64_encode` (function) `legacy/v1_gopher_beacon.c:422` `char *base64_encode(const unsigned char *input, int len)` -- === BASE64 ===
-- `base64_decode` (function) `legacy/v1_gopher_beacon.c:440` `unsigned char *base64_decode(const char *input, int *len)`
-- `aes256_cfb_encrypt` (function) `legacy/v1_gopher_beacon.c:466` `unsigned char *aes256_cfb_encrypt(const unsigned char *key, const unsigned char *iv,
-            ...` -- === AES CFB ===
-- `aes256_cfb_decrypt` (function) `legacy/v1_gopher_beacon.c:500` `unsigned char *aes256_cfb_decrypt(const unsigned char *key, const unsigned char *iv,
-            ...`
-- `exec_cmd` (function) `legacy/v1_gopher_beacon.c:536` `char *exec_cmd(const char *cmd, int *out_len)` -- === EXEC CMD ===
-- `page_align` (function) `legacy/v1_gopher_beacon.c:573` `static size_t page_align(size_t size)` -- === Función auxiliar: alinear al tamaño de página ===
-- `RunELF` (function) `legacy/v1_gopher_beacon.c:581` `int RunELF(const char *functionname, unsigned char *elf_data, uint32_t filesize,
-           unsig...`
-- `get_local_ips` (function) `legacy/v1_gopher_beacon.c:1080` `char *get_local_ips()` -- === GET LOCAL IPs ===
-- `download_bof` (function) `legacy/v1_gopher_beacon.c:1115` `unsigned char *download_bof(const char *bof_selector, size_t *out_size)` -- === DOWNLOAD BOF ===
-- `run_bof_and_capture` (function) `legacy/v1_gopher_beacon.c:1147` `char *run_bof_and_capture(unsigned char *elf_data, uint32_t filesize, char *args, int arglen,
-   ...` -- === RUN BOF AND CAPTURE ===
-- `main` (function) `legacy/v1_gopher_beacon.c:1193` `int main()` -- === MAIN ===
-
-## mutants/src/async_i_o_for_beacon.c
-Depends on: `include/async_i_o_for_beacon.h`
-- `async_i_o_for_beacon_process` (function) `mutants/src/async_i_o_for_beacon.c:6` `bool async_i_o_for_beacon_process(void)`
-
-## mutants/src/beacon_heartbeat___health_endpoint.c
-Depends on: `include/beacon_heartbeat___health_endpoint.h`
-- `beacon_heartbeat___health_endpoint_process` (function) `mutants/src/beacon_heartbeat___health_endpoint.c:6` `bool beacon_heartbeat___health_endpoint_process(void)`
-
-## mutants/src/bof_api_versioning.c
-Depends on: `include/bof_api_versioning.h`
-- `bof_api_versioning_process` (function) `mutants/src/bof_api_versioning.c:6` `bool bof_api_versioning_process(void)`
-
-## mutants/src/bof_path_traversal_hardening.c
-Depends on: `include/bof_path_traversal_hardening.h`
-- `bof_path_traversal_hardening_process` (function) `mutants/src/bof_path_traversal_hardening.c:6` `bool bof_path_traversal_hardening_process(void)`
-
-## mutants/src/bof_streaming_(large_outputs).c
-Depends on: `include/bof_streaming_(large_outputs).h`
-- `bof_streaming_` (function) `mutants/src/bof_streaming_(large_outputs).c:6` `bool bof_streaming_(large_outputs)_process(void)`
-
-## mutants/src/c2_rest_api.c
-Depends on: `include/c2_rest_api.h`
-- `c2_rest_api_process` (function) `mutants/src/c2_rest_api.c:6` `bool c2_rest_api_process(void)`
-
-## mutants/src/certificate_pinning___tofu.c
-Depends on: `include/certificate_pinning___tofu.h`
-- `certificate_pinning___tofu_process` (function) `mutants/src/certificate_pinning___tofu.c:6` `bool certificate_pinning___tofu_process(void)`
-
-## mutants/src/command_execution_via_execve.c
-Depends on: `include/command_execution_via_execve.h`
-- `command_execution_via_execve_process` (function) `mutants/src/command_execution_via_execve.c:6` `bool command_execution_via_execve_process(void)`
-
-## mutants/src/hkdf_key_derivation.c
-Depends on: `include/hkdf_key_derivation.h`
-- `hkdf_key_derivation_process` (function) `mutants/src/hkdf_key_derivation.c:6` `bool hkdf_key_derivation_process(void)`
-
-## mutants/src/iv_generation_with_entropy_verification.c
-Depends on: `include/iv_generation_with_entropy_verification.h`
-- `iv_generation_with_entropy_verification_process` (function) `mutants/src/iv_generation_with_entropy_verification.c:6` `bool iv_generation_with_entropy_verification_process(void)`
-
-## mutants/src/replay_protection.c
-Depends on: `include/replay_protection.h`
-- `replay_protection_process` (function) `mutants/src/replay_protection.c:6` `bool replay_protection_process(void)`
-
-## mutants/src/socks5___http_proxy_support.c
-Depends on: `include/socks5___http_proxy_support.h`
-- `socks5___http_proxy_support_process` (function) `mutants/src/socks5___http_proxy_support.c:6` `bool socks5___http_proxy_support_process(void)`
-
-## mutants/src/structured_jsonl_logging.c
-Depends on: `include/structured_jsonl_logging.h`
-- `structured_jsonl_logging_process` (function) `mutants/src/structured_jsonl_logging.c:6` `bool structured_jsonl_logging_process(void)`
-
-## mutants/src/tls_client_certificate_authentication.c
-Depends on: `include/tls_client_certificate_authentication.h`
-- `tls_client_certificate_authentication_process` (function) `mutants/src/tls_client_certificate_authentication.c:6` `bool tls_client_certificate_authentication_process(void)`
-
-## mutants/src/unified_config_schema.c
-Depends on: `include/unified_config_schema.h`
-- `unified_config_schema_process` (function) `mutants/src/unified_config_schema.c:6` `bool unified_config_schema_process(void)`
 
 
 Next: [API_p3.md](API_p3.md)

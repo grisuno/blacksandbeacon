@@ -87,8 +87,44 @@ Depends on: `bof/include/beacon_api.h`, `bof/include/syscalls.h`
 - `syscall3` (function) `bof/cat/cat.c:21` `static inline long syscall3(long n, long a1, long a2, long a3)` -- Wrappers (copiados de tus ejemplos)
 - `go` (function) `bof/cat/cat.c:31` `void go(char *args, int alen)`
 
+## bof/desktop_vnc/bof.c
+Depends on: `bof/include/beacon_api.h`, `bof/include/syscalls.h`
+- `dlsym` (function) `bof/desktop_vnc/bof.c:49` `extern void *dlsym(void *, const char *);`
+- `BeaconOutput` (function) `bof/desktop_vnc/bof.c:50` `extern void BeaconOutput(int type, const char *data, int len);`
+- `BeaconPrintf` (function) `bof/desktop_vnc/bof.c:51` `extern void BeaconPrintf(int type, const char *fmt, ...);`
+- `long` (function) `bof/desktop_vnc/bof.c:66` `typedef unsigned long (*str_len_t)(const char *);`
+- `sym` (function) `bof/desktop_vnc/bof.c:93` `static void *sym(const char *name)`
+- `resolve_libc` (function) `bof/desktop_vnc/bof.c:98` `static void resolve_libc(void)`
+- `x11_load` (function) `bof/desktop_vnc/bof.c:141` `static void x11_load(void)`
+- `b64_encode` (function) `bof/desktop_vnc/bof.c:164` `static void b64_encode(const unsigned char *src, int len, char *dst, int *out_len)`
+- `emit_b64` (function) `bof/desktop_vnc/bof.c:194` `static void emit_b64(const unsigned char *data, int len, const char *header)`
+- `rle_gray` (function) `bof/desktop_vnc/bof.c:224` `static int rle_gray(unsigned char *dst, int dst_max, const unsigned char *gray, int count)`
+- `parse_tokens` (function) `bof/desktop_vnc/bof.c:241` `static void parse_tokens(const char *args, char tokens[8][48], int *token_count)`
+- `token_int` (function) `bof/desktop_vnc/bof.c:260` `static int token_int(const char *token, int fallback)`
+- `token_display` (function) `bof/desktop_vnc/bof.c:277` `static const char *token_display(const char tokens[8][48], int token_count)`
+- `pick_display` (function) `bof/desktop_vnc/bof.c:287` `static void pick_display(char *display_spec, int size, const char *display_arg)`
+- `root_geometry` (function) `bof/desktop_vnc/bof.c:343` `static int root_geometry(vnc_state_t *st)`
+- `gray_from_pixel` (function) `bof/desktop_vnc/bof.c:359` `static void gray_from_pixel(unsigned long pixel, int depth, int *r, int *g, int *b)`
+- `build_header` (function) `bof/desktop_vnc/bof.c:385` `static void build_header(char *header, int size, int out_w, int out_h, int scale)`
+- `go_snap` (function) `bof/desktop_vnc/bof.c:442` `static void go_snap(const char *args)`
+- `sock_send_all` (function) `bof/desktop_vnc/bof.c:555` `static int sock_send_all(int sock, const char *data, int len)`
+- `sock_recv_fill` (function) `bof/desktop_vnc/bof.c:568` `static int sock_recv_fill(int sock, char *buffer, int len)`
+- `put_u16` (function) `bof/desktop_vnc/bof.c:581` `static void put_u16(char *dst, int value)`
+- `put_u32` (function) `bof/desktop_vnc/bof.c:587` `static void put_u32(char *dst, int value)`
+- `rfb_handshake` (function) `bof/desktop_vnc/bof.c:595` `static void rfb_handshake(int client, int frame_w, int frame_h)`
+- `rgb565_capture` (function) `bof/desktop_vnc/bof.c:640` `static int rgb565_capture(vnc_state_t *st)`
+- `rows_differ` (function) `bof/desktop_vnc/bof.c:668` `static int rows_differ(const unsigned short *a, const unsigned short *b, int words)`
+- `send_framebuffer_update` (function) `bof/desktop_vnc/bof.c:678` `static void send_framebuffer_update(int client, vnc_state_t *st, int incremental)`
+- `rfb_pointer_event` (function) `bof/desktop_vnc/bof.c:729` `static void rfb_pointer_event(vnc_state_t *st, const char *msg, unsigned char *prev_mask)`
+- `rfb_key_event` (function) `bof/desktop_vnc/bof.c:761` `static void rfb_key_event(vnc_state_t *st, const char *msg)`
+- `serve_client` (function) `bof/desktop_vnc/bof.c:800` `static void serve_client(int client, vnc_state_t *st)`
+- `vnc_server_loop` (function) `bof/desktop_vnc/bof.c:862` `static void vnc_server_loop(vnc_state_t *st)`
+- `go_serve` (function) `bof/desktop_vnc/bof.c:876` `static void go_serve(const char *args)`
+- `go_stop` (function) `bof/desktop_vnc/bof.c:1051` `static void go_stop(void)`
+- `go` (function) `bof/desktop_vnc/bof.c:1090` `void go(char *args, int alen)`
+
 ## bof/include/beacon_api.h
-Imported by: `bof/cat/bof.c`, `bof/is_sudo/bof.c`, `bof/suid_enum/bof.c`, `bof/userenum/bof.c`, `bof/whoami/bof.c`
+Imported by: `bof/cat/bof.c`, `bof/desktop_vnc/bof.c`, `bof/is_sudo/bof.c`, `bof/suid_enum/bof.c`, `bof/userenum/bof.c`, `bof/whoami/bof.c`
 - `go` (function) `bof/include/beacon_api.h:10` `* * BOFs MUST export a function with this exact signature: * * void go(char *args, int alen);`
 - `BeaconDataParse` (function) `bof/include/beacon_api.h:37` `void BeaconDataParse(datap *parser, char *buffer, int size);`
 - `BeaconDataPtr` (function) `bof/include/beacon_api.h:38` `char *BeaconDataPtr(datap *parser, int size);`
@@ -100,15 +136,15 @@ Imported by: `bof/cat/bof.c`, `bof/is_sudo/bof.c`, `bof/suid_enum/bof.c`, `bof/u
 - `BeaconOutput` (function) `bof/include/beacon_api.h:48` `void BeaconOutput(int type, const char *data, int len);`
 
 ## bof/include/syscalls.h
-Imported by: `bof/cat/bof.c`, `bof/is_sudo/bof.c`, `bof/suid_enum/bof.c`, `bof/userenum/bof.c`, `bof/whoami/bof.c`
-- `syscall0` (function) `bof/include/syscalls.h:49` `static inline long syscall0(long n)`
-- `syscall1` (function) `bof/include/syscalls.h:56` `static inline long syscall1(long n, long a1)`
-- `syscall2` (function) `bof/include/syscalls.h:63` `static inline long syscall2(long n, long a1, long a2)`
-- `syscall3` (function) `bof/include/syscalls.h:70` `static inline long syscall3(long n, long a1, long a2, long a3)`
-- `syscall4` (function) `bof/include/syscalls.h:80` `static inline long syscall4(long n, long a1, long a2, long a3, long a4)`
-- `bsf_strlen` (function) `bof/include/syscalls.h:92` `static inline size_t bsf_strlen(const char *s)` -- } static inline long syscall4(long n, long a1, long a2, long a3, long a4) { long ret; register long r10...
-- `bsf_strcmp` (function) `bof/include/syscalls.h:101` `static inline int bsf_strcmp(const char *a, const char *b)` -- : "rcx", "r11", "memory"); return ret; } /* strlen - libc is not linked. static inline size_t bsf_strlen(const char...
-- `bsf_memcmp` (function) `bof/include/syscalls.h:112` `static inline int bsf_memcmp(const void *p1, const void *p2, size_t n)` -- } /* strcmp - libc is not linked.
+Imported by: `bof/cat/bof.c`, `bof/desktop_vnc/bof.c`, `bof/is_sudo/bof.c`, `bof/suid_enum/bof.c`, `bof/userenum/bof.c`, `bof/whoami/bof.c`
+- `syscall0` (function) `bof/include/syscalls.h:50` `static inline long syscall0(long n)`
+- `syscall1` (function) `bof/include/syscalls.h:57` `static inline long syscall1(long n, long a1)`
+- `syscall2` (function) `bof/include/syscalls.h:64` `static inline long syscall2(long n, long a1, long a2)`
+- `syscall3` (function) `bof/include/syscalls.h:71` `static inline long syscall3(long n, long a1, long a2, long a3)`
+- `syscall4` (function) `bof/include/syscalls.h:81` `static inline long syscall4(long n, long a1, long a2, long a3, long a4)`
+- `bsf_strlen` (function) `bof/include/syscalls.h:93` `static inline size_t bsf_strlen(const char *s)` -- } static inline long syscall4(long n, long a1, long a2, long a3, long a4) { long ret; register long r10...
+- `bsf_strcmp` (function) `bof/include/syscalls.h:102` `static inline int bsf_strcmp(const char *a, const char *b)` -- : "rcx", "r11", "memory"); return ret; } /* strlen - libc is not linked. static inline size_t bsf_strlen(const char...
+- `bsf_memcmp` (function) `bof/include/syscalls.h:113` `static inline int bsf_memcmp(const void *p1, const void *p2, size_t n)` -- } /* strcmp - libc is not linked.
 
 ## bof/is_sudo/bof.c
 Depends on: `bof/include/beacon_api.h`, `bof/include/syscalls.h`
@@ -424,76 +460,6 @@ Imported by: `mutants/src/async_i_o_for_beacon.c`, `src/async_i_o_for_beacon.c`
 - `BeaconDataExtract` (function) `include/beacon.h:27` `char *BeaconDataExtract(datap *parser, int *size);`
 - `BeaconPrintf` (function) `include/beacon.h:28` `void BeaconPrintf(int type, const char *fmt, ...);`
 - `BeaconOutput` (function) `include/beacon.h:29` `void BeaconOutput(int type, const char *data, int len);`
-
-## include/beacon_common.c
-Depends on: `include/aes.h`, `include/beacon_common.h`, `include/cJSON.h`
-- `bsb_output_init` (function) `include/beacon_common.c:109` `int bsb_output_init(size_t capacity)` -- {"BeaconPrintf", &g_BeaconPrintf_ptr}, {"BeaconOutput", &g_BeaconOutput_ptr}, {"socket", &g_socket_ptr}, {"connect"...
-- `bsb_output_cleanup` (function) `include/beacon_common.c:135` `void bsb_output_cleanup(void)`
-- `bsb_output_reset` (function) `include/beacon_common.c:149` `void bsb_output_reset(void)`
-- `BeaconPrintf` (function) `include/beacon_common.c:159` `void BeaconPrintf(int type, const char *fmt, ...)` -- g_beacon_output = NULL; g_out_meta = NULL; } void bsb_output_reset(void) { if (g_beacon_output && g_out_meta) {...
-- `BeaconOutput` (function) `include/beacon_common.c:175` `void BeaconOutput(int type, const char *data, int len)`
-- `mmap_near` (function) `include/beacon_common.c:193` `static void *mmap_near(void *near_hint, size_t len, int prot)` -- mmap a code page near `near_hint` so PC32 relocations stay within the * +-2GB displacement range; falls back to an...
-- `create_trampoline` (function) `include/beacon_common.c:211` `void *create_trampoline(void *target, void *near_hint)`
-- `cleanup_trampolines` (function) `include/beacon_common.c:249` `void cleanup_trampolines(void)`
-- `get_or_create_trampoline` (function) `include/beacon_common.c:266` `void *get_or_create_trampoline(void *target, void *near_hint)`
-- `WriteMemoryCallback` (function) `include/beacon_common.c:303` `static size_t WriteMemoryCallback(void *contents, size_t size, size_t nmemb, void *userp)`
-- `bsb_curl_pin_format` (function) `include/beacon_common.c:330` `static void bsb_curl_pin_format(const char *in, char *out, size_t outsz)`
-- `https_request` (function) `include/beacon_common.c:367` `http_response_t https_request(const bsb_config_t *cfg, const char *url, const char *method,
-     ...`
-- `rand` (function) `include/beacon_common.c:378` `* rand() % 0 raise SIGFPE and kill the beacon. Fall back to a * neutral default instead. */ if (cfg->network.count >...`
-- `base64_encode` (function) `include/beacon_common.c:451` `char *base64_encode(const unsigned char *input, int len)` -- curl_easy_cleanup(curl); return resp; } long http_code = 0; curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE...
-- `base64_decode` (function) `include/beacon_common.c:468` `unsigned char *base64_decode(const char *input, int *len)`
-- `bsb_generate_secure_iv` (function) `include/beacon_common.c:498` `int bsb_generate_secure_iv(unsigned char *iv_out)` -- Generates a cryptographically secure 16-byte IV.
-- `url_encode` (function) `include/beacon_common.c:529` `char *url_encode(const char *in, size_t in_len, size_t *out_len)`
-- `parse_cmd_to_argv` (function) `include/beacon_common.c:561` `static char **parse_cmd_to_argv(const char *cmd, int *out_argc)` -- Parse command string into argv array.
-- `free_argv` (function) `include/beacon_common.c:637` `static void free_argv(char **argv)`
-- `exec_cmd` (function) `include/beacon_common.c:648` `char *exec_cmd(const char *cmd, int *out_len)` -- Execute command via execve (no shell) and capture stdout+stderr.
-- `bsb_backoff_init` (function) `include/beacon_common.c:789` `void bsb_backoff_init(bsb_backoff_t *bo, int base, int max)` -- if (total == 0) { free(buffer); out_len = 0; return strdup(""); } buffer[total] = '\0'; out_len = (int)total; return...
-- `bsb_backoff_next` (function) `include/beacon_common.c:796` `int bsb_backoff_next(bsb_backoff_t *bo)`
-- `bsb_backoff_reset` (function) `include/beacon_common.c:807` `void bsb_backoff_reset(bsb_backoff_t *bo)`
-- `get_local_ips` (function) `include/beacon_common.c:813` `char *get_local_ips(void)` -- bo->current_seconds *= 2; if (bo->current_seconds > bo->max_seconds) { bo->current_seconds = bo->max_seconds; }...
-- `download_bof` (function) `include/beacon_common.c:848` `unsigned char *download_bof(const bsb_config_t *cfg, const char *url, size_t *out_size)` -- if (addr->sin_family == AF_INET && strcmp(ifr[i].ifr_name, "lo") != 0) { char ip[INET_ADDRSTRLEN]...
-- `init_function_pointers` (function) `include/beacon_common.c:880` `static void init_function_pointers(void)` -- int decoded_len = 0; unsigned char *decoded = base64_decode(resp.data, &decoded_len); free(resp.data); if (!decoded...
-- `page_align` (function) `include/beacon_common.c:930` `static size_t page_align(size_t size)`
-- `bof_crash_exit` (function) `include/beacon_common.c:938` `static void bof_crash_exit(int sig)`
-- `fault` (function) `include/beacon_common.c:949` `* fault (SIGSEGV inside BeaconPrintf). We save the original %rsp in * a scratch slot we own below the current stack...`
-- `RunELF` (function) `include/beacon_common.c:969` `int RunELF(const char *functionname, unsigned char *elf_data, uint32_t filesize,
-           unsig...`
-- `run_bof_and_capture` (function) `include/beacon_common.c:1271` `char *run_bof_and_capture(unsigned char *elf_data, uint32_t filesize, char *args, int arglen,
-   ...`
-
-## include/beacon_common.h
-Depends on: `include/config.h`
-Imported by: `beacons/v1/beacon.c`, `beacons/v2/beacon.c`, `beacons/v3/beacon.c`, `include/beacon_common.c`, `tests/test_iv_generation_c.c`
-- `bsb_output_init` (function) `include/beacon_common.h:96` `int bsb_output_init(size_t capacity);` -- Initialize the output buffer.
-- `bsb_output_cleanup` (function) `include/beacon_common.h:99` `void bsb_output_cleanup(void);` -- Initialize the output buffer.
-- `bsb_output_reset` (function) `include/beacon_common.h:102` `void bsb_output_reset(void);` -- Initialize the output buffer.
-- `BeaconPrintf` (function) `include/beacon_common.h:105` `void BeaconPrintf(int type, const char *fmt, ...);` -- Initialize the output buffer.
-- `BeaconOutput` (function) `include/beacon_common.h:108` `void BeaconOutput(int type, const char *data, int len);` -- Initialize the output buffer.
-- `create_trampoline` (function) `include/beacon_common.h:111` `void *create_trampoline(void *target, void *near_hint);` -- /* Free the output buffer.
-- `cleanup_trampolines` (function) `include/beacon_common.h:112` `void cleanup_trampolines(void);`
-- `get_or_create_trampoline` (function) `include/beacon_common.h:113` `void *get_or_create_trampoline(void *target, void *near_hint);`
-- `https_request` (function) `include/beacon_common.h:119` `http_response_t https_request(const bsb_config_t *cfg, const char *url, const char *method, const char *post_data);` -- HTTP client: performs GET or POST request.
-- `base64_encode` (function) `include/beacon_common.h:123` `char *base64_encode(const unsigned char *input, int len);` -- HTTP client: performs GET or POST request.
-- `base64_decode` (function) `include/beacon_common.h:124` `unsigned char *base64_decode(const char *input, int *len);`
-- `url_encode` (function) `include/beacon_common.h:127` `char *url_encode(const char *in, size_t in_len, size_t *out_len);` -- HTTP client: performs GET or POST request.
-- `bsb_generate_secure_iv` (function) `include/beacon_common.h:131` `int bsb_generate_secure_iv(unsigned char *iv_out);` -- Secure IV generation: tries RAND_bytes, falls back to getrandom(2). * Returns 1 on success, 0 on failure (fail-closed).
-- `aes256_cfb_encrypt` (function) `include/beacon_common.h:134` `unsigned char *aes256_cfb_encrypt(const unsigned char *key, const unsigned char *iv, const unsigned char *plaintext...` -- Secure IV generation: tries RAND_bytes, falls back to getrandom(2). * Returns 1 on success, 0 on failure...
-- `aes256_cfb_decrypt` (function) `include/beacon_common.h:136` `unsigned char *aes256_cfb_decrypt(const unsigned char *key, const unsigned char *iv, const unsigned char...`
-- `aes256_cfb_encrypt_replay` (function) `include/beacon_common.h:142` `unsigned char *aes256_cfb_encrypt_replay(const unsigned char *key, const unsigned char *iv, const unsigned char...` -- Replay-protected encryption: prepends counter (8 bytes LE) and timestamp (8 bytes LE) to plaintext before AES-CFB...
-- `aes256_cfb_decrypt_replay` (function) `include/beacon_common.h:150` `unsigned char *aes256_cfb_decrypt_replay(const unsigned char *key, const unsigned char *iv, const unsigned char...` -- Replay-protected decryption: decrypts ciphertext, extracts counter and timestamp.
-- `buffer` (function) `include/beacon_common.h:156` `* buffer (caller frees). On error, returns NULL. */ char *exec_cmd(const char *cmd, int *out_len);`
-- `RunELF` (function) `include/beacon_common.h:164` `int RunELF(const char *functionname, unsigned char *elf_data, uint32_t filesize, unsigned char *argumentdata, int...` -- ELF BOF loader.
-- `download_bof` (function) `include/beacon_common.h:169` `unsigned char *download_bof(const bsb_config_t *cfg, const char *url, size_t *out_size);` -- Download a BOF from the C2 server.
-- `run_bof_and_capture` (function) `include/beacon_common.h:173` `char *run_bof_and_capture(unsigned char *elf_data, uint32_t filesize, char *args, int arglen, int *out_len);` -- Execute a BOF and capture its output.
-- `get_local_ips` (function) `include/beacon_common.h:178` `char *get_local_ips(void);` -- Get local IP addresses as a comma-separated string.
-- `bsb_backoff_init` (function) `include/beacon_common.h:189` `void bsb_backoff_init(bsb_backoff_t *bo, int base, int max);`
-- `bsb_backoff_next` (function) `include/beacon_common.h:190` `int bsb_backoff_next(bsb_backoff_t *bo);`
-- `bsb_backoff_reset` (function) `include/beacon_common.h:191` `void bsb_backoff_reset(bsb_backoff_t *bo);`
-
-## include/beacon_heartbeat___health_endpoint.h
-Imported by: `mutants/src/beacon_heartbeat___health_endpoint.c`, `src/beacon_heartbeat___health_endpoint.c`
-- `beacon_heartbeat___health_endpoint_process` (function) `include/beacon_heartbeat___health_endpoint.h:4` `bool beacon_heartbeat___health_endpoint_process(void);`
 
 
 Next: [API_p2.md](API_p2.md)

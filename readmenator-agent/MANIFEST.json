@@ -1,24 +1,24 @@
 {
   "tool": "readmenator",
   "schema_version": 2,
-  "generated_at": "2026-11-13T04:48:42Z",
+  "generated_at": "2026-12-01T13:39:16Z",
   "project_root": ".",
   "project_name": "blacksandbeacon",
-  "git_commit": "e9feea6269c64f1bcfd1057eaee1b64afdd27ba4",
+  "git_commit": "94b4574e80569d10bce57a6a83c676846cbcf3c0",
   "git_branch": "main",
-  "source_fingerprint": "3c9e74cf87a4eeba3fa10f4b5cbfbf49c7553b1814e3781a70bae05826281865",
+  "source_fingerprint": "b44f99b33c596dee5926336497a134d4c6d4907d2331982f50efb1ed68695edd",
   "freshness_check": "readmenator . fresh  # exit 0 = docs match sources, exit 1 = run: readmenator . --rebuild",
-  "files": 179,
-  "symbols": 1590,
-  "imports": 976,
-  "calls": 3199,
+  "files": 181,
+  "symbols": 1641,
+  "imports": 982,
+  "calls": 3220,
   "inherits": 2,
-  "resolved_imports": 97,
+  "resolved_imports": 99,
   "security_findings": 0,
   "languages": {
-    "c": 92,
+    "c": 93,
     "h": 31,
-    "py": 54,
+    "py": 55,
     "sh": 2
   },
   "subsystems": {
@@ -28,10 +28,10 @@
     "include": 34,
     "is_sudo": 2,
     "legacy": 6,
-    "misc": 6,
+    "misc": 7,
     "root": 12,
     "src": 19,
-    "tests": 21,
+    "tests": 22,
     "userenum": 2,
     "whoami": 2
   },
@@ -56,43 +56,43 @@
   "documents": [
     {
       "path": "API.md",
-      "lines": 499,
-      "approx_tokens": 13590
+      "lines": 465,
+      "approx_tokens": 12125
     },
     {
       "path": "API_p2.md",
-      "lines": 498,
-      "approx_tokens": 12928
+      "lines": 483,
+      "approx_tokens": 13829
     },
     {
       "path": "API_p3.md",
-      "lines": 71,
-      "approx_tokens": 894
+      "lines": 156,
+      "approx_tokens": 2437
     },
     {
       "path": "ARCHITECTURE.md",
-      "lines": 241,
-      "approx_tokens": 4942
+      "lines": 244,
+      "approx_tokens": 4989
     },
     {
       "path": "CONCEPTS.md",
       "lines": 120,
-      "approx_tokens": 5172
+      "approx_tokens": 5165
     },
     {
       "path": "GOTCHAS.md",
       "lines": 57,
-      "approx_tokens": 880
+      "approx_tokens": 877
     },
     {
       "path": "INDEX.md",
-      "lines": 183,
-      "approx_tokens": 4853
+      "lines": 185,
+      "approx_tokens": 4912
     },
     {
       "path": "KB_bof_include.md",
-      "lines": 67,
-      "approx_tokens": 1033
+      "lines": 68,
+      "approx_tokens": 1058
     },
     {
       "path": "KB_c2.md",
@@ -107,7 +107,7 @@
     {
       "path": "KB_include.md",
       "lines": 500,
-      "approx_tokens": 9294
+      "approx_tokens": 9287
     },
     {
       "path": "KB_include_p2.md",
@@ -126,8 +126,8 @@
     },
     {
       "path": "KB_misc.md",
-      "lines": 90,
-      "approx_tokens": 1139
+      "lines": 146,
+      "approx_tokens": 2241
     },
     {
       "path": "KB_root.md",
@@ -141,8 +141,8 @@
     },
     {
       "path": "KB_tests.md",
-      "lines": 399,
-      "approx_tokens": 7278
+      "lines": 406,
+      "approx_tokens": 7345
     },
     {
       "path": "KB_userenum.md",
@@ -156,8 +156,8 @@
     },
     {
       "path": "MEMORY.md",
-      "lines": 97,
-      "approx_tokens": 2028
+      "lines": 98,
+      "approx_tokens": 2156
     },
     {
       "path": "SECURITY.md",
@@ -167,22 +167,22 @@
     {
       "path": "SYMBOLS.md",
       "lines": 500,
-      "approx_tokens": 11893
+      "approx_tokens": 12080
     },
     {
       "path": "SYMBOLS_p2.md",
       "lines": 500,
-      "approx_tokens": 13832
+      "approx_tokens": 13746
     },
     {
       "path": "SYMBOLS_p3.md",
       "lines": 500,
-      "approx_tokens": 15005
+      "approx_tokens": 14698
     },
     {
       "path": "SYMBOLS_p4.md",
-      "lines": 117,
-      "approx_tokens": 3701
+      "lines": 168,
+      "approx_tokens": 5278
     },
     {
       "path": "recipes/add-function.md",

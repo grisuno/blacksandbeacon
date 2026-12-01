@@ -41,6 +41,7 @@ flowchart LR
     n_legacy_v1_gopher_beacon_c__base64_encode(["base64_encode"])
     n_legacy_v1_gopher_beacon_c__exec_cmd(["exec_cmd"])
     n_legacy_v1_gopher_beacon_c__get_local_ips(["get_local_ips"])
+    n_bof_desktop_vnc_bof_c__dlsym["bof.dlsym"]
     n_legacy_v1_gopher_beacon_c__download_bof --> n_legacy_v1_gopher_beacon_c__base64_decode
     n_legacy_v1_gopher_beacon_c__download_bof --> n_legacy_v1_gopher_beacon_c__gopher_request
     n_legacy_v1_gopher_beacon_c__run_bof_and_capture --> n_legacy_v1_gopher_beacon_c__RunELF
@@ -54,6 +55,7 @@ flowchart LR
     n_legacy_v1_gopher_beacon_c__main --> n_legacy_v1_gopher_beacon_c__get_local_ips
     n_legacy_v1_gopher_beacon_c__main --> n_legacy_v1_gopher_beacon_c__gopher_request
     n_legacy_v1_gopher_beacon_c__main --> n_legacy_v1_gopher_beacon_c__run_bof_and_capture
+    n_legacy_v1_gopher_beacon_c__RunELF -.-> n_bof_desktop_vnc_bof_c__dlsym
 ```
 
 ## Structs
@@ -342,6 +344,8 @@ Loads a position-independent ELF object into memory, resolves symbols, applies r
 **Returns:** `int`
 
 > **Inherited:** Documentation from [`RunELF`](#runelf) (include/beacon_common.h:164).
+
+*Calls:* [`dlsym`](bof.desktop_vnc.bof.c.md#dlsym)
 
 *Called by:* [`run_bof_and_capture`](#run_bof_and_capture)
 

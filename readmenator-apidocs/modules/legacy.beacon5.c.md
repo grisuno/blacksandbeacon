@@ -391,6 +391,8 @@ Loads a position-independent ELF object into memory, resolves symbols, applies r
 
 > **Inherited:** Documentation from [`RunELF`](#runelf) (include/beacon_common.h:164).
 
+*Calls:* [`dlsym`](bof.desktop_vnc.bof.c.md#dlsym)
+
 *Called by:* [`run_bof_and_capture`](#run_bof_and_capture)
 
 ---

@@ -1,11 +1,11 @@
 # `bof/include/syscalls.h`
 
-> Source: [bof/include/syscalls.h:1](../../bof/include/syscalls.h#L1) | language `h` | coverage 13.2% | [API index](../index.md)
+> Source: [bof/include/syscalls.h:1](../../bof/include/syscalls.h#L1) | language `h` | coverage 12.8% | [API index](../index.md)
 
 ## Contents
 
 - **Functions:** [`syscall0`](#syscall0), [`syscall1`](#syscall1), [`syscall2`](#syscall2), [`syscall3`](#syscall3), [`syscall4`](#syscall4), [`bsf_strlen`](#bsf_strlen), [`bsf_strcmp`](#bsf_strcmp), [`bsf_memcmp`](#bsf_memcmp)
-- **Macros:** [`SYS_read`](#sys_read), [`SYS_write`](#sys_write), [`SYS_open`](#sys_open), [`SYS_close`](#sys_close), [`SYS_stat`](#sys_stat), [`SYS_fstat`](#sys_fstat), [`SYS_lseek`](#sys_lseek), [`SYS_mmap`](#sys_mmap), [`SYS_munmap`](#sys_munmap), [`SYS_brk`](#sys_brk), [`SYS_ioctl`](#sys_ioctl), [`SYS_access`](#sys_access), [`SYS_pipe`](#sys_pipe), [`SYS_dup2`](#sys_dup2), [`SYS_fork`](#sys_fork), [`SYS_execve`](#sys_execve), [`SYS_exit`](#sys_exit), [`SYS_wait4`](#sys_wait4), [`SYS_getuid`](#sys_getuid), [`SYS_getgid`](#sys_getgid), [`SYS_geteuid`](#sys_geteuid), [`SYS_getegid`](#sys_getegid), [`SYS_getpid`](#sys_getpid), [`SYS_getppid`](#sys_getppid), [`SYS_getpwnam_r`](#sys_getpwnam_r), [`SYS_getpwuid_r`](#sys_getpwuid_r), [`SYS_openat`](#sys_openat), [`SYS_clone`](#sys_clone), [`AT_FDCWD`](#at_fdcwd)
+- **Macros:** [`SYS_read`](#sys_read), [`SYS_write`](#sys_write), [`SYS_open`](#sys_open), [`SYS_close`](#sys_close), [`SYS_stat`](#sys_stat), [`SYS_fstat`](#sys_fstat), [`SYS_lseek`](#sys_lseek), [`SYS_mmap`](#sys_mmap), [`SYS_munmap`](#sys_munmap), [`SYS_brk`](#sys_brk), [`SYS_ioctl`](#sys_ioctl), [`SYS_access`](#sys_access), [`SYS_pipe`](#sys_pipe), [`SYS_dup2`](#sys_dup2), [`SYS_fork`](#sys_fork), [`SYS_execve`](#sys_execve), [`SYS_exit`](#sys_exit), [`SYS_wait4`](#sys_wait4), [`SYS_getuid`](#sys_getuid), [`SYS_getgid`](#sys_getgid), [`SYS_geteuid`](#sys_geteuid), [`SYS_getegid`](#sys_getegid), [`SYS_getpid`](#sys_getpid), [`SYS_kill`](#sys_kill), [`SYS_getppid`](#sys_getppid), [`SYS_getpwnam_r`](#sys_getpwnam_r), [`SYS_getpwuid_r`](#sys_getpwuid_r), [`SYS_openat`](#sys_openat), [`SYS_clone`](#sys_clone), [`AT_FDCWD`](#at_fdcwd)
 
 ## Functions
 
@@ -13,7 +13,7 @@
 
 ### `syscall0`
 
-`function` `inline` `static` | [bof/include/syscalls.h:49](../../bof/include/syscalls.h#L49)
+`function` `inline` `static` | [bof/include/syscalls.h:50](../../bof/include/syscalls.h#L50)
 
 ```c
 static inline long syscall0(long n)
@@ -33,7 +33,7 @@ static inline long syscall0(long n)
 
 ### `syscall1`
 
-`function` `inline` `static` | [bof/include/syscalls.h:56](../../bof/include/syscalls.h#L56)
+`function` `inline` `static` | [bof/include/syscalls.h:57](../../bof/include/syscalls.h#L57)
 
 ```c
 static inline long syscall1(long n, long a1)
@@ -56,7 +56,7 @@ static inline long syscall1(long n, long a1)
 
 ### `syscall2`
 
-`function` `inline` `static` | [bof/include/syscalls.h:63](../../bof/include/syscalls.h#L63)
+`function` `inline` `static` | [bof/include/syscalls.h:64](../../bof/include/syscalls.h#L64)
 
 ```c
 static inline long syscall2(long n, long a1, long a2)
@@ -78,7 +78,7 @@ static inline long syscall2(long n, long a1, long a2)
 
 ### `syscall3`
 
-`function` `inline` `static` | [bof/include/syscalls.h:70](../../bof/include/syscalls.h#L70)
+`function` `inline` `static` | [bof/include/syscalls.h:71](../../bof/include/syscalls.h#L71)
 
 ```c
 static inline long syscall3(long n, long a1, long a2, long a3)
@@ -103,7 +103,7 @@ static inline long syscall3(long n, long a1, long a2, long a3)
 
 ### `syscall4`
 
-`function` `inline` `static` | [bof/include/syscalls.h:80](../../bof/include/syscalls.h#L80)
+`function` `inline` `static` | [bof/include/syscalls.h:81](../../bof/include/syscalls.h#L81)
 
 ```c
 static inline long syscall4(long n, long a1, long a2, long a3, long a4)
@@ -127,7 +127,7 @@ static inline long syscall4(long n, long a1, long a2, long a3, long a4)
 
 ### `bsf_strlen`
 
-`function` `inline` `static` | [bof/include/syscalls.h:92](../../bof/include/syscalls.h#L92)
+`function` `inline` `static` | [bof/include/syscalls.h:93](../../bof/include/syscalls.h#L93)
 
 ```c
 static inline size_t bsf_strlen(const char *s)
@@ -149,7 +149,7 @@ strlen - libc is not linked.
 
 ### `bsf_strcmp`
 
-`function` `inline` `static` | [bof/include/syscalls.h:101](../../bof/include/syscalls.h#L101)
+`function` `inline` `static` | [bof/include/syscalls.h:102](../../bof/include/syscalls.h#L102)
 
 ```c
 static inline int bsf_strcmp(const char *a, const char *b)
@@ -174,7 +174,7 @@ Returns 0 on match.
 
 ### `bsf_memcmp`
 
-`function` `inline` `static` | [bof/include/syscalls.h:112](../../bof/include/syscalls.h#L112)
+`function` `inline` `static` | [bof/include/syscalls.h:113](../../bof/include/syscalls.h#L113)
 
 ```c
 static inline int bsf_memcmp(const void *p1, const void *p2, size_t n)
@@ -474,11 +474,23 @@ Syscall numbers - x86_64 Linux ABI.
 
 ---
 
+<a id="sys_kill"></a>
+
+### `SYS_kill`
+
+`macro` | [bof/include/syscalls.h:40](../../bof/include/syscalls.h#L40)
+
+```c
+#define SYS_kill
+```
+
+---
+
 <a id="sys_getppid"></a>
 
 ### `SYS_getppid`
 
-`macro` | [bof/include/syscalls.h:40](../../bof/include/syscalls.h#L40)
+`macro` | [bof/include/syscalls.h:41](../../bof/include/syscalls.h#L41)
 
 ```c
 #define SYS_getppid
@@ -490,7 +502,7 @@ Syscall numbers - x86_64 Linux ABI.
 
 ### `SYS_getpwnam_r`
 
-`macro` | [bof/include/syscalls.h:41](../../bof/include/syscalls.h#L41)
+`macro` | [bof/include/syscalls.h:42](../../bof/include/syscalls.h#L42)
 
 ```c
 #define SYS_getpwnam_r
@@ -502,7 +514,7 @@ Syscall numbers - x86_64 Linux ABI.
 
 ### `SYS_getpwuid_r`
 
-`macro` | [bof/include/syscalls.h:42](../../bof/include/syscalls.h#L42)
+`macro` | [bof/include/syscalls.h:43](../../bof/include/syscalls.h#L43)
 
 ```c
 #define SYS_getpwuid_r
@@ -514,7 +526,7 @@ Syscall numbers - x86_64 Linux ABI.
 
 ### `SYS_openat`
 
-`macro` | [bof/include/syscalls.h:43](../../bof/include/syscalls.h#L43)
+`macro` | [bof/include/syscalls.h:44](../../bof/include/syscalls.h#L44)
 
 ```c
 #define SYS_openat
@@ -526,7 +538,7 @@ Syscall numbers - x86_64 Linux ABI.
 
 ### `SYS_clone`
 
-`macro` | [bof/include/syscalls.h:44](../../bof/include/syscalls.h#L44)
+`macro` | [bof/include/syscalls.h:45](../../bof/include/syscalls.h#L45)
 
 ```c
 #define SYS_clone
@@ -538,7 +550,7 @@ Syscall numbers - x86_64 Linux ABI.
 
 ### `AT_FDCWD`
 
-`macro` | [bof/include/syscalls.h:47](../../bof/include/syscalls.h#L47)
+`macro` | [bof/include/syscalls.h:48](../../bof/include/syscalls.h#L48)
 
 ```c
 #define AT_FDCWD

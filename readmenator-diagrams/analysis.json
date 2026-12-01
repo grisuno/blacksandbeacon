@@ -1,19 +1,19 @@
 {
  "metadata": {
-  "generated_at": "2026-11-13T04:49:50.032494+00:00",
-  "source_tree_hash": "3c9e74cf87a4eeba3fa10f4b5cbfbf49c7553b1814e3781a70bae05826281865",
+  "generated_at": "2026-12-01T13:40:42.340315+00:00",
+  "source_tree_hash": "b44f99b33c596dee5926336497a134d4c6d4907d2331982f50efb1ed68695edd",
   "repo_name": "blacksandbeacon",
   "depth_level": 2,
   "depth_cap": 3,
   "file_coverage_summary": {
-   "total_files": 179,
-   "analyzed": 179,
+   "total_files": 181,
+   "analyzed": 181,
    "not_analyzed": 0,
    "not_analyzed_by_reason": {}
   },
   "tree_spec": {}
  },
- "description": "Static architecture map of 179 files (c, h, py, sh) in 25 components: legacy, c2, bof/include, include: aes, include: config, mutants/src: async_i_o_for_beacon, mutants/src: beacon_common.c_extraction, mutants/src: beacon_heartbeat___health_endpoint. Structure is extracted statically without LLM calls; component prose may be enriched locally.",
+ "description": "Static architecture map of 181 files (c, h, py, sh) in 25 components: legacy, c2, bof/include, include: aes, include: config, mutants/src: async_i_o_for_beacon, mutants/src: beacon_common.c_extraction, mutants/src: beacon_heartbeat___health_endpoint. Structure is extracted statically without LLM calls; component prose may be enriched locally.",
  "files": {
   "aes.c": {
    "language": "c",
@@ -55,13 +55,17 @@
    "language": "c",
    "symbols": 12
   },
+  "bof/desktop_vnc/bof.c": {
+   "language": "c",
+   "symbols": 49
+  },
   "bof/include/beacon_api.h": {
    "language": "h",
    "symbols": 14
   },
   "bof/include/syscalls.h": {
    "language": "h",
-   "symbols": 38
+   "symbols": 39
   },
   "bof/is_sudo/bof.c": {
    "language": "c",
@@ -666,6 +670,10 @@
   "tests/test_bof_path_traversal.py": {
    "language": "py",
    "symbols": 18
+  },
+  "tests/test_bof_writable_sections.py": {
+   "language": "py",
+   "symbols": 1
   },
   "tests/test_c2_beacon_bof_integration.py": {
    "language": "py",
@@ -1541,6 +1549,398 @@
    "type": "FUNCTION",
    "content_hash": "73b1d91c92a4f30a"
   },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::DVNC_DEFAULT_SCALE": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::DVNC_DEFAULT_SCALE",
+   "start_line": 36,
+   "end_line": 36,
+   "type": "FUNCTION",
+   "content_hash": "aa279e4d6fd80810"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::DVNC_DEFAULT_PORT": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::DVNC_DEFAULT_PORT",
+   "start_line": 37,
+   "end_line": 37,
+   "type": "FUNCTION",
+   "content_hash": "cefc795504dca6d2"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::DVNC_MAX_B64": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::DVNC_MAX_B64",
+   "start_line": 38,
+   "end_line": 38,
+   "type": "FUNCTION",
+   "content_hash": "e636f0d1e8820595"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::DVNC_CHUNK": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::DVNC_CHUNK",
+   "start_line": 39,
+   "end_line": 39,
+   "type": "FUNCTION",
+   "content_hash": "8953e3bea4b319e2"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::DVNC_PID_FILE": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::DVNC_PID_FILE",
+   "start_line": 40,
+   "end_line": 40,
+   "type": "FUNCTION",
+   "content_hash": "96114554ffbbe6c2"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::MSG_NOSIGNAL_FLAG": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::MSG_NOSIGNAL_FLAG",
+   "start_line": 41,
+   "end_line": 41,
+   "type": "FUNCTION",
+   "content_hash": "aaba6a4e1dc04eb7"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::RTLD_NOW_GLOBAL": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::RTLD_NOW_GLOBAL",
+   "start_line": 42,
+   "end_line": 42,
+   "type": "FUNCTION",
+   "content_hash": "feda141f4e082260"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::XZ_PIXMAP": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::XZ_PIXMAP",
+   "start_line": 43,
+   "end_line": 43,
+   "type": "FUNCTION",
+   "content_hash": "0e612bd8303e5c4e"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::XALL_PLANES": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::XALL_PLANES",
+   "start_line": 44,
+   "end_line": 44,
+   "type": "FUNCTION",
+   "content_hash": "6e1832f8421e9749"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::u32": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::u32",
+   "start_line": 45,
+   "end_line": 46,
+   "type": "FUNCTION",
+   "content_hash": "aef0b00312465b11"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::u16": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::u16",
+   "start_line": 47,
+   "end_line": 48,
+   "type": "FUNCTION",
+   "content_hash": "f8f1f970a9a73ff1"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::dlsym": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::dlsym",
+   "start_line": 49,
+   "end_line": 49,
+   "type": "FUNCTION",
+   "content_hash": "1282a11e8b9a9a89"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::BeaconOutput": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::BeaconOutput",
+   "start_line": 50,
+   "end_line": 50,
+   "type": "FUNCTION",
+   "content_hash": "dc2cfaa8d7d8a1de"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::BeaconPrintf": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::BeaconPrintf",
+   "start_line": 51,
+   "end_line": 65,
+   "type": "FUNCTION",
+   "content_hash": "c9d531ed177fbc27"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::long": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::long",
+   "start_line": 66,
+   "end_line": 68,
+   "type": "FUNCTION",
+   "content_hash": "63b95de69ac9457f"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::sockaddr_bsb": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::sockaddr_bsb",
+   "start_line": 69,
+   "end_line": 92,
+   "type": "CLASS",
+   "content_hash": "139f881339b1c480"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::sym": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::sym",
+   "start_line": 93,
+   "end_line": 97,
+   "type": "FUNCTION",
+   "content_hash": "4c3bc7fe333f4802"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::resolve_libc": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::resolve_libc",
+   "start_line": 98,
+   "end_line": 116,
+   "type": "FUNCTION",
+   "content_hash": "8dd642cd0c0c7bb1"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::X11Api": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::X11Api",
+   "start_line": 117,
+   "end_line": 135,
+   "type": "CLASS",
+   "content_hash": "71f968e7e5b8019c"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::XWA_WIDTH_OFF": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::XWA_WIDTH_OFF",
+   "start_line": 136,
+   "end_line": 136,
+   "type": "FUNCTION",
+   "content_hash": "55ca00cc30f16f2d"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::XWA_HEIGHT_OFF": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::XWA_HEIGHT_OFF",
+   "start_line": 137,
+   "end_line": 140,
+   "type": "FUNCTION",
+   "content_hash": "38e5488ca897a713"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::x11_load": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::x11_load",
+   "start_line": 141,
+   "end_line": 163,
+   "type": "FUNCTION",
+   "content_hash": "06439c952d293f90"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::b64_encode": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::b64_encode",
+   "start_line": 164,
+   "end_line": 193,
+   "type": "FUNCTION",
+   "content_hash": "24dec63535f32005"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::emit_b64": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::emit_b64",
+   "start_line": 194,
+   "end_line": 223,
+   "type": "FUNCTION",
+   "content_hash": "04e92547c162bf44"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::rle_gray": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::rle_gray",
+   "start_line": 224,
+   "end_line": 240,
+   "type": "FUNCTION",
+   "content_hash": "07f14d8afb109930"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::parse_tokens": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::parse_tokens",
+   "start_line": 241,
+   "end_line": 259,
+   "type": "FUNCTION",
+   "content_hash": "24a437904379ba59"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::token_int": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::token_int",
+   "start_line": 260,
+   "end_line": 276,
+   "type": "FUNCTION",
+   "content_hash": "6dd5a27b7bdfd6bd"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::token_display": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::token_display",
+   "start_line": 277,
+   "end_line": 286,
+   "type": "FUNCTION",
+   "content_hash": "fa9e1b81be233a44"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::pick_display": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::pick_display",
+   "start_line": 287,
+   "end_line": 320,
+   "type": "FUNCTION",
+   "content_hash": "7bceeec1694f127e"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::vnc_state_t": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::vnc_state_t",
+   "start_line": 321,
+   "end_line": 342,
+   "type": "CLASS",
+   "content_hash": "763d816b7d68f540"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::root_geometry": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::root_geometry",
+   "start_line": 343,
+   "end_line": 358,
+   "type": "FUNCTION",
+   "content_hash": "021ab960ab800ae0"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::gray_from_pixel": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::gray_from_pixel",
+   "start_line": 359,
+   "end_line": 384,
+   "type": "FUNCTION",
+   "content_hash": "c117915b79e76c7e"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::build_header": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::build_header",
+   "start_line": 385,
+   "end_line": 441,
+   "type": "FUNCTION",
+   "content_hash": "57a86f73603aae57"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::go_snap": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::go_snap",
+   "start_line": 442,
+   "end_line": 554,
+   "type": "FUNCTION",
+   "content_hash": "78e9f999d079ba21"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::sock_send_all": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::sock_send_all",
+   "start_line": 555,
+   "end_line": 567,
+   "type": "FUNCTION",
+   "content_hash": "da614abbf6edf6ba"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::sock_recv_fill": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::sock_recv_fill",
+   "start_line": 568,
+   "end_line": 580,
+   "type": "FUNCTION",
+   "content_hash": "d30088477f02cd19"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::put_u16": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::put_u16",
+   "start_line": 581,
+   "end_line": 586,
+   "type": "FUNCTION",
+   "content_hash": "ea7eff3dc595f8ed"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::put_u32": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::put_u32",
+   "start_line": 587,
+   "end_line": 594,
+   "type": "FUNCTION",
+   "content_hash": "67542a3c7274669c"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::rfb_handshake": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::rfb_handshake",
+   "start_line": 595,
+   "end_line": 639,
+   "type": "FUNCTION",
+   "content_hash": "cadd2d82f2fafc6e"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::rgb565_capture": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::rgb565_capture",
+   "start_line": 640,
+   "end_line": 667,
+   "type": "FUNCTION",
+   "content_hash": "52e0084c46b57adb"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::rows_differ": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::rows_differ",
+   "start_line": 668,
+   "end_line": 677,
+   "type": "FUNCTION",
+   "content_hash": "ec61d926c7777e49"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::send_framebuffer_update": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::send_framebuffer_update",
+   "start_line": 678,
+   "end_line": 728,
+   "type": "FUNCTION",
+   "content_hash": "a0d5d1efb73f9193"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::rfb_pointer_event": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::rfb_pointer_event",
+   "start_line": 729,
+   "end_line": 760,
+   "type": "FUNCTION",
+   "content_hash": "f6ba9c9dbab38dc5"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::rfb_key_event": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::rfb_key_event",
+   "start_line": 761,
+   "end_line": 799,
+   "type": "FUNCTION",
+   "content_hash": "bd336dede7871c4c"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::serve_client": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::serve_client",
+   "start_line": 800,
+   "end_line": 861,
+   "type": "FUNCTION",
+   "content_hash": "9f39d4dcb8185209"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::vnc_server_loop": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::vnc_server_loop",
+   "start_line": 862,
+   "end_line": 875,
+   "type": "FUNCTION",
+   "content_hash": "0334e7de0241ecbf"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::go_serve": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::go_serve",
+   "start_line": 876,
+   "end_line": 1050,
+   "type": "FUNCTION",
+   "content_hash": "03c0a48beb6f67cd"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::go_stop": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::go_stop",
+   "start_line": 1051,
+   "end_line": 1089,
+   "type": "FUNCTION",
+   "content_hash": "73b68d9188f81df8"
+  },
+  "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::go": {
+   "file_path": "bof/desktop_vnc/bof.c",
+   "qualified_name": "bof/desktop_vnc/bof.c::go",
+   "start_line": 1090,
+   "end_line": 1119,
+   "type": "FUNCTION",
+   "content_hash": "01abd4e2ebbcf217"
+  },
   "bof/include/beacon_api.h|bof/include/beacon_api.h::go": {
    "file_path": "bof/include/beacon_api.h",
    "qualified_name": "bof/include/beacon_api.h::go",
@@ -1845,117 +2245,125 @@
    "type": "FUNCTION",
    "content_hash": "caf7a9f733b72acd"
   },
-  "bof/include/syscalls.h|bof/include/syscalls.h::SYS_getppid": {
+  "bof/include/syscalls.h|bof/include/syscalls.h::SYS_kill": {
    "file_path": "bof/include/syscalls.h",
-   "qualified_name": "bof/include/syscalls.h::SYS_getppid",
+   "qualified_name": "bof/include/syscalls.h::SYS_kill",
    "start_line": 40,
    "end_line": 40,
    "type": "FUNCTION",
-   "content_hash": "94c3a32accba4cc6"
+   "content_hash": "c014702a04babf71"
+  },
+  "bof/include/syscalls.h|bof/include/syscalls.h::SYS_getppid": {
+   "file_path": "bof/include/syscalls.h",
+   "qualified_name": "bof/include/syscalls.h::SYS_getppid",
+   "start_line": 41,
+   "end_line": 41,
+   "type": "FUNCTION",
+   "content_hash": "8c429a1e63af58d9"
   },
   "bof/include/syscalls.h|bof/include/syscalls.h::SYS_getpwnam_r": {
    "file_path": "bof/include/syscalls.h",
    "qualified_name": "bof/include/syscalls.h::SYS_getpwnam_r",
-   "start_line": 41,
-   "end_line": 41,
+   "start_line": 42,
+   "end_line": 42,
    "type": "FUNCTION",
-   "content_hash": "44a35a4f0df7965c"
+   "content_hash": "d4c3e48a85a06fe4"
   },
   "bof/include/syscalls.h|bof/include/syscalls.h::SYS_getpwuid_r": {
    "file_path": "bof/include/syscalls.h",
    "qualified_name": "bof/include/syscalls.h::SYS_getpwuid_r",
-   "start_line": 42,
-   "end_line": 42,
+   "start_line": 43,
+   "end_line": 43,
    "type": "FUNCTION",
-   "content_hash": "b251281d79dbf384"
+   "content_hash": "188fc99ab65175ad"
   },
   "bof/include/syscalls.h|bof/include/syscalls.h::SYS_openat": {
    "file_path": "bof/include/syscalls.h",
    "qualified_name": "bof/include/syscalls.h::SYS_openat",
-   "start_line": 43,
-   "end_line": 43,
+   "start_line": 44,
+   "end_line": 44,
    "type": "FUNCTION",
-   "content_hash": "508dfd6373882f1e"
+   "content_hash": "e105ad73ad866ba1"
   },
   "bof/include/syscalls.h|bof/include/syscalls.h::SYS_clone": {
    "file_path": "bof/include/syscalls.h",
    "qualified_name": "bof/include/syscalls.h::SYS_clone",
-   "start_line": 44,
-   "end_line": 46,
+   "start_line": 45,
+   "end_line": 47,
    "type": "FUNCTION",
-   "content_hash": "8627a4db342a81a1"
+   "content_hash": "55bd8b0ffaaf8c50"
   },
   "bof/include/syscalls.h|bof/include/syscalls.h::AT_FDCWD": {
    "file_path": "bof/include/syscalls.h",
    "qualified_name": "bof/include/syscalls.h::AT_FDCWD",
-   "start_line": 47,
-   "end_line": 48,
+   "start_line": 48,
+   "end_line": 49,
    "type": "FUNCTION",
-   "content_hash": "c53720f75413c655"
+   "content_hash": "c526cdfb5883c135"
   },
   "bof/include/syscalls.h|bof/include/syscalls.h::syscall0": {
    "file_path": "bof/include/syscalls.h",
    "qualified_name": "bof/include/syscalls.h::syscall0",
-   "start_line": 49,
-   "end_line": 55,
+   "start_line": 50,
+   "end_line": 56,
    "type": "FUNCTION",
-   "content_hash": "55951e79e130c422"
+   "content_hash": "9494e254ca4257a0"
   },
   "bof/include/syscalls.h|bof/include/syscalls.h::syscall1": {
    "file_path": "bof/include/syscalls.h",
    "qualified_name": "bof/include/syscalls.h::syscall1",
-   "start_line": 56,
-   "end_line": 62,
+   "start_line": 57,
+   "end_line": 63,
    "type": "FUNCTION",
-   "content_hash": "436c0d6862583311"
+   "content_hash": "0e976c6a0987c463"
   },
   "bof/include/syscalls.h|bof/include/syscalls.h::syscall2": {
    "file_path": "bof/include/syscalls.h",
    "qualified_name": "bof/include/syscalls.h::syscall2",
-   "start_line": 63,
-   "end_line": 69,
+   "start_line": 64,
+   "end_line": 70,
    "type": "FUNCTION",
-   "content_hash": "6e3b507f1454b119"
+   "content_hash": "09094a4437b24e46"
   },
   "bof/include/syscalls.h|bof/include/syscalls.h::syscall3": {
    "file_path": "bof/include/syscalls.h",
    "qualified_name": "bof/include/syscalls.h::syscall3",
-   "start_line": 70,
-   "end_line": 79,
+   "start_line": 71,
+   "end_line": 80,
    "type": "FUNCTION",
-   "content_hash": "39d2b95d3fab6969"
+   "content_hash": "b16fe8677bb597f4"
   },
   "bof/include/syscalls.h|bof/include/syscalls.h::syscall4": {
    "file_path": "bof/include/syscalls.h",
    "qualified_name": "bof/include/syscalls.h::syscall4",
-   "start_line": 80,
-   "end_line": 91,
+   "start_line": 81,
+   "end_line": 92,
    "type": "FUNCTION",
-   "content_hash": "bf21ee0911f5d3fc"
+   "content_hash": "4d0de6eb28a9eef8"
   },
   "bof/include/syscalls.h|bof/include/syscalls.h::bsf_strlen": {
    "file_path": "bof/include/syscalls.h",
    "qualified_name": "bof/include/syscalls.h::bsf_strlen",
-   "start_line": 92,
-   "end_line": 100,
+   "start_line": 93,
+   "end_line": 101,
    "type": "FUNCTION",
-   "content_hash": "9175a91c07de2ed4"
+   "content_hash": "bd2197eca48642fa"
   },
   "bof/include/syscalls.h|bof/include/syscalls.h::bsf_strcmp": {
    "file_path": "bof/include/syscalls.h",
    "qualified_name": "bof/include/syscalls.h::bsf_strcmp",
-   "start_line": 101,
-   "end_line": 111,
+   "start_line": 102,
+   "end_line": 112,
    "type": "FUNCTION",
-   "content_hash": "393b05bf11764e4f"
+   "content_hash": "20d0ce38eff7b515"
   },
   "bof/include/syscalls.h|bof/include/syscalls.h::bsf_memcmp": {
    "file_path": "bof/include/syscalls.h",
    "qualified_name": "bof/include/syscalls.h::bsf_memcmp",
-   "start_line": 112,
-   "end_line": 123,
+   "start_line": 113,
+   "end_line": 124,
    "type": "FUNCTION",
-   "content_hash": "5571ce96fd1df8a2"
+   "content_hash": "4ecbdd86bc3a852a"
   },
   "bof/is_sudo/bof.c|bof/is_sudo/bof.c::user_in_group": {
    "file_path": "bof/is_sudo/bof.c",
@@ -4272,290 +4680,290 @@
   "include/beacon_common.c|include/beacon_common.c::_GNU_SOURCE": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::_GNU_SOURCE",
-   "start_line": 9,
-   "end_line": 42,
+   "start_line": 10,
+   "end_line": 43,
    "type": "FUNCTION",
-   "content_hash": "e228847a18f8b989"
+   "content_hash": "823361a2c3ec0247"
   },
   "include/beacon_common.c|include/beacon_common.c::bsb_output_meta_t": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::bsb_output_meta_t",
-   "start_line": 43,
-   "end_line": 108,
+   "start_line": 44,
+   "end_line": 109,
    "type": "CLASS",
-   "content_hash": "94337c54c04b4a48"
+   "content_hash": "c8bedd43c8a0d6a7"
   },
   "include/beacon_common.c|include/beacon_common.c::bsb_output_init": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::bsb_output_init",
-   "start_line": 109,
-   "end_line": 134,
+   "start_line": 110,
+   "end_line": 135,
    "type": "FUNCTION",
-   "content_hash": "e30ecebc4c04221e"
+   "content_hash": "e59ed042e4360da5"
   },
   "include/beacon_common.c|include/beacon_common.c::bsb_output_cleanup": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::bsb_output_cleanup",
-   "start_line": 135,
-   "end_line": 148,
+   "start_line": 136,
+   "end_line": 149,
    "type": "FUNCTION",
-   "content_hash": "57086fd8fcb49b7b"
+   "content_hash": "cb6c276cbd0a47fc"
   },
   "include/beacon_common.c|include/beacon_common.c::bsb_output_reset": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::bsb_output_reset",
-   "start_line": 149,
-   "end_line": 158,
+   "start_line": 150,
+   "end_line": 159,
    "type": "FUNCTION",
-   "content_hash": "848a763d274c8230"
+   "content_hash": "794814ec4725c526"
   },
   "include/beacon_common.c|include/beacon_common.c::BeaconPrintf": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::BeaconPrintf",
-   "start_line": 159,
-   "end_line": 174,
+   "start_line": 160,
+   "end_line": 175,
    "type": "FUNCTION",
-   "content_hash": "82c4c515ef4bfd05"
+   "content_hash": "7557f60752f24241"
   },
   "include/beacon_common.c|include/beacon_common.c::BeaconOutput": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::BeaconOutput",
-   "start_line": 175,
-   "end_line": 192,
+   "start_line": 176,
+   "end_line": 193,
    "type": "FUNCTION",
-   "content_hash": "63c54f841ac6647e"
+   "content_hash": "873d58bfebba3c44"
   },
   "include/beacon_common.c|include/beacon_common.c::mmap_near": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::mmap_near",
-   "start_line": 193,
-   "end_line": 210,
+   "start_line": 194,
+   "end_line": 211,
    "type": "FUNCTION",
-   "content_hash": "b0bc9c6337b5ace1"
+   "content_hash": "78e1ebbf5116fad8"
   },
   "include/beacon_common.c|include/beacon_common.c::create_trampoline": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::create_trampoline",
-   "start_line": 211,
-   "end_line": 248,
+   "start_line": 212,
+   "end_line": 249,
    "type": "FUNCTION",
-   "content_hash": "deb2f5d4d4159cbe"
+   "content_hash": "3b20020bb2dcaa9f"
   },
   "include/beacon_common.c|include/beacon_common.c::cleanup_trampolines": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::cleanup_trampolines",
-   "start_line": 249,
-   "end_line": 265,
+   "start_line": 250,
+   "end_line": 266,
    "type": "FUNCTION",
-   "content_hash": "a05cd4a78dea1ad7"
+   "content_hash": "dd25ea93b1eb4587"
   },
   "include/beacon_common.c|include/beacon_common.c::get_or_create_trampoline": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::get_or_create_trampoline",
-   "start_line": 266,
-   "end_line": 296,
+   "start_line": 267,
+   "end_line": 297,
    "type": "FUNCTION",
-   "content_hash": "1a7bd0772a46e1ed"
+   "content_hash": "4439f3d5072987b8"
   },
   "include/beacon_common.c|include/beacon_common.c::MemoryStruct": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::MemoryStruct",
-   "start_line": 297,
-   "end_line": 302,
+   "start_line": 298,
+   "end_line": 303,
    "type": "CLASS",
-   "content_hash": "a566201fb1f1d340"
+   "content_hash": "63c26a26ebb1e547"
   },
   "include/beacon_common.c|include/beacon_common.c::WriteMemoryCallback": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::WriteMemoryCallback",
-   "start_line": 303,
-   "end_line": 329,
+   "start_line": 304,
+   "end_line": 330,
    "type": "FUNCTION",
-   "content_hash": "6350a435ff283762"
+   "content_hash": "c63d3c9205c49353"
   },
   "include/beacon_common.c|include/beacon_common.c::bsb_curl_pin_format": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::bsb_curl_pin_format",
-   "start_line": 330,
-   "end_line": 366,
+   "start_line": 331,
+   "end_line": 367,
    "type": "FUNCTION",
-   "content_hash": "8b54bbbbb10b7ef5"
+   "content_hash": "9e321e170d63ccf8"
   },
   "include/beacon_common.c|include/beacon_common.c::https_request": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::https_request",
-   "start_line": 367,
-   "end_line": 377,
+   "start_line": 368,
+   "end_line": 378,
    "type": "FUNCTION",
-   "content_hash": "b11d270c56c4c4f8"
+   "content_hash": "43adcf63d4b40c55"
   },
   "include/beacon_common.c|include/beacon_common.c::rand": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::rand",
-   "start_line": 378,
-   "end_line": 450,
+   "start_line": 379,
+   "end_line": 458,
    "type": "FUNCTION",
-   "content_hash": "1ff5ea2529a4aa6c"
+   "content_hash": "84f6d9c441e7a228"
   },
   "include/beacon_common.c|include/beacon_common.c::base64_encode": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::base64_encode",
-   "start_line": 451,
-   "end_line": 467,
+   "start_line": 459,
+   "end_line": 475,
    "type": "FUNCTION",
-   "content_hash": "dd39a2e96e5f63e7"
+   "content_hash": "402a13b189af64ca"
   },
   "include/beacon_common.c|include/beacon_common.c::base64_decode": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::base64_decode",
-   "start_line": 468,
-   "end_line": 497,
+   "start_line": 476,
+   "end_line": 505,
    "type": "FUNCTION",
-   "content_hash": "f470d02bf1e8b6d2"
+   "content_hash": "c25508e3dae6da10"
   },
   "include/beacon_common.c|include/beacon_common.c::bsb_generate_secure_iv": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::bsb_generate_secure_iv",
-   "start_line": 498,
-   "end_line": 522,
+   "start_line": 506,
+   "end_line": 530,
    "type": "FUNCTION",
-   "content_hash": "ecbd1efcf822546c"
+   "content_hash": "259b147bf2c5ee17"
   },
   "include/beacon_common.c|include/beacon_common.c::_is_unreserved": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::_is_unreserved",
-   "start_line": 523,
-   "end_line": 528,
+   "start_line": 531,
+   "end_line": 536,
    "type": "FUNCTION",
-   "content_hash": "8c664db4d084493e"
+   "content_hash": "2306dc81ee3e8d61"
   },
   "include/beacon_common.c|include/beacon_common.c::url_encode": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::url_encode",
-   "start_line": 529,
-   "end_line": 560,
+   "start_line": 537,
+   "end_line": 568,
    "type": "FUNCTION",
-   "content_hash": "026ae04f697bf5e5"
+   "content_hash": "753a14a9ca7045c1"
   },
   "include/beacon_common.c|include/beacon_common.c::parse_cmd_to_argv": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::parse_cmd_to_argv",
-   "start_line": 561,
-   "end_line": 636,
+   "start_line": 569,
+   "end_line": 644,
    "type": "FUNCTION",
-   "content_hash": "84c558709f800992"
+   "content_hash": "48dd076fda22a856"
   },
   "include/beacon_common.c|include/beacon_common.c::free_argv": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::free_argv",
-   "start_line": 637,
-   "end_line": 647,
+   "start_line": 645,
+   "end_line": 655,
    "type": "FUNCTION",
-   "content_hash": "9c178fe1f12215d2"
+   "content_hash": "8d9ecbf431fb2f07"
   },
   "include/beacon_common.c|include/beacon_common.c::exec_cmd": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::exec_cmd",
-   "start_line": 648,
-   "end_line": 788,
+   "start_line": 656,
+   "end_line": 796,
    "type": "FUNCTION",
-   "content_hash": "7f36763d8f4d0f10"
+   "content_hash": "814adf0ff2a316eb"
   },
   "include/beacon_common.c|include/beacon_common.c::bsb_backoff_init": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::bsb_backoff_init",
-   "start_line": 789,
-   "end_line": 795,
+   "start_line": 797,
+   "end_line": 803,
    "type": "FUNCTION",
-   "content_hash": "de856a24df2d3b2a"
+   "content_hash": "5d7b2dc7c70478c6"
   },
   "include/beacon_common.c|include/beacon_common.c::bsb_backoff_next": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::bsb_backoff_next",
-   "start_line": 796,
-   "end_line": 806,
+   "start_line": 804,
+   "end_line": 814,
    "type": "FUNCTION",
-   "content_hash": "d12baf72aed44152"
+   "content_hash": "ce4995d496c82c9b"
   },
   "include/beacon_common.c|include/beacon_common.c::bsb_backoff_reset": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::bsb_backoff_reset",
-   "start_line": 807,
-   "end_line": 812,
+   "start_line": 815,
+   "end_line": 820,
    "type": "FUNCTION",
-   "content_hash": "976b1906bc2df7fd"
+   "content_hash": "b1f1562c950c82cd"
   },
   "include/beacon_common.c|include/beacon_common.c::get_local_ips": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::get_local_ips",
-   "start_line": 813,
-   "end_line": 847,
+   "start_line": 821,
+   "end_line": 855,
    "type": "FUNCTION",
-   "content_hash": "989c44afa487127b"
+   "content_hash": "1af364fa009240c7"
   },
   "include/beacon_common.c|include/beacon_common.c::download_bof": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::download_bof",
-   "start_line": 848,
-   "end_line": 879,
+   "start_line": 856,
+   "end_line": 887,
    "type": "FUNCTION",
-   "content_hash": "f590003e4c345759"
+   "content_hash": "199dd2fc905f88eb"
   },
   "include/beacon_common.c|include/beacon_common.c::init_function_pointers": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::init_function_pointers",
-   "start_line": 880,
-   "end_line": 929,
+   "start_line": 888,
+   "end_line": 937,
    "type": "FUNCTION",
-   "content_hash": "b82f97db5565e75a"
+   "content_hash": "f6544883a774cbd0"
   },
   "include/beacon_common.c|include/beacon_common.c::page_align": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::page_align",
-   "start_line": 930,
-   "end_line": 937,
+   "start_line": 938,
+   "end_line": 945,
    "type": "FUNCTION",
-   "content_hash": "15ebc3342ce1d662"
+   "content_hash": "7468ea7880859597"
   },
   "include/beacon_common.c|include/beacon_common.c::bof_crash_exit": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::bof_crash_exit",
-   "start_line": 938,
-   "end_line": 942,
+   "start_line": 946,
+   "end_line": 950,
    "type": "FUNCTION",
-   "content_hash": "83881ef5df038028"
+   "content_hash": "ecd8da71ca0c0d61"
   },
   "include/beacon_common.c|include/beacon_common.c::__attribute__": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::__attribute__",
-   "start_line": 943,
-   "end_line": 948,
+   "start_line": 951,
+   "end_line": 956,
    "type": "FUNCTION",
-   "content_hash": "4005d3d8d8c4549d"
+   "content_hash": "3c5f69e083a8f0f0"
   },
   "include/beacon_common.c|include/beacon_common.c::fault": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::fault",
-   "start_line": 949,
-   "end_line": 968,
+   "start_line": 957,
+   "end_line": 993,
    "type": "FUNCTION",
-   "content_hash": "cfaa1627befe3307"
+   "content_hash": "6e3c54faef1b8fe2"
   },
   "include/beacon_common.c|include/beacon_common.c::RunELF": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::RunELF",
-   "start_line": 969,
-   "end_line": 1270,
+   "start_line": 994,
+   "end_line": 1300,
    "type": "FUNCTION",
-   "content_hash": "cd483eed62afcfd1"
+   "content_hash": "85851f9f76a584b8"
   },
   "include/beacon_common.c|include/beacon_common.c::run_bof_and_capture": {
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::run_bof_and_capture",
-   "start_line": 1271,
-   "end_line": 1292,
+   "start_line": 1301,
+   "end_line": 1322,
    "type": "FUNCTION",
-   "content_hash": "c5cefc2194849051"
+   "content_hash": "12d14d55cdb0f2fb"
   },
   "include/beacon_common.c_extraction.h|include/beacon_common.c_extraction.h::BEACON_COMMON": {
    "file_path": "include/beacon_common.c_extraction.h",
@@ -10253,6 +10661,14 @@
    "type": "FUNCTION",
    "content_hash": "7dc62a5b01d138e3"
   },
+  "tests/test_bof_writable_sections.py|tests/test_bof_writable_sections.py::test_bof_bss_and_data_remain_writable": {
+   "file_path": "tests/test_bof_writable_sections.py",
+   "qualified_name": "tests/test_bof_writable_sections.py::test_bof_bss_and_data_remain_writable",
+   "start_line": 65,
+   "end_line": 127,
+   "type": "FUNCTION",
+   "content_hash": "32be8a316bac71f5"
+  },
   "tests/test_c2_beacon_bof_integration.py|tests/test_c2_beacon_bof_integration.py::TestC2BeaconBOFIntegration": {
    "file_path": "tests/test_c2_beacon_bof_integration.py",
    "qualified_name": "tests/test_c2_beacon_bof_integration.py::TestC2BeaconBOFIntegration",
@@ -11225,25 +11641,25 @@
    "file_path": "tests/test_install_deploy.py",
    "qualified_name": "tests/test_install_deploy.py::test_staged_bofs_are_present",
    "start_line": 90,
-   "end_line": 102,
+   "end_line": 103,
    "type": "FUNCTION",
    "content_hash": "f37cb1c42a7ee847"
   },
   "tests/test_install_deploy.py|tests/test_install_deploy.py::test_clean_removes_everything": {
    "file_path": "tests/test_install_deploy.py",
    "qualified_name": "tests/test_install_deploy.py::test_clean_removes_everything",
-   "start_line": 103,
-   "end_line": 128,
+   "start_line": 104,
+   "end_line": 129,
    "type": "FUNCTION",
-   "content_hash": "7c8869b660183551"
+   "content_hash": "f348ed5d94fee5ac"
   },
   "tests/test_install_deploy.py|tests/test_install_deploy.py::main": {
    "file_path": "tests/test_install_deploy.py",
    "qualified_name": "tests/test_install_deploy.py::main",
-   "start_line": 129,
-   "end_line": 154,
+   "start_line": 130,
+   "end_line": 155,
    "type": "FUNCTION",
-   "content_hash": "214de740387faa2a"
+   "content_hash": "64caef15278b4e28"
   },
   "tests/test_iv_generation.py|tests/test_iv_generation.py::TestIVGenerationConfig": {
    "file_path": "tests/test_iv_generation.py",
@@ -13023,7 +13439,7 @@
     },
     {
      "name": "include",
-     "description": "include groups 4 files (c, h) around BEACON_COMMON_H, _GNU_SOURCE, BSB_OUTPUT_BUFFER_DEFAULT, BSB_OUTPUT_TRUNCATION_MARKER, http_response_t. MemoryStruct: size_t new_cap = g_cache_capacity ? g_cache_capacity * 2 : 8...",
+     "description": "include groups 4 files (c, h) around BEACON_COMMON_H, _GNU_SOURCE, BSB_OUTPUT_BUFFER_DEFAULT, BSB_OUTPUT_TRUNCATION_MARKER, http_response_t. BSB_OLD_LIBCURL_COMPAT: old-toolchain guards applied by bof_delivery.",
      "key_entities": [
       {
        "qualified_name": "include/beacon_common.h::BEACON_COMMON_H",
@@ -17676,7 +18092,7 @@
   },
   {
    "name": "bof/include",
-   "description": "bof/include groups 7 files (c, h) around go, BSB_BOF_BEACON_API_H, CALLBACK_OUTPUT, CALLBACK_ERROR, CALLBACK_OUTPUT_OEM. datap: Argument parser.",
+   "description": "bof/include groups 8 files (c, h) around go, BSB_BOF_BEACON_API_H, CALLBACK_OUTPUT, CALLBACK_ERROR, CALLBACK_OUTPUT_OEM. u32: define DVNC_DEFAULT_SCALE 50 define DVNC_DEFAULT_PORT 5900 define DVNC_MAX_B64...",
    "key_entities": [
     {
      "qualified_name": "bof/include/beacon_api.h::go",
@@ -17736,6 +18152,60 @@
      ]
     },
     {
+     "file_path": "bof/desktop_vnc/bof.c",
+     "methods": [
+      "bof/desktop_vnc/bof.c::DVNC_DEFAULT_SCALE",
+      "bof/desktop_vnc/bof.c::DVNC_DEFAULT_PORT",
+      "bof/desktop_vnc/bof.c::DVNC_MAX_B64",
+      "bof/desktop_vnc/bof.c::DVNC_CHUNK",
+      "bof/desktop_vnc/bof.c::DVNC_PID_FILE",
+      "bof/desktop_vnc/bof.c::MSG_NOSIGNAL_FLAG",
+      "bof/desktop_vnc/bof.c::RTLD_NOW_GLOBAL",
+      "bof/desktop_vnc/bof.c::XZ_PIXMAP",
+      "bof/desktop_vnc/bof.c::XALL_PLANES",
+      "bof/desktop_vnc/bof.c::u32",
+      "bof/desktop_vnc/bof.c::u16",
+      "bof/desktop_vnc/bof.c::dlsym",
+      "bof/desktop_vnc/bof.c::BeaconOutput",
+      "bof/desktop_vnc/bof.c::BeaconPrintf",
+      "bof/desktop_vnc/bof.c::long",
+      "bof/desktop_vnc/bof.c::sockaddr_bsb",
+      "bof/desktop_vnc/bof.c::sym",
+      "bof/desktop_vnc/bof.c::resolve_libc",
+      "bof/desktop_vnc/bof.c::X11Api",
+      "bof/desktop_vnc/bof.c::XWA_WIDTH_OFF",
+      "bof/desktop_vnc/bof.c::XWA_HEIGHT_OFF",
+      "bof/desktop_vnc/bof.c::x11_load",
+      "bof/desktop_vnc/bof.c::b64_encode",
+      "bof/desktop_vnc/bof.c::emit_b64",
+      "bof/desktop_vnc/bof.c::rle_gray",
+      "bof/desktop_vnc/bof.c::parse_tokens",
+      "bof/desktop_vnc/bof.c::token_int",
+      "bof/desktop_vnc/bof.c::token_display",
+      "bof/desktop_vnc/bof.c::pick_display",
+      "bof/desktop_vnc/bof.c::vnc_state_t",
+      "bof/desktop_vnc/bof.c::root_geometry",
+      "bof/desktop_vnc/bof.c::gray_from_pixel",
+      "bof/desktop_vnc/bof.c::build_header",
+      "bof/desktop_vnc/bof.c::go_snap",
+      "bof/desktop_vnc/bof.c::sock_send_all",
+      "bof/desktop_vnc/bof.c::sock_recv_fill",
+      "bof/desktop_vnc/bof.c::put_u16",
+      "bof/desktop_vnc/bof.c::put_u32",
+      "bof/desktop_vnc/bof.c::rfb_handshake",
+      "bof/desktop_vnc/bof.c::rgb565_capture",
+      "bof/desktop_vnc/bof.c::rows_differ",
+      "bof/desktop_vnc/bof.c::send_framebuffer_update",
+      "bof/desktop_vnc/bof.c::rfb_pointer_event",
+      "bof/desktop_vnc/bof.c::rfb_key_event",
+      "bof/desktop_vnc/bof.c::serve_client",
+      "bof/desktop_vnc/bof.c::vnc_server_loop",
+      "bof/desktop_vnc/bof.c::go_serve",
+      "bof/desktop_vnc/bof.c::go_stop",
+      "bof/desktop_vnc/bof.c::go"
+     ]
+    },
+    {
      "file_path": "bof/include/beacon_api.h",
      "methods": [
       "bof/include/beacon_api.h::go",
@@ -17781,6 +18251,7 @@
       "bof/include/syscalls.h::SYS_geteuid",
       "bof/include/syscalls.h::SYS_getegid",
       "bof/include/syscalls.h::SYS_getpid",
+      "bof/include/syscalls.h::SYS_kill",
       "bof/include/syscalls.h::SYS_getppid",
       "bof/include/syscalls.h::SYS_getpwnam_r",
       "bof/include/syscalls.h::SYS_getpwuid_r",
@@ -17843,7 +18314,7 @@
    "components": [],
    "components_relations": [],
    "layer": "utility",
-   "symbol_count": 73,
+   "symbol_count": 123,
    "top_symbols": [
     {
      "n": "go",
@@ -17858,7 +18329,7 @@
      "k": "macro"
     }
    ],
-   "top_symbols_more": 65,
+   "top_symbols_more": 113,
    "hub": false
   },
   {
@@ -20611,6 +21082,175 @@
   }
  ],
  "components_relations": [
+  {
+   "relation": "calls into",
+   "src_name": "legacy",
+   "dst_name": "bof/include",
+   "evidence": "0 imports, 7 calls across the boundary",
+   "import_count": 0,
+   "call_count": 7,
+   "key_edges": [
+    {
+     "source": "include/beacon_common.c|include/beacon_common.c::RunELF",
+     "target": "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::dlsym",
+     "call_sites": [
+      {
+       "line": 1074,
+       "column": 38
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "legacy/beacon3.c|legacy/beacon3.c::RunELF",
+     "target": "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::dlsym",
+     "call_sites": [
+      {
+       "line": 787,
+       "column": 42
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "legacy/beacon5.c|legacy/beacon5.c::RunELF",
+     "target": "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::dlsym",
+     "call_sites": [
+      {
+       "line": 830,
+       "column": 42
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "legacy/beacon6.c|legacy/beacon6.c::RunELF",
+     "target": "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::dlsym",
+     "call_sites": [
+      {
+       "line": 857,
+       "column": 42
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "legacy/beacon_p2p.c|legacy/beacon_p2p.c::RunELF",
+     "target": "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::dlsym",
+     "call_sites": [
+      {
+       "line": 490,
+       "column": 31
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "legacy/gopher_beacon.c|legacy/gopher_beacon.c::RunELF",
+     "target": "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::dlsym",
+     "call_sites": [
+      {
+       "line": 784,
+       "column": 42
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "legacy/v1_gopher_beacon.c|legacy/v1_gopher_beacon.c::RunELF",
+     "target": "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::dlsym",
+     "call_sites": [
+      {
+       "line": 784,
+       "column": 42
+      }
+     ],
+     "description": ""
+    }
+   ],
+   "src_id": "1",
+   "dst_id": "3",
+   "is_static": true,
+   "all_edges": [
+    {
+     "source": "include/beacon_common.c|include/beacon_common.c::RunELF",
+     "target": "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::dlsym",
+     "call_sites": [
+      {
+       "line": 1074,
+       "column": 38
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "legacy/beacon3.c|legacy/beacon3.c::RunELF",
+     "target": "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::dlsym",
+     "call_sites": [
+      {
+       "line": 787,
+       "column": 42
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "legacy/beacon5.c|legacy/beacon5.c::RunELF",
+     "target": "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::dlsym",
+     "call_sites": [
+      {
+       "line": 830,
+       "column": 42
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "legacy/beacon6.c|legacy/beacon6.c::RunELF",
+     "target": "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::dlsym",
+     "call_sites": [
+      {
+       "line": 857,
+       "column": 42
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "legacy/beacon_p2p.c|legacy/beacon_p2p.c::RunELF",
+     "target": "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::dlsym",
+     "call_sites": [
+      {
+       "line": 490,
+       "column": 31
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "legacy/gopher_beacon.c|legacy/gopher_beacon.c::RunELF",
+     "target": "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::dlsym",
+     "call_sites": [
+      {
+       "line": 784,
+       "column": 42
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "legacy/v1_gopher_beacon.c|legacy/v1_gopher_beacon.c::RunELF",
+     "target": "bof/desktop_vnc/bof.c|bof/desktop_vnc/bof.c::dlsym",
+     "call_sites": [
+      {
+       "line": 784,
+       "column": 42
+      }
+     ],
+     "description": ""
+    }
+   ]
+  },
   {
    "relation": "depends on",
    "src_name": "legacy",

@@ -67,6 +67,13 @@
   - `test_unicode_normalization_not_mutated` (method, line 234) `def test_unicode_normalization_not_mutated(self)`
 - Depends on: `c2/server.py`
 
+## tests/test_bof_writable_sections.py
+- Doc: Regression coverage for writable BOF data and BSS sections.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `test_bof_bss_and_data_remain_writable` (function, line 65) `def test_bof_bss_and_data_remain_writable(tmp_path)`
+
 ## tests/test_c2_beacon_bof_integration.py
 - Doc: End-to-end integration test: C2 Server + Beacon + BOF execution.
 - Layer: testing
@@ -265,8 +272,8 @@
   - `test_staged_files_have_correct_modes` (function, line 67) `def test_staged_files_have_correct_modes()`
   - `test_staged_beacon_runs_from_any_cwd` (function, line 75) `def test_staged_beacon_runs_from_any_cwd()`
   - `test_staged_bofs_are_present` (function, line 90) `def test_staged_bofs_are_present()`
-  - `test_clean_removes_everything` (function, line 103) `def test_clean_removes_everything()`
-  - `main` (function, line 129) `def main()`
+  - `test_clean_removes_everything` (function, line 104) `def test_clean_removes_everything()`
+  - `main` (function, line 130) `def main()`
 
 ## tests/test_iv_generation.py
 - Doc: Tests for IV Generation with Entropy Verification (Contract: IV Generation with Entropy...
