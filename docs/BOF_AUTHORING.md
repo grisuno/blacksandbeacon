@@ -148,5 +148,28 @@ your BOF name to the `BOFS` list in `tests/test_bof_compile.py`.
 
 Drop the `.x64.o` into `sessions/uploads/` on the C2 host. The
 beacon will fetch it the first time a `bof:<name>` command is
-scheduled. Files are served verbatim; there is no signing or
-integrity check in the protocol.
+scheduled. The C2 base64-encodes the object and the beacon decodes it
+before `RunELF()`; there is no BOF-level signature, so integrity comes
+from the TLS channel and the optional HMAC on the C2 envelope.
+
+## Loader contract changes
+
+The loader now maps code with W^X semantics: trampolines are allocated
+read-write, written, then switched to read-execute with `mprotect`. No
+mapping is ever RWX. Before calling `go`, the beacon aligns the stack
+to 16 bytes in a scratch slot because `gcc -O0` may otherwise leave
+`%rsp` misaligned on indirect calls. On x86_64 the call stub is selected
+per architecture to keep older toolchains building.
+
+`BeaconOutput` chunks are accumulated up to `bof.output_buffer_size`
+(default 65536 bytes in the example config). Raise that value for large
+screen-capture frames; the desktop BOF emits base64 in 2048-byte chunks
+with a 180 KiB cap.
+
+## Worked example
+
+`bof/desktop_vnc/bof.c` is the largest shipped BOF and a useful
+reference: it resolves libc and X11 symbols with `dlsym(RTLD_DEFAULT,
+...)`, uses direct syscalls for sockets and process control, and
+implements three modes behind one `go` entry point. See
+[DESKTOP_VNC.md](DESKTOP_VNC.md) for its operator contract.

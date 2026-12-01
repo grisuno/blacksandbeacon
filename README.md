@@ -13,8 +13,9 @@ This repository contains:
   experimental branch.
 * **BOFs** in `bof/<name>/bof.c`
   Position-independent ELF objects the beacon can fetch and execute
-  in memory. The five included are: `whoami`, `is_sudo`, `cat`,
-  `userenum`, `suid_enum`.
+  in memory. The six included are: `whoami`, `is_sudo`, `cat`,
+  `userenum`, `suid_enum` and `desktop_vnc` (screen capture plus
+  view-only RFB VNC server).
 * **C2 server** in `c2/server.py`
   A small Python Gopher-like server that serves commands, accepts
   results, and hosts BOFs.
@@ -29,6 +30,9 @@ This repository contains:
 For a 5-minute end-to-end run, see [QUICKSTART.md](QUICKSTART.md).
 For the BOF authoring guide, see [docs/BOF_AUTHORING.md](docs/BOF_AUTHORING.md).
 For the C2 wire protocol, see [docs/PROTOCOL.md](docs/PROTOCOL.md).
+For diskless delivery, see [docs/STAGING.md](docs/STAGING.md).
+For desktop capture and VNC, see [docs/DESKTOP_VNC.md](docs/DESKTOP_VNC.md).
+For the latest commit-level summary, see [docs/RECENT_CHANGES.md](docs/RECENT_CHANGES.md).
 
 ## Requirements
 
@@ -128,18 +132,27 @@ read at startup. Nothing is baked into the binaries.
 
 | Section | Key | Default | Purpose |
 |---|---|---|---|
-| `c2` | `url` | `https://127.0.0.1:4444` | C2 base URL |
+| `c2` | `url` | `http://127.0.0.1:7070` | C2 base URL |
 | `c2` | `uri` | `/api/poll/` | URI path before the client id |
+| `c2` | `report_uri` | `/report/` | Result report path |
 | `c2` | `client_id` | `linux` | Beacon identifier |
-| `crypto` | `aes_key_hex` | (placeholder) | 64 hex chars = 32 bytes |
+| `crypto` | `master_key_hex` | (empty) | Preferred 64-hex master secret; HKDF-derived enc and HMAC keys |
+| `crypto` | `aes_key_hex` | (placeholder) | Legacy 64-hex key, used when no master key is set |
 | `crypto` | `mode` | `cfb` | Encryption mode |
+| `crypto` | `hmac_enabled` | `false` | Append and verify HMAC-SHA256 on envelopes |
+| `crypto` | `replay_window_seconds` | `300` | Accepted age of a report timestamp |
 | `timing` | `sleep_seconds` | `6` | Base poll interval |
 | `timing` | `jitter_percent` | `20` | +/- percent jitter on sleep |
 | `timing` | `curl_timeout_seconds` | `10` | libcurl total timeout |
 | `timing` | `curl_connect_timeout_seconds` | `5` | libcurl connect timeout |
 | `network` | `user_agents` | (4 strings) | Rotation list |
 | `network` | `verify_tls` | `false` | C2 TLS verification |
+| `network` | `cert_fingerprint_sha256` | (empty) | 64-hex SHA-256 pin, sent to curl as `sha256//<base64>` |
 | `bof` | `download_chunk_size` | `4096` | BOF download buffer |
+| `bof` | `output_buffer_size` | `65536` | Accumulated BOF callback output |
+| `backoff` | `base_seconds` / `max_seconds` | `6` / `300` | Poll backoff bounds |
+| `server` | `stage_token`, `stage_beacon_path` | (empty), `build/beacon` | Diskless staging gate and artifact |
+| `server` | `tls_cert`, `tls_key` | (empty) | C2 TLS material |
 
 The CI runs a guardrail that fails the build if a 64-char hex key
 appears in source. Real keys belong in `config/config.json`, which
@@ -181,6 +194,13 @@ The test suite is split into several files in `tests/`:
 | `test_c2_server.py` | C2 dispatcher: GET/POST/BOF, path-traversal hardening |
 | `test_c2_http_e2e.py` | Real HTTP/1.1 socket roundtrip with crypto |
 | `test_install_deploy.py` | `make` workflow produces a runnable tree, `make clean` wipes it |
+| `test_hkdf_key_derivation.py`, `test_hkdf_key_derivation_c.c` | C/Python agreement on derived encryption and HMAC keys |
+| `test_certificate_pinning.py`, `test_certificate_pinning_c.c` | TOFU pin format and fail-closed mismatch |
+| `test_replay_protection.py` | Counter and timestamp window enforcement |
+| `test_execve_command.py` | Shell-free command execution |
+| `test_runtime_random.py` | Per-run generated keys, port, token and client id |
+| `test_stage.py` | Diskless staging endpoints and stager decoding |
+| `test_c2_beacon_bof_integration.py` | End-to-end BOF fetch, base64 decode and execution |
 
 ## Repository layout
 
@@ -195,9 +215,11 @@ bof/
   is_sudo/bof.c      sample: check sudo/wheel membership
   cat/bof.c          sample: read a file
   userenum/bof.c     sample: list /etc/passwd users and privileges
-  suid_enum/bof.c    privesc recon: walk FS, list SUID/SGID binaries
+   suid_enum/bof.c    privesc recon: walk FS, list SUID/SGID binaries
+   desktop_vnc/bof.c  screen capture and view-only RFB VNC server
 c2/
-  server.py          Gopher-style C2 server
+  server.py          HTTP-compatible line-oriented C2 server
+  stage_payload.py   diskless stager (memfd execution)
 config/
   config.example.json  template (copy to config.json)
 include/
@@ -213,11 +235,22 @@ tests/
 docs/
   PROTOCOL.md         wire protocol
   BOF_AUTHORING.md    BOF contract and gotchas
+  DESKTOP_VNC.md      desktop capture and RFB server modes
+  STAGING.md          diskless beacon/config delivery
+  RECENT_CHANGES.md   commit-level summary of current development
 .github/workflows/
   ci.yml              build + test + key-leak guard
 Makefile
 requirements.txt      C2 server runtime deps
 ```
+
+## Recent changes
+
+The current line adds the desktop capture BOF, base64-decoded BOF
+delivery, W^X trampolines with forced 16-byte stack alignment, HKDF-derived
+keys, optional HMAC, replay protection, certificate pinning and diskless
+staging. Full commit-level detail is in
+[docs/RECENT_CHANGES.md](docs/RECENT_CHANGES.md).
 
 ## License
 

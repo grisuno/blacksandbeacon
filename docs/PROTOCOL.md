@@ -1,85 +1,80 @@
-# C2 Wire Protocol
+# C2 wire protocol
 
-The beacon talks to the C2 over plain TCP using a tiny
-Gopher-style line protocol. Every request is a single ASCII line
-the client sends; every response is a single line followed by
-`\r\n`.
+The beacon talks to the C2 over a single line-oriented HTTP(S) channel.
+Every request is one line; every response is one line terminated by CRLF.
+The C2 is a small Python server (`c2/server.py`) with an HTTP-compatible
+request parser; the defaults below come from `config/config.example.json`
+and can be overridden in `config.json` or by `BSB_*` environment variables.
 
-Three request shapes are recognised:
+## Endpoints
 
-## GET command
+| Request | Response | Purpose |
+|---------|----------|---------|
+| `GET <c2.uri>/<client_id>` | base64 command envelope or empty envelope | Poll for one queued command. |
+| `POST <c2.report_uri><base64 envelope>` | `OK` or `ERROR` | Submit one result report. |
+| `GET /bof/<name>.x64.o` | base64 object or `BOF_NOT_FOUND` | Fetch a BOF for in-memory loading. |
+| `GET /stage/beacon` | encrypted ELF or `STAGE_UNAVAILABLE` | Diskless staging of the beacon binary. |
+| `GET /stage/config` | encrypted JSON or `STAGE_UNAVAILABLE` | Diskless staging of the runtime config. |
 
-```
-<uri>/<client_id>\r\n
-```
+Default `c2.uri` is `/api/poll/`, default `c2.report_uri` is `/report/`,
+default listen address is `0.0.0.0:7070`. An unknown selector answers
+`iUNKNOWN_SELECTOR\terror.host\t1` followed by the Gopher-style terminator.
 
-`<uri>` is the `c2.uri` value from `config.json` (default
-`/pleasesubscribe/v1/users/`). `<client_id>` is the
-`c2.client_id` value (default `linux`).
+## Poll
 
-The C2 responds with:
+The C2 marks the client connected, pops the queued command for that
+`client_id`, and encrypts it. An empty command encrypts as a single NUL
+byte, which the beacon reads as "sleep and poll again". The queue is
+popped on read, so a beacon that crashes before reporting loses that
+command.
 
-```
-<base64(iv || AES-256-CFB(command))>\r\n
-```
+## Report
 
-If no command is queued, the response decrypts to a single
-NUL byte. The beacon treats this as "nothing to do, sleep and
-poll again".
+The report is a JSON object with `client`, `pid`, `hostname`, `ips`,
+`user`, `command` and `output`, plus optional `discovered_ips`,
+`result_portscan` and `result_pwd`. The C2 verifies HMAC (when enabled),
+checks the monotonic counter and timestamp window, then appends the
+decrypted row to `sessions/logs/<client_id>.log` in CSV form.
 
-The C2 pops the queued command on first read, so a beacon that
-crashes after reading the GET but before POSTing the result will
-lose the command. Operators should treat this as best-effort.
+## BOF delivery
 
-## POST result
+`/bof/<name>.x64.o` resolves `name` to its basename and searches the
+configured upload directory plus known project locations. Path traversal
+is rejected through `os.path.basename`, `realpath` and `commonpath`. The
+C2 base64-encodes the object; the beacon base64-decodes it before handing
+the bytes to `RunELF()`. A miss answers `BOF_NOT_FOUND`.
 
-```
-/report/<base64(iv || AES-256-CFB(json))>\r\n
-```
+## Encryption envelope
 
-The encrypted JSON has the keys: `client`, `pid`, `hostname`,
-`ips`, `user`, `command`, `output`, plus optional
-`discovered_ips`, `result_portscan`, `result_pwd`.
+- Cipher: AES-256-CFB, 16-byte random IV prepended to the ciphertext.
+- Keys: `crypto.master_key_hex` is expanded with HKDF-SHA256 (salt
+  `blacksandbeacon-v2`, info `enc` and `hmac`) into `encryption_key` and
+  `hmac_key`. A legacy `crypto.aes_key_hex` is accepted as a fallback.
+  Command decryption in beacons v1, v2 and v3 uses `encryption_key`.
+- Optional authentication: `crypto.hmac_enabled` appends
+  `:<hmac_sha256_hex>` to the base64 payload; verification uses
+  `hmac.compare_digest`. Without it, CFB is unauthenticated.
+- Replay protection for reports: plaintext `counter (8 bytes LE)` and
+  `timestamp (8 bytes LE)` are placed before the JSON inside the
+  encrypted envelope. The C2 rejects a non-increasing counter, a
+  timestamp more than 60 seconds in the future, or one older than
+  `crypto.replay_window_seconds` (default 300).
+- TLS: `network.verify_tls` enables CA verification.
+  `network.cert_fingerprint_sha256` (64 hex chars) is converted to
+  `sha256//<base64>` and passed to `CURLOPT_PINNEDPUBLICKEY`. A malformed
+  pin fails closed in curl.
 
-The C2 responds with `OK\r\n` on success, `ERROR\r\n` on any
-decode/parse failure. On success the row is appended to
-`sessions/logs/<client>.log` in CSV form.
+## Staging
 
-## GET BOF
+`/stage/beacon` and `/stage/config` require `Authorization: Bearer
+<server.stage_token>`. Both blobs are encrypted with keys derived from
+that token through HKDF-SHA256 (salt `blacksandbeacon-stage-v2`, info
+`stage-enc` and `stage-hmac`). The stager in `c2/stage_payload.py`
+fetches both endpoints, verifies the tag, and executes the ELF from a
+`memfd`. Details: [STAGING.md](STAGING.md).
 
-```
-/bof/<name>.x64.o\r\n
-```
+## Related
 
-The C2 looks the file up in `sessions/uploads/<basename(name)>`.
-On hit, the response is the file's content base64-encoded and
-terminated with `\r\n`. On miss, the response is the literal
-`BOF_NOT_FOUND\r\n`.
-
-The beacon then loads the file with `RunELF()` and calls the
-BOF's `go(args, alen)` entry point.
-
-## Encryption
-
-AES-256-CFB, 16-byte IV prepended to the ciphertext. Both the
-beacon and the C2 agree on the key from `config.json`. The
-Python side uses `cryptography.hazmat.primitives.ciphers` with
-`modes.CFB(iv)`; the C side uses the hand-rolled CFB in
-`include/aes_cfb.c` (extracted from the original beacon so it
-is unit-testable).
-
-CFB is unauthenticated. An attacker on the path can flip bits
-in the encrypted command and the beacon will execute whatever
-comes out. This is a known limitation; if you need integrity,
-front the C2 with TLS (the `network.verify_tls` flag enables
-CA verification on the beacon) and treat CFB as defense in
-depth.
-
-## Path traversal
-
-`/bof/../../etc/passwd` is sanitised: the C2 applies
-`os.path.basename()` before joining with `upload_dir`, so the
-request resolves to `/sessions/uploads/passwd` (which does not
-exist) and returns `BOF_NOT_FOUND`. The test
-`test_path_traversal_in_bof_name` in `tests/test_c2_server.py`
-pins this behaviour.
+- [BOF_AUTHORING.md](BOF_AUTHORING.md)
+- [DESKTOP_VNC.md](DESKTOP_VNC.md)
+- [RECENT_CHANGES.md](RECENT_CHANGES.md)
