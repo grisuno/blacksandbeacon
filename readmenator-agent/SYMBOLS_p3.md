@@ -3,6 +3,14 @@ Previous: [SYMBOLS_p2.md](SYMBOLS_p2.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `SYS_getpwuid_r` | macro | `issudo.c:18` | `#define SYS_getpwuid_r` |
+| `SYS_getuid` | macro | `issudo.c:17` | `#define SYS_getuid` |
+| `SYS_openat` | macro | `issudo.c:14` | `#define SYS_openat` |
+| `SYS_read` | macro | `issudo.c:15` | `#define SYS_read` |
+| `get_username_from_uid` | function | `issudo.c:51` | `static int get_username_from_uid(long uid, char *buf, int buf_size)` |
+| `go` | function | `issudo.c:121` | `void go(char *args, int alen)` |
+| `size_t` | type_alias | `issudo.c:6` | `typedef unsigned long size_t;` |
+| `ssize_t` | type_alias | `issudo.c:7` | `typedef long ssize_t;` |
 | `strcmp` | function | `issudo.c:40` | `static int strcmp(const char *s1, const char *s2)` |
 | `syscall1` | function | `issudo.c:32` | `static inline long syscall1(long n, long a1)` |
 | `syscall3` | function | `issudo.c:22` | `static inline long syscall3(long n, long a1, long a2, long a3)` |
@@ -488,13 +496,5 @@ Previous: [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `test_config_rejects_non_hex_fingerprint` | method | `tests/test_certificate_pinning.py:62` | `def test_config_rejects_non_hex_fingerprint(self)` |
 | `test_fingerprint_empty_check_not_mutated_to_always_true` | method | `tests/test_certificate_pinning.py:324` | `def test_fingerprint_empty_check_not_mutated_to_always_true(self)` |
 | `test_fingerprint_hex_validation_not_mutated` | method | `tests/test_certificate_pinning.py:334` | `def test_fingerprint_hex_validation_not_mutated(self)` |
-| `test_pin_option_set_only_when_fingerprint_present` | method | `tests/test_certificate_pinning.py:346` | `def test_pin_option_set_only_when_fingerprint_present(self)` |
-| `test_tofu_first_connection_stores_fingerprint` | method | `tests/test_certificate_pinning.py:307` | `def test_tofu_first_connection_stores_fingerprint(self)` |
-| `main` | function | `tests/test_certificate_pinning_c.c:90` | `int main(void)` |
-| `test_cert_fingerprint_defaults_to_empty` | function | `tests/test_certificate_pinning_c.c:19` | `static void test_cert_fingerprint_defaults_to_empty(void **state)` |
-| `test_cert_fingerprint_invalid_length_fails` | function | `tests/test_certificate_pinning_c.c:55` | `static void test_cert_fingerprint_invalid_length_fails(void **state)` |
-| `test_cert_fingerprint_loads_from_config` | function | `tests/test_certificate_pinning_c.c:29` | `static void test_cert_fingerprint_loads_from_config(void **state)` |
-| `test_network_struct_has_fingerprint_field` | function | `tests/test_certificate_pinning_c.c:82` | `static void test_network_struct_has_fingerprint_field(void **state)` |
-| `compile_harness` | function | `tests/test_config.py:25` | `def compile_harness()` |
 
 Next: [SYMBOLS_p4.md](SYMBOLS_p4.md)

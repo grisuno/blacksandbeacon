@@ -37,9 +37,9 @@
 | `include/aes_cfb.h` | - | include | 3 | 3 |
 | `include/async_i_o_for_beacon.h` | - | include | 2 | 2 |
 | `include/beacon.h` | Tipos de callback  Estructura para parsing de datos (opcional, para comandos complejos) | include | 13 | 0 |
-| `include/beacon_common.c` | BSB_OLD_LIBCURL_COMPAT: old-toolchain guards applied by bof_delivery. | include | 36 | 0 |
+| `include/beacon_common.c` | BSB_OLD_LIBCURL_COMPAT: old-toolchain guards applied by bof_delivery. | include | 39 | 0 |
 | `include/beacon_common.c_extraction.h` | - | include | 1 | 2 |
-| `include/beacon_common.h` | http_response_t: -- HTTP response wrapper --- https_request now returns a proper struct instead... | include | 58 | 5 |
+| `include/beacon_common.h` | http_response_t: -- HTTP response wrapper --- https_request now returns a proper struct instead... | include | 63 | 5 |
 | `include/beacon_heartbeat___health_endpoint.h` | - | include | 2 | 2 |
 | `include/bof_api_versioning.h` | - | include | 2 | 2 |
 | `include/bof_path_traversal_hardening.h` | - | include | 2 | 2 |

@@ -1,12 +1,12 @@
 # blacksandbeacon
 
-> Static analysis knowledge base for blacksandbeacon: 25 communities, 181 files, 982 imports, 4 languages, 1641 symbols.
+> Static analysis knowledge base for blacksandbeacon: 25 communities, 181 files, 982 imports, 4 languages, 1649 symbols.
 
 Generated offline by readmenator (zero LLM tokens). Start with the wiki index for the big picture, then the agent INDEX for file lookup.
 
 ## Wiki
 
-- [readmenator-wiki/REPORT.md](md/readmenator-wiki/REPORT.md): Project: blacksandbeacon | 2026-12-01 | offline, deterministic
+- [readmenator-wiki/REPORT.md](md/readmenator-wiki/REPORT.md): Project: blacksandbeacon | 2026-12-20 | offline, deterministic
 - [readmenator-wiki/community_0_legacy.md](md/readmenator-wiki/community_0_legacy.md): Community 0 | 20 files | cohesion 0.89
 - [readmenator-wiki/community_10_mutants_src_bof_streaming_large_outputs.md](md/readmenator-wiki/community_10_mutants_src_bof_streaming_large_outputs.md): Community 10 | 3 files | cohesion 1.00
 - [readmenator-wiki/community_11_mutants_src_c2_rest_api.md](md/readmenator-wiki/community_11_mutants_src_c2_rest_api.md): Community 11 | 3 files | cohesion 1.00
@@ -29,7 +29,7 @@ Generated offline by readmenator (zero LLM tokens). Start with the wiki index fo
 
 ## GraphRAG
 
-- [readmenator-graphrag/REPORTS.md](md/readmenator-graphrag/REPORTS.md): Entities: 1954 | Relationships: 4383 | Communities: 26 | Themes: 24 | Text units: 1752
+- [readmenator-graphrag/REPORTS.md](md/readmenator-graphrag/REPORTS.md): Entities: 1962 | Relationships: 4393 | Communities: 26 | Themes: 24 | Text units: 1761
 
 ## Agent Docs
 
@@ -44,16 +44,16 @@ Generated offline by readmenator (zero LLM tokens). Start with the wiki index fo
 - [readmenator-agent/KB_c2.md](md/readmenator-agent/KB_c2.md): Imported by: mutants/tests/testc2httpe2e.py, tests/testc2httpe2e.py
 - [readmenator-agent/KB_cat.md](md/readmenator-agent/KB_cat.md): go (function, line 15) void go(char args, int alen)
 - [readmenator-agent/KB_include.md](md/readmenator-agent/KB_include.md): Doc: tiny-AES-c (https://github.com/kokke/tiny-AES-c)
-- [readmenator-agent/KB_include_p2.md](md/readmenator-agent/KB_include_p2.md): commandexecutionviaexecveprocess (function, line 4) bool commandexecutionviaexecveprocess(void);
+- [readmenator-agent/KB_include_p2.md](md/readmenator-agent/KB_include_p2.md): certificatepinningtofuprocess (function, line 4) bool certificatepinningtofuprocess(void);
 - [readmenator-agent/KB_is_sudo.md](md/readmenator-agent/KB_is_sudo.md): useringroup (function, line 15) static int useringroup(const char group, const char username, char filebuf, long filesize)
 - [readmenator-agent/KB_legacy.md](md/readmenator-agent/KB_legacy.md): Doc: MemoryStruct: === ESTRUCTURAS ===
-- [readmenator-agent/KB_misc.md](md/readmenator-agent/KB_misc.md): reportresult (function, line 24) static void reportresult(const bsbconfigt cfg, const char command, const char output)
+- [readmenator-agent/KB_misc.md](md/readmenator-agent/KB_misc.md): reportresult (function, line 24) static void reportresult(const bsbconfigt cfg, const char command, const char output,
 - [readmenator-agent/KB_root.md](md/readmenator-agent/KB_root.md): Doc: tiny-AES-c (https://github.com/kokke/tiny-AES-c)
 - [readmenator-agent/KB_src.md](md/readmenator-agent/KB_src.md): Doc: Auto-generated implementation for contract: Async I/O for Beacon
 - [readmenator-agent/KB_tests.md](md/readmenator-agent/KB_tests.md): main (function, line 24) int main(void)
 - [readmenator-agent/KB_userenum.md](md/readmenator-agent/KB_userenum.md): userinmemberlist (function, line 67) static int userinmemberlist(const char username, const char members)
 - [readmenator-agent/KB_whoami.md](md/readmenator-agent/KB_whoami.md): go (function, line 19) void go(char args, int alen)
-- [readmenator-agent/MEMORY.md](md/readmenator-agent/MEMORY.md): Generated from 181 files at commit 94b4574e8056. Read this first, then readmenator-wiki/index.md, then readmenator . ask "<question>" for anything specific.
+- [readmenator-agent/MEMORY.md](md/readmenator-agent/MEMORY.md): Generated from 181 files at commit 7f844d638f21. Read this first, then readmenator-wiki/index.md, then readmenator . ask "<question>" for anything specific.
 - [readmenator-agent/SECURITY.md](md/readmenator-agent/SECURITY.md)
 - [readmenator-agent/SYMBOLS.md](md/readmenator-agent/SYMBOLS.md)
 - [readmenator-agent/SYMBOLS_p2.md](md/readmenator-agent/SYMBOLS_p2.md)

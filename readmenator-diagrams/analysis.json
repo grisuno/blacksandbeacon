@@ -1,7 +1,7 @@
 {
  "metadata": {
-  "generated_at": "2026-12-01T13:40:42.340315+00:00",
-  "source_tree_hash": "b44f99b33c596dee5926336497a134d4c6d4907d2331982f50efb1ed68695edd",
+  "generated_at": "2026-12-20T05:52:27.413701+00:00",
+  "source_tree_hash": "b185193553bb8716f1a0ec610302f505f4ba3a09b3cc3540029cf375d795cda9",
   "repo_name": "blacksandbeacon",
   "depth_level": 2,
   "depth_cap": 3,
@@ -157,7 +157,7 @@
   },
   "include/beacon_common.c": {
    "language": "c",
-   "symbols": 36
+   "symbols": 39
   },
   "include/beacon_common.c_extraction.h": {
    "language": "h",
@@ -165,7 +165,7 @@
   },
   "include/beacon_common.h": {
    "language": "h",
-   "symbols": 58
+   "symbols": 63
   },
   "include/beacon_heartbeat___health_endpoint.h": {
    "language": "h",
@@ -1273,25 +1273,25 @@
    "file_path": "beacons/v1/beacon.c",
    "qualified_name": "beacons/v1/beacon.c::report_result",
    "start_line": 24,
-   "end_line": 103,
+   "end_line": 105,
    "type": "FUNCTION",
    "content_hash": "2067b70859e72942"
   },
   "beacons/v1/beacon.c|beacons/v1/beacon.c::execute_command": {
    "file_path": "beacons/v1/beacon.c",
    "qualified_name": "beacons/v1/beacon.c::execute_command",
-   "start_line": 104,
-   "end_line": 166,
+   "start_line": 106,
+   "end_line": 168,
    "type": "FUNCTION",
-   "content_hash": "01089ffa3253a9ce"
+   "content_hash": "09fe76b9a5c403d0"
   },
   "beacons/v1/beacon.c|beacons/v1/beacon.c::main": {
    "file_path": "beacons/v1/beacon.c",
    "qualified_name": "beacons/v1/beacon.c::main",
-   "start_line": 167,
-   "end_line": 243,
+   "start_line": 169,
+   "end_line": 258,
    "type": "FUNCTION",
-   "content_hash": "a5ba5eae0ede002a"
+   "content_hash": "c952ebbb9e665138"
   },
   "beacons/v2/beacon.c|beacons/v2/beacon.c::_GNU_SOURCE": {
    "file_path": "beacons/v2/beacon.c",
@@ -1361,25 +1361,25 @@
    "file_path": "beacons/v2/beacon.c",
    "qualified_name": "beacons/v2/beacon.c::report_result",
    "start_line": 69,
-   "end_line": 148,
+   "end_line": 150,
    "type": "FUNCTION",
    "content_hash": "7a4606d44f9d8e3b"
   },
   "beacons/v2/beacon.c|beacons/v2/beacon.c::execute_command": {
    "file_path": "beacons/v2/beacon.c",
    "qualified_name": "beacons/v2/beacon.c::execute_command",
-   "start_line": 149,
-   "end_line": 211,
+   "start_line": 151,
+   "end_line": 213,
    "type": "FUNCTION",
-   "content_hash": "568a2f4876394598"
+   "content_hash": "e1ebab4dfa3ca7fa"
   },
   "beacons/v2/beacon.c|beacons/v2/beacon.c::main": {
    "file_path": "beacons/v2/beacon.c",
    "qualified_name": "beacons/v2/beacon.c::main",
-   "start_line": 212,
-   "end_line": 294,
+   "start_line": 214,
+   "end_line": 309,
    "type": "FUNCTION",
-   "content_hash": "a85e4a7ecbae8391"
+   "content_hash": "c217c64a0caff29d"
   },
   "beacons/v3/beacon.c|beacons/v3/beacon.c::infrastructure": {
    "file_path": "beacons/v3/beacon.c",
@@ -1417,25 +1417,25 @@
    "file_path": "beacons/v3/beacon.c",
    "qualified_name": "beacons/v3/beacon.c::report_result",
    "start_line": 62,
-   "end_line": 141,
+   "end_line": 143,
    "type": "FUNCTION",
    "content_hash": "a499190e08fbe938"
   },
   "beacons/v3/beacon.c|beacons/v3/beacon.c::execute_command": {
    "file_path": "beacons/v3/beacon.c",
    "qualified_name": "beacons/v3/beacon.c::execute_command",
-   "start_line": 142,
-   "end_line": 204,
+   "start_line": 144,
+   "end_line": 206,
    "type": "FUNCTION",
-   "content_hash": "7d0dbd34de86aa6f"
+   "content_hash": "b4d00f4257776a7c"
   },
   "beacons/v3/beacon.c|beacons/v3/beacon.c::main": {
    "file_path": "beacons/v3/beacon.c",
    "qualified_name": "beacons/v3/beacon.c::main",
-   "start_line": 205,
-   "end_line": 283,
+   "start_line": 207,
+   "end_line": 298,
    "type": "FUNCTION",
-   "content_hash": "ac1fa2c242e99de8"
+   "content_hash": "edc233234ef9a0f7"
   },
   "bof.c|bof.c::__attribute__": {
    "file_path": "bof.c",
@@ -4961,9 +4961,33 @@
    "file_path": "include/beacon_common.c",
    "qualified_name": "include/beacon_common.c::run_bof_and_capture",
    "start_line": 1301,
-   "end_line": 1322,
+   "end_line": 1337,
    "type": "FUNCTION",
    "content_hash": "12d14d55cdb0f2fb"
+  },
+  "include/beacon_common.c|include/beacon_common.c::bsb_command_unwrap": {
+   "file_path": "include/beacon_common.c",
+   "qualified_name": "include/beacon_common.c::bsb_command_unwrap",
+   "start_line": 1338,
+   "end_line": 1359,
+   "type": "FUNCTION",
+   "content_hash": "f0f4577a18e26a4d"
+  },
+  "include/beacon_common.c|include/beacon_common.c::bsb_command_id_seen": {
+   "file_path": "include/beacon_common.c",
+   "qualified_name": "include/beacon_common.c::bsb_command_id_seen",
+   "start_line": 1360,
+   "end_line": 1369,
+   "type": "FUNCTION",
+   "content_hash": "1723a9971f2bc3ca"
+  },
+  "include/beacon_common.c|include/beacon_common.c::bsb_command_id_remember": {
+   "file_path": "include/beacon_common.c",
+   "qualified_name": "include/beacon_common.c::bsb_command_id_remember",
+   "start_line": 1370,
+   "end_line": 1379,
+   "type": "FUNCTION",
+   "content_hash": "004bf5ca54bdaab6"
   },
   "include/beacon_common.c_extraction.h|include/beacon_common.c_extraction.h::BEACON_COMMON": {
    "file_path": "include/beacon_common.c_extraction.h",
@@ -5425,17 +5449,57 @@
    "file_path": "include/beacon_common.h",
    "qualified_name": "include/beacon_common.h::bsb_backoff_next",
    "start_line": 190,
-   "end_line": 190,
+   "end_line": 194,
    "type": "FUNCTION",
    "content_hash": "53c677d07af00c4b"
+  },
+  "include/beacon_common.h|include/beacon_common.h::BSB_CMD_ID_MAX": {
+   "file_path": "include/beacon_common.h",
+   "qualified_name": "include/beacon_common.h::BSB_CMD_ID_MAX",
+   "start_line": 195,
+   "end_line": 195,
+   "type": "FUNCTION",
+   "content_hash": "90e7345606b56f92"
+  },
+  "include/beacon_common.h|include/beacon_common.h::BSB_CMD_ID_MEMORY": {
+   "file_path": "include/beacon_common.h",
+   "qualified_name": "include/beacon_common.h::BSB_CMD_ID_MEMORY",
+   "start_line": 196,
+   "end_line": 199,
+   "type": "FUNCTION",
+   "content_hash": "540447abadfa70a4"
+  },
+  "include/beacon_common.h|include/beacon_common.h::id": {
+   "file_path": "include/beacon_common.h",
+   "qualified_name": "include/beacon_common.h::id",
+   "start_line": 200,
+   "end_line": 203,
+   "type": "FUNCTION",
+   "content_hash": "dfa67de61c842acb"
+  },
+  "include/beacon_common.h|include/beacon_common.h::bsb_command_id_seen": {
+   "file_path": "include/beacon_common.h",
+   "qualified_name": "include/beacon_common.h::bsb_command_id_seen",
+   "start_line": 204,
+   "end_line": 206,
+   "type": "FUNCTION",
+   "content_hash": "a0a450a401317426"
+  },
+  "include/beacon_common.h|include/beacon_common.h::bsb_command_id_remember": {
+   "file_path": "include/beacon_common.h",
+   "qualified_name": "include/beacon_common.h::bsb_command_id_remember",
+   "start_line": 207,
+   "end_line": 207,
+   "type": "FUNCTION",
+   "content_hash": "720dbe0fd506f9a5"
   },
   "include/beacon_common.h|include/beacon_common.h::bsb_backoff_reset": {
    "file_path": "include/beacon_common.h",
    "qualified_name": "include/beacon_common.h::bsb_backoff_reset",
-   "start_line": 191,
-   "end_line": 193,
+   "start_line": 208,
+   "end_line": 210,
    "type": "FUNCTION",
-   "content_hash": "b2fb858735615af9"
+   "content_hash": "040d8c1d1678e495"
   },
   "include/beacon_heartbeat___health_endpoint.h|include/beacon_heartbeat___health_endpoint.h::BEACON_HEARTBEAT___HEALTH_ENDPOINT_H": {
    "file_path": "include/beacon_heartbeat___health_endpoint.h",
@@ -12826,7 +12890,10 @@
       "include/beacon_common.c::__attribute__",
       "include/beacon_common.c::fault",
       "include/beacon_common.c::RunELF",
-      "include/beacon_common.c::run_bof_and_capture"
+      "include/beacon_common.c::run_bof_and_capture",
+      "include/beacon_common.c::bsb_command_unwrap",
+      "include/beacon_common.c::bsb_command_id_seen",
+      "include/beacon_common.c::bsb_command_id_remember"
      ]
     },
     {
@@ -12889,6 +12956,11 @@
       "include/beacon_common.h::bsb_backoff_t",
       "include/beacon_common.h::bsb_backoff_init",
       "include/beacon_common.h::bsb_backoff_next",
+      "include/beacon_common.h::BSB_CMD_ID_MAX",
+      "include/beacon_common.h::BSB_CMD_ID_MEMORY",
+      "include/beacon_common.h::id",
+      "include/beacon_common.h::bsb_command_id_seen",
+      "include/beacon_common.h::bsb_command_id_remember",
       "include/beacon_common.h::bsb_backoff_reset"
      ]
     },
@@ -13336,19 +13408,19 @@
        "qualified_name": "beacons/v1/beacon.c::report_result",
        "reference_file": "beacons/v1/beacon.c",
        "reference_start_line": 24,
-       "reference_end_line": 103
+       "reference_end_line": 105
       },
       {
        "qualified_name": "beacons/v1/beacon.c::execute_command",
        "reference_file": "beacons/v1/beacon.c",
-       "reference_start_line": 104,
-       "reference_end_line": 166
+       "reference_start_line": 106,
+       "reference_end_line": 168
       },
       {
        "qualified_name": "beacons/v1/beacon.c::main",
        "reference_file": "beacons/v1/beacon.c",
-       "reference_start_line": 167,
-       "reference_end_line": 243
+       "reference_start_line": 169,
+       "reference_end_line": 258
       },
       {
        "qualified_name": "beacons/v2/beacon.c::_GNU_SOURCE",
@@ -13530,7 +13602,10 @@
         "include/beacon_common.c::__attribute__",
         "include/beacon_common.c::fault",
         "include/beacon_common.c::RunELF",
-        "include/beacon_common.c::run_bof_and_capture"
+        "include/beacon_common.c::run_bof_and_capture",
+        "include/beacon_common.c::bsb_command_unwrap",
+        "include/beacon_common.c::bsb_command_id_seen",
+        "include/beacon_common.c::bsb_command_id_remember"
        ]
       },
       {
@@ -13593,6 +13668,11 @@
         "include/beacon_common.h::bsb_backoff_t",
         "include/beacon_common.h::bsb_backoff_init",
         "include/beacon_common.h::bsb_backoff_next",
+        "include/beacon_common.h::BSB_CMD_ID_MAX",
+        "include/beacon_common.h::BSB_CMD_ID_MEMORY",
+        "include/beacon_common.h::id",
+        "include/beacon_common.h::bsb_command_id_seen",
+        "include/beacon_common.h::bsb_command_id_remember",
         "include/beacon_common.h::bsb_backoff_reset"
        ]
       },
@@ -13777,7 +13857,7 @@
      "components": [],
      "components_relations": [],
      "layer": "utility",
-     "symbol_count": 259,
+     "symbol_count": 267,
      "top_symbols": [
       {
        "n": "BEACON_COMMON_H",
@@ -13792,7 +13872,7 @@
        "k": "macro"
       }
      ],
-     "top_symbols_more": 158
+     "top_symbols_more": 164
     },
     {
      "name": "legacy",
@@ -14552,16 +14632,16 @@
      "relation": "calls into",
      "src_name": "beacons",
      "dst_name": "include",
-     "evidence": "3 imports, 52 calls across the boundary",
+     "evidence": "3 imports, 61 calls across the boundary",
      "import_count": 3,
-     "call_count": 52,
+     "call_count": 61,
      "key_edges": [
       {
        "source": "beacons/v1/beacon.c|beacons/v1/beacon.c::report_result",
        "target": "include/beacon_common.h|include/beacon_common.h::get_local_ips",
        "call_sites": [
         {
-         "line": 30,
+         "line": 31,
          "column": 16
         }
        ],
@@ -14572,7 +14652,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::bsb_generate_secure_iv",
        "call_sites": [
         {
-         "line": 63,
+         "line": 65,
          "column": 9
         }
        ],
@@ -14583,7 +14663,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::aes256_cfb_encrypt_replay",
        "call_sites": [
         {
-         "line": 72,
+         "line": 74,
          "column": 36
         }
        ],
@@ -14594,7 +14674,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::base64_encode",
        "call_sites": [
         {
-         "line": 81,
+         "line": 83,
          "column": 25
         }
        ],
@@ -14605,7 +14685,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::https_request",
        "call_sites": [
         {
-         "line": 91,
+         "line": 93,
          "column": 35
         }
        ],
@@ -14616,7 +14696,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::download_bof",
        "call_sites": [
         {
-         "line": 140,
+         "line": 142,
          "column": 34
         }
        ],
@@ -14627,7 +14707,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::run_bof_and_capture",
        "call_sites": [
         {
-         "line": 147,
+         "line": 149,
          "column": 21
         }
        ],
@@ -14638,7 +14718,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::bsb_output_init",
        "call_sites": [
         {
-         "line": 180,
+         "line": 182,
          "column": 8
         }
        ],
@@ -14654,7 +14734,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::get_local_ips",
        "call_sites": [
         {
-         "line": 30,
+         "line": 31,
          "column": 16
         }
        ],
@@ -14665,7 +14745,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::bsb_generate_secure_iv",
        "call_sites": [
         {
-         "line": 63,
+         "line": 65,
          "column": 9
         }
        ],
@@ -14676,7 +14756,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::aes256_cfb_encrypt_replay",
        "call_sites": [
         {
-         "line": 72,
+         "line": 74,
          "column": 36
         }
        ],
@@ -14687,7 +14767,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::base64_encode",
        "call_sites": [
         {
-         "line": 81,
+         "line": 83,
          "column": 25
         }
        ],
@@ -14698,7 +14778,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::https_request",
        "call_sites": [
         {
-         "line": 91,
+         "line": 93,
          "column": 35
         }
        ],
@@ -14709,7 +14789,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::download_bof",
        "call_sites": [
         {
-         "line": 140,
+         "line": 142,
          "column": 34
         }
        ],
@@ -14720,7 +14800,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::run_bof_and_capture",
        "call_sites": [
         {
-         "line": 147,
+         "line": 149,
          "column": 21
         }
        ],
@@ -14731,7 +14811,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::bsb_output_init",
        "call_sites": [
         {
-         "line": 180,
+         "line": 182,
          "column": 8
         }
        ],
@@ -14742,7 +14822,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::bsb_backoff_init",
        "call_sites": [
         {
-         "line": 187,
+         "line": 189,
          "column": 4
         }
        ],
@@ -14753,7 +14833,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::https_request",
        "call_sites": [
         {
-         "line": 194,
+         "line": 196,
          "column": 35
         }
        ],
@@ -14764,7 +14844,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::bsb_backoff_next",
        "call_sites": [
         {
-         "line": 198,
+         "line": 200,
          "column": 18
         }
        ],
@@ -14775,7 +14855,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::base64_decode",
        "call_sites": [
         {
-         "line": 203,
+         "line": 205,
          "column": 35
         }
        ],
@@ -14786,7 +14866,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::bsb_backoff_next",
        "call_sites": [
         {
-         "line": 209,
+         "line": 211,
          "column": 18
         }
        ],
@@ -14797,7 +14877,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::aes256_cfb_decrypt",
        "call_sites": [
         {
-         "line": 217,
+         "line": 219,
          "column": 20
         }
        ],
@@ -14808,7 +14888,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::bsb_backoff_reset",
        "call_sites": [
         {
-         "line": 225,
+         "line": 227,
          "column": 12
         }
        ],
@@ -14819,8 +14899,41 @@
        "target": "include/beacon_common.h|include/beacon_common.h::bsb_backoff_reset",
        "call_sites": [
         {
-         "line": 230,
+         "line": 232,
          "column": 8
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "beacons/v1/beacon.c|beacons/v1/beacon.c::main",
+       "target": "include/beacon_common.c|include/beacon_common.c::bsb_command_unwrap",
+       "call_sites": [
+        {
+         "line": 235,
+         "column": 24
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "beacons/v1/beacon.c|beacons/v1/beacon.c::main",
+       "target": "include/beacon_common.h|include/beacon_common.h::bsb_command_id_seen",
+       "call_sites": [
+        {
+         "line": 236,
+         "column": 12
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "beacons/v1/beacon.c|beacons/v1/beacon.c::main",
+       "target": "include/beacon_common.h|include/beacon_common.h::bsb_command_id_remember",
+       "call_sites": [
+        {
+         "line": 244,
+         "column": 12
         }
        ],
        "description": ""
@@ -14830,7 +14943,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::bsb_output_cleanup",
        "call_sites": [
         {
-         "line": 241,
+         "line": 256,
          "column": 4
         }
        ],
@@ -14841,7 +14954,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::get_local_ips",
        "call_sites": [
         {
-         "line": 75,
+         "line": 76,
          "column": 16
         }
        ],
@@ -14852,7 +14965,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::bsb_generate_secure_iv",
        "call_sites": [
         {
-         "line": 108,
+         "line": 110,
          "column": 9
         }
        ],
@@ -14863,7 +14976,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::aes256_cfb_encrypt_replay",
        "call_sites": [
         {
-         "line": 117,
+         "line": 119,
          "column": 36
         }
        ],
@@ -14874,7 +14987,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::base64_encode",
        "call_sites": [
         {
-         "line": 126,
+         "line": 128,
          "column": 25
         }
        ],
@@ -14885,7 +14998,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::https_request",
        "call_sites": [
         {
-         "line": 136,
+         "line": 138,
          "column": 35
         }
        ],
@@ -14896,7 +15009,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::download_bof",
        "call_sites": [
         {
-         "line": 185,
+         "line": 187,
          "column": 34
         }
        ],
@@ -14907,7 +15020,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::run_bof_and_capture",
        "call_sites": [
         {
-         "line": 192,
+         "line": 194,
          "column": 21
         }
        ],
@@ -14918,7 +15031,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::bsb_output_init",
        "call_sites": [
         {
-         "line": 225,
+         "line": 227,
          "column": 8
         }
        ],
@@ -14929,7 +15042,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::bsb_backoff_init",
        "call_sites": [
         {
-         "line": 236,
+         "line": 238,
          "column": 4
         }
        ],
@@ -14940,7 +15053,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::https_request",
        "call_sites": [
         {
-         "line": 243,
+         "line": 245,
          "column": 35
         }
        ],
@@ -14951,7 +15064,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::bsb_backoff_next",
        "call_sites": [
         {
-         "line": 247,
+         "line": 249,
          "column": 18
         }
        ],
@@ -14962,7 +15075,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::base64_decode",
        "call_sites": [
         {
-         "line": 252,
+         "line": 254,
          "column": 35
         }
        ],
@@ -14973,7 +15086,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::bsb_backoff_next",
        "call_sites": [
         {
-         "line": 258,
+         "line": 260,
          "column": 18
         }
        ],
@@ -14984,7 +15097,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::aes256_cfb_decrypt",
        "call_sites": [
         {
-         "line": 266,
+         "line": 268,
          "column": 20
         }
        ],
@@ -14995,7 +15108,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::bsb_backoff_reset",
        "call_sites": [
         {
-         "line": 274,
+         "line": 276,
          "column": 12
         }
        ],
@@ -15006,8 +15119,41 @@
        "target": "include/beacon_common.h|include/beacon_common.h::bsb_backoff_reset",
        "call_sites": [
         {
-         "line": 279,
+         "line": 281,
          "column": 8
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "beacons/v2/beacon.c|beacons/v2/beacon.c::main",
+       "target": "include/beacon_common.c|include/beacon_common.c::bsb_command_unwrap",
+       "call_sites": [
+        {
+         "line": 284,
+         "column": 24
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "beacons/v2/beacon.c|beacons/v2/beacon.c::main",
+       "target": "include/beacon_common.h|include/beacon_common.h::bsb_command_id_seen",
+       "call_sites": [
+        {
+         "line": 285,
+         "column": 12
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "beacons/v2/beacon.c|beacons/v2/beacon.c::main",
+       "target": "include/beacon_common.h|include/beacon_common.h::bsb_command_id_remember",
+       "call_sites": [
+        {
+         "line": 293,
+         "column": 12
         }
        ],
        "description": ""
@@ -15017,7 +15163,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::bsb_output_cleanup",
        "call_sites": [
         {
-         "line": 290,
+         "line": 305,
          "column": 4
         }
        ],
@@ -15039,7 +15185,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::get_local_ips",
        "call_sites": [
         {
-         "line": 68,
+         "line": 69,
          "column": 16
         }
        ],
@@ -15050,7 +15196,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::bsb_generate_secure_iv",
        "call_sites": [
         {
-         "line": 101,
+         "line": 103,
          "column": 9
         }
        ],
@@ -15061,7 +15207,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::aes256_cfb_encrypt_replay",
        "call_sites": [
         {
-         "line": 110,
+         "line": 112,
          "column": 36
         }
        ],
@@ -15072,7 +15218,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::base64_encode",
        "call_sites": [
         {
-         "line": 119,
+         "line": 121,
          "column": 25
         }
        ],
@@ -15083,7 +15229,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::https_request",
        "call_sites": [
         {
-         "line": 129,
+         "line": 131,
          "column": 35
         }
        ],
@@ -15094,7 +15240,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::download_bof",
        "call_sites": [
         {
-         "line": 178,
+         "line": 180,
          "column": 34
         }
        ],
@@ -15105,7 +15251,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::run_bof_and_capture",
        "call_sites": [
         {
-         "line": 185,
+         "line": 187,
          "column": 21
         }
        ],
@@ -15116,7 +15262,7 @@
        "target": "include/beacon_common.h|include/beacon_common.h::bsb_output_init",
        "call_sites": [
         {
-         "line": 218,
+         "line": 220,
          "column": 8
         }
        ],
@@ -15127,74 +15273,8 @@
        "target": "include/beacon_common.h|include/beacon_common.h::bsb_backoff_init",
        "call_sites": [
         {
-         "line": 225,
+         "line": 227,
          "column": 4
-        }
-       ],
-       "description": ""
-      },
-      {
-       "source": "beacons/v3/beacon.c|beacons/v3/beacon.c::main",
-       "target": "include/beacon_common.h|include/beacon_common.h::https_request",
-       "call_sites": [
-        {
-         "line": 234,
-         "column": 35
-        }
-       ],
-       "description": ""
-      },
-      {
-       "source": "beacons/v3/beacon.c|beacons/v3/beacon.c::main",
-       "target": "include/beacon_common.h|include/beacon_common.h::bsb_backoff_next",
-       "call_sites": [
-        {
-         "line": 238,
-         "column": 26
-        }
-       ],
-       "description": ""
-      },
-      {
-       "source": "beacons/v3/beacon.c|beacons/v3/beacon.c::main",
-       "target": "include/beacon_common.h|include/beacon_common.h::base64_decode",
-       "call_sites": [
-        {
-         "line": 243,
-         "column": 35
-        }
-       ],
-       "description": ""
-      },
-      {
-       "source": "beacons/v3/beacon.c|beacons/v3/beacon.c::main",
-       "target": "include/beacon_common.h|include/beacon_common.h::bsb_backoff_next",
-       "call_sites": [
-        {
-         "line": 249,
-         "column": 26
-        }
-       ],
-       "description": ""
-      },
-      {
-       "source": "beacons/v3/beacon.c|beacons/v3/beacon.c::main",
-       "target": "include/beacon_common.h|include/beacon_common.h::aes256_cfb_decrypt",
-       "call_sites": [
-        {
-         "line": 257,
-         "column": 20
-        }
-       ],
-       "description": ""
-      },
-      {
-       "source": "beacons/v3/beacon.c|beacons/v3/beacon.c::main",
-       "target": "include/beacon_common.h|include/beacon_common.h::bsb_backoff_reset",
-       "call_sites": [
-        {
-         "line": 265,
-         "column": 12
         }
        ],
        "description": ""
@@ -15538,7 +15618,7 @@
     }
    ],
    "layer": "utility",
-   "symbol_count": 740,
+   "symbol_count": 748,
    "top_symbols": [
     {
      "n": "BEACON_COMMON_H",
@@ -15553,7 +15633,7 @@
      "k": "macro"
     }
    ],
-   "top_symbols_more": 263,
+   "top_symbols_more": 269,
    "hub": false
   },
   {

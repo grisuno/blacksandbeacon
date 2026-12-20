@@ -3,7 +3,7 @@
  "format": "jsonl",
  "meta": {
   "modules": 107,
-  "entities": 1076,
+  "entities": 1084,
   "languages": {
    "c": 65,
    "h": 30,
@@ -14,8 +14,8 @@
    "class": 1,
    "constant": 39,
    "constructor": 1,
-   "function": 504,
-   "macro": 310,
+   "function": 510,
+   "macro": 312,
    "module": 107,
    "struct": 74,
    "type_alias": 14,
@@ -27,9 +27,9 @@
  },
  "coverage": {
   "overall": {
-   "documented": 367,
-   "total": 1011,
-   "percent": 36.3
+   "documented": 372,
+   "total": 1019,
+   "percent": 36.5
   },
   "by_kind": {
    "class": {
@@ -43,14 +43,14 @@
     "percent": 0.0
    },
    "function": {
-    "documented": 204,
-    "total": 504,
-    "percent": 40.5
+    "documented": 208,
+    "total": 510,
+    "percent": 40.8
    },
    "macro": {
-    "documented": 70,
-    "total": 310,
-    "percent": 22.6
+    "documented": 71,
+    "total": 312,
+    "percent": 22.8
    },
    "module": {
     "documented": 53,
@@ -245,9 +245,9 @@
     "percent": 46.2
    },
    "include/beacon_common.c": {
-    "documented": 20,
-    "total": 27,
-    "percent": 74.1
+    "documented": 22,
+    "total": 30,
+    "percent": 73.3
    },
    "include/beacon_common.c_extraction.h": {
     "documented": 0,
@@ -255,9 +255,9 @@
     "percent": 0.0
    },
    "include/beacon_common.h": {
-    "documented": 23,
-    "total": 34,
-    "percent": 67.6
+    "documented": 26,
+    "total": 39,
+    "percent": 66.7
    },
    "include/beacon_heartbeat___health_endpoint.h": {
     "documented": 0,
@@ -785,7 +785,7 @@
   {
    "uid": "include/beacon_common.c",
    "path": "modules/include.beacon_common.c.jsonl",
-   "entities": 27
+   "entities": 30
   },
   {
    "uid": "include/beacon_common.c_extraction.h",
@@ -795,7 +795,7 @@
   {
    "uid": "include/beacon_common.h",
    "path": "modules/include.beacon_common.h.jsonl",
-   "entities": 58
+   "entities": 63
   },
   {
    "uid": "include/beacon_heartbeat___health_endpoint.h",
@@ -1145,7 +1145,7 @@
  ],
  "warnings": {
   "path": "warnings.jsonl",
-  "total": 643
+  "total": 646
  },
  "usage": [
   "grep -h '\"name\":\"<Name>\"' readmenator-apidocs/api/modules/*.jsonl",

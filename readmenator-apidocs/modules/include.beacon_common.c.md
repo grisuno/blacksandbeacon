@@ -1,13 +1,13 @@
 # `include/beacon_common.c`
 
-> Source: [include/beacon_common.c:1](../../include/beacon_common.c#L1) | language `c` | coverage 74.1% | [API index](../index.md)
+> Source: [include/beacon_common.c:1](../../include/beacon_common.c#L1) | language `c` | coverage 73.3% | [API index](../index.md)
 
 BSB_OLD_LIBCURL_COMPAT: old-toolchain guards applied by bof_delivery.
 
 ## Contents
 
 - **Structs:** [`bsb_output_meta_t`](#bsb_output_meta_t), [`MemoryStruct`](#memorystruct)
-- **Functions:** [`bsb_output_init`](#bsb_output_init), [`bsb_output_cleanup`](#bsb_output_cleanup), [`bsb_output_reset`](#bsb_output_reset), [`BeaconPrintf`](#beaconprintf), [`BeaconOutput`](#beaconoutput), [`create_trampoline`](#create_trampoline), [`cleanup_trampolines`](#cleanup_trampolines), [`get_or_create_trampoline`](#get_or_create_trampoline), [`https_request`](#https_request), [`rand`](#rand), [`base64_encode`](#base64_encode), [`base64_decode`](#base64_decode), [`bsb_generate_secure_iv`](#bsb_generate_secure_iv), [`url_encode`](#url_encode), [`exec_cmd`](#exec_cmd), [`bsb_backoff_init`](#bsb_backoff_init), [`bsb_backoff_next`](#bsb_backoff_next), [`bsb_backoff_reset`](#bsb_backoff_reset), [`get_local_ips`](#get_local_ips), [`download_bof`](#download_bof), [`fault`](#fault), [`RunELF`](#runelf), [`run_bof_and_capture`](#run_bof_and_capture)
+- **Functions:** [`bsb_output_init`](#bsb_output_init), [`bsb_output_cleanup`](#bsb_output_cleanup), [`bsb_output_reset`](#bsb_output_reset), [`BeaconPrintf`](#beaconprintf), [`BeaconOutput`](#beaconoutput), [`create_trampoline`](#create_trampoline), [`cleanup_trampolines`](#cleanup_trampolines), [`get_or_create_trampoline`](#get_or_create_trampoline), [`https_request`](#https_request), [`rand`](#rand), [`base64_encode`](#base64_encode), [`base64_decode`](#base64_decode), [`bsb_generate_secure_iv`](#bsb_generate_secure_iv), [`url_encode`](#url_encode), [`exec_cmd`](#exec_cmd), [`bsb_backoff_init`](#bsb_backoff_init), [`bsb_backoff_next`](#bsb_backoff_next), [`bsb_backoff_reset`](#bsb_backoff_reset), [`get_local_ips`](#get_local_ips), [`download_bof`](#download_bof), [`fault`](#fault), [`RunELF`](#runelf), [`run_bof_and_capture`](#run_bof_and_capture), [`bsb_command_unwrap`](#bsb_command_unwrap), [`bsb_command_id_seen`](#bsb_command_id_seen), [`bsb_command_id_remember`](#bsb_command_id_remember)
 - **Macros:** [`_GNU_SOURCE`](#_gnu_source)
 
 ## Type Diagram
@@ -611,6 +611,75 @@ Returns malloc'd string (caller frees). On error or empty output, returns strdup
 > **Inherited:** Documentation from [`run_bof_and_capture`](#run_bof_and_capture) (include/beacon_common.h:173).
 
 *Calls:* [`RunELF`](#runelf), [`bsb_output_reset`](#bsb_output_reset)
+
+---
+
+<a id="bsb_command_unwrap"></a>
+
+### `bsb_command_unwrap`
+
+`function` | [include/beacon_common.c:1338](../../include/beacon_common.c#L1338)
+
+```c
+char *bsb_command_unwrap(const char *plaintext, char **cmd_id)
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `plaintext` | `char *` |  |  |
+| `cmd_id` | `char **` |  |  |
+
+**Returns:** `char *`
+
+*Called by:* [`main`](beacons.v1.beacon.c.md#main), [`main`](beacons.v2.beacon.c.md#main), [`main`](beacons.v3.beacon.c.md#main)
+
+---
+
+<a id="bsb_command_id_seen"></a>
+
+### `bsb_command_id_seen`
+
+`function` | [include/beacon_common.c:1360](../../include/beacon_common.c#L1360)
+
+```c
+int bsb_command_id_seen(const char *cmd_id)
+```
+
+Whether this id was already executed by this process.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `cmd_id` | `char *` |  |  |
+
+**Returns:** `int`
+
+> **Inherited:** Documentation from [`bsb_command_id_seen`](#bsb_command_id_seen) (include/beacon_common.h:204).
+
+---
+
+<a id="bsb_command_id_remember"></a>
+
+### `bsb_command_id_remember`
+
+`function` | [include/beacon_common.c:1370](../../include/beacon_common.c#L1370)
+
+```c
+void bsb_command_id_remember(const char *cmd_id)
+```
+
+Remember one executed id (ring buffer of BSB_CMD_ID_MEMORY).
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `cmd_id` | `char *` |  |  |
+
+> **Inherited:** Documentation from [`bsb_command_id_remember`](#bsb_command_id_remember) (include/beacon_common.h:207).
 
 ---
 

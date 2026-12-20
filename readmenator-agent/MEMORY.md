@@ -2,7 +2,7 @@
 
 > Cross-session context for agents. Sections 1-6 are regenerated from the source tree with zero LLM tokens: declared rules are quoted verbatim with `file:line`, measured baselines come from the scan. Section 7 is written by agents and humans and is preserved across rebuilds.
 
-Generated from 181 files at commit `94b4574e8056`. Read this first, then `readmenator-wiki/index.md`, then `readmenator . ask "<question>"` for anything specific.
+Generated from 181 files at commit `7f844d638f21`. Read this first, then `readmenator-wiki/index.md`, then `readmenator . ask "<question>"` for anything specific.
 
 ## 1. Purpose and domain
 
@@ -59,9 +59,9 @@ Declared:
 - none declared in instruction files (add them to AGENTS.md or record them in section 7)
 
 Measured baseline:
-- c: 93 files, 893 symbols; docstrings on 27% of symbols; functions snake_case (64%); types PascalCase (58%); median file 27 lines, max 3260.
+- c: 93 files, 896 symbols; docstrings on 27% of symbols; functions snake_case (64%); types PascalCase (58%); median file 27 lines, max 3260.
 - py: 55 files, 418 symbols; docstrings on 66% of symbols; functions snake_case (100%); types PascalCase (100%); median file 141 lines, max 1144.
-- h: 31 files, 330 symbols; docstrings on 15% of symbols; functions snake_case (54%); types PascalCase (10%); median file 6 lines, max 344.
+- h: 31 files, 335 symbols; docstrings on 16% of symbols; functions snake_case (55%); types PascalCase (10%); median file 6 lines, max 344.
 - sh: 2 files, 0 symbols; median file 34 lines, max 34.
 - Tests: 70 files under mutants/tests, tests; follow the existing naming (e.g. `test_async_i_o_for_beacon.py`).
 

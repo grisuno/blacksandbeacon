@@ -1,6 +1,6 @@
 # GraphRAG Community Reports
 
-Entities: 1954 | Relationships: 4383 | Communities: 26 | Themes: 24 | Text units: 1752
+Entities: 1962 | Relationships: 4393 | Communities: 26 | Themes: 24 | Text units: 1761
 
 Query with `readmenator . ask "<question>"` (local: BM25 + Personalized PageRank; global: map-reduce over these reports) or the MCP tool `readmenator.graphrag`.
 
@@ -10,7 +10,7 @@ Query with `readmenator . ask "<question>"` (local: BM25 + Personalized PageRank
 
 - [unassigned files] rating 7.0: `app.py` ranks 1 by PageRank, 0 importers, 0 symbols: Autor: Gris Iscomeback Correo electrónico: grisiscomeback[at]gmail[dot]com Fecha de creación: xx/xx/xxxx Licencia: GPL v3  Descripción:
 - [c2] rating 3.8: `include/config_py.py` ranks 1 by PageRank, 9 importers, 3 symbols: Python loader for BSB JSON config files.
-- [legacy] rating 2.9: `include/beacon_common.h` ranks 1 by PageRank, 5 importers, 58 symbols: http_response_t: -- HTTP response wrapper --- https_request now returns a proper struct instead of the * broken full+8 pointer trick that leaked memory.
+- [legacy] rating 2.9: `include/beacon_common.h` ranks 1 by PageRank, 5 importers, 63 symbols: http_response_t: -- HTTP response wrapper --- https_request now returns a proper struct instead of the * broken full+8 pointer trick that leaked memory.
 - [include: config] rating 1.5: `include/config.h` ranks 1 by PageRank, 6 importers, 21 symbols: bsb_config_load: Load config from path.
 - [bof/include] rating 1.4: `bof/include/beacon_api.h` ranks 1 by PageRank, 6 importers, 14 symbols: datap: Argument parser.
 - [include: aes] rating 1.0: `include/aes_cfb.h` ranks 1 by PageRank, 3 importers, 3 symbols.
@@ -44,7 +44,7 @@ Theme of 1 communities and 17 files: c2 (17 files, rating 3.8).
 
 Theme of 3 communities and 32 files: legacy (20 files, rating 2.9); include: config (6 files, rating 1.5); include: aes (6 files, rating 1.0).
 
-- [legacy] `include/beacon_common.h` ranks 1 by PageRank, 5 importers, 58 symbols: http_response_t: -- HTTP response wrapper --- https_request now returns a proper struct instead of the * broken full+8 pointer trick that leaked memory.
+- [legacy] `include/beacon_common.h` ranks 1 by PageRank, 5 importers, 63 symbols: http_response_t: -- HTTP response wrapper --- https_request now returns a proper struct instead of the * broken full+8 pointer trick that leaked memory.
 - [legacy] `include/cJSON.h` ranks 2 by PageRank, 2 importers, 40 symbols: cJSON: #define cJSON_Invalid (0) #define cJSON_False (1 << 0) #define cJSON_True (1 << 1) #define cJSON_NULL (1 << 2) #define cJSON_Number (1 << 3) #define cJSON_String (1 << 4) #define cJSON_Array (1 << 5) #define cJSON_Object (1 << 6)...
 - [include: config] `include/config.h` ranks 1 by PageRank, 6 importers, 21 symbols: bsb_config_load: Load config from path.
 - [include: config] `include/config.c` ranks 2 by PageRank, 0 importers, 28 symbols: slurp: declared in the schema.
@@ -296,7 +296,7 @@ Theme of 1 communities and 2 files: include: config_autogen (2 files, rating 0.3
 
 20 files under legacy (c 15, h 5), mostly utility. Core file include/beacon_common.h (PageRank 0.0182, imported by 5 files): http_response_t: -- HTTP response wrapper --- https_request now returns a proper struct instead of the * broken full+8 pointer trick that leaked memory. Key abstractions: http_response_t, Trampoline, SymbolResolver, TrampolineCache, bsb_backoff_t, BEACON_COMMON_H. Depends on include: aes (1), include: config (1).
 
-- `include/beacon_common.h` ranks 1 by PageRank, 5 importers, 58 symbols: http_response_t: -- HTTP response wrapper --- https_request now returns a proper struct instead of the * broken full+8 pointer trick that leaked memory.
+- `include/beacon_common.h` ranks 1 by PageRank, 5 importers, 63 symbols: http_response_t: -- HTTP response wrapper --- https_request now returns a proper struct instead of the * broken full+8 pointer trick that leaked memory.
 - `include/cJSON.h` ranks 2 by PageRank, 2 importers, 40 symbols: cJSON: #define cJSON_Invalid (0) #define cJSON_False (1 << 0) #define cJSON_True (1 << 1) #define cJSON_NULL (1 << 2) #define cJSON_Number (1 << 3) #define cJSON_String (1 << 4) #define cJSON_Array (1 << 5) #define cJSON_Object (1 << 6)...
 - `aes.h` ranks 3 by PageRank, 1 importers, 21 symbols: #define the macros below to 1/0 to enable/disable the mode of operation.
 - Hotspot `legacy/beacon_p2p.c`: 49 symbols, 30 connections (score 0.57).

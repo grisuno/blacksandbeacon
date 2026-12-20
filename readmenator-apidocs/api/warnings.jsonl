@@ -38,7 +38,7 @@
 {"code":"DOC001","uid":"beacon.h::BeaconDataLength","file":"beacon.h","line":26,"message":"function BeaconDataLength is not documented"}
 {"code":"DOC001","uid":"beacon.h::BeaconDataExtract","file":"beacon.h","line":27,"message":"function BeaconDataExtract is not documented"}
 {"code":"DOC001","uid":"beacons/v1/beacon.c","file":"beacons/v1/beacon.c","line":1,"message":"module beacons/v1/beacon.c is not documented"}
-{"code":"DOC001","uid":"beacons/v1/beacon.c::main","file":"beacons/v1/beacon.c","line":167,"message":"function main is not documented"}
+{"code":"DOC001","uid":"beacons/v1/beacon.c::main","file":"beacons/v1/beacon.c","line":169,"message":"function main is not documented"}
 {"code":"DOC001","uid":"beacons/v2/beacon.c","file":"beacons/v2/beacon.c","line":1,"message":"module beacons/v2/beacon.c is not documented"}
 {"code":"DOC001","uid":"beacons/v2/beacon.c::MAX_PEERS","file":"beacons/v2/beacon.c","line":27,"message":"macro MAX_PEERS is not documented"}
 {"code":"DOC001","uid":"beacons/v2/beacon.c::DISCOVERY_PORT","file":"beacons/v2/beacon.c","line":28,"message":"macro DISCOVERY_PORT is not documented"}
@@ -47,10 +47,10 @@
 {"code":"DOC001","uid":"beacons/v2/beacon.c::MESH_MSG_SIZE","file":"beacons/v2/beacon.c","line":31,"message":"macro MESH_MSG_SIZE is not documented"}
 {"code":"DOC001","uid":"beacons/v2/beacon.c::peer_t","file":"beacons/v2/beacon.c","line":33,"message":"struct peer_t is not documented"}
 {"code":"DOC001","uid":"beacons/v2/beacon.c::mesh_msg_t","file":"beacons/v2/beacon.c","line":41,"message":"struct mesh_msg_t is not documented"}
-{"code":"DOC001","uid":"beacons/v2/beacon.c::main","file":"beacons/v2/beacon.c","line":212,"message":"function main is not documented"}
+{"code":"DOC001","uid":"beacons/v2/beacon.c::main","file":"beacons/v2/beacon.c","line":214,"message":"function main is not documented"}
 {"code":"DOC001","uid":"beacons/v3/beacon.c","file":"beacons/v3/beacon.c","line":1,"message":"module beacons/v3/beacon.c is not documented"}
 {"code":"DOC001","uid":"beacons/v3/beacon.c::infrastructure","file":"beacons/v3/beacon.c","line":8,"message":"function infrastructure is not documented"}
-{"code":"DOC001","uid":"beacons/v3/beacon.c::main","file":"beacons/v3/beacon.c","line":205,"message":"function main is not documented"}
+{"code":"DOC001","uid":"beacons/v3/beacon.c::main","file":"beacons/v3/beacon.c","line":207,"message":"function main is not documented"}
 {"code":"DOC001","uid":"bof.c::__attribute__","file":"bof.c","line":4,"message":"function __attribute__ is not documented"}
 {"code":"DOC001","uid":"bof/cat/bof.c","file":"bof/cat/bof.c","line":1,"message":"module bof/cat/bof.c is not documented"}
 {"code":"DOC001","uid":"bof/cat/bof.c::go","file":"bof/cat/bof.c","line":15,"message":"function go is not documented"}
@@ -326,6 +326,7 @@
 {"code":"DOC001","uid":"include/beacon_common.c::bsb_backoff_next","file":"include/beacon_common.c","line":804,"message":"function bsb_backoff_next is not documented"}
 {"code":"DOC001","uid":"include/beacon_common.c::bsb_backoff_reset","file":"include/beacon_common.c","line":815,"message":"function bsb_backoff_reset is not documented"}
 {"code":"DOC001","uid":"include/beacon_common.c::fault","file":"include/beacon_common.c","line":957,"message":"function fault is not documented"}
+{"code":"DOC001","uid":"include/beacon_common.c::bsb_command_unwrap","file":"include/beacon_common.c","line":1338,"message":"function bsb_command_unwrap is not documented"}
 {"code":"DOC001","uid":"include/beacon_common.c_extraction.h","file":"include/beacon_common.c_extraction.h","line":1,"message":"module include/beacon_common.c_extraction.h is not documented"}
 {"code":"DOC001","uid":"include/beacon_common.c_extraction.h::BEACON_COMMON","file":"include/beacon_common.c_extraction.h","line":2,"message":"macro BEACON_COMMON is not documented"}
 {"code":"DOC001","uid":"include/beacon_common.h","file":"include/beacon_common.h","line":1,"message":"module include/beacon_common.h is not documented"}
@@ -338,7 +339,9 @@
 {"code":"DOC001","uid":"include/beacon_common.h::buffer","file":"include/beacon_common.h","line":156,"message":"function buffer is not documented"}
 {"code":"DOC001","uid":"include/beacon_common.h::bsb_backoff_init","file":"include/beacon_common.h","line":189,"message":"function bsb_backoff_init is not documented"}
 {"code":"DOC001","uid":"include/beacon_common.h::bsb_backoff_next","file":"include/beacon_common.h","line":190,"message":"function bsb_backoff_next is not documented"}
-{"code":"DOC001","uid":"include/beacon_common.h::bsb_backoff_reset","file":"include/beacon_common.h","line":191,"message":"function bsb_backoff_reset is not documented"}
+{"code":"DOC001","uid":"include/beacon_common.h::BSB_CMD_ID_MEMORY","file":"include/beacon_common.h","line":196,"message":"macro BSB_CMD_ID_MEMORY is not documented"}
+{"code":"DOC001","uid":"include/beacon_common.h::id","file":"include/beacon_common.h","line":200,"message":"function id is not documented"}
+{"code":"DOC001","uid":"include/beacon_common.h::bsb_backoff_reset","file":"include/beacon_common.h","line":208,"message":"function bsb_backoff_reset is not documented"}
 {"code":"DOC001","uid":"include/beacon_heartbeat___health_endpoint.h","file":"include/beacon_heartbeat___health_endpoint.h","line":1,"message":"module include/beacon_heartbeat___health_endpoint.h is not documented"}
 {"code":"DOC001","uid":"include/beacon_heartbeat___health_endpoint.h::beacon_heartbeat___health_endpoint_process","file":"include/beacon_heartbeat___health_endpoint.h","line":4,"message":"function beacon_heartbeat___health_endpoint_process is not documented"}
 {"code":"DOC001","uid":"include/bof_api_versioning.h","file":"include/bof_api_versioning.h","line":1,"message":"module include/bof_api_versioning.h is not documented"}

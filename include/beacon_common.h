@@ -188,6 +188,23 @@ typedef struct
 
 void bsb_backoff_init(bsb_backoff_t *bo, int base, int max);
 int bsb_backoff_next(bsb_backoff_t *bo);
+
+/* Command-id envelope ("LZID:<id>:<command>") and bounded execution
+ * memory. The C2 only wraps commands for beacons that echoed cmd_id in
+ * a report, so legacy deployments keep receiving plain commands. */
+#define BSB_CMD_ID_MAX 64
+#define BSB_CMD_ID_MEMORY 16
+
+/* Return the command to execute as a newly allocated string: the inner
+ * text of an envelope, or a copy of plaintext. *cmd_id receives the
+ * envelope id (newly allocated) or NULL. */
+char *bsb_command_unwrap(const char *plaintext, char **cmd_id);
+
+/* Whether this id was already executed by this process. */
+int bsb_command_id_seen(const char *cmd_id);
+
+/* Remember one executed id (ring buffer of BSB_CMD_ID_MEMORY). */
+void bsb_command_id_remember(const char *cmd_id);
 void bsb_backoff_reset(bsb_backoff_t *bo);
 
 #endif /* BEACON_COMMON_H */

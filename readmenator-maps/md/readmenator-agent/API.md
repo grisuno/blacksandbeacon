@@ -56,15 +56,17 @@ Imported by: `bof.c`
 
 ## beacons/v1/beacon.c
 Depends on: `include/beacon_common.h`
-- `report_result` (function) `beacons/v1/beacon.c:24` `static void report_result(const bsb_config_t *cfg, const char *command, const char *output)`
-- `execute_command` (function) `beacons/v1/beacon.c:104` `static char *execute_command(const bsb_config_t *cfg, const char *command)`
-- `main` (function) `beacons/v1/beacon.c:167` `int main(void)`
+- `report_result` (function) `beacons/v1/beacon.c:24` `static void report_result(const bsb_config_t *cfg, const char *command, const char *output,
+     ...`
+- `execute_command` (function) `beacons/v1/beacon.c:106` `static char *execute_command(const bsb_config_t *cfg, const char *command)`
+- `main` (function) `beacons/v1/beacon.c:169` `int main(void)`
 
 ## beacons/v2/beacon.c
 Depends on: `include/beacon_common.h`
-- `report_result` (function) `beacons/v2/beacon.c:69` `static void report_result(const bsb_config_t *cfg, const char *command, const char *output)`
-- `execute_command` (function) `beacons/v2/beacon.c:149` `static char *execute_command(const bsb_config_t *cfg, const char *command)`
-- `main` (function) `beacons/v2/beacon.c:212` `int main(void)`
+- `report_result` (function) `beacons/v2/beacon.c:69` `static void report_result(const bsb_config_t *cfg, const char *command, const char *output,
+     ...`
+- `execute_command` (function) `beacons/v2/beacon.c:151` `static char *execute_command(const bsb_config_t *cfg, const char *command)`
+- `main` (function) `beacons/v2/beacon.c:214` `int main(void)`
 
 ## beacons/v3/beacon.c
 Depends on: `include/beacon_common.h`
@@ -73,9 +75,10 @@ Depends on: `include/beacon_common.h`
  * lives in beacon_common.c. Thi...`
 - `compute_primes` (function) `beacons/v3/beacon.c:42` `static int compute_primes(int count)`
 - `evasive_sleep` (function) `beacons/v3/beacon.c:55` `static void evasive_sleep(int seconds)`
-- `report_result` (function) `beacons/v3/beacon.c:62` `static void report_result(const bsb_config_t *cfg, const char *command, const char *output)`
-- `execute_command` (function) `beacons/v3/beacon.c:142` `static char *execute_command(const bsb_config_t *cfg, const char *command)`
-- `main` (function) `beacons/v3/beacon.c:205` `int main(void)`
+- `report_result` (function) `beacons/v3/beacon.c:62` `static void report_result(const bsb_config_t *cfg, const char *command, const char *output,
+     ...`
+- `execute_command` (function) `beacons/v3/beacon.c:144` `static char *execute_command(const bsb_config_t *cfg, const char *command)`
+- `main` (function) `beacons/v3/beacon.c:207` `int main(void)`
 
 ## bof/cat/bof.c
 Depends on: `bof/include/beacon_api.h`, `bof/include/syscalls.h`

@@ -172,6 +172,9 @@ Pages: [KB_include.md](KB_include.md), [KB_include_p2.md](KB_include_p2.md)
            unsig...`
   - `run_bof_and_capture` (function, line 1301) `char *run_bof_and_capture(unsigned char *elf_data, uint32_t filesize, char *args, int arglen,
    ...`
+  - `bsb_command_unwrap` (function, line 1338) `char *bsb_command_unwrap(const char *plaintext, char **cmd_id)`
+  - `bsb_command_id_seen` (function, line 1360) `int bsb_command_id_seen(const char *cmd_id)`
+  - `bsb_command_id_remember` (function, line 1370) `void bsb_command_id_remember(const char *cmd_id)`
   - `rand` (function, line 379) `* rand() % 0 raise SIGFPE and kill the beacon. Fall back to a * neutral default instead. */ if (cfg->network.count >...`
   - `fault` (function, line 957) `* fault (SIGSEGV inside BeaconPrintf). We save the original %rsp in * a scratch slot we own below the current stack...`
   - `_GNU_SOURCE` (macro, line 10) `#define _GNU_SOURCE`
@@ -218,7 +221,10 @@ Pages: [KB_include.md](KB_include.md), [KB_include_p2.md](KB_include_p2.md)
   - `get_local_ips` (function, line 178) `char *get_local_ips(void);`
   - `bsb_backoff_init` (function, line 189) `void bsb_backoff_init(bsb_backoff_t *bo, int base, int max);`
   - `bsb_backoff_next` (function, line 190) `int bsb_backoff_next(bsb_backoff_t *bo);`
-  - `bsb_backoff_reset` (function, line 191) `void bsb_backoff_reset(bsb_backoff_t *bo);`
+  - `id` (function, line 200) `* envelope id (newly allocated) or NULL. */ char *bsb_command_unwrap(const char *plaintext, char **cmd_id);`
+  - `bsb_command_id_seen` (function, line 204) `int bsb_command_id_seen(const char *cmd_id);`
+  - `bsb_command_id_remember` (function, line 207) `void bsb_command_id_remember(const char *cmd_id);`
+  - `bsb_backoff_reset` (function, line 208) `void bsb_backoff_reset(bsb_backoff_t *bo);`
   - `g_beacon_output` (variable, line 65) `extern char *g_beacon_output;`
   - `g_printf_ptr` (variable, line 68) `extern void *g_printf_ptr;`
   - `g_strlen_ptr` (variable, line 69) `extern void *g_strlen_ptr;`
@@ -247,6 +253,8 @@ Pages: [KB_include.md](KB_include.md), [KB_include_p2.md](KB_include_p2.md)
   - `_GNU_SOURCE` (macro, line 15) `#define _GNU_SOURCE`
   - `BSB_OUTPUT_BUFFER_DEFAULT` (macro, line 26) `#define BSB_OUTPUT_BUFFER_DEFAULT`
   - `BSB_OUTPUT_TRUNCATION_MARKER` (macro, line 27) `#define BSB_OUTPUT_TRUNCATION_MARKER`
+  - `BSB_CMD_ID_MAX` (macro, line 195) `#define BSB_CMD_ID_MAX`
+  - `BSB_CMD_ID_MEMORY` (macro, line 196) `#define BSB_CMD_ID_MEMORY`
 - Depends on: `include/config.h`
 - Imported by: `beacons/v1/beacon.c`, `beacons/v2/beacon.c`, `beacons/v3/beacon.c`, `include/beacon_common.c`, `tests/test_iv_generation_c.c`
 
@@ -487,14 +495,6 @@ cJSON_Compare(const cJSON *const a, const cJSON *const b, const cJSON_bo...`
   - `cJSON_SetBoolValue` (macro, line 324) `#define cJSON_SetBoolValue(object, boolValue)`
   - `cJSON_ArrayForEach` (macro, line 331) `#define cJSON_ArrayForEach(element, array)`
 - Imported by: `include/beacon_common.c`, `include/cJSON.c`
-
-## include/certificate_pinning___tofu.h
-- Layer: utility
-- Language: h
-- Symbols:
-  - `certificate_pinning___tofu_process` (function, line 4) `bool certificate_pinning___tofu_process(void);`
-  - `CERTIFICATE_PINNING___TOFU_H` (macro, line 2) `#define CERTIFICATE_PINNING___TOFU_H`
-- Imported by: `mutants/src/certificate_pinning___tofu.c`, `src/certificate_pinning___tofu.c`
 
 
 Next: [KB_include_p2.md](KB_include_p2.md)

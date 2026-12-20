@@ -1320,3 +1320,60 @@ char *run_bof_and_capture(unsigned char *elf_data, uint32_t filesize, char *args
     *out_len = (int)produced;
     return output;
 }
+
+/* ---------------------------------------------------------------------------
+ * Command-id envelope and execution memory
+ *
+ * The C2 hands out "LZID:<id>:<command>" only to beacons that already
+ * echoed a cmd_id in a report, so old implants never see the envelope.
+ * Remembering the last ids makes a redelivered command a no-op instead of
+ * a second execution; the memory is bounded and per-process, so a crash
+ * still degrades to at-least-once.
+ * ------------------------------------------------------------------------- */
+
+static char g_cmd_ids[BSB_CMD_ID_MEMORY][BSB_CMD_ID_MAX];
+static int g_cmd_ids_count = 0;
+static int g_cmd_ids_next = 0;
+
+char *bsb_command_unwrap(const char *plaintext, char **cmd_id)
+{
+    *cmd_id = NULL;
+    if (!plaintext)
+        return strdup("");
+    if (strncmp(plaintext, "LZID:", 5) == 0)
+    {
+        const char *id_start = plaintext + 5;
+        const char *sep = strchr(id_start, ':');
+        if (sep)
+        {
+            size_t id_len = (size_t)(sep - id_start);
+            if (id_len > 0 && id_len < BSB_CMD_ID_MAX)
+            {
+                *cmd_id = strndup(id_start, id_len);
+                return strdup(sep + 1);
+            }
+        }
+    }
+    return strdup(plaintext);
+}
+
+int bsb_command_id_seen(const char *cmd_id)
+{
+    if (!cmd_id)
+        return 0;
+    for (int i = 0; i < g_cmd_ids_count; i++)
+        if (strcmp(g_cmd_ids[i], cmd_id) == 0)
+            return 1;
+    return 0;
+}
+
+void bsb_command_id_remember(const char *cmd_id)
+{
+    if (!cmd_id)
+        return;
+    strncpy(g_cmd_ids[g_cmd_ids_next], cmd_id, BSB_CMD_ID_MAX - 1);
+    g_cmd_ids[g_cmd_ids_next][BSB_CMD_ID_MAX - 1] = '\0';
+    g_cmd_ids_next = (g_cmd_ids_next + 1) % BSB_CMD_ID_MEMORY;
+    if (g_cmd_ids_count < BSB_CMD_ID_MEMORY)
+        g_cmd_ids_count++;
+}

@@ -1,12 +1,12 @@
 # `include/beacon_common.h`
 
-> Source: [include/beacon_common.h:1](../../include/beacon_common.h#L1) | language `h` | coverage 67.6% | [API index](../index.md)
+> Source: [include/beacon_common.h:1](../../include/beacon_common.h#L1) | language `h` | coverage 66.7% | [API index](../index.md)
 
 ## Contents
 
 - **Structs:** [`http_response_t`](#http_response_t), [`Trampoline`](#trampoline), [`SymbolResolver`](#symbolresolver), [`TrampolineCache`](#trampolinecache), [`bsb_backoff_t`](#bsb_backoff_t)
-- **Functions:** [`bsb_output_init`](#bsb_output_init), [`bsb_output_cleanup`](#bsb_output_cleanup), [`bsb_output_reset`](#bsb_output_reset), [`BeaconPrintf`](#beaconprintf), [`BeaconOutput`](#beaconoutput), [`create_trampoline`](#create_trampoline), [`cleanup_trampolines`](#cleanup_trampolines), [`get_or_create_trampoline`](#get_or_create_trampoline), [`https_request`](#https_request), [`base64_encode`](#base64_encode), [`base64_decode`](#base64_decode), [`url_encode`](#url_encode), [`bsb_generate_secure_iv`](#bsb_generate_secure_iv), [`aes256_cfb_encrypt`](#aes256_cfb_encrypt), [`aes256_cfb_decrypt`](#aes256_cfb_decrypt), [`aes256_cfb_encrypt_replay`](#aes256_cfb_encrypt_replay), [`aes256_cfb_decrypt_replay`](#aes256_cfb_decrypt_replay), [`buffer`](#buffer), [`RunELF`](#runelf), [`download_bof`](#download_bof), [`run_bof_and_capture`](#run_bof_and_capture), [`get_local_ips`](#get_local_ips), [`bsb_backoff_init`](#bsb_backoff_init), [`bsb_backoff_next`](#bsb_backoff_next), [`bsb_backoff_reset`](#bsb_backoff_reset)
-- **Macros:** [`_GNU_SOURCE`](#_gnu_source), [`BSB_OUTPUT_BUFFER_DEFAULT`](#bsb_output_buffer_default), [`BSB_OUTPUT_TRUNCATION_MARKER`](#bsb_output_truncation_marker)
+- **Functions:** [`bsb_output_init`](#bsb_output_init), [`bsb_output_cleanup`](#bsb_output_cleanup), [`bsb_output_reset`](#bsb_output_reset), [`BeaconPrintf`](#beaconprintf), [`BeaconOutput`](#beaconoutput), [`create_trampoline`](#create_trampoline), [`cleanup_trampolines`](#cleanup_trampolines), [`get_or_create_trampoline`](#get_or_create_trampoline), [`https_request`](#https_request), [`base64_encode`](#base64_encode), [`base64_decode`](#base64_decode), [`url_encode`](#url_encode), [`bsb_generate_secure_iv`](#bsb_generate_secure_iv), [`aes256_cfb_encrypt`](#aes256_cfb_encrypt), [`aes256_cfb_decrypt`](#aes256_cfb_decrypt), [`aes256_cfb_encrypt_replay`](#aes256_cfb_encrypt_replay), [`aes256_cfb_decrypt_replay`](#aes256_cfb_decrypt_replay), [`buffer`](#buffer), [`RunELF`](#runelf), [`download_bof`](#download_bof), [`run_bof_and_capture`](#run_bof_and_capture), [`get_local_ips`](#get_local_ips), [`bsb_backoff_init`](#bsb_backoff_init), [`bsb_backoff_next`](#bsb_backoff_next), [`id`](#id), [`bsb_command_id_seen`](#bsb_command_id_seen), [`bsb_command_id_remember`](#bsb_command_id_remember), [`bsb_backoff_reset`](#bsb_backoff_reset)
+- **Macros:** [`_GNU_SOURCE`](#_gnu_source), [`BSB_OUTPUT_BUFFER_DEFAULT`](#bsb_output_buffer_default), [`BSB_OUTPUT_TRUNCATION_MARKER`](#bsb_output_truncation_marker), [`BSB_CMD_ID_MAX`](#bsb_cmd_id_max), [`BSB_CMD_ID_MEMORY`](#bsb_cmd_id_memory)
 - **Variables:** [`g_beacon_output`](#g_beacon_output), [`g_printf_ptr`](#g_printf_ptr), [`g_strlen_ptr`](#g_strlen_ptr), [`g_memcpy_ptr`](#g_memcpy_ptr), [`g_memset_ptr`](#g_memset_ptr), [`g_exit_ptr`](#g_exit_ptr), [`g_dlsym_ptr`](#g_dlsym_ptr), [`g_dlerror_ptr`](#g_dlerror_ptr), [`g_dlopen_ptr`](#g_dlopen_ptr), [`g_dlclose_ptr`](#g_dlclose_ptr), [`g_write_ptr`](#g_write_ptr), [`g_mmap_ptr`](#g_mmap_ptr), [`g_munmap_ptr`](#g_munmap_ptr), [`g_BeaconPrintf_ptr`](#g_beaconprintf_ptr), [`g_BeaconOutput_ptr`](#g_beaconoutput_ptr), [`g_socket_ptr`](#g_socket_ptr), [`g_connect_ptr`](#g_connect_ptr), [`g_inet_addr_ptr`](#g_inet_addr_ptr), [`g_htons_ptr`](#g_htons_ptr), [`g_send_ptr`](#g_send_ptr), [`g_recv_ptr`](#g_recv_ptr), [`g_close_ptr`](#g_close_ptr), [`g_getaddrinfo_ptr`](#g_getaddrinfo_ptr), [`g_freeaddrinfo_ptr`](#g_freeaddrinfo_ptr)
 
 ## Type Diagram
@@ -287,7 +287,7 @@ Returns a struct with the response body, length, and status code. On error, data
 
 **Returns:** `http_response_t`
 
-*Called by:* [`_GNU_SOURCE`](beacons.v1.beacon.c.md#_gnu_source), [`main`](beacons.v1.beacon.c.md#main), [`main`](beacons.v2.beacon.c.md#main), [`main`](beacons.v3.beacon.c.md#main)
+*Called by:* [`main`](beacons.v1.beacon.c.md#main), [`main`](beacons.v2.beacon.c.md#main), [`main`](beacons.v3.beacon.c.md#main)
 
 ---
 
@@ -311,8 +311,6 @@ Base64 encode/decode (OpenSSL BIO-based)
 | `len` | `int` |  |  |
 
 **Returns:** `char *`
-
-*Called by:* [`_GNU_SOURCE`](beacons.v1.beacon.c.md#_gnu_source)
 
 ---
 
@@ -384,8 +382,6 @@ Returns 1 on success, 0 on failure (fail-closed).
 | `iv_out` | `unsigned char *` |  |  |
 
 **Returns:** `int`
-
-*Called by:* [`_GNU_SOURCE`](beacons.v1.beacon.c.md#_gnu_source)
 
 ---
 
@@ -468,8 +464,6 @@ Returns malloc'd buffer with IV + ciphertext. Caller must free the returned buff
 | `out_len` | `int *` |  |  |
 
 **Returns:** `unsigned char *`
-
-*Called by:* [`_GNU_SOURCE`](beacons.v1.beacon.c.md#_gnu_source)
 
 ---
 
@@ -621,8 +615,6 @@ Returns malloc'd buffer (caller frees). Falls back to "127.0.0.1".
 
 **Returns:** `char *`
 
-*Called by:* [`_GNU_SOURCE`](beacons.v1.beacon.c.md#_gnu_source)
-
 ---
 
 <a id="bsb_backoff_init"></a>
@@ -669,11 +661,77 @@ int bsb_backoff_next(bsb_backoff_t *bo);
 
 ---
 
+<a id="id"></a>
+
+### `id`
+
+`function` | [include/beacon_common.h:200](../../include/beacon_common.h#L200)
+
+```c
+* envelope id (newly allocated) or NULL. */ char *bsb_command_unwrap(const char *plaintext, char **cmd_id);
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `allocated` | `newly` |  |  |
+
+**Returns:** `* envelope`
+
+---
+
+<a id="bsb_command_id_seen"></a>
+
+### `bsb_command_id_seen`
+
+`function` | [include/beacon_common.h:204](../../include/beacon_common.h#L204)
+
+```c
+int bsb_command_id_seen(const char *cmd_id);
+```
+
+Whether this id was already executed by this process.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `cmd_id` | `char *` |  |  |
+
+**Returns:** `int`
+
+*Called by:* [`main`](beacons.v1.beacon.c.md#main), [`main`](beacons.v2.beacon.c.md#main), [`main`](beacons.v3.beacon.c.md#main)
+
+---
+
+<a id="bsb_command_id_remember"></a>
+
+### `bsb_command_id_remember`
+
+`function` | [include/beacon_common.h:207](../../include/beacon_common.h#L207)
+
+```c
+void bsb_command_id_remember(const char *cmd_id);
+```
+
+Remember one executed id (ring buffer of BSB_CMD_ID_MEMORY).
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `cmd_id` | `char *` |  |  |
+
+*Called by:* [`main`](beacons.v1.beacon.c.md#main), [`main`](beacons.v2.beacon.c.md#main), [`main`](beacons.v3.beacon.c.md#main)
+
+---
+
 <a id="bsb_backoff_reset"></a>
 
 ### `bsb_backoff_reset`
 
-`function` | [include/beacon_common.h:191](../../include/beacon_common.h#L191)
+`function` | [include/beacon_common.h:208](../../include/beacon_common.h#L208)
 
 ```c
 void bsb_backoff_reset(bsb_backoff_t *bo);
@@ -729,6 +787,34 @@ can increase this via config.json "bof.output_buffer_size".
 
 ```c
 #define BSB_OUTPUT_TRUNCATION_MARKER
+```
+
+---
+
+<a id="bsb_cmd_id_max"></a>
+
+### `BSB_CMD_ID_MAX`
+
+`macro` | [include/beacon_common.h:195](../../include/beacon_common.h#L195)
+
+```c
+#define BSB_CMD_ID_MAX
+```
+
+Command-id envelope ("LZID:<id>:<command>") and bounded execution memory.
+
+The C2 only wraps commands for beacons that echoed cmd_id in a report, so legacy deployments keep receiving plain commands.
+
+---
+
+<a id="bsb_cmd_id_memory"></a>
+
+### `BSB_CMD_ID_MEMORY`
+
+`macro` | [include/beacon_common.h:196](../../include/beacon_common.h#L196)
+
+```c
+#define BSB_CMD_ID_MEMORY
 ```
 
 ---

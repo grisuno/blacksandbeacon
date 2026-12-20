@@ -1,6 +1,14 @@
 # Subsystem: include (page 2 of 2)
 Previous: [KB_include.md](KB_include.md)
 
+## include/certificate_pinning___tofu.h
+- Layer: utility
+- Language: h
+- Symbols:
+  - `certificate_pinning___tofu_process` (function, line 4) `bool certificate_pinning___tofu_process(void);`
+  - `CERTIFICATE_PINNING___TOFU_H` (macro, line 2) `#define CERTIFICATE_PINNING___TOFU_H`
+- Imported by: `mutants/src/certificate_pinning___tofu.c`, `src/certificate_pinning___tofu.c`
+
 ## include/command_execution_via_execve.h
 - Layer: utility
 - Language: h

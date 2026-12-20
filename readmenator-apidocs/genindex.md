@@ -203,6 +203,13 @@
 - [`bsb_bof_t`](modules/include.config_autogen.h.md#bsb_bof_t) struct in `include/config_autogen.h`
 - [`bsb_c2_t`](modules/include.config.h.md#bsb_c2_t) struct in `include/config.h`
 - [`bsb_c2_t`](modules/include.config_autogen.h.md#bsb_c2_t) struct in `include/config_autogen.h`
+- [`BSB_CMD_ID_MAX`](modules/include.beacon_common.h.md#bsb_cmd_id_max) macro in `include/beacon_common.h`
+- [`BSB_CMD_ID_MEMORY`](modules/include.beacon_common.h.md#bsb_cmd_id_memory) macro in `include/beacon_common.h`
+- [`bsb_command_id_remember`](modules/include.beacon_common.c.md#bsb_command_id_remember) function in `include/beacon_common.c`
+- [`bsb_command_id_remember`](modules/include.beacon_common.h.md#bsb_command_id_remember) function in `include/beacon_common.h`
+- [`bsb_command_id_seen`](modules/include.beacon_common.c.md#bsb_command_id_seen) function in `include/beacon_common.c`
+- [`bsb_command_id_seen`](modules/include.beacon_common.h.md#bsb_command_id_seen) function in `include/beacon_common.h`
+- [`bsb_command_unwrap`](modules/include.beacon_common.c.md#bsb_command_unwrap) function in `include/beacon_common.c`
 - [`bsb_config_load`](modules/include.config.c.md#bsb_config_load) function in `include/config.c`
 - [`bsb_config_load`](modules/include.config.h.md#bsb_config_load) function in `include/config.h`
 - [`bsb_config_load`](modules/include.config_autogen.c.md#bsb_config_load) function in `include/config_autogen.c`
@@ -704,6 +711,7 @@
 
 ## I
 
+- [`id`](modules/include.beacon_common.h.md#id) function in `include/beacon_common.h`
 - [`INCLUDE_DIR`](modules/contract_agent.py.md#include_dir) constant in `contract_agent`
 - [`infrastructure`](modules/beacons.v3.beacon.c.md#infrastructure) function in `beacons/v3/beacon.c`
 - [`__init__`](modules/c2.server.py.md#c2state-__init__) constructor of `C2State` in `c2.server`

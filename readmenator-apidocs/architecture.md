@@ -12,7 +12,7 @@ flowchart TB
     classDef entry fill:#0e7490,stroke:#22d3ee,color:#ecfeff,stroke-width:2px;
     subgraph lane_0["Tier 1 - entry / orchestration"]
         direction LR
-        n_c0["legacy<br/>19 files, 733 symbols<br/>Core / utility"]:::default
+        n_c0["legacy<br/>19 files, 741 symbols<br/>Core / utility"]:::default
         n_d_include["include<br/>2 files, 16 symbols<br/>Infrastructure"]:::default
         n_d_config["config<br/>1 files, 7 symbols<br/>Infrastructure"]:::default
         n_d_c2["c2<br/>2 files, 3 symbols<br/>Core / utility"]:::default
@@ -118,7 +118,7 @@ sequenceDiagram
 
 ### `beacon.main`
 
-`beacons/v1/beacon.c:167`, score 11: `main` in a compiled-language file; entry-style name `main`.
+`beacons/v1/beacon.c:169`, score 11: `main` in a compiled-language file; entry-style name `main`.
 
 Call tree:
 
@@ -127,22 +127,25 @@ flowchart LR
     classDef default fill:#111827,stroke:#38bdf8,color:#e5e7eb;
     classDef entry fill:#0e7490,stroke:#22d3ee,color:#ecfeff,stroke-width:2px;
     classDef external fill:#1a1530,stroke:#a78bfa,color:#ede9fe;
-    n_beacons_v1_beacon_c__main["beacon.main<br/>beacon.c:167"]:::entry
+    n_beacons_v1_beacon_c__main["beacon.main<br/>beacon.c:169"]:::entry
     n_include_beacon_common_h__bsb_output_init["beacon_common.bsb_output_init<br/>Initialize the output buffer.<br/>beacon_common.h:96"]:::external
     n_include_beacon_common_h__bsb_backoff_init["beacon_common.bsb_backoff_init<br/>beacon_common.h:189"]:::external
     n_include_beacon_common_h__https_request["beacon_common.https_request<br/>HTTP client: performs GET or POST request.<br/>beacon_common.h:119"]:::external
     n_include_beacon_common_h__bsb_backoff_next["beacon_common.bsb_backoff_next<br/>beacon_common.h:190"]:::external
     n_include_beacon_common_h__base64_decode["beacon_common.base64_decode<br/>beacon_common.h:124"]:::external
     n_include_beacon_common_h__aes256_cfb_decrypt["beacon_common.aes256_cfb_decrypt<br/>beacon_common.h:136"]:::external
-    n_include_beacon_common_h__bsb_backoff_reset["beacon_common.bsb_backoff_reset<br/>beacon_common.h:191"]:::external
-    n_beacons_v1_beacon_c__execute_command["beacon.execute_command<br/>beacon.c:104"]:::default
-    n_include_beacon_common_h__download_bof["beacon_common.download_bof<br/>Download a BOF from the C2 server.<br/>beacon_common.h:169"]:::external
-    n_include_beacon_common_h__run_bof_and_capture["beacon_common.run_bof_and_capture<br/>Execute a BOF and capture its output.<br/>beacon_common.h:173"]:::external
+    n_include_beacon_common_h__bsb_backoff_reset["beacon_common.bsb_backoff_reset<br/>beacon_common.h:208"]:::external
+    n_include_beacon_common_c__bsb_command_unwrap["beacon_common.bsb_command_unwrap<br/>beacon_common.c:1338"]:::external
+    n_include_beacon_common_h__bsb_command_id_seen["beacon_common.bsb_command_id_seen<br/>Return the command to execute as a newly allo...<br/>beacon_common.h:204"]:::external
     n_beacons_v1_beacon_c__report_result["beacon.report_result<br/>beacon.c:24"]:::default
     n_include_beacon_common_h__get_local_ips["beacon_common.get_local_ips<br/>Get local IP addresses as a comma-separated s...<br/>beacon_common.h:178"]:::external
     n_include_beacon_common_h__bsb_generate_secure_iv["beacon_common.bsb_generate_secure_iv<br/>Secure IV generation: tries RAND_bytes, falls...<br/>beacon_common.h:131"]:::external
     n_include_beacon_common_h__aes256_cfb_encrypt_replay["beacon_common.aes256_cfb_encrypt_replay<br/>Replay-protected encryption: prepends counter...<br/>beacon_common.h:142"]:::external
     n_include_beacon_common_h__base64_encode["beacon_common.base64_encode<br/>HTTP client: performs GET or POST request.<br/>beacon_common.h:123"]:::external
+    n_include_beacon_common_h__bsb_command_id_remember["beacon_common.bsb_command_id_remember<br/>Return the command to execute as a newly allo...<br/>beacon_common.h:207"]:::external
+    n_beacons_v1_beacon_c__execute_command["beacon.execute_command<br/>beacon.c:106"]:::default
+    n_include_beacon_common_h__download_bof["beacon_common.download_bof<br/>Download a BOF from the C2 server.<br/>beacon_common.h:169"]:::external
+    n_include_beacon_common_h__run_bof_and_capture["beacon_common.run_bof_and_capture<br/>Execute a BOF and capture its output.<br/>beacon_common.h:173"]:::external
     n_include_beacon_common_h__bsb_output_cleanup["beacon_common.bsb_output_cleanup<br/>Initialize the output buffer.<br/>beacon_common.h:99"]:::external
     n_beacons_v1_beacon_c__main -.->|"recursion"| n_beacons_v1_beacon_c__main
     n_beacons_v1_beacon_c__main -->|"1"| n_include_beacon_common_h__bsb_output_init
@@ -159,12 +162,11 @@ flowchart LR
     n_include_beacon_common_h__aes256_cfb_decrypt -.->|"recursion"| n_include_beacon_common_h__aes256_cfb_decrypt
     n_beacons_v1_beacon_c__main -->|"7"| n_include_beacon_common_h__bsb_backoff_reset
     n_include_beacon_common_h__bsb_backoff_reset -.->|"recursion"| n_include_beacon_common_h__bsb_backoff_reset
-    n_beacons_v1_beacon_c__main -->|"8"| n_beacons_v1_beacon_c__execute_command
-    n_beacons_v1_beacon_c__execute_command -->|"1"| n_include_beacon_common_h__download_bof
-    n_include_beacon_common_h__download_bof -.->|"recursion"| n_include_beacon_common_h__download_bof
-    n_beacons_v1_beacon_c__execute_command -->|"2"| n_include_beacon_common_h__run_bof_and_capture
-    n_include_beacon_common_h__run_bof_and_capture -.->|"recursion"| n_include_beacon_common_h__run_bof_and_capture
-    n_beacons_v1_beacon_c__main -->|"9"| n_beacons_v1_beacon_c__report_result
+    n_beacons_v1_beacon_c__main -->|"8"| n_include_beacon_common_c__bsb_command_unwrap
+    n_include_beacon_common_c__bsb_command_unwrap -.->|"recursion"| n_include_beacon_common_c__bsb_command_unwrap
+    n_beacons_v1_beacon_c__main -->|"9"| n_include_beacon_common_h__bsb_command_id_seen
+    n_include_beacon_common_h__bsb_command_id_seen -.->|"recursion"| n_include_beacon_common_h__bsb_command_id_seen
+    n_beacons_v1_beacon_c__main -->|"10"| n_beacons_v1_beacon_c__report_result
     n_beacons_v1_beacon_c__report_result -->|"1"| n_include_beacon_common_h__get_local_ips
     n_include_beacon_common_h__get_local_ips -.->|"recursion"| n_include_beacon_common_h__get_local_ips
     n_beacons_v1_beacon_c__report_result -->|"2"| n_include_beacon_common_h__bsb_generate_secure_iv
@@ -174,9 +176,16 @@ flowchart LR
     n_beacons_v1_beacon_c__report_result -->|"4"| n_include_beacon_common_h__base64_encode
     n_include_beacon_common_h__base64_encode -.->|"recursion"| n_include_beacon_common_h__base64_encode
     n_beacons_v1_beacon_c__report_result -.-> n_include_beacon_common_h__https_request
-    n_beacons_v1_beacon_c__main -->|"10"| n_include_beacon_common_h__bsb_output_cleanup
+    n_beacons_v1_beacon_c__main -->|"11"| n_include_beacon_common_h__bsb_command_id_remember
+    n_include_beacon_common_h__bsb_command_id_remember -.->|"recursion"| n_include_beacon_common_h__bsb_command_id_remember
+    n_beacons_v1_beacon_c__main -->|"12"| n_beacons_v1_beacon_c__execute_command
+    n_beacons_v1_beacon_c__execute_command -->|"1"| n_include_beacon_common_h__download_bof
+    n_include_beacon_common_h__download_bof -.->|"recursion"| n_include_beacon_common_h__download_bof
+    n_beacons_v1_beacon_c__execute_command -->|"2"| n_include_beacon_common_h__run_bof_and_capture
+    n_include_beacon_common_h__run_bof_and_capture -.->|"recursion"| n_include_beacon_common_h__run_bof_and_capture
+    n_beacons_v1_beacon_c__main -->|"13"| n_include_beacon_common_h__bsb_output_cleanup
     n_include_beacon_common_h__bsb_output_cleanup -.->|"recursion"| n_include_beacon_common_h__bsb_output_cleanup
-    linkStyle 0,2,4,6,8,10,12,14,17,19,22,24,26,28,31 stroke:#f87171,stroke-width:2px;
+    linkStyle 0,2,4,6,8,10,12,14,16,18,21,23,25,27,30,33,35,37 stroke:#f87171,stroke-width:2px;
 ```
 
 Cross-file sequence:
@@ -186,6 +195,7 @@ sequenceDiagram
     autonumber
     participant p_beacons_v1_beacon_c as beacon.c
     participant p_include_beacon_common_h as beacon_common.h
+    participant p_include_beacon_common_c as beacon_common.c
     p_beacons_v1_beacon_c->>p_include_beacon_common_h: bsb_output_init()
     p_beacons_v1_beacon_c->>p_include_beacon_common_h: bsb_backoff_init()
     p_beacons_v1_beacon_c->>p_include_beacon_common_h: https_request()
@@ -193,12 +203,15 @@ sequenceDiagram
     p_beacons_v1_beacon_c->>p_include_beacon_common_h: base64_decode()
     p_beacons_v1_beacon_c->>p_include_beacon_common_h: aes256_cfb_decrypt()
     p_beacons_v1_beacon_c->>p_include_beacon_common_h: bsb_backoff_reset()
-    p_beacons_v1_beacon_c->>p_include_beacon_common_h: download_bof()
-    p_beacons_v1_beacon_c->>p_include_beacon_common_h: run_bof_and_capture()
+    p_beacons_v1_beacon_c->>p_include_beacon_common_c: bsb_command_unwrap()
+    p_beacons_v1_beacon_c->>p_include_beacon_common_h: bsb_command_id_seen()
     p_beacons_v1_beacon_c->>p_include_beacon_common_h: get_local_ips()
     p_beacons_v1_beacon_c->>p_include_beacon_common_h: bsb_generate_secure_iv()
     p_beacons_v1_beacon_c->>p_include_beacon_common_h: aes256_cfb_encrypt_replay()
     p_beacons_v1_beacon_c->>p_include_beacon_common_h: base64_encode()
+    p_beacons_v1_beacon_c->>p_include_beacon_common_h: bsb_command_id_remember()
+    p_beacons_v1_beacon_c->>p_include_beacon_common_h: download_bof()
+    p_beacons_v1_beacon_c->>p_include_beacon_common_h: run_bof_and_capture()
     p_beacons_v1_beacon_c->>p_include_beacon_common_h: bsb_output_cleanup()
 ```
 

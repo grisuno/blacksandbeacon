@@ -1,6 +1,6 @@
 # Documentation Coverage
 
-Overall: **36.3%** (367 of 1011 public modules, types, and callables). Data members are excluded from the ratio.
+Overall: **36.5%** (372 of 1019 public modules, types, and callables). Data members are excluded from the ratio.
 
 [Back to index](index.md)
 
@@ -10,8 +10,8 @@ Overall: **36.3%** (367 of 1011 public modules, types, and callables). Data memb
 |---|---|---|---|
 | class | 1 | 1 | 100.0% |
 | constructor | 0 | 1 | 0.0% |
-| function | 204 | 504 | 40.5% |
-| macro | 70 | 310 | 22.6% |
+| function | 208 | 510 | 40.8% |
+| macro | 71 | 312 | 22.8% |
 | module | 53 | 107 | 49.5% |
 | struct | 33 | 74 | 44.6% |
 | type_alias | 6 | 14 | 42.9% |
@@ -110,9 +110,9 @@ Overall: **36.3%** (367 of 1011 public modules, types, and callables). Data memb
 | [`bof/cat/cat.c`](modules/bof.cat.cat.c.md) | 8 | 12 | 66.7% |
 | [`bof/userenum/userenum.c`](modules/bof.userenum.userenum.c.md) | 8 | 12 | 66.7% |
 | [`c2.stage_payload`](modules/c2.stage_payload.py.md) | 2 | 3 | 66.7% |
+| [`include/beacon_common.h`](modules/include.beacon_common.h.md) | 26 | 39 | 66.7% |
 | [`include/config_autogen.c`](modules/include.config_autogen.c.md) | 2 | 3 | 66.7% |
-| [`include/beacon_common.h`](modules/include.beacon_common.h.md) | 23 | 34 | 67.6% |
-| [`include/beacon_common.c`](modules/include.beacon_common.c.md) | 20 | 27 | 74.1% |
+| [`include/beacon_common.c`](modules/include.beacon_common.c.md) | 22 | 30 | 73.3% |
 | [`config.generate_parsers`](modules/config.generate_parsers.py.md) | 6 | 8 | 75.0% |
 | [`contract_agent`](modules/contract_agent.py.md) | 14 | 18 | 77.8% |
 | [`c2.server`](modules/c2.server.py.md) | 26 | 27 | 96.3% |
@@ -132,7 +132,7 @@ Overall: **36.3%** (367 of 1011 public modules, types, and callables). Data memb
 
 DOC001 undocumented public item, DOC002 parameter not documented, DOC003 documented parameter missing from the signature (stale doc), DOC004 return value not documented, DOC005 raised exception not documented.
 
-DOC001: 643
+DOC001: 646
 
 - DOC001 `aes.c:5` macro Nb is not documented
 - DOC001 `aes.c:7` macro KEYLEN_256 is not documented
@@ -174,7 +174,7 @@ DOC001: 643
 - DOC001 `beacon.h:26` function BeaconDataLength is not documented
 - DOC001 `beacon.h:27` function BeaconDataExtract is not documented
 - DOC001 `beacons/v1/beacon.c:1` module beacons/v1/beacon.c is not documented
-- DOC001 `beacons/v1/beacon.c:167` function main is not documented
+- DOC001 `beacons/v1/beacon.c:169` function main is not documented
 - DOC001 `beacons/v2/beacon.c:1` module beacons/v2/beacon.c is not documented
 - DOC001 `beacons/v2/beacon.c:27` macro MAX_PEERS is not documented
 - DOC001 `beacons/v2/beacon.c:28` macro DISCOVERY_PORT is not documented
@@ -183,10 +183,10 @@ DOC001: 643
 - DOC001 `beacons/v2/beacon.c:31` macro MESH_MSG_SIZE is not documented
 - DOC001 `beacons/v2/beacon.c:33` struct peer_t is not documented
 - DOC001 `beacons/v2/beacon.c:41` struct mesh_msg_t is not documented
-- DOC001 `beacons/v2/beacon.c:212` function main is not documented
+- DOC001 `beacons/v2/beacon.c:214` function main is not documented
 - DOC001 `beacons/v3/beacon.c:1` module beacons/v3/beacon.c is not documented
 - DOC001 `beacons/v3/beacon.c:8` function infrastructure is not documented
-- DOC001 `beacons/v3/beacon.c:205` function main is not documented
+- DOC001 `beacons/v3/beacon.c:207` function main is not documented
 - DOC001 `bof.c:4` function __attribute__ is not documented
 - DOC001 `bof/cat/bof.c:1` module bof/cat/bof.c is not documented
 - DOC001 `bof/cat/bof.c:15` function go is not documented
@@ -462,6 +462,7 @@ DOC001: 643
 - DOC001 `include/beacon_common.c:804` function bsb_backoff_next is not documented
 - DOC001 `include/beacon_common.c:815` function bsb_backoff_reset is not documented
 - DOC001 `include/beacon_common.c:957` function fault is not documented
+- DOC001 `include/beacon_common.c:1338` function bsb_command_unwrap is not documented
 - DOC001 `include/beacon_common.c_extraction.h:1` module include/beacon_common.c_extraction.h is not documented
 - DOC001 `include/beacon_common.c_extraction.h:2` macro BEACON_COMMON is not documented
 - DOC001 `include/beacon_common.h:1` module include/beacon_common.h is not documented
@@ -474,7 +475,9 @@ DOC001: 643
 - DOC001 `include/beacon_common.h:156` function buffer is not documented
 - DOC001 `include/beacon_common.h:189` function bsb_backoff_init is not documented
 - DOC001 `include/beacon_common.h:190` function bsb_backoff_next is not documented
-- DOC001 `include/beacon_common.h:191` function bsb_backoff_reset is not documented
+- DOC001 `include/beacon_common.h:196` macro BSB_CMD_ID_MEMORY is not documented
+- DOC001 `include/beacon_common.h:200` function id is not documented
+- DOC001 `include/beacon_common.h:208` function bsb_backoff_reset is not documented
 - DOC001 `include/beacon_heartbeat___health_endpoint.h:1` module include/beacon_heartbeat___health_endpoint.h is not documented
 - DOC001 `include/beacon_heartbeat___health_endpoint.h:4` function beacon_heartbeat___health_endpoint_process is not documented
 - DOC001 `include/bof_api_versioning.h:1` module include/bof_api_versioning.h is not documented
@@ -631,7 +634,4 @@ DOC001: 643
 - DOC001 `include/config_autogen.h:11` struct bsb_c2_t is not documented
 - DOC001 `include/config_autogen.h:21` struct bsb_crypto_t is not documented
 - DOC001 `include/config_autogen.h:28` struct bsb_timing_t is not documented
-- DOC001 `include/config_autogen.h:35` struct bsb_network_t is not documented
-- DOC001 `include/config_autogen.h:42` struct bsb_bof_t is not documented
-- DOC001 `include/config_autogen.h:47` struct bsb_backoff_t is not documented
-- ... 143 more in `api/warnings.jsonl`
+- ... 146 more in `api/warnings.jsonl`

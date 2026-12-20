@@ -81,27 +81,27 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md), [SYMBOLS_p3.md]
 | `CALLBACK_OUTPUT_OEM` | macro | `beacon.h:11` | `#define CALLBACK_OUTPUT_OEM` |
 | `datap` | struct | `beacon.h:14` | `` |
 | `_GNU_SOURCE` | macro | `beacons/v1/beacon.c:13` | `#define _GNU_SOURCE` |
-| `execute_command` | function | `beacons/v1/beacon.c:104` | `static char *execute_command(const bsb_config_t *cfg, const char *command)` |
-| `main` | function | `beacons/v1/beacon.c:167` | `int main(void)` |
-| `report_result` | function | `beacons/v1/beacon.c:24` | `static void report_result(const bsb_config_t *cfg, const char *command, const char *output)` |
+| `execute_command` | function | `beacons/v1/beacon.c:106` | `static char *execute_command(const bsb_config_t *cfg, const char *command)` |
+| `main` | function | `beacons/v1/beacon.c:169` | `int main(void)` |
+| `report_result` | function | `beacons/v1/beacon.c:24` | `static void report_result(const bsb_config_t *cfg, const char *command, const char *output,      ...` |
 | `DISCOVERY_INTERVAL` | macro | `beacons/v2/beacon.c:29` | `#define DISCOVERY_INTERVAL` |
 | `DISCOVERY_PORT` | macro | `beacons/v2/beacon.c:28` | `#define DISCOVERY_PORT` |
 | `MAX_PEERS` | macro | `beacons/v2/beacon.c:27` | `#define MAX_PEERS` |
 | `MAX_TTL` | macro | `beacons/v2/beacon.c:30` | `#define MAX_TTL` |
 | `MESH_MSG_SIZE` | macro | `beacons/v2/beacon.c:31` | `#define MESH_MSG_SIZE` |
 | `_GNU_SOURCE` | macro | `beacons/v2/beacon.c:12` | `#define _GNU_SOURCE` |
-| `execute_command` | function | `beacons/v2/beacon.c:149` | `static char *execute_command(const bsb_config_t *cfg, const char *command)` |
-| `main` | function | `beacons/v2/beacon.c:212` | `int main(void)` |
+| `execute_command` | function | `beacons/v2/beacon.c:151` | `static char *execute_command(const bsb_config_t *cfg, const char *command)` |
+| `main` | function | `beacons/v2/beacon.c:214` | `int main(void)` |
 | `mesh_msg_t` | struct | `beacons/v2/beacon.c:41` | `` |
 | `peer_t` | struct | `beacons/v2/beacon.c:33` | `` |
-| `report_result` | function | `beacons/v2/beacon.c:69` | `static void report_result(const bsb_config_t *cfg, const char *command, const char *output)` |
+| `report_result` | function | `beacons/v2/beacon.c:69` | `static void report_result(const bsb_config_t *cfg, const char *command, const char *output,      ...` |
 | `_GNU_SOURCE` | macro | `beacons/v3/beacon.c:12` | `#define _GNU_SOURCE` |
 | `compute_primes` | function | `beacons/v3/beacon.c:42` | `static int compute_primes(int count)` |
 | `evasive_sleep` | function | `beacons/v3/beacon.c:55` | `static void evasive_sleep(int seconds)` |
-| `execute_command` | function | `beacons/v3/beacon.c:142` | `static char *execute_command(const bsb_config_t *cfg, const char *command)` |
+| `execute_command` | function | `beacons/v3/beacon.c:144` | `static char *execute_command(const bsb_config_t *cfg, const char *command)` |
 | `infrastructure` | function | `beacons/v3/beacon.c:8` | `*  * All shared infrastructure (HTTP client, crypto, BOF loader)  * lives in beacon_common.c. Thi...` |
-| `main` | function | `beacons/v3/beacon.c:205` | `int main(void)` |
-| `report_result` | function | `beacons/v3/beacon.c:62` | `static void report_result(const bsb_config_t *cfg, const char *command, const char *output)` |
+| `main` | function | `beacons/v3/beacon.c:207` | `int main(void)` |
+| `report_result` | function | `beacons/v3/beacon.c:62` | `static void report_result(const bsb_config_t *cfg, const char *command, const char *output,      ...` |
 | `__attribute__` | function | `bof.c:4` | `__attribute__((used)) __attribute__((visibility("default"))) void go(char *args, int alen)` |
 | `go` | function | `bof/cat/bof.c:15` | `void go(char *args, int alen)` |
 | `AT_FDCWD` | macro | `bof/cat/cat.c:18` | `#define AT_FDCWD` |

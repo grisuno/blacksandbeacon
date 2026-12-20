@@ -1,6 +1,6 @@
 # Second Brain
 
-*Last synthesized: 2026-12-01 | 181 files | 26 concept pages | offline, zero tokens*
+*Last synthesized: 2026-12-20 | 181 files | 26 concept pages | offline, zero tokens*
 
 > Raw sources -> readmenator wiki -> links (Karpathy LLM Wiki Pattern, deterministic).
 > Start here, then open one community page. Prefer grep over full reads.
@@ -18,13 +18,13 @@ Open work clusters around documentation (58% file coverage), 0 security findings
 | Metric | Value |
 |--------|-------|
 | Files | 181 |
-| Symbols | 1641 |
+| Symbols | 1649 |
 | Resolved imports | 99 |
 | Languages | c, h, py, sh |
 | Communities | 26 |
 | Doc coverage | 58% (105/181 files) |
 | Security findings | 0 |
-| Estimated read cost | ~32593 tokens (chars/4, offline so $0) |
+| Estimated read cost | ~32802 tokens (chars/4, offline so $0) |
 
 ## Reading Order
 
@@ -73,7 +73,7 @@ readmenator query "<question>" --target blacksandbeacon
 | `cJSON.h` | 28.0 |
 | `c2/server.py` | 27.3 |
 | `aes.h` | 22.1 |
-| `include/beacon_common.h` | 17.8 |
+| `include/beacon_common.h` | 18.3 |
 | `include/cJSON.c` | 16.5 |
 
 ## Strongest Connections

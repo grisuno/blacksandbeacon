@@ -19,8 +19,8 @@ This community groups 20 file(s) rooted at `legacy` with dominant language c (co
 | `bof.c` | c | utility | 1 | yes |
 | `cJSON.c` | c | utility | 125 | no |
 | `cJSON.h` | h | utility | 40 | no |
-| `include/beacon_common.c` | c | utility | 36 | yes |
-| `include/beacon_common.h` | h | utility | 58 | no |
+| `include/beacon_common.c` | c | utility | 39 | yes |
+| `include/beacon_common.h` | h | utility | 63 | no |
 | `include/cJSON.c` | c | utility | 125 | no |
 | `include/cJSON.h` | h | utility | 40 | no |
 | `legacy/beacon3.c` | c | utility | 28 | no |
@@ -84,12 +84,12 @@ This community groups 20 file(s) rooted at `legacy` with dominant language c (co
 
 ## Risks
 
-- [dataflow UNCHECKED_ALLOC] `beacons/v1/beacon.c:78` `report_result` `full_enc`: Result of allocator stored in `full_enc` is never checked against NULL.
-- [dataflow UNCHECKED_ALLOC] `beacons/v1/beacon.c:111` `execute_command` `payload`: Result of allocator stored in `payload` is never checked against NULL.
-- [dataflow UNCHECKED_ALLOC] `beacons/v2/beacon.c:123` `report_result` `full_enc`: Result of allocator stored in `full_enc` is never checked against NULL.
-- [dataflow UNCHECKED_ALLOC] `beacons/v2/beacon.c:156` `execute_command` `payload`: Result of allocator stored in `payload` is never checked against NULL.
-- [dataflow UNCHECKED_ALLOC] `beacons/v3/beacon.c:116` `report_result` `full_enc`: Result of allocator stored in `full_enc` is never checked against NULL.
-- [dataflow UNCHECKED_ALLOC] `beacons/v3/beacon.c:149` `execute_command` `payload`: Result of allocator stored in `payload` is never checked against NULL.
+- [dataflow UNCHECKED_ALLOC] `beacons/v1/beacon.c:80` `report_result` `full_enc`: Result of allocator stored in `full_enc` is never checked against NULL.
+- [dataflow UNCHECKED_ALLOC] `beacons/v1/beacon.c:113` `execute_command` `payload`: Result of allocator stored in `payload` is never checked against NULL.
+- [dataflow UNCHECKED_ALLOC] `beacons/v2/beacon.c:125` `report_result` `full_enc`: Result of allocator stored in `full_enc` is never checked against NULL.
+- [dataflow UNCHECKED_ALLOC] `beacons/v2/beacon.c:158` `execute_command` `payload`: Result of allocator stored in `payload` is never checked against NULL.
+- [dataflow UNCHECKED_ALLOC] `beacons/v3/beacon.c:118` `report_result` `full_enc`: Result of allocator stored in `full_enc` is never checked against NULL.
+- [dataflow UNCHECKED_ALLOC] `beacons/v3/beacon.c:151` `execute_command` `payload`: Result of allocator stored in `payload` is never checked against NULL.
 - [dataflow DEAD_STORE] `cJSON.c:1676` `print_array` `output_pointer`: `output_pointer` assigned at line 1676 but never read afterwards.
 - [dataflow DEAD_STORE] `cJSON.c:1908` `print_object` `output_pointer`: `output_pointer` assigned at line 1908 but never read afterwards.
 - [dataflow DEAD_STORE] `include/beacon_common.c:376` `https_request` `chunk`: `chunk` assigned at line 376 but never read afterwards.

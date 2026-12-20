@@ -2,7 +2,7 @@
 
 > Cross-session context for agents. Sections 1-6 are regenerated from the source tree with zero LLM tokens: declared rules are quoted verbatim with `file:line`, measured baselines come from the scan. Section 7 is written by agents and humans and is preserved across rebuilds.
 
-Generated from 181 files at commit `94b4574e8056`. Read this first, then `readmenator-wiki/index.md`, then `readmenator . ask "<question>"` for anything specific.
+Generated from 181 files at commit `7f844d638f21`. Read this first, then `readmenator-wiki/index.md`, then `readmenator . ask "<question>"` for anything specific.
 
 ## 1. Purpose and domain
 
@@ -59,9 +59,9 @@ Declared:
 - none declared in instruction files (add them to AGENTS.md or record them in section 7)
 
 Measured baseline:
-- c: 93 files, 893 symbols; docstrings on 27% of symbols; functions snake_case (64%); types PascalCase (58%); median file 27 lines, max 3260.
+- c: 93 files, 896 symbols; docstrings on 27% of symbols; functions snake_case (64%); types PascalCase (58%); median file 27 lines, max 3260.
 - py: 55 files, 418 symbols; docstrings on 66% of symbols; functions snake_case (100%); types PascalCase (100%); median file 141 lines, max 1144.
-- h: 31 files, 330 symbols; docstrings on 15% of symbols; functions snake_case (54%); types PascalCase (10%); median file 6 lines, max 344.
+- h: 31 files, 335 symbols; docstrings on 16% of symbols; functions snake_case (55%); types PascalCase (10%); median file 6 lines, max 344.
 - sh: 2 files, 0 symbols; median file 34 lines, max 34.
 - Tests: 70 files under mutants/tests, tests; follow the existing naming (e.g. `test_async_i_o_for_beacon.py`).
 
@@ -95,4 +95,5 @@ Append with `readmenator . remember "<note>" --kind <kind>` (kinds: business, de
 - 2026-11-13 [gotcha] Staging debugging: config_py.py deep-merge passes server.stage_token through correctly. Two gotchas fixed: (1) copy_to_clipboard now only fires on interactive TTY — headless server runs (tests/smoke) must not pollute the operator clipboard; (2) stage_payload exits with a clear message on HTTP 404/403: staging disabled or token mismatch, one-liner must come from the running server. Real incident: a stale server.py process loaded before stage_token was added kept serving STAGE_FORBIDDEN on :707...
 - 2026-11-13 [decision] Random per-run runtime values in c2/server.py load_runtime_config: port (free-port probe), master_key_hex (secrets.token_hex(32) -> HKDF enc/hmac), stage_token, client_id (bsb-<hex4>) generated when absent from config.json+env; recorded in cfg['generated'] and printed in main banner. build_stage_config() serves runtime-wins JSON (file values replaced by generated ones, server section + derived key bytes stripped) so fileless beacons match the server run. Bug fixed: beacon_common.c:378 rand()...
 - 2026-12-01 [decision] RunELF must protect ELF sections by SHF flags, not force every section R-X: desktop_vnc writes resolver state in .bss/.data and crashed with exit 139. Fixed in include/beacon_common.c (text RX, writable data RW, rodata R) with tests/test_bof_writable_sections.py; verified real snap+serve on Metasploitable2 and Debian trixie. Static musl cannot support this BOF because dlopen resolves NULL; Metasploitable used the dynamically linked beacon with a self-contained x64 glibc/libX11 runtime. New BS...
+- 2026-12-01 [decision] Certificate pinning regression fixed: CURLOPT_PINNEDPUBLICKEY is a curl enum, so #ifdef never enables it. Use LIBCURL_VERSION_NUM >= 0x072700 (7.39.0) and fail closed when an older libcurl cannot enforce a configured pin. Updated the six-BOF staging expectation for desktop_vnc. Canonical suite: 158 passed, 1 skipped; valid and mismatched SPKI pin integration tests both pass.
 <!-- readmenator:memory:notes:end -->

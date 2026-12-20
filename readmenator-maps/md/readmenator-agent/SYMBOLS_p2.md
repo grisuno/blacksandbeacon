@@ -119,6 +119,9 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `bsb_backoff_init` | function | `include/beacon_common.c:797` | `void bsb_backoff_init(bsb_backoff_t *bo, int base, int max)` |
 | `bsb_backoff_next` | function | `include/beacon_common.c:804` | `int bsb_backoff_next(bsb_backoff_t *bo)` |
 | `bsb_backoff_reset` | function | `include/beacon_common.c:815` | `void bsb_backoff_reset(bsb_backoff_t *bo)` |
+| `bsb_command_id_remember` | function | `include/beacon_common.c:1370` | `void bsb_command_id_remember(const char *cmd_id)` |
+| `bsb_command_id_seen` | function | `include/beacon_common.c:1360` | `int bsb_command_id_seen(const char *cmd_id)` |
+| `bsb_command_unwrap` | function | `include/beacon_common.c:1338` | `char *bsb_command_unwrap(const char *plaintext, char **cmd_id)` |
 | `bsb_curl_pin_format` | function | `include/beacon_common.c:331` | `static void bsb_curl_pin_format(const char *in, char *out, size_t outsz)` |
 | `bsb_generate_secure_iv` | function | `include/beacon_common.c:506` | `int bsb_generate_secure_iv(unsigned char *iv_out)` |
 | `bsb_output_cleanup` | function | `include/beacon_common.c:136` | `void bsb_output_cleanup(void)` |
@@ -143,6 +146,8 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `url_encode` | function | `include/beacon_common.c:537` | `char *url_encode(const char *in, size_t in_len, size_t *out_len)` |
 | `BEACON_COMMON` | macro | `include/beacon_common.c_extraction.h:2` | `#define BEACON_COMMON` |
 | `BEACON_COMMON_H` | macro | `include/beacon_common.h:13` | `#define BEACON_COMMON_H` |
+| `BSB_CMD_ID_MAX` | macro | `include/beacon_common.h:195` | `#define BSB_CMD_ID_MAX` |
+| `BSB_CMD_ID_MEMORY` | macro | `include/beacon_common.h:196` | `#define BSB_CMD_ID_MEMORY` |
 | `BSB_OUTPUT_BUFFER_DEFAULT` | macro | `include/beacon_common.h:26` | `#define BSB_OUTPUT_BUFFER_DEFAULT` |
 | `BSB_OUTPUT_TRUNCATION_MARKER` | macro | `include/beacon_common.h:27` | `#define BSB_OUTPUT_TRUNCATION_MARKER` |
 | `BeaconOutput` | function | `include/beacon_common.h:108` | `void BeaconOutput(int type, const char *data, int len);` |
@@ -160,8 +165,10 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `base64_encode` | function | `include/beacon_common.h:123` | `char *base64_encode(const unsigned char *input, int len);` |
 | `bsb_backoff_init` | function | `include/beacon_common.h:189` | `void bsb_backoff_init(bsb_backoff_t *bo, int base, int max);` |
 | `bsb_backoff_next` | function | `include/beacon_common.h:190` | `int bsb_backoff_next(bsb_backoff_t *bo);` |
-| `bsb_backoff_reset` | function | `include/beacon_common.h:191` | `void bsb_backoff_reset(bsb_backoff_t *bo);` |
+| `bsb_backoff_reset` | function | `include/beacon_common.h:208` | `void bsb_backoff_reset(bsb_backoff_t *bo);` |
 | `bsb_backoff_t` | struct | `include/beacon_common.h:182` | `` |
+| `bsb_command_id_remember` | function | `include/beacon_common.h:207` | `void bsb_command_id_remember(const char *cmd_id);` |
+| `bsb_command_id_seen` | function | `include/beacon_common.h:204` | `int bsb_command_id_seen(const char *cmd_id);` |
 | `bsb_generate_secure_iv` | function | `include/beacon_common.h:131` | `int bsb_generate_secure_iv(unsigned char *iv_out);` |
 | `bsb_output_cleanup` | function | `include/beacon_common.h:99` | `void bsb_output_cleanup(void);` |
 | `bsb_output_init` | function | `include/beacon_common.h:96` | `int bsb_output_init(size_t capacity);` |
@@ -198,6 +205,7 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `get_or_create_trampoline` | function | `include/beacon_common.h:113` | `void *get_or_create_trampoline(void *target, void *near_hint);` |
 | `http_response_t` | struct | `include/beacon_common.h:33` | `` |
 | `https_request` | function | `include/beacon_common.h:119` | `http_response_t https_request(const bsb_config_t *cfg, const char *url, const char *method, const char *post_data);` |
+| `id` | function | `include/beacon_common.h:200` | `* envelope id (newly allocated) or NULL. */ char *bsb_command_unwrap(const char *plaintext, char **cmd_id);` |
 | `run_bof_and_capture` | function | `include/beacon_common.h:173` | `char *run_bof_and_capture(unsigned char *elf_data, uint32_t filesize, char *args, int arglen, int *out_len);` |
 | `url_encode` | function | `include/beacon_common.h:127` | `char *url_encode(const char *in, size_t in_len, size_t *out_len);` |
 | `BEACON_HEARTBEAT___HEALTH_ENDPOINT_H` | macro | `include/beacon_heartbeat___health_endpoint.h:2` | `#define BEACON_HEARTBEAT___HEALTH_ENDPOINT_H` |
@@ -488,13 +496,5 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `CALLBACK_OUTPUT` | macro | `issudo.c:3` | `#define CALLBACK_OUTPUT` |
 | `NULL` | macro | `issudo.c:2` | `#define NULL` |
 | `SYS_close` | macro | `issudo.c:16` | `#define SYS_close` |
-| `SYS_getpwuid_r` | macro | `issudo.c:18` | `#define SYS_getpwuid_r` |
-| `SYS_getuid` | macro | `issudo.c:17` | `#define SYS_getuid` |
-| `SYS_openat` | macro | `issudo.c:14` | `#define SYS_openat` |
-| `SYS_read` | macro | `issudo.c:15` | `#define SYS_read` |
-| `get_username_from_uid` | function | `issudo.c:51` | `static int get_username_from_uid(long uid, char *buf, int buf_size)` |
-| `go` | function | `issudo.c:121` | `void go(char *args, int alen)` |
-| `size_t` | type_alias | `issudo.c:6` | `typedef unsigned long size_t;` |
-| `ssize_t` | type_alias | `issudo.c:7` | `typedef long ssize_t;` |
 
 Next: [SYMBOLS_p3.md](SYMBOLS_p3.md)

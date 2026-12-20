@@ -3,6 +3,14 @@ Previous: [SYMBOLS_p3.md](SYMBOLS_p3.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `test_pin_option_set_only_when_fingerprint_present` | method | `tests/test_certificate_pinning.py:346` | `def test_pin_option_set_only_when_fingerprint_present(self)` |
+| `test_tofu_first_connection_stores_fingerprint` | method | `tests/test_certificate_pinning.py:307` | `def test_tofu_first_connection_stores_fingerprint(self)` |
+| `main` | function | `tests/test_certificate_pinning_c.c:90` | `int main(void)` |
+| `test_cert_fingerprint_defaults_to_empty` | function | `tests/test_certificate_pinning_c.c:19` | `static void test_cert_fingerprint_defaults_to_empty(void **state)` |
+| `test_cert_fingerprint_invalid_length_fails` | function | `tests/test_certificate_pinning_c.c:55` | `static void test_cert_fingerprint_invalid_length_fails(void **state)` |
+| `test_cert_fingerprint_loads_from_config` | function | `tests/test_certificate_pinning_c.c:29` | `static void test_cert_fingerprint_loads_from_config(void **state)` |
+| `test_network_struct_has_fingerprint_field` | function | `tests/test_certificate_pinning_c.c:82` | `static void test_network_struct_has_fingerprint_field(void **state)` |
+| `compile_harness` | function | `tests/test_config.py:25` | `def compile_harness()` |
 | `main` | function | `tests/test_config.py:187` | `def main()` |
 | `run_harness` | function | `tests/test_config.py:46` | `def run_harness(config_text)` |
 | `test_bad_hex_key` | function | `tests/test_config.py:172` | `def test_bad_hex_key()` |

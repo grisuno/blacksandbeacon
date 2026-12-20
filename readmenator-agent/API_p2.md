@@ -37,6 +37,9 @@ Depends on: `include/aes.h`, `include/beacon_common.h`, `include/cJSON.h`
            unsig...`
 - `run_bof_and_capture` (function) `include/beacon_common.c:1301` `char *run_bof_and_capture(unsigned char *elf_data, uint32_t filesize, char *args, int arglen,
    ...`
+- `bsb_command_unwrap` (function) `include/beacon_common.c:1338` `char *bsb_command_unwrap(const char *plaintext, char **cmd_id)`
+- `bsb_command_id_seen` (function) `include/beacon_common.c:1360` `int bsb_command_id_seen(const char *cmd_id)`
+- `bsb_command_id_remember` (function) `include/beacon_common.c:1370` `void bsb_command_id_remember(const char *cmd_id)`
 
 ## include/beacon_common.h
 Depends on: `include/config.h`
@@ -65,7 +68,10 @@ Imported by: `beacons/v1/beacon.c`, `beacons/v2/beacon.c`, `beacons/v3/beacon.c`
 - `get_local_ips` (function) `include/beacon_common.h:178` `char *get_local_ips(void);` -- Get local IP addresses as a comma-separated string.
 - `bsb_backoff_init` (function) `include/beacon_common.h:189` `void bsb_backoff_init(bsb_backoff_t *bo, int base, int max);`
 - `bsb_backoff_next` (function) `include/beacon_common.h:190` `int bsb_backoff_next(bsb_backoff_t *bo);`
-- `bsb_backoff_reset` (function) `include/beacon_common.h:191` `void bsb_backoff_reset(bsb_backoff_t *bo);`
+- `id` (function) `include/beacon_common.h:200` `* envelope id (newly allocated) or NULL. */ char *bsb_command_unwrap(const char *plaintext, char **cmd_id);`
+- `bsb_command_id_seen` (function) `include/beacon_common.h:204` `int bsb_command_id_seen(const char *cmd_id);` -- Return the command to execute as a newly allocated string: the inner text of an envelope, or a copy of plaintext....
+- `bsb_command_id_remember` (function) `include/beacon_common.h:207` `void bsb_command_id_remember(const char *cmd_id);` -- Return the command to execute as a newly allocated string: the inner text of an envelope, or a copy of plaintext....
+- `bsb_backoff_reset` (function) `include/beacon_common.h:208` `void bsb_backoff_reset(bsb_backoff_t *bo);`
 
 ## include/beacon_heartbeat___health_endpoint.h
 Imported by: `mutants/src/beacon_heartbeat___health_endpoint.c`, `src/beacon_heartbeat___health_endpoint.c`
