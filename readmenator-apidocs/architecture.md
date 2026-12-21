@@ -4,7 +4,7 @@
 
 ## Architecture Overview
 
-29 components stacked in 2 dependency tiers (weighted Eades-Lin-Smyth ordering: arrows point from dependent to dependency, top to bottom). Labels are import counts, thick arrows the top quartile; 0 transitively implied edges are omitted. Dashed red arrows are upward dependencies: the smallest set of imports that closes every cycle and breaks the layering. Cyan components hold entry points. Interactive version: `readmenator-apidocs/index.html#/flows`.
+31 components stacked in 2 dependency tiers (weighted Eades-Lin-Smyth ordering: arrows point from dependent to dependency, top to bottom). Labels are import counts, thick arrows the top quartile; 0 transitively implied edges are omitted. Dashed red arrows are upward dependencies: the smallest set of imports that closes every cycle and breaks the layering. Cyan components hold entry points. Interactive version: `readmenator-apidocs/index.html#/flows`.
 
 ```mermaid
 flowchart TB
@@ -12,42 +12,46 @@ flowchart TB
     classDef entry fill:#0e7490,stroke:#22d3ee,color:#ecfeff,stroke-width:2px;
     subgraph lane_0["Tier 1 - entry / orchestration"]
         direction LR
-        n_c0["legacy<br/>19 files, 741 symbols<br/>Core / utility"]:::default
-        n_d_include["include<br/>2 files, 16 symbols<br/>Infrastructure"]:::default
+        n_c0["include: cJSON<br/>22 files, 791 symbols<br/>Core / utility"]:::default
+        n_d_include["include<br/>3 files, 17 symbols<br/>Core / utility"]:::default
         n_d_config["config<br/>1 files, 7 symbols<br/>Infrastructure"]:::default
         n_d_c2["c2<br/>2 files, 3 symbols<br/>Core / utility"]:::default
         n_d_bof["bof<br/>4 files, 56 symbols<br/>Core / utility"]:::default
         n_d__root_["(root)<br/>6 files, 39 symbols<br/>Core / utility"]:::entry
-        n_c9["mutants/src: bof_path_traversal_hardening<br/>3 files, 4 symbols<br/>Core / utility"]:::default
-        n_c8["mutants/src: bof_api_versioning<br/>3 files, 4 symbols<br/>Presentation / entry"]:::default
-        n_c7["mutants/src: beacon_heartbeat___health_endpoint<br/>3 files, 4 symbols<br/>Presentation / entry"]:::default
-        n_c6["mutants/src: beacon_common.c_extraction<br/>3 files, 1 symbols<br/>Core / utility"]:::default
-        n_c5["mutants/src: async_i_o_for_beacon<br/>3 files, 4 symbols<br/>Core / utility"]:::default
-        n_c24["include: config_autogen<br/>2 files, 30 symbols<br/>Infrastructure"]:::default
-        n_c23["mutants/src: unified_config_schema<br/>3 files, 4 symbols<br/>Infrastructure"]:::default
-        n_c22["mutants/src: tls_client_certificate_authentication<br/>3 files, 4 symbols<br/>Infrastructure"]:::default
-        n_c21["mutants/src: structured_jsonl_logging<br/>3 files, 4 symbols<br/>Infrastructure"]:::default
-        n_c20["mutants/src: socks5___http_proxy_support<br/>3 files, 4 symbols<br/>Presentation / entry"]:::default
+        n_c9["mutants/src: beacon_heartbeat___health_endpoint<br/>3 files, 4 symbols<br/>Presentation / entry"]:::default
+        n_c8["mutants/src: beacon_common.c_extraction<br/>3 files, 1 symbols<br/>Core / utility"]:::default
+        n_c7["mutants/src: async_i_o_for_beacon<br/>3 files, 4 symbols<br/>Core / utility"]:::default
+        n_c26["include: config_autogen<br/>2 files, 30 symbols<br/>Infrastructure"]:::default
+        n_c25["mutants/src: unified_config_schema<br/>3 files, 4 symbols<br/>Infrastructure"]:::default
+        n_c24["mutants/src: tls_client_certificate_authentication<br/>3 files, 4 symbols<br/>Infrastructure"]:::default
+        n_c23["mutants/src: structured_jsonl_logging<br/>3 files, 4 symbols<br/>Infrastructure"]:::default
+        n_c22["mutants/src: socks5___http_proxy_support<br/>3 files, 4 symbols<br/>Presentation / entry"]:::default
+        n_c21["mutants/src: replay_protection<br/>3 files, 4 symbols<br/>Core / utility"]:::default
+        n_c20["mutants/src: pre-commit_+_ci_hardening<br/>3 files, 1 symbols<br/>Core / utility"]:::default
         n_c2["bof/include<br/>8 files, 123 symbols<br/>Core / utility"]:::default
-        n_c19["mutants/src: replay_protection<br/>3 files, 4 symbols<br/>Core / utility"]:::default
-        n_c18["mutants/src: pre-commit_+_ci_hardening<br/>3 files, 1 symbols<br/>Core / utility"]:::default
-        n_c16["mutants/src: iv_generation_with_entropy_verification<br/>3 files, 4 symbols<br/>Core / utility"]:::default
-        n_c15["mutants/src: hkdf_key_derivation<br/>3 files, 4 symbols<br/>Core / utility"]:::default
-        n_c14["mutants/src: containerized_build_+_sbom<br/>3 files, 1 symbols<br/>Infrastructure"]:::default
-        n_c13["mutants/src: command_execution_via_execve<br/>3 files, 4 symbols<br/>Core / utility"]:::default
-        n_c12["mutants/src: certificate_pinning___tofu<br/>3 files, 4 symbols<br/>Core / utility"]:::default
-        n_c11["mutants/src: c2_rest_api<br/>3 files, 4 symbols<br/>Presentation / entry"]:::default
-        n_c10["mutants/src: bof_streaming_(large_outputs)<br/>3 files, 4 symbols<br/>Core / utility"]:::default
+        n_c18["mutants/src: iv_generation_with_entropy_verification<br/>3 files, 4 symbols<br/>Core / utility"]:::default
+        n_c17["mutants/src: hkdf_key_derivation<br/>3 files, 4 symbols<br/>Core / utility"]:::default
+        n_c16["mutants/src: containerized_build_+_sbom<br/>3 files, 1 symbols<br/>Infrastructure"]:::default
+        n_c15["mutants/src: command_execution_via_execve<br/>3 files, 4 symbols<br/>Core / utility"]:::default
+        n_c14["mutants/src: certificate_pinning___tofu<br/>3 files, 4 symbols<br/>Core / utility"]:::default
+        n_c13["mutants/src: c2_rest_api<br/>3 files, 4 symbols<br/>Presentation / entry"]:::default
+        n_c12["mutants/src: bof_streaming_(large_outputs)<br/>3 files, 4 symbols<br/>Core / utility"]:::default
+        n_c11["mutants/src: bof_path_traversal_hardening<br/>3 files, 4 symbols<br/>Core / utility"]:::default
+        n_c10["mutants/src: bof_api_versioning<br/>3 files, 4 symbols<br/>Presentation / entry"]:::default
         n_c1["c2<br/>3 files, 36 symbols<br/>Core / utility"]:::entry
     end
     subgraph lane_1["Tier 2 - foundation"]
         direction LR
-        n_c4["include: config<br/>4 files, 51 symbols<br/>Infrastructure"]:::default
+        n_c6["include: bw_stealth<br/>4 files, 88 symbols<br/>Core / utility"]:::default
+        n_c5["include: bw_pipeline<br/>4 files, 22 symbols<br/>Core / utility"]:::default
+        n_c4["include: config<br/>4 files, 53 symbols<br/>Infrastructure"]:::default
         n_c3["include: aes<br/>4 files, 71 symbols<br/>Core / utility"]:::default
     end
     n_c0 -->|"1"| n_c3
     n_c0 -->|"1"| n_c4
-    n_c0 ~~~ n_c4
+    n_c0 ==>|"2"| n_c5
+    n_c0 ==>|"2"| n_c6
+    n_c0 ~~~ n_c6
 ```
 
 ---

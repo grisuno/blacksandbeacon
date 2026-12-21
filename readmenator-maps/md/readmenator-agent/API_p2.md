@@ -43,7 +43,7 @@ Depends on: `include/aes.h`, `include/beacon_common.h`, `include/cJSON.h`
 
 ## include/beacon_common.h
 Depends on: `include/config.h`
-Imported by: `beacons/v1/beacon.c`, `beacons/v2/beacon.c`, `beacons/v3/beacon.c`, `include/beacon_common.c`, `tests/test_iv_generation_c.c`
+Imported by: `beacons/v1/beacon.c`, `beacons/v2/beacon.c`, `beacons/v3/beacon.c`, `beacons/v4/beacon.c`, `include/beacon_common.c`, `tests/test_iv_generation_c.c`
 - `bsb_output_init` (function) `include/beacon_common.h:96` `int bsb_output_init(size_t capacity);` -- Initialize the output buffer.
 - `bsb_output_cleanup` (function) `include/beacon_common.h:99` `void bsb_output_cleanup(void);` -- Initialize the output buffer.
 - `bsb_output_reset` (function) `include/beacon_common.h:102` `void bsb_output_reset(void);` -- Initialize the output buffer.
@@ -88,6 +88,145 @@ Imported by: `mutants/src/bof_path_traversal_hardening.c`, `src/bof_path_travers
 ## include/bof_streaming_(large_outputs).h
 Imported by: `mutants/src/bof_streaming_(large_outputs).c`, `src/bof_streaming_(large_outputs).c`
 - `bof_streaming_` (function) `include/bof_streaming_(large_outputs).h:4` `bool bof_streaming_(large_outputs)_process(void);`
+
+## include/bw_io.c
+Depends on: `include/bw_io.h`
+- `bw_memfd_new` (function) `include/bw_io.c:15` `int bw_memfd_new(const char *name)`
+- `bw_write_all` (function) `include/bw_io.c:20` `int bw_write_all(int fd, const void *buf, size_t len)`
+- `bw_read_fd_all` (function) `include/bw_io.c:36` `uint8_t *bw_read_fd_all(int fd, size_t *out_len)`
+- `bw_read_file` (function) `include/bw_io.c:74` `uint8_t *bw_read_file(const char *path, size_t *out_len)`
+
+## include/bw_io.h
+Imported by: `beacons/v4/beacon.c`, `include/bw_io.c`, `include/bw_pipeline.c`
+- `bw_memfd_new` (function) `include/bw_io.h:7` `int bw_memfd_new(const char *name);`
+- `bw_write_all` (function) `include/bw_io.h:8` `int bw_write_all(int fd, const void *buf, size_t len);`
+- `bw_read_fd_all` (function) `include/bw_io.h:9` `uint8_t *bw_read_fd_all(int fd, size_t *out_len);`
+- `bw_read_file` (function) `include/bw_io.h:10` `uint8_t *bw_read_file(const char *path, size_t *out_len);`
+
+## include/bw_jump.S
+- `bw_elf_jump` (function) `include/bw_jump.S:4`
+
+## include/bw_loader.c
+Depends on: `include/bw_loader.h`
+- `bw_now_ns` (function) `include/bw_loader.c:20` `static unsigned long bw_now_ns(void)`
+- `range_ok` (function) `include/bw_loader.c:27` `static int range_ok(size_t off, size_t size, size_t len)`
+- `read_fd_all` (function) `include/bw_loader.c:32` `static uint8_t *read_fd_all(int fd, size_t *out_len)`
+- `bw_print` (function) `include/bw_loader.c:66` `static void bw_print(const char *s, int len)`
+- `bw_read` (function) `include/bw_loader.c:80` `static int bw_read(char *buf, int len)`
+- `bw_exit` (function) `include/bw_loader.c:85` `static void bw_exit(int code)`
+- `bw_now_ns_export` (function) `include/bw_loader.c:90` `static unsigned long bw_now_ns_export(void)`
+- `bw_bof_sym_lookup` (function) `include/bw_loader.c:108` `static uintptr_t bw_bof_sym_lookup(const char *name)`
+- `bw_bof_release` (function) `include/bw_loader.c:116` `void bw_bof_release(struct bw_bof_ctx *ctx)`
+- `bw_bof_load` (function) `include/bw_loader.c:128` `int bw_bof_load(uint8_t *img, size_t len, struct bw_bof_ctx *ctx)`
+- `bw_bof_load_file` (function) `include/bw_loader.c:354` `int bw_bof_load_file(const char *path, struct bw_bof_ctx *ctx)`
+- `bw_bof_invoke` (function) `include/bw_loader.c:370` `int bw_bof_invoke(struct bw_bof_ctx *ctx, int argc, char **argv)`
+- `bw_elf_set_error` (function) `include/bw_loader.c:379` `static void bw_elf_set_error(const char *why)`
+- `bw_elf_last_error` (function) `include/bw_loader.c:384` `const char *bw_elf_last_error(void)`
+- `bw_elf_load` (function) `include/bw_loader.c:391` `int bw_elf_load(int fd, uintptr_t *entry_out, uintptr_t *sp_out)`
+
+## include/bw_loader.h
+Imported by: `beacons/v4/beacon.c`, `include/bw_loader.c`
+- `bw_bof_release` (function) `include/bw_loader.h:16` `void bw_bof_release(struct bw_bof_ctx *ctx);`
+- `bw_bof_load` (function) `include/bw_loader.h:17` `int bw_bof_load(uint8_t *img, size_t len, struct bw_bof_ctx *ctx);`
+- `bw_bof_load_file` (function) `include/bw_loader.h:18` `int bw_bof_load_file(const char *path, struct bw_bof_ctx *ctx);`
+- `bw_bof_invoke` (function) `include/bw_loader.h:19` `int bw_bof_invoke(struct bw_bof_ctx *ctx, int argc, char **argv);`
+- `bw_elf_load` (function) `include/bw_loader.h:21` `int bw_elf_load(int fd, uintptr_t *entry_out, uintptr_t *sp_out);`
+- `bw_elf_last_error` (function) `include/bw_loader.h:22` `const char *bw_elf_last_error(void);`
+- `bw_elf_jump` (function) `include/bw_loader.h:23` `void bw_elf_jump(uintptr_t entry, uintptr_t sp) __attribute__((noreturn));`
+
+## include/bw_pipeline.c
+Depends on: `include/bw_io.h`, `include/bw_pipeline.h`
+- `minigcc_main` (function) `include/bw_pipeline.c:18` `int minigcc_main(int argc, char **argv);`
+- `ld_main` (function) `include/bw_pipeline.c:19` `int ld_main(int argc, char **argv);`
+- `wait_child` (function) `include/bw_pipeline.c:21` `static int wait_child(pid_t pid, int *status)`
+- `run_tool` (function) `include/bw_pipeline.c:32` `static int run_tool(int (*fn)(int, char **), int argc, char **argv, int out_fd, int err_fd)`
+- `run_ld` (function) `include/bw_pipeline.c:64` `static int run_ld(int in_fd, int out_fd, const char *fmt, int err_fd)`
+- `bw_pipeline_compile` (function) `include/bw_pipeline.c:81` `int bw_pipeline_compile(const uint8_t *src, size_t srclen, struct bw_compile *out)`
+- `bw_compile_free` (function) `include/bw_pipeline.c:146` `void bw_compile_free(struct bw_compile *c)`
+
+## include/bw_pipeline.h
+Imported by: `beacons/v4/beacon.c`, `include/bw_pipeline.c`
+- `bw_pipeline_compile` (function) `include/bw_pipeline.h:19` `int bw_pipeline_compile(const uint8_t *src, size_t srclen, struct bw_compile *out);`
+- `bw_compile_free` (function) `include/bw_pipeline.h:20` `void bw_compile_free(struct bw_compile *c);`
+
+## include/bw_slot.c
+Depends on: `include/bw_slot.h`, `include/bw_stealth.h`
+- `func_name` (function) `include/bw_slot.c:13` `static const char *func_name(CvmState *vm, uint32_t idx)`
+- `resolve_func` (function) `include/bw_slot.c:24` `static int resolve_func(CvmState *vm, const char *name, uint32_t *out)`
+- `data_r64` (function) `include/bw_slot.c:45` `static uint64_t data_r64(CvmState *vm, size_t off)`
+- `data_w64` (function) `include/bw_slot.c:53` `static void data_w64(CvmState *vm, size_t off, uint64_t v)`
+- `ensure_guest_stack` (function) `include/bw_slot.c:59` `static void ensure_guest_stack(CvmState *vm)`
+- `reset_frames` (function) `include/bw_slot.c:81` `static void reset_frames(CvmState *vm)`
+- `call_func` (function) `include/bw_slot.c:90` `static int call_func(CvmState *vm, uint32_t idx, int argc, uint64_t *args, int64_t *ret)`
+- `find_slot` (function) `include/bw_slot.c:127` `static struct bw_slot *find_slot(struct bw_slot *slots, int max, const char *name)`
+- `free_slot` (function) `include/bw_slot.c:135` `static struct bw_slot *free_slot(struct bw_slot *slots, int max)`
+- `slot_release` (function) `include/bw_slot.c:143` `static void slot_release(struct bw_slot *s)`
+- `bw_slot_load` (function) `include/bw_slot.c:156` `int bw_slot_load(struct bw_slot *slots, int max, const char *name, const uint8_t *data,
+         ...`
+- `slot_save_globals` (function) `include/bw_slot.c:196` `static int slot_save_globals(struct bw_slot *s, CvmState *vm)`
+- `bw_slot_call` (function) `include/bw_slot.c:213` `int bw_slot_call(struct bw_slot *slots, int max, const char *name, const char *func, int argc,
+  ...`
+- `bw_slot_drop` (function) `include/bw_slot.c:286` `int bw_slot_drop(struct bw_slot *slots, int max, const char *name)`
+- `bw_slot_destroy_all` (function) `include/bw_slot.c:295` `void bw_slot_destroy_all(struct bw_slot *slots, int max)`
+- `bw_slot_list` (function) `include/bw_slot.c:302` `int bw_slot_list(struct bw_slot *slots, int max, FILE *out)`
+
+## include/bw_slot.h
+Imported by: `beacons/v4/beacon.c`, `include/bw_slot.c`
+- `bw_slot_load` (function) `include/bw_slot.h:21` `int bw_slot_load(struct bw_slot *slots, int max, const char *name, const uint8_t *data, size_t len, char *err...`
+- `bw_slot_call` (function) `include/bw_slot.h:23` `int bw_slot_call(struct bw_slot *slots, int max, const char *name, const char *func, int argc, uint64_t *args...`
+- `bw_slot_drop` (function) `include/bw_slot.h:25` `int bw_slot_drop(struct bw_slot *slots, int max, const char *name);`
+- `bw_slot_destroy_all` (function) `include/bw_slot.h:26` `void bw_slot_destroy_all(struct bw_slot *slots, int max);`
+- `bw_slot_list` (function) `include/bw_slot.h:27` `int bw_slot_list(struct bw_slot *slots, int max, FILE *out);`
+
+## include/bw_stealth.c
+Depends on: `include/bw_stealth.h`
+- `raw6` (function) `include/bw_stealth.c:36` `static inline long raw6(long n, long a, long b, long c, long d, long e, long f)`
+- `bw_sc0` (function) `include/bw_stealth.c:49` `long bw_sc0(long nr)`
+- `bw_sc1` (function) `include/bw_stealth.c:50` `long bw_sc1(long nr, long a)`
+- `bw_sc2` (function) `include/bw_stealth.c:51` `long bw_sc2(long nr, long a, long b)`
+- `bw_sc3` (function) `include/bw_stealth.c:52` `long bw_sc3(long nr, long a, long b, long c)`
+- `bw_sc4` (function) `include/bw_stealth.c:53` `long bw_sc4(long nr, long a, long b, long c, long d)`
+- `bw_sc5` (function) `include/bw_stealth.c:54` `long bw_sc5(long nr, long a, long b, long c, long d, long e)`
+- `bw_sc6` (function) `include/bw_stealth.c:58` `long bw_sc6(long nr, long a, long b, long c, long d, long e, long f)`
+- `bw_getrandom` (function) `include/bw_stealth.c:63` `int bw_getrandom(void *buf, size_t len)`
+- `bw_scrub` (function) `include/bw_stealth.c:81` `void bw_scrub(void *p, size_t n)`
+- `bw_harden_process` (function) `include/bw_stealth.c:89` `int bw_harden_process(void)`
+- `bw_wipe_environ` (function) `include/bw_stealth.c:100` `void bw_wipe_environ(void)`
+- `bw_masquerade` (function) `include/bw_stealth.c:110` `void bw_masquerade(const char *name, char *argv0)`
+- `bw_traced` (function) `include/bw_stealth.c:125` `int bw_traced(void)`
+- `bw_self_delete` (function) `include/bw_stealth.c:153` `void bw_self_delete(void)`
+- `rotl32` (function) `include/bw_stealth.c:168` `static uint32_t rotl32(uint32_t x, int n)`
+- `chacha20_block` (function) `include/bw_stealth.c:178` `static void chacha20_block(const uint8_t key[32], uint32_t counter, const uint8_t nonce[12],
+    ...`
+- `bw_seal_init` (function) `include/bw_stealth.c:213` `void bw_seal_init(void)`
+- `bw_seal_random_nonce` (function) `include/bw_stealth.c:221` `void bw_seal_random_nonce(uint8_t nonce[8])`
+- `bw_chacha20_xor` (function) `include/bw_stealth.c:229` `void bw_chacha20_xor(uint8_t *p, size_t n, const uint8_t key[32], const uint8_t nonce[12])`
+- `bw_seal` (function) `include/bw_stealth.c:246` `void bw_seal(uint8_t *p, size_t n, const uint8_t nonce8[8])`
+- `bw_sleep_ms` (function) `include/bw_stealth.c:260` `void bw_sleep_ms(unsigned ms)`
+- `bw_panic` (function) `include/bw_stealth.c:271` `void bw_panic(void)`
+
+## include/bw_stealth.h
+Imported by: `beacons/v4/beacon.c`, `include/bw_slot.c`, `include/bw_stealth.c`
+- `bw_sc0` (function) `include/bw_stealth.h:7` `long bw_sc0(long nr);`
+- `bw_sc1` (function) `include/bw_stealth.h:8` `long bw_sc1(long nr, long a);`
+- `bw_sc2` (function) `include/bw_stealth.h:9` `long bw_sc2(long nr, long a, long b);`
+- `bw_sc3` (function) `include/bw_stealth.h:10` `long bw_sc3(long nr, long a, long b, long c);`
+- `bw_sc4` (function) `include/bw_stealth.h:11` `long bw_sc4(long nr, long a, long b, long c, long d);`
+- `bw_sc5` (function) `include/bw_stealth.h:12` `long bw_sc5(long nr, long a, long b, long c, long d, long e);`
+- `bw_sc6` (function) `include/bw_stealth.h:13` `long bw_sc6(long nr, long a, long b, long c, long d, long e, long f);`
+- `bw_getrandom` (function) `include/bw_stealth.h:15` `int bw_getrandom(void *buf, size_t len);`
+- `bw_scrub` (function) `include/bw_stealth.h:16` `void bw_scrub(void *p, size_t n);`
+- `bw_harden_process` (function) `include/bw_stealth.h:18` `int bw_harden_process(void);`
+- `bw_wipe_environ` (function) `include/bw_stealth.h:19` `void bw_wipe_environ(void);`
+- `bw_masquerade` (function) `include/bw_stealth.h:20` `void bw_masquerade(const char *name, char *argv0);`
+- `bw_traced` (function) `include/bw_stealth.h:21` `int bw_traced(void);`
+- `bw_self_delete` (function) `include/bw_stealth.h:22` `void bw_self_delete(void);`
+- `bw_panic` (function) `include/bw_stealth.h:23` `void bw_panic(void) __attribute__((noreturn));`
+- `bw_seal_init` (function) `include/bw_stealth.h:25` `void bw_seal_init(void);`
+- `bw_chacha20_xor` (function) `include/bw_stealth.h:26` `void bw_chacha20_xor(uint8_t *p, size_t n, const uint8_t key[32], const uint8_t nonce[12]);`
+- `bw_seal` (function) `include/bw_stealth.h:27` `void bw_seal(uint8_t *p, size_t n, const uint8_t nonce[8]);`
+- `bw_seal_random_nonce` (function) `include/bw_stealth.h:28` `void bw_seal_random_nonce(uint8_t nonce[8]);`
+- `bw_sleep_ms` (function) `include/bw_stealth.h:29` `void bw_sleep_ms(unsigned ms);`
 
 ## include/c2_rest_api.h
 Imported by: `mutants/src/c2_rest_api.c`, `src/c2_rest_api.c`
@@ -256,17 +395,18 @@ Depends on: `include/config.h`
 - `parse_timing` (function) `include/config.c:474` `static void parse_timing(const char *p, const char *end, bsb_config_t *cfg)`
 - `parse_network` (function) `include/config.c:518` `static void parse_network(const char *p, const char *end, bsb_config_t *cfg)`
 - `parse_bof` (function) `include/config.c:586` `static void parse_bof(const char *p, const char *end, bsb_config_t *cfg)`
-- `parse_backoff` (function) `include/config.c:620` `static void parse_backoff(const char *p, const char *end, bsb_config_t *cfg)`
-- `bsb_config_load` (function) `include/config.c:655` `int bsb_config_load(const char *path, bsb_config_t *cfg, char *err, size_t errlen)` -- } else { p = skip_value(p, end); if (!p) return; } p = skip_ws(p, end); if (p < end && *p == ',') p++; } } /*...
-- `binary_dir` (function) `include/config.c:798` `static const char *binary_dir(char *out, size_t outsz)` -- Return the directory the running binary lives in, or NULL if we cannot resolve it (e.g. on platforms without...
-- `bsb_config_load_default` (function) `include/config.c:820` `int bsb_config_load_default(bsb_config_t *cfg, char *err, size_t errlen)`
-- `bsb_config_sleep_seconds` (function) `include/config.c:853` `int bsb_config_sleep_seconds(const bsb_config_t *cfg)`
+- `parse_stealth` (function) `include/config.c:620` `static void parse_stealth(const char *p, const char *end, bsb_config_t *cfg)`
+- `parse_backoff` (function) `include/config.c:674` `static void parse_backoff(const char *p, const char *end, bsb_config_t *cfg)`
+- `bsb_config_load` (function) `include/config.c:709` `int bsb_config_load(const char *path, bsb_config_t *cfg, char *err, size_t errlen)` -- } else { p = skip_value(p, end); if (!p) return; } p = skip_ws(p, end); if (p < end && *p == ',') p++; } } /*...
+- `binary_dir` (function) `include/config.c:860` `static const char *binary_dir(char *out, size_t outsz)` -- Return the directory the running binary lives in, or NULL if we cannot resolve it (e.g. on platforms without...
+- `bsb_config_load_default` (function) `include/config.c:882` `int bsb_config_load_default(bsb_config_t *cfg, char *err, size_t errlen)`
+- `bsb_config_sleep_seconds` (function) `include/config.c:915` `int bsb_config_sleep_seconds(const bsb_config_t *cfg)`
 
 ## include/config.h
 Imported by: `include/beacon_common.h`, `include/config.c`, `mutants/tests/config_harness.c`, `tests/config_harness.c`, `tests/test_certificate_pinning_c.c`, `tests/test_hkdf_key_derivation_c.c`
-- `bsb_config_load` (function) `include/config.h:89` `int bsb_config_load(const char *path, bsb_config_t *cfg, char *err, size_t errlen);` -- Load config from path.
-- `bsb_config_load_default` (function) `include/config.h:92` `int bsb_config_load_default(bsb_config_t *cfg, char *err, size_t errlen);` -- Load config from path.
-- `bsb_config_sleep_seconds` (function) `include/config.h:95` `int bsb_config_sleep_seconds(const bsb_config_t *cfg);` -- Load config from path.
+- `bsb_config_load` (function) `include/config.h:100` `int bsb_config_load(const char *path, bsb_config_t *cfg, char *err, size_t errlen);` -- Load config from path.
+- `bsb_config_load_default` (function) `include/config.h:103` `int bsb_config_load_default(bsb_config_t *cfg, char *err, size_t errlen);` -- Load config from path.
+- `bsb_config_sleep_seconds` (function) `include/config.h:106` `int bsb_config_sleep_seconds(const bsb_config_t *cfg);` -- Load config from path.
 
 ## include/config_autogen.c
 Depends on: `include/config_autogen.h`
@@ -296,7 +436,7 @@ Imported by: `include/config_autogen.c`
 
 ## include/config_py.py
 Imported by: `c2/server.py`, `mutants/tests/test_certificate_pinning.py`, `tests/test_c2_beacon_bof_integration.py`, `tests/test_certificate_pinning.py`, `tests/test_hkdf_key_derivation.py`, `tests/test_iv_generation.py`, `tests/test_replay_protection.py`, `tests/test_runtime_random.py`
-- `load_config` (function) `include/config_py.py:94` `def load_config(path)` -- Load and validate a BSB config file.
+- `load_config` (function) `include/config_py.py:102` `def load_config(path)` -- Load and validate a BSB config file.
 
 ## include/config_py_autogen.py
 - `load_config` (function) `include/config_py_autogen.py:89` `def load_config(path)` -- Load and validate a BSB config file.
@@ -337,153 +477,6 @@ Imported by: `mutants/src/unified_config_schema.c`, `src/unified_config_schema.c
 - `strcmp` (function) `issudo.c:40` `static int strcmp(const char *s1, const char *s2)` -- strcmp mínimo (necesario para comparar strings)
 - `get_username_from_uid` (function) `issudo.c:51` `static int get_username_from_uid(long uid, char *buf, int buf_size)` -- Obtener username desde /etc/passwd (sin libc)
 - `go` (function) `issudo.c:121` `void go(char *args, int alen)`
-
-## legacy/beacon3.c
-- `BeaconPrintf` (function) `legacy/beacon3.c:196` `void BeaconPrintf(int type, const char *fmt, ...)` -- === BEACON API ===
-- `BeaconOutput` (function) `legacy/beacon3.c:213` `void BeaconOutput(int type, const char *data, int len)`
-- `create_trampoline` (function) `legacy/beacon3.c:227` `static void *create_trampoline(void *target)` -- === CRATE TRAPOLINE ===
-- `cleanup_trampolines` (function) `legacy/beacon3.c:268` `static void cleanup_trampolines(void)` -- === CLEAN TRAMPOLINE ===
-- `get_or_create_trampoline` (function) `legacy/beacon3.c:286` `static void *get_or_create_trampoline(void *target)`
-- `WriteMemoryCallback` (function) `legacy/beacon3.c:324` `static size_t WriteMemoryCallback(void *contents, size_t size, size_t nmemb, void *userp)` -- === CURL WRITE CALLBACK ===
-- `https_request` (function) `legacy/beacon3.c:342` `char *https_request(const char *url, const char *method, const char *post_data)` -- === HTTPS REQUEST ===
-- `base64_encode` (function) `legacy/beacon3.c:436` `char *base64_encode(const unsigned char *input, int len)` -- === BASE64 ===
-- `base64_decode` (function) `legacy/beacon3.c:454` `unsigned char *base64_decode(const char *input, int *len)`
-- `aes256_cfb_encrypt` (function) `legacy/beacon3.c:480` `unsigned char *aes256_cfb_encrypt(const unsigned char *key, const unsigned char *iv,
-            ...` -- === AES CFB ===
-- `aes256_cfb_decrypt` (function) `legacy/beacon3.c:514` `unsigned char *aes256_cfb_decrypt(const unsigned char *key, const unsigned char *iv,
-            ...`
-- `exec_cmd` (function) `legacy/beacon3.c:550` `char *exec_cmd(const char *cmd, int *out_len)` -- === EXEC CMD ===
-- `page_align` (function) `legacy/beacon3.c:576` `static size_t page_align(size_t size)` -- === Función auxiliar: alinear al tamaño de página ===
-- `RunELF` (function) `legacy/beacon3.c:584` `int RunELF(const char *functionname, unsigned char *elf_data, uint32_t filesize,
-           unsig...`
-- `get_local_ips` (function) `legacy/beacon3.c:1083` `char *get_local_ips()` -- === GET LOCAL IPs ===
-- `download_bof` (function) `legacy/beacon3.c:1118` `unsigned char *download_bof(const char *url, size_t *out_size)` -- === DOWNLOAD BOF ===
-- `run_bof_and_capture` (function) `legacy/beacon3.c:1141` `char *run_bof_and_capture(unsigned char *elf_data, uint32_t filesize, char *args, int arglen,
-   ...` -- === RUN BOF AND CAPTURE ===
-- `main` (function) `legacy/beacon3.c:1187` `int main()` -- === MAIN ===
-
-## legacy/beacon5.c
-- `BeaconPrintf` (function) `legacy/beacon5.c:239` `void BeaconPrintf(int type, const char *fmt, ...)` -- === BEACON API ===
-- `BeaconOutput` (function) `legacy/beacon5.c:256` `void BeaconOutput(int type, const char *data, int len)`
-- `create_trampoline` (function) `legacy/beacon5.c:270` `static void *create_trampoline(void *target)` -- === CRATE TRAPOLINE ===
-- `cleanup_trampolines` (function) `legacy/beacon5.c:311` `static void cleanup_trampolines(void)` -- === CLEAN TRAMPOLINE ===
-- `get_or_create_trampoline` (function) `legacy/beacon5.c:329` `static void *get_or_create_trampoline(void *target)`
-- `WriteMemoryCallback` (function) `legacy/beacon5.c:367` `static size_t WriteMemoryCallback(void *contents, size_t size, size_t nmemb, void *userp)` -- === CURL WRITE CALLBACK ===
-- `https_request` (function) `legacy/beacon5.c:385` `char *https_request(const char *url, const char *method, const char *post_data)` -- === HTTPS REQUEST ===
-- `base64_encode` (function) `legacy/beacon5.c:479` `char *base64_encode(const unsigned char *input, int len)` -- === BASE64 ===
-- `base64_decode` (function) `legacy/beacon5.c:497` `unsigned char *base64_decode(const char *input, int *len)`
-- `aes256_cfb_encrypt` (function) `legacy/beacon5.c:523` `unsigned char *aes256_cfb_encrypt(const unsigned char *key, const unsigned char *iv,
-            ...` -- === AES CFB ===
-- `aes256_cfb_decrypt` (function) `legacy/beacon5.c:557` `unsigned char *aes256_cfb_decrypt(const unsigned char *key, const unsigned char *iv,
-            ...`
-- `exec_cmd` (function) `legacy/beacon5.c:593` `char *exec_cmd(const char *cmd, int *out_len)` -- === EXEC CMD ===
-- `page_align` (function) `legacy/beacon5.c:619` `static size_t page_align(size_t size)` -- === Función auxiliar: alinear al tamaño de página ===
-- `RunELF` (function) `legacy/beacon5.c:627` `int RunELF(const char *functionname, unsigned char *elf_data, uint32_t filesize,
-           unsig...`
-- `get_local_ips` (function) `legacy/beacon5.c:1126` `char *get_local_ips()` -- === GET LOCAL IPs ===
-- `download_bof` (function) `legacy/beacon5.c:1161` `unsigned char *download_bof(const char *url, size_t *out_size)` -- === DOWNLOAD BOF ===
-- `run_bof_and_capture` (function) `legacy/beacon5.c:1184` `char *run_bof_and_capture(unsigned char *elf_data, uint32_t filesize, char *args, int arglen,
-   ...` -- === RUN BOF AND CAPTURE ===
-- `mesh_mark_seen` (function) `legacy/beacon5.c:1231` `void mesh_mark_seen(const char *msg_id)`
-- `mesh_is_seen` (function) `legacy/beacon5.c:1240` `int mesh_is_seen(const char *msg_id)`
-- `mesh_add_peer` (function) `legacy/beacon5.c:1255` `void mesh_add_peer(const char *ip, int port)`
-- `mesh_cleanup_peers` (function) `legacy/beacon5.c:1283` `void mesh_cleanup_peers()`
-- `mesh_send_to_peer` (function) `legacy/beacon5.c:1300` `int mesh_send_to_peer(const char *ip, int port, const mesh_msg_t *msg)`
-- `mesh_propagate` (function) `legacy/beacon5.c:1324` `void mesh_propagate(const char *command)`
-- `mesh_discovery_thread` (function) `legacy/beacon5.c:1356` `void *mesh_discovery_thread(void *arg)`
-- `mesh_listener_thread` (function) `legacy/beacon5.c:1447` `void *mesh_listener_thread(void *arg)`
-- `mesh_send_message` (function) `legacy/beacon5.c:1667` `void mesh_send_message(int type, const char *target, const char *payload)`
-- `main` (function) `legacy/beacon5.c:1702` `int main(int argc, char **argv)` -- === MAIN ===
-
-## legacy/beacon6.c
-- `delay_ms` (function) `legacy/beacon6.c:197` `static void delay_ms(int ms)` -- sleep ofuscated using poll
-- `is_prime` (function) `legacy/beacon6.c:204` `static unsigned int is_prime(unsigned int x)` -- -- Lógica de números primos (sin cambios esenciales) ---
-- `get_nth_prime_limited` (function) `legacy/beacon6.c:224` `static unsigned int get_nth_prime_limited(unsigned int n)` -- if ((x & 1) == 0) return 0; /* even > 2 unsigned int d = 3; while (d * d <= x) { if (x % d == 0) return 0; d += 2; }...
-- `portable_rand_19k_29k` (function) `legacy/beacon6.c:253` `static unsigned int portable_rand_19k_29k(void)`
-- `BeaconPrintf` (function) `legacy/beacon6.c:266` `void BeaconPrintf(int type, const char *fmt, ...)` -- === BEACON API ===
-- `BeaconOutput` (function) `legacy/beacon6.c:283` `void BeaconOutput(int type, const char *data, int len)`
-- `create_trampoline` (function) `legacy/beacon6.c:297` `static void *create_trampoline(void *target)` -- === CRATE TRAPOLINE ===
-- `cleanup_trampolines` (function) `legacy/beacon6.c:338` `static void cleanup_trampolines(void)` -- === CLEAN TRAMPOLINE ===
-- `get_or_create_trampoline` (function) `legacy/beacon6.c:356` `static void *get_or_create_trampoline(void *target)`
-- `WriteMemoryCallback` (function) `legacy/beacon6.c:394` `static size_t WriteMemoryCallback(void *contents, size_t size, size_t nmemb, void *userp)` -- === CURL WRITE CALLBACK ===
-- `https_request` (function) `legacy/beacon6.c:412` `char *https_request(const char *url, const char *method, const char *post_data)` -- === HTTPS REQUEST ===
-- `base64_encode` (function) `legacy/beacon6.c:506` `char *base64_encode(const unsigned char *input, int len)` -- === BASE64 ===
-- `base64_decode` (function) `legacy/beacon6.c:524` `unsigned char *base64_decode(const char *input, int *len)`
-- `aes256_cfb_encrypt` (function) `legacy/beacon6.c:550` `unsigned char *aes256_cfb_encrypt(const unsigned char *key, const unsigned char *iv,
-            ...` -- === AES CFB ===
-- `aes256_cfb_decrypt` (function) `legacy/beacon6.c:584` `unsigned char *aes256_cfb_decrypt(const unsigned char *key, const unsigned char *iv,
-            ...`
-- `exec_cmd` (function) `legacy/beacon6.c:620` `char *exec_cmd(const char *cmd, int *out_len)` -- === EXEC CMD ===
-- `page_align` (function) `legacy/beacon6.c:646` `static size_t page_align(size_t size)` -- === Función auxiliar: alinear al tamaño de página ===
-- `RunELF` (function) `legacy/beacon6.c:654` `int RunELF(const char *functionname, unsigned char *elf_data, uint32_t filesize,
-           unsig...`
-- `get_local_ips` (function) `legacy/beacon6.c:1153` `char *get_local_ips()` -- === GET LOCAL IPs ===
-- `download_bof` (function) `legacy/beacon6.c:1188` `unsigned char *download_bof(const char *url, size_t *out_size)` -- === DOWNLOAD BOF ===
-- `run_bof_and_capture` (function) `legacy/beacon6.c:1211` `char *run_bof_and_capture(unsigned char *elf_data, uint32_t filesize, char *args, int arglen,
-   ...` -- === RUN BOF AND CAPTURE ===
-- `main` (function) `legacy/beacon6.c:1257` `int main()` -- === MAIN ===
-
-## legacy/beacon_p2p.c
-- `BeaconDataParse` (function) `legacy/beacon_p2p.c:93` `void BeaconDataParse(datap *parser, char *buffer, int size)`
-- `BeaconDataPtr` (function) `legacy/beacon_p2p.c:100` `char *BeaconDataPtr(datap *parser, int size)`
-- `BeaconDataInt` (function) `legacy/beacon_p2p.c:110` `int BeaconDataInt(datap *parser)`
-- `BeaconDataShort` (function) `legacy/beacon_p2p.c:118` `short BeaconDataShort(datap *parser)`
-- `BeaconDataLength` (function) `legacy/beacon_p2p.c:126` `int BeaconDataLength(datap *parser)`
-- `BeaconDataExtract` (function) `legacy/beacon_p2p.c:131` `char *BeaconDataExtract(datap *parser, int *size)`
-- `BeaconPrintf` (function) `legacy/beacon_p2p.c:142` `void BeaconPrintf(int type, const char *fmt, ...)`
-- `BeaconOutput` (function) `legacy/beacon_p2p.c:159` `void BeaconOutput(int type, const char *data, int len)`
-- `create_trampoline` (function) `legacy/beacon_p2p.c:278` `static void *create_trampoline(void *target)`
-- `cleanup_trampolines` (function) `legacy/beacon_p2p.c:309` `static void cleanup_trampolines(void)`
-- `get_or_create_trampoline` (function) `legacy/beacon_p2p.c:323` `static void *get_or_create_trampoline(void *target)`
-- `page_align` (function) `legacy/beacon_p2p.c:350` `static size_t page_align(size_t size)`
-- `RunELF` (function) `legacy/beacon_p2p.c:358` `int RunELF(const char *functionname, unsigned char *elf_data, uint32_t filesize,
-           unsig...`
-- `WriteMemoryCallback` (function) `legacy/beacon_p2p.c:683` `static size_t WriteMemoryCallback(void *contents, size_t size, size_t nmemb, void *userp)`
-- `https_request` (function) `legacy/beacon_p2p.c:707` `char *https_request(const char *url, const char *method, const char *post_data)`
-- `base64_encode` (function) `legacy/beacon_p2p.c:763` `char *base64_encode(const unsigned char *input, int len)`
-- `base64_decode` (function) `legacy/beacon_p2p.c:780` `unsigned char *base64_decode(const char *input, int *len)`
-- `aes256_cfb_encrypt` (function) `legacy/beacon_p2p.c:802` `unsigned char *aes256_cfb_encrypt(const unsigned char *key, const unsigned char *iv,
-            ...`
-- `aes256_cfb_decrypt` (function) `legacy/beacon_p2p.c:832` `unsigned char *aes256_cfb_decrypt(const unsigned char *key, const unsigned char *iv,
-            ...`
-- `exec_cmd` (function) `legacy/beacon_p2p.c:866` `char *exec_cmd(const char *cmd, int *out_len)`
-- `get_local_ips` (function) `legacy/beacon_p2p.c:891` `char *get_local_ips()`
-- `download_bof` (function) `legacy/beacon_p2p.c:925` `unsigned char *download_bof(const char *url, size_t *out_size)`
-- `run_bof_and_capture` (function) `legacy/beacon_p2p.c:939` `char *run_bof_and_capture(unsigned char *elf_data, uint32_t filesize, char *args, int arglen,
-   ...`
-- `add_peer` (function) `legacy/beacon_p2p.c:965` `void add_peer(struct in_addr ip, int port, const char *id)`
-- `peer_discovery_thread` (function) `legacy/beacon_p2p.c:992` `void *peer_discovery_thread(void *arg)`
-- `handle_peer_connection` (function) `legacy/beacon_p2p.c:1032` `void *handle_peer_connection(void *arg)`
-- `peer_server_thread` (function) `legacy/beacon_p2p.c:1130` `void *peer_server_thread(void *arg)`
-- `send_to_peer` (function) `legacy/beacon_p2p.c:1153` `char *send_to_peer(peer_t *peer, const char *data, int *out_len)`
-- `send_to_c2_or_peer` (function) `legacy/beacon_p2p.c:1197` `char *send_to_c2_or_peer(const char *url, const char *method, const char *data, int *out_len)`
-- `execute_generic_command` (function) `legacy/beacon_p2p.c:1231` `char *execute_generic_command(const char *cmd, int *out_len)`
-- `main` (function) `legacy/beacon_p2p.c:1276` `int main()`
-
-## legacy/gopher_beacon.c
-- `BeaconPrintf` (function) `legacy/gopher_beacon.c:193` `void BeaconPrintf(int type, const char *fmt, ...)` -- === BEACON API ===
-- `BeaconOutput` (function) `legacy/gopher_beacon.c:210` `void BeaconOutput(int type, const char *data, int len)`
-- `create_trampoline` (function) `legacy/gopher_beacon.c:224` `static void *create_trampoline(void *target)` -- === CRATE TRAPOLINE ===
-- `cleanup_trampolines` (function) `legacy/gopher_beacon.c:265` `static void cleanup_trampolines(void)` -- === CLEAN TRAMPOLINE ===
-- `get_or_create_trampoline` (function) `legacy/gopher_beacon.c:283` `static void *get_or_create_trampoline(void *target)`
-- `WriteMemoryCallback` (function) `legacy/gopher_beacon.c:321` `static size_t WriteMemoryCallback(void *contents, size_t size, size_t nmemb, void *userp)` -- === CURL WRITE CALLBACK ===
-- `gopher_request` (function) `legacy/gopher_beacon.c:339` `char *gopher_request(const char *host, int port, const char *selector, const char *method,
-      ...` -- === GOPHER REQUEST () ===
-- `base64_encode` (function) `legacy/gopher_beacon.c:422` `char *base64_encode(const unsigned char *input, int len)` -- === BASE64 ===
-- `base64_decode` (function) `legacy/gopher_beacon.c:440` `unsigned char *base64_decode(const char *input, int *len)`
-- `aes256_cfb_encrypt` (function) `legacy/gopher_beacon.c:466` `unsigned char *aes256_cfb_encrypt(const unsigned char *key, const unsigned char *iv,
-            ...` -- === AES CFB ===
-- `aes256_cfb_decrypt` (function) `legacy/gopher_beacon.c:500` `unsigned char *aes256_cfb_decrypt(const unsigned char *key, const unsigned char *iv,
-            ...`
-- `exec_cmd` (function) `legacy/gopher_beacon.c:536` `char *exec_cmd(const char *cmd, int *out_len)` -- === EXEC CMD ===
-- `page_align` (function) `legacy/gopher_beacon.c:573` `static size_t page_align(size_t size)` -- === Función auxiliar: alinear al tamaño de página ===
-- `RunELF` (function) `legacy/gopher_beacon.c:581` `int RunELF(const char *functionname, unsigned char *elf_data, uint32_t filesize,
-           unsig...`
-- `get_local_ips` (function) `legacy/gopher_beacon.c:1080` `char *get_local_ips()` -- === GET LOCAL IPs ===
-- `download_bof` (function) `legacy/gopher_beacon.c:1115` `unsigned char *download_bof(const char *bof_selector, size_t *out_size)` -- === DOWNLOAD BOF ===
-- `run_bof_and_capture` (function) `legacy/gopher_beacon.c:1147` `char *run_bof_and_capture(unsigned char *elf_data, uint32_t filesize, char *args, int arglen,
-   ...` -- === RUN BOF AND CAPTURE ===
-- `main` (function) `legacy/gopher_beacon.c:1193` `int main()` -- === MAIN ===
 
 
 Next: [API_p3.md](API_p3.md)

@@ -1,10 +1,10 @@
 # blacksandbeacon API Reference
 
-> Generated offline by readmenator: 107 modules, 1084 documented entities, documentation coverage 36.5% (372/1019 public items). Deterministic, zero tokens: signatures from source, docs parsed from Google, NumPy, reST, Javadoc/JSDoc/Doxygen, C# XML, and Rustdoc comments.
+> Generated offline by readmenator: 119 modules, 1210 documented entities, documentation coverage 32.7% (374/1144 public items). Deterministic, zero tokens: signatures from source, docs parsed from Google, NumPy, reST, Javadoc/JSDoc/Doxygen, C# XML, and Rustdoc comments.
 
 Navigate: [Interactive architecture and flows](flows.html) | [Architecture and flows (Mermaid)](architecture.md) | [Class hierarchy](classes.md) | [General index](genindex.md) | [Coverage and warnings](COVERAGE.md) | [`api/index.json`](api/index.json) | [HTML browser](index.html)
 
-Languages: c (65), h (30), py (10), sh (2)
+Languages: S (1), c (71), h (35), py (10), sh (2)
 
 ## Modules
 
@@ -42,6 +42,12 @@ Languages: c (65), h (30), py (10), sh (2)
 | Module | Summary | Types | Callables | Coverage |
 |---|---|---|---|---|
 | [`beacons/v3/beacon.c`](modules/beacons.v3.beacon.c.md) |  | 0 | 3 | 25.0% |
+
+### `beacons/v4`
+
+| Module | Summary | Types | Callables | Coverage |
+|---|---|---|---|---|
+| [`beacons/v4/beacon.c`](modules/beacons.v4.beacon.c.md) |  | 1 | 5 | 14.3% |
 
 ### `bof/cat`
 
@@ -122,13 +128,24 @@ Languages: c (65), h (30), py (10), sh (2)
 | [`include/bof_api_versioning.h`](modules/include.bof_api_versioning.h.md) |  | 0 | 1 | 0.0% |
 | [`include/bof_path_traversal_hardening.h`](modules/include.bof_path_traversal_hardening.h.md) |  | 0 | 1 | 0.0% |
 | [`include/bof_streaming_(large_outputs).h`](modules/include.bof_streaming__large_outputs_.h.md) |  | 0 | 2 | 0.0% |
+| [`include/bw_io.c`](modules/include.bw_io.c.md) |  | 0 | 5 | 0.0% |
+| [`include/bw_io.h`](modules/include.bw_io.h.md) |  | 0 | 4 | 0.0% |
+| [`include/bw_jump.S`](modules/include.bw_jump.S.md) |  | 0 | 1 | 0.0% |
+| [`include/bw_loader.c`](modules/include.bw_loader.c.md) |  | 1 | 8 | 0.0% |
+| [`include/bw_loader.h`](modules/include.bw_loader.h.md) |  | 1 | 7 | 0.0% |
+| [`include/bw_pipeline.c`](modules/include.bw_pipeline.c.md) |  | 0 | 5 | 0.0% |
+| [`include/bw_pipeline.h`](modules/include.bw_pipeline.h.md) |  | 1 | 2 | 0.0% |
+| [`include/bw_slot.c`](modules/include.bw_slot.c.md) |  | 0 | 6 | 0.0% |
+| [`include/bw_slot.h`](modules/include.bw_slot.h.md) |  | 1 | 6 | 0.0% |
+| [`include/bw_stealth.c`](modules/include.bw_stealth.c.md) |  | 0 | 38 | 2.6% |
+| [`include/bw_stealth.h`](modules/include.bw_stealth.h.md) |  | 0 | 20 | 0.0% |
 | [`include/c2_rest_api.h`](modules/include.c2_rest_api.h.md) |  | 0 | 1 | 0.0% |
 | [`include/cJSON.c`](modules/include.cJSON.c.md) |  | 4 | 84 | 6.7% |
 | [`include/cJSON.h`](modules/include.cJSON.h.md) |  | 3 | 36 | 20.0% |
 | [`include/certificate_pinning___tofu.h`](modules/include.certificate_pinning___tofu.h.md) |  | 0 | 1 | 0.0% |
 | [`include/command_execution_via_execve.h`](modules/include.command_execution_via_execve.h.md) |  | 0 | 1 | 0.0% |
 | [`include/config.c`](modules/include.config.c.md) |  | 0 | 7 | 50.0% |
-| [`include/config.h`](modules/include.config.h.md) |  | 7 | 13 | 19.0% |
+| [`include/config.h`](modules/include.config.h.md) |  | 8 | 13 | 18.2% |
 | [`include/config_autogen.c`](modules/include.config_autogen.c.md) |  | 0 | 2 | 66.7% |
 | [`include/config_autogen.h`](modules/include.config_autogen.h.md) |  | 8 | 3 | 25.0% |
 | [`include.config_py`](modules/include.config_py.py.md) | config_py.py - Python loader for BSB JSON config files. | 0 | 1 | 100.0% |

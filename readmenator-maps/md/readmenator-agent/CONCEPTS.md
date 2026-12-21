@@ -5,18 +5,18 @@ Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges 
 - `mutants` | files=74 | mentions=75 | `mutants/src/async_i_o_for_beacon.c`, `mutants/src/beacon_common.c_extraction.c`, `mutants/src/beacon_heartbeat___health_endpoint.c`, `mutants/src/bof_api_versioning.c`, `mutants/src/bof_path_traversal_hardening.c`, `mutants/src/bof_streaming_(large_outputs).c`, `mutants/src/c2_rest_api.c`, `mutants/src/certificate_pinning___tofu.c`, `mutants/src/command_execution_via_execve.c`, `mutants/src/containerized_build_+_sbom.c`
 - `contract` | files=68 | mentions=76 | `c2/server.py`, `contract_agent.py`, `mutants/src/async_i_o_for_beacon.c`, `mutants/src/beacon_common.c_extraction.c`, `mutants/src/beacon_heartbeat___health_endpoint.c`, `mutants/src/bof_api_versioning.c`, `mutants/src/bof_path_traversal_hardening.c`, `mutants/src/bof_streaming_(large_outputs).c`, `mutants/src/c2_rest_api.c`, `mutants/src/certificate_pinning___tofu.c`
 - `generated` | files=63 | mentions=75 | `c2/server.py`, `include/config_autogen.c`, `include/config_py.py`, `include/config_py_autogen.py`, `mutants/src/async_i_o_for_beacon.c`, `mutants/src/beacon_common.c_extraction.c`, `mutants/src/beacon_heartbeat___health_endpoint.c`, `mutants/src/bof_api_versioning.c`, `mutants/src/bof_path_traversal_hardening.c`, `mutants/src/bof_streaming_(large_outputs).c`
+- `include` | files=60 | mentions=113 | `bof/include/beacon_api.h`, `bof/include/syscalls.h`, `bof/suid_enum/bof.c`, `config/generate_parsers.py`, `include/aes.c`, `include/aes.h`, `include/aes_cfb.c`, `include/aes_cfb.h`, `include/async_i_o_for_beacon.h`, `include/beacon.h`
 - `implementation` | files=60 | mentions=64 | `config/generate_parsers.py`, `contract_agent.py`, `mutants/src/async_i_o_for_beacon.c`, `mutants/src/beacon_common.c_extraction.c`, `mutants/src/beacon_heartbeat___health_endpoint.c`, `mutants/src/bof_api_versioning.c`, `mutants/src/bof_path_traversal_hardening.c`, `mutants/src/bof_streaming_(large_outputs).c`, `mutants/src/c2_rest_api.c`, `mutants/src/certificate_pinning___tofu.c`
 - `auto` | files=60 | mentions=61 | `c2/server.py`, `include/config_autogen.c`, `include/config_py_autogen.py`, `mutants/src/async_i_o_for_beacon.c`, `mutants/src/beacon_common.c_extraction.c`, `mutants/src/beacon_heartbeat___health_endpoint.c`, `mutants/src/bof_api_versioning.c`, `mutants/src/bof_path_traversal_hardening.c`, `mutants/src/bof_streaming_(large_outputs).c`, `mutants/src/c2_rest_api.c`
-- `beacon` | files=57 | mentions=330 | `beacon.h`, `beacons/v1/beacon.c`, `beacons/v2/beacon.c`, `beacons/v3/beacon.c`, `bof/cat/cat.c`, `bof/desktop_vnc/bof.c`, `bof/include/beacon_api.h`, `bof/is_sudo/is_sudo.c`, `bof/suid_enum/bof.c`, `bof/userenum/userenum.c`
-- `bof` | files=54 | mentions=226 | `bof.c`, `bof/cat/bof.c`, `bof/cat/cat.c`, `bof/desktop_vnc/bof.c`, `bof/include/beacon_api.h`, `bof/include/syscalls.h`, `bof/is_sudo/bof.c`, `bof/is_sudo/is_sudo.c`, `bof/suid_enum/bof.c`, `bof/userenum/bof.c`
-- `process` | files=50 | mentions=52 | `c2/server.py`, `cJSON.c`, `contract_agent.py`, `include/async_i_o_for_beacon.h`, `include/beacon_common.h`, `include/beacon_heartbeat___health_endpoint.h`, `include/bof_api_versioning.h`, `include/bof_path_traversal_hardening.h`, `include/c2_rest_api.h`, `include/cJSON.c`
-- `include` | files=49 | mentions=102 | `bof/include/beacon_api.h`, `bof/include/syscalls.h`, `bof/suid_enum/bof.c`, `config/generate_parsers.py`, `include/aes.c`, `include/aes.h`, `include/aes_cfb.c`, `include/aes_cfb.h`, `include/async_i_o_for_beacon.h`, `include/beacon.h`
+- `beacon` | files=58 | mentions=332 | `beacon.h`, `beacons/v1/beacon.c`, `beacons/v2/beacon.c`, `beacons/v3/beacon.c`, `beacons/v4/beacon.c`, `bof/cat/cat.c`, `bof/desktop_vnc/bof.c`, `bof/include/beacon_api.h`, `bof/is_sudo/is_sudo.c`, `bof/suid_enum/bof.c`
+- `bof` | files=57 | mentions=238 | `beacons/v4/beacon.c`, `bof.c`, `bof/cat/bof.c`, `bof/cat/cat.c`, `bof/desktop_vnc/bof.c`, `bof/include/beacon_api.h`, `bof/include/syscalls.h`, `bof/is_sudo/bof.c`, `bof/is_sudo/is_sudo.c`, `bof/suid_enum/bof.c`
+- `process` | files=52 | mentions=54 | `c2/server.py`, `cJSON.c`, `contract_agent.py`, `include/async_i_o_for_beacon.h`, `include/beacon_common.h`, `include/beacon_heartbeat___health_endpoint.h`, `include/bof_api_versioning.h`, `include/bof_path_traversal_hardening.h`, `include/bw_stealth.c`, `include/bw_stealth.h`
 - `config` | files=36 | mentions=271 | `c2/server.py`, `c2/stage_oneliner.sh`, `c2/stage_payload.py`, `config/generate_parsers.py`, `include/beacon_common.h`, `include/config.c`, `include/config.h`, `include/config_autogen.c`, `include/config_autogen.h`, `include/config_py.py`
 - `not` | files=31 | mentions=88 | `aes.c`, `bof/include/syscalls.h`, `c2/server.py`, `c2/stage_payload.py`, `cJSON.c`, `include/aes.c`, `include/cJSON.c`, `include/config_autogen.c`, `include/config_py_autogen.py`, `mutants/tests/test_beacon_build.py`
 - `placeholder` | files=31 | mentions=31 | `mutants/tests/test_async_i_o_for_beacon.py`, `mutants/tests/test_async_i_o_for_beacon_c.c`, `mutants/tests/test_beacon_heartbeat___health_endpoint.py`, `mutants/tests/test_beacon_heartbeat___health_endpoint_c.c`, `mutants/tests/test_bof_api_versioning.py`, `mutants/tests/test_bof_api_versioning_c.c`, `mutants/tests/test_bof_path_traversal_hardening.py`, `mutants/tests/test_bof_path_traversal_hardening_c.c`, `mutants/tests/test_bof_streaming_(large_outputs).py`, `mutants/tests/test_c2_rest_api.py`
-- `output` | files=29 | mentions=153 | `beacon.h`, `bof/cat/cat.c`, `bof/desktop_vnc/bof.c`, `bof/include/beacon_api.h`, `bof/is_sudo/is_sudo.c`, `bof/suid_enum/bof.c`, `bof/userenum/userenum.c`, `bof/whoami/whoami.c`, `cJSON.c`, `include/beacon.h`
+- `output` | files=30 | mentions=155 | `beacon.h`, `beacons/v4/beacon.c`, `bof/cat/cat.c`, `bof/desktop_vnc/bof.c`, `bof/include/beacon_api.h`, `bof/is_sudo/is_sudo.c`, `bof/suid_enum/bof.c`, `bof/userenum/userenum.c`, `bof/whoami/whoami.c`, `cJSON.c`
+- `run` | files=30 | mentions=67 | `beacons/v4/beacon.c`, `c2/server.py`, `contract_agent.py`, `include/beacon_common.c`, `include/beacon_common.h`, `include/bw_pipeline.c`, `include/config_autogen.c`, `include/config_py_autogen.py`, `install.sh`, `legacy/beacon3.c`
 - `bdd` | files=29 | mentions=46 | `contract_agent.py`, `mutants/tests/test_async_i_o_for_beacon.py`, `mutants/tests/test_beacon_common.c_extraction.py`, `mutants/tests/test_beacon_heartbeat___health_endpoint.py`, `mutants/tests/test_bof_api_versioning.py`, `mutants/tests/test_bof_path_traversal_hardening.py`, `mutants/tests/test_bof_streaming_(large_outputs).py`, `mutants/tests/test_c2_rest_api.py`, `mutants/tests/test_certificate_pinning.py`, `mutants/tests/test_certificate_pinning___tofu.py`
-- `run` | files=28 | mentions=64 | `c2/server.py`, `contract_agent.py`, `include/beacon_common.c`, `include/beacon_common.h`, `include/config_autogen.c`, `include/config_py_autogen.py`, `install.sh`, `legacy/beacon3.c`, `legacy/beacon5.c`, `legacy/beacon6.c`
 - `api` | files=27 | mentions=65 | `beacon.h`, `bof/desktop_vnc/bof.c`, `bof/include/beacon_api.h`, `bof/suid_enum/bof.c`, `include/beacon.h`, `include/beacon_common.c`, `include/beacon_common.h`, `include/bof_api_versioning.h`, `include/c2_rest_api.h`, `legacy/beacon3.c`
 - `key` | files=26 | mentions=164 | `aes.c`, `aes.h`, `bof/desktop_vnc/bof.c`, `c2/server.py`, `include/aes.c`, `include/aes.h`, `include/config.c`, `include/config.h`, `include/config_py.py`, `include/config_py_autogen.py`
 - `derived` | files=26 | mentions=38 | `c2/server.py`, `c2/stage_payload.py`, `include/config_py.py`, `include/config_py_autogen.py`, `mutants/tests/test_async_i_o_for_beacon.py`, `mutants/tests/test_beacon_common.c_extraction.py`, `mutants/tests/test_beacon_heartbeat___health_endpoint.py`, `mutants/tests/test_bof_api_versioning.py`, `mutants/tests/test_bof_path_traversal_hardening.py`, `mutants/tests/test_bof_streaming_(large_outputs).py`
@@ -24,34 +24,34 @@ Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges 
 - `aes` | files=24 | mentions=127 | `aes.c`, `aes.h`, `c2/server.py`, `c2/stage_payload.py`, `include/aes.c`, `include/aes.h`, `include/aes_cfb.c`, `include/aes_cfb.h`, `include/beacon_common.h`, `include/config.c`
 - `get` | files=24 | mentions=72 | `aes.c`, `bof/is_sudo/is_sudo.c`, `c2/server.py`, `cJSON.c`, `cJSON.h`, `include/aes.c`, `include/beacon_common.c`, `include/beacon_common.h`, `include/cJSON.c`, `include/cJSON.h`
 - `must` | files=24 | mentions=36 | `c2/server.py`, `c2/stage_oneliner.sh`, `include/beacon_common.c`, `include/beacon_common.h`, `include/config.c`, `mutants/tests/test_bof_compile.py`, `mutants/tests/test_c2_http_e2e.py`, `mutants/tests/test_c2_server.py`, `mutants/tests/test_certificate_pinning.py`, `mutants/tests/test_config.py`
-- `fail` | files=23 | mentions=33 | `c2/server.py`, `cJSON.c`, `include/beacon_common.c`, `include/beacon_common.h`, `include/cJSON.c`, `mutants/tests/test_async_i_o_for_beacon.py`, `mutants/tests/test_beacon_heartbeat___health_endpoint.py`, `mutants/tests/test_bof_api_versioning.py`, `mutants/tests/test_bof_path_traversal_hardening.py`, `mutants/tests/test_bof_streaming_(large_outputs).py`
+- `fail` | files=24 | mentions=34 | `c2/server.py`, `cJSON.c`, `include/beacon_common.c`, `include/beacon_common.h`, `include/bw_loader.c`, `include/cJSON.c`, `mutants/tests/test_async_i_o_for_beacon.py`, `mutants/tests/test_beacon_heartbeat___health_endpoint.py`, `mutants/tests/test_bof_api_versioning.py`, `mutants/tests/test_bof_path_traversal_hardening.py`
+- `command` | files=23 | mentions=73 | `beacons/v1/beacon.c`, `beacons/v2/beacon.c`, `beacons/v3/beacon.c`, `beacons/v4/beacon.c`, `c2/server.py`, `contract_agent.py`, `gopher_c2.py`, `include/beacon_common.c`, `include/beacon_common.h`, `include/command_execution_via_execve.h`
+- `build` | files=23 | mentions=71 | `beacons/v4/beacon.c`, `bof/desktop_vnc/bof.c`, `c2/server.py`, `cJSON.c`, `contract_agent.py`, `include/cJSON.c`, `include/containerized_build_+_sbom.h`, `install.sh`, `mutants/src/containerized_build_+_sbom.c`, `mutants/tests/test_beacon_build.py`
+- `error` | files=23 | mentions=49 | `beacon.h`, `bof/include/beacon_api.h`, `cJSON.c`, `cJSON.h`, `include/beacon.h`, `include/beacon_common.c`, `include/beacon_common.h`, `include/bw_loader.c`, `include/bw_loader.h`, `include/cJSON.c`
 - `server` | files=22 | mentions=98 | `bof/desktop_vnc/bof.c`, `c2/server.py`, `c2/stage_oneliner.sh`, `c2/stage_payload.py`, `include/beacon_common.h`, `include/config_autogen.c`, `include/config_autogen.h`, `include/config_py.py`, `legacy/beacon_p2p.c`, `mutants/tests/test_c2_http_e2e.py`
-- `command` | files=22 | mentions=72 | `beacons/v1/beacon.c`, `beacons/v2/beacon.c`, `beacons/v3/beacon.c`, `c2/server.py`, `contract_agent.py`, `gopher_c2.py`, `include/beacon_common.c`, `include/beacon_common.h`, `include/command_execution_via_execve.h`, `legacy/beacon_p2p.c`
-- `build` | files=22 | mentions=70 | `bof/desktop_vnc/bof.c`, `c2/server.py`, `cJSON.c`, `contract_agent.py`, `include/cJSON.c`, `include/containerized_build_+_sbom.h`, `install.sh`, `mutants/src/containerized_build_+_sbom.c`, `mutants/tests/test_beacon_build.py`, `mutants/tests/test_bof_compile.py`
 - `decrypt` | files=22 | mentions=47 | `aes.c`, `aes.h`, `c2/server.py`, `gopher_c2.py`, `include/aes.c`, `include/aes.h`, `include/aes_cfb.c`, `include/aes_cfb.h`, `include/beacon_common.h`, `legacy/beacon3.c`
 - `encrypt` | files=22 | mentions=40 | `aes.c`, `aes.h`, `c2/server.py`, `gopher_c2.py`, `include/aes.c`, `include/aes.h`, `include/aes_cfb.c`, `include/aes_cfb.h`, `include/beacon_common.h`, `legacy/beacon3.c`
 - `fails` | files=22 | mentions=32 | `mutants/tests/test_async_i_o_for_beacon.py`, `mutants/tests/test_beacon_heartbeat___health_endpoint.py`, `mutants/tests/test_bof_api_versioning.py`, `mutants/tests/test_bof_path_traversal_hardening.py`, `mutants/tests/test_bof_streaming_(large_outputs).py`, `mutants/tests/test_c2_rest_api.py`, `mutants/tests/test_certificate_pinning.py`, `mutants/tests/test_certificate_pinning___tofu.py`, `mutants/tests/test_command_execution_via_execve.py`, `mutants/tests/test_hkdf_key_derivation.py`
+- `source` | files=22 | mentions=25 | `beacons/v1/beacon.c`, `beacons/v2/beacon.c`, `beacons/v3/beacon.c`, `beacons/v4/beacon.c`, `include/beacon_common.c`, `include/beacon_common.h`, `include/bw_io.c`, `include/bw_loader.c`, `include/bw_pipeline.c`, `include/bw_slot.c`
+- `bsb` | files=21 | mentions=194 | `beacons/v4/beacon.c`, `bof/desktop_vnc/bof.c`, `bof/include/beacon_api.h`, `bof/include/syscalls.h`, `c2/server.py`, `c2/stage_oneliner.sh`, `c2/stage_payload.py`, `include/aes_cfb.h`, `include/beacon_common.c`, `include/beacon_common.h`
 - `return` | files=21 | mentions=129 | `bof/include/syscalls.h`, `c2/server.py`, `cJSON.c`, `contract_agent.py`, `include/beacon_common.c`, `include/beacon_common.h`, `include/cJSON.c`, `include/config.c`, `include/config_autogen.c`, `legacy/beacon6.c`
 - `client` | files=21 | mentions=46 | `bof/desktop_vnc/bof.c`, `c2/server.py`, `gopher_c2.py`, `include/beacon_common.c`, `include/beacon_common.h`, `include/config.h`, `include/tls_client_certificate_authentication.h`, `legacy/beacon3.c`, `legacy/beacon5.c`, `legacy/beacon6.c`
-- `error` | files=21 | mentions=46 | `beacon.h`, `bof/include/beacon_api.h`, `cJSON.c`, `cJSON.h`, `include/beacon.h`, `include/beacon_common.c`, `include/beacon_common.h`, `include/cJSON.c`, `include/cJSON.h`, `include/config.c`
-- `bsb` | files=20 | mentions=189 | `bof/desktop_vnc/bof.c`, `bof/include/beacon_api.h`, `bof/include/syscalls.h`, `c2/server.py`, `c2/stage_oneliner.sh`, `c2/stage_payload.py`, `include/aes_cfb.h`, `include/beacon_common.c`, `include/beacon_common.h`, `include/config.c`
 - `path` | files=20 | mentions=84 | `bof/suid_enum/bof.c`, `c2/server.py`, `include/bof_path_traversal_hardening.h`, `include/config.h`, `include/config_autogen.h`, `mutants/src/bof_path_traversal_hardening.c`, `mutants/tests/test_bof_path_traversal_hardening.py`, `mutants/tests/test_bof_path_traversal_hardening_c.c`, `mutants/tests/test_c2_http_e2e.py`, `mutants/tests/test_c2_server.py`
+- `elf` | files=20 | mentions=32 | `beacons/v4/beacon.c`, `c2/server.py`, `c2/stage_oneliner.sh`, `c2/stage_payload.py`, `include/beacon_common.c`, `include/beacon_common.h`, `include/bw_jump.S`, `include/bw_loader.c`, `include/bw_loader.h`, `legacy/beacon3.c`
 - `json` | files=19 | mentions=220 | `c2/server.py`, `c2/stage_oneliner.sh`, `c2/stage_payload.py`, `cJSON.c`, `cJSON.h`, `config/generate_parsers.py`, `include/cJSON.c`, `include/cJSON.h`, `include/config.c`, `include/config_autogen.c`
 - `size` | files=19 | mentions=71 | `aes.h`, `beacons/v2/beacon.c`, `bof/cat/cat.c`, `bof/include/syscalls.h`, `bof/is_sudo/is_sudo.c`, `bof/suid_enum/bof.c`, `bof/userenum/userenum.c`, `bof/whoami/whoami.c`, `cJSON.c`, `include/aes.h`
 - `bytes` | files=19 | mentions=65 | `aes.c`, `c2/server.py`, `cJSON.c`, `include/aes.c`, `include/aes_cfb.c`, `include/beacon_common.c`, `include/beacon_common.h`, `include/cJSON.c`, `include/config.c`, `include/config.h`
 - `returns` | files=19 | mentions=59 | `bof/include/syscalls.h`, `c2/server.py`, `include/aes_cfb.c`, `include/beacon_common.c`, `include/beacon_common.h`, `include/config.c`, `include/config.h`, `include/config_autogen.h`, `include/config_py.py`, `include/config_py_autogen.py`
+- `load` | files=19 | mentions=55 | `beacons/v4/beacon.c`, `bof/desktop_vnc/bof.c`, `c2/server.py`, `config/generate_parsers.py`, `include/bw_loader.c`, `include/bw_loader.h`, `include/bw_slot.c`, `include/bw_slot.h`, `include/config.c`, `include/config.h`
 - `value` | files=19 | mentions=47 | `aes.c`, `bof/suid_enum/bof.c`, `cJSON.c`, `cJSON.h`, `include/aes.c`, `include/cJSON.c`, `include/cJSON.h`, `include/config.c`, `include/config_autogen.c`, `include/config_py.py`
+- `read` | files=19 | mentions=34 | `bof/cat/cat.c`, `bof/include/beacon_api.h`, `bof/include/syscalls.h`, `bof/is_sudo/is_sudo.c`, `bof/userenum/userenum.c`, `bof/whoami/whoami.c`, `c2/server.py`, `cJSON.c`, `include/beacon_common.c`, `include/bw_io.c`
 - `until` | files=19 | mentions=20 | `c2/server.py`, `mutants/tests/test_async_i_o_for_beacon.py`, `mutants/tests/test_beacon_heartbeat___health_endpoint.py`, `mutants/tests/test_bof_api_versioning.py`, `mutants/tests/test_bof_path_traversal_hardening.py`, `mutants/tests/test_bof_streaming_(large_outputs).py`, `mutants/tests/test_c2_rest_api.py`, `mutants/tests/test_certificate_pinning___tofu.py`, `mutants/tests/test_command_execution_via_execve.py`, `mutants/tests/test_hkdf_key_derivation.py`
 - `specification` | files=19 | mentions=19 | `mutants/tests/test_async_i_o_for_beacon.py`, `mutants/tests/test_beacon_common.c_extraction.py`, `mutants/tests/test_beacon_heartbeat___health_endpoint.py`, `mutants/tests/test_bof_api_versioning.py`, `mutants/tests/test_bof_path_traversal_hardening.py`, `mutants/tests/test_bof_streaming_(large_outputs).py`, `mutants/tests/test_c2_rest_api.py`, `mutants/tests/test_certificate_pinning___tofu.py`, `mutants/tests/test_command_execution_via_execve.py`, `mutants/tests/test_containerized_build_+_sbom.py`
 - `null` | files=18 | mentions=82 | `bof/cat/cat.c`, `bof/is_sudo/is_sudo.c`, `bof/userenum/userenum.c`, `bof/whoami/whoami.c`, `cJSON.c`, `cJSON.h`, `include/aes_cfb.c`, `include/beacon_common.c`, `include/beacon_common.h`, `include/cJSON.c`
 - `int` | files=18 | mentions=66 | `beacon.h`, `bof/desktop_vnc/bof.c`, `bof/include/beacon_api.h`, `bof/include/syscalls.h`, `cJSON.h`, `include/beacon.h`, `include/beacon_common.c`, `include/beacon_common.h`, `include/cJSON.h`, `include/config.c`
+- `write` | files=18 | mentions=30 | `bof/include/syscalls.h`, `contract_agent.py`, `include/beacon_common.c`, `include/beacon_common.h`, `include/bw_io.c`, `include/bw_io.h`, `include/bw_stealth.c`, `include/config.c`, `legacy/beacon3.c`, `legacy/beacon5.c`
 - `printf` | files=18 | mentions=27 | `beacon.h`, `bof/cat/cat.c`, `bof/desktop_vnc/bof.c`, `bof/is_sudo/is_sudo.c`, `bof/userenum/userenum.c`, `bof/whoami/whoami.c`, `include/beacon.h`, `include/beacon_common.c`, `include/beacon_common.h`, `issudo.c`
-- `when` | files=17 | mentions=132 | `c2/server.py`, `cJSON.c`, `include/cJSON.c`, `mutants/tests/test_c2_http_e2e.py`, `mutants/tests/test_certificate_pinning.py`, `mutants/tests/test_install_deploy.py`, `tests/test_bof_path_traversal.py`, `tests/test_c2_http_e2e.py`, `tests/test_certificate_pinning.py`, `tests/test_certificate_pinning_c.c`
-- `via` | files=17 | mentions=33 | `bof/include/beacon_api.h`, `c2/server.py`, `c2/stage_payload.py`, `contract_agent.py`, `include/beacon_common.c`, `include/command_execution_via_execve.h`, `mutants/src/command_execution_via_execve.c`, `mutants/tests/test_command_execution_via_execve.py`, `mutants/tests/test_command_execution_via_execve_c.c`, `mutants/tests/test_config.py`
-- `complete` | files=17 | mentions=18 | `c2/server.py`, `mutants/tests/test_async_i_o_for_beacon.py`, `mutants/tests/test_beacon_heartbeat___health_endpoint.py`, `mutants/tests/test_bof_api_versioning.py`, `mutants/tests/test_bof_path_traversal_hardening.py`, `mutants/tests/test_bof_streaming_(large_outputs).py`, `mutants/tests/test_c2_rest_api.py`, `mutants/tests/test_certificate_pinning___tofu.py`, `mutants/tests/test_command_execution_via_execve.py`, `mutants/tests/test_hkdf_key_derivation.py`
-- `then` | files=16 | mentions=121 | `bof/include/beacon_api.h`, `mutants/tests/test_beacon_build.py`, `mutants/tests/test_c2_server.py`, `mutants/tests/test_certificate_pinning.py`, `mutants/tests/test_crypto.py`, `tests/test_beacon_build.py`, `tests/test_bof_path_traversal.py`, `tests/test_c2_server.py`, `tests/test_certificate_pinning.py`, `tests/test_crypto.py`
-- `parse` | files=16 | mentions=68 | `beacon.h`, `bof/desktop_vnc/bof.c`, `bof/include/beacon_api.h`, `cJSON.c`, `cJSON.h`, `include/beacon.h`, `include/beacon_common.c`, `include/cJSON.c`, `include/cJSON.h`, `include/config.c`
-- `length` | files=16 | mentions=56 | `beacon.h`, `bof/include/beacon_api.h`, `bof/suid_enum/bof.c`, `cJSON.c`, `include/beacon.h`, `include/beacon_common.c`, `include/beacon_common.h`, `include/cJSON.c`, `legacy/beacon_p2p.c`, `mutants/tests/test_certificate_pinning.py`
+- `file` | files=18 | mentions=25 | `bof/desktop_vnc/bof.c`, `c2/server.py`, `include/bw_io.c`, `include/bw_io.h`, `include/bw_loader.c`, `include/bw_loader.h`, `include/config.c`, `include/config_autogen.c`, `include/config_py.py`, `include/config_py_autogen.py`
 
 ## Verb Edges
 
@@ -60,26 +60,34 @@ Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges 
 - `auto` --depends_on--> `include` (strength 0.89)
 - `implementation` --depends_on--> `include` (strength 0.87)
 - `contract` --depends_on--> `process` (strength 0.80)
-- `process` --depends_on--> `include` (strength 0.73)
+- `bof` --depends_on--> `include` (strength 0.76)
+- `process` --depends_on--> `include` (strength 0.76)
 - `generated` --depends_on--> `process` (strength 0.71)
 - `implementation` --depends_on--> `process` (strength 0.71)
 - `auto` --depends_on--> `process` (strength 0.67)
-- `bof` --depends_on--> `include` (strength 0.60)
+- `beacon` --depends_on--> `include` (strength 0.67)
 - `mutants` --depends_on--> `include` (strength 0.58)
-- `beacon` --depends_on--> `include` (strength 0.53)
-- `bof` --depends_on--> `bsb` (strength 0.53)
-- `beacon` --depends_on--> `bsb` (strength 0.49)
+- `bof` --depends_on--> `bsb` (strength 0.56)
+- `beacon` --depends_on--> `bsb` (strength 0.51)
 - `config` --depends_on--> `bsb` (strength 0.49)
+- `config` --depends_on--> `load` (strength 0.49)
 - `config` --depends_on--> `returns` (strength 0.49)
+- `source` --depends_on--> `include` (strength 0.49)
+- `beacon` --depends_on--> `returns` (strength 0.47)
 - `config` --depends_on--> `key` (strength 0.47)
-- `beacon` --depends_on--> `returns` (strength 0.44)
 - `mutants` --depends_on--> `process` (strength 0.44)
 - `server` --depends_on--> `bsb` (strength 0.44)
+- `beacon` --depends_on--> `config` (strength 0.42)
+- `bof` --depends_on--> `int` (strength 0.42)
+- `bof` --depends_on--> `returns` (strength 0.42)
+- `command` --depends_on--> `include` (strength 0.42)
 - `contract` --depends_on--> `beacon` (strength 0.42)
 - `server` --depends_on--> `returns` (strength 0.42)
-- `beacon` --depends_on--> `config` (strength 0.40)
-- `bof` --depends_on--> `int` (strength 0.40)
-- `bof` --depends_on--> `returns` (strength 0.40)
+- `beacon` --depends_on--> `bof` (strength 0.40)
+- `beacon` --depends_on--> `server` (strength 0.40)
+- `bof` --depends_on--> `error` (strength 0.40)
+- `bof` --depends_on--> `read` (strength 0.40)
+- `bsb` --depends_on--> `include` (strength 0.40)
 - `bytes` --depends_on--> `include` (strength 0.40)
 - `must` --depends_on--> `bsb` (strength 0.40)
 - `must` --depends_on--> `config` (strength 0.40)
@@ -90,21 +98,13 @@ Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges 
 - `not` --depends_on--> `key` (strength 0.40)
 - `not` --depends_on--> `returns` (strength 0.40)
 - `server` --depends_on--> `config` (strength 0.40)
-- `beacon` --depends_on--> `server` (strength 0.38)
+- `server` --depends_on--> `load` (strength 0.40)
+- `beacon` --consumes--> `error` (strength 0.38)
+- `beacon` --depends_on--> `error` (strength 0.38)
+- `beacon` --consumes--> `int` (strength 0.38)
+- `beacon` --depends_on--> `process` (strength 0.38)
+- `bof` --depends_on--> `beacon` (strength 0.38)
 - `config` --depends_on--> `include` (strength 0.38)
-- `not` --depends_on--> `json` (strength 0.38)
-- `not` --depends_on--> `server` (strength 0.38)
-- `server` --depends_on--> `beacon` (strength 0.38)
-- `server` --depends_on--> `key` (strength 0.38)
-- `beacon` --depends_on--> `bof` (strength 0.36)
-- `beacon` --consumes--> `error` (strength 0.36)
-- `beacon` --consumes--> `int` (strength 0.36)
-- `beacon` --consumes--> `parse` (strength 0.36)
-- `bof` --depends_on--> `beacon` (strength 0.36)
-- `bytes` --depends_on--> `bsb` (strength 0.36)
-- `config` --depends_on--> `server` (strength 0.36)
-- `include` --depends_on--> `bsb` (strength 0.36)
-- `must` --depends_on--> `beacon` (strength 0.36)
 
 ## Dialectic
 
@@ -115,6 +115,6 @@ Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges 
 - Thesis: `aes` centralizes 24 files; Antithesis: `get` pulls 24 files with 12 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `aes` centralizes 24 files; Antithesis: `key` pulls 26 files with 13 shared (Jaccard 0.35); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `aes` centralizes 24 files; Antithesis: `returns` pulls 19 files with 10 shared (Jaccard 0.30); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `aes` centralizes 24 files; Antithesis: `run` pulls 28 files with 12 shared (Jaccard 0.30); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `api` centralizes 27 files; Antithesis: `bof` pulls 54 files with 20 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `api` centralizes 27 files; Antithesis: `output` pulls 29 files with 15 shared (Jaccard 0.37); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `aes` centralizes 24 files; Antithesis: `write` pulls 18 files with 10 shared (Jaccard 0.31); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `api` centralizes 27 files; Antithesis: `bof` pulls 57 files with 20 shared (Jaccard 0.31); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `api` centralizes 27 files; Antithesis: `elf` pulls 20 files with 12 shared (Jaccard 0.34); Synthesis: should they merge, split by layer, or keep `bridges` explicit?

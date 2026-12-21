@@ -48,6 +48,14 @@ DEFAULTS = {
         "base_seconds": 6,
         "max_seconds": 300,
     },
+    "stealth": {
+        "masq": "",
+        "self_delete": False,
+        "anti_debug": False,
+        "wipe_env": False,
+        "seal_state": True,
+        "compile_in_memory": True,
+    },
     "server": {
         "max_workers": 10,
     },

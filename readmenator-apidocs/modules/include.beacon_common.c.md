@@ -633,7 +633,7 @@ char *bsb_command_unwrap(const char *plaintext, char **cmd_id)
 
 **Returns:** `char *`
 
-*Called by:* [`main`](beacons.v1.beacon.c.md#main), [`main`](beacons.v2.beacon.c.md#main), [`main`](beacons.v3.beacon.c.md#main)
+*Called by:* [`main`](beacons.v1.beacon.c.md#main), [`main`](beacons.v2.beacon.c.md#main), [`main`](beacons.v3.beacon.c.md#main), [`main`](beacons.v4.beacon.c.md#main)
 
 ---
 

@@ -2,11 +2,12 @@
  "schema_version": 1,
  "format": "jsonl",
  "meta": {
-  "modules": 107,
-  "entities": 1084,
+  "modules": 119,
+  "entities": 1210,
   "languages": {
-   "c": 65,
-   "h": 30,
+   "S": 1,
+   "c": 71,
+   "h": 35,
    "py": 10,
    "sh": 2
   },
@@ -14,12 +15,12 @@
    "class": 1,
    "constant": 39,
    "constructor": 1,
-   "function": 510,
-   "macro": 312,
-   "module": 107,
-   "struct": 74,
+   "function": 589,
+   "macro": 340,
+   "module": 119,
+   "struct": 80,
    "type_alias": 14,
-   "variable": 26
+   "variable": 27
   },
   "truncated": false,
   "skipped_files": 74,
@@ -27,9 +28,9 @@
  },
  "coverage": {
   "overall": {
-   "documented": 372,
-   "total": 1019,
-   "percent": 36.5
+   "documented": 374,
+   "total": 1144,
+   "percent": 32.7
   },
   "by_kind": {
    "class": {
@@ -44,23 +45,23 @@
    },
    "function": {
     "documented": 208,
-    "total": 510,
-    "percent": 40.8
+    "total": 589,
+    "percent": 35.3
    },
    "macro": {
-    "documented": 71,
-    "total": 312,
-    "percent": 22.8
+    "documented": 73,
+    "total": 340,
+    "percent": 21.5
    },
    "module": {
     "documented": 53,
-    "total": 107,
-    "percent": 49.5
+    "total": 119,
+    "percent": 44.5
    },
    "struct": {
     "documented": 33,
-    "total": 74,
-    "percent": 44.6
+    "total": 80,
+    "percent": 41.2
    },
    "type_alias": {
     "documented": 6,
@@ -103,6 +104,11 @@
     "documented": 1,
     "total": 4,
     "percent": 25.0
+   },
+   "beacons/v4/beacon.c": {
+    "documented": 1,
+    "total": 7,
+    "percent": 14.3
    },
    "bof.c": {
     "documented": 1,
@@ -279,6 +285,61 @@
     "total": 3,
     "percent": 0.0
    },
+   "include/bw_io.c": {
+    "documented": 0,
+    "total": 6,
+    "percent": 0.0
+   },
+   "include/bw_io.h": {
+    "documented": 0,
+    "total": 5,
+    "percent": 0.0
+   },
+   "include/bw_jump.S": {
+    "documented": 0,
+    "total": 2,
+    "percent": 0.0
+   },
+   "include/bw_loader.c": {
+    "documented": 0,
+    "total": 10,
+    "percent": 0.0
+   },
+   "include/bw_loader.h": {
+    "documented": 0,
+    "total": 9,
+    "percent": 0.0
+   },
+   "include/bw_pipeline.c": {
+    "documented": 0,
+    "total": 6,
+    "percent": 0.0
+   },
+   "include/bw_pipeline.h": {
+    "documented": 0,
+    "total": 4,
+    "percent": 0.0
+   },
+   "include/bw_slot.c": {
+    "documented": 0,
+    "total": 7,
+    "percent": 0.0
+   },
+   "include/bw_slot.h": {
+    "documented": 0,
+    "total": 8,
+    "percent": 0.0
+   },
+   "include/bw_stealth.c": {
+    "documented": 1,
+    "total": 39,
+    "percent": 2.6
+   },
+   "include/bw_stealth.h": {
+    "documented": 0,
+    "total": 21,
+    "percent": 0.0
+   },
    "include/c2_rest_api.h": {
     "documented": 0,
     "total": 2,
@@ -311,8 +372,8 @@
    },
    "include/config.h": {
     "documented": 4,
-    "total": 21,
-    "percent": 19.0
+    "total": 22,
+    "percent": 18.2
    },
    "include/config_autogen.c": {
     "documented": 2,
@@ -643,6 +704,11 @@
    "entities": 4
   },
   {
+   "uid": "beacons/v4/beacon.c",
+   "path": "modules/beacons.v4.beacon.c.jsonl",
+   "entities": 7
+  },
+  {
    "uid": "bof.c",
    "path": "modules/bof.c.jsonl",
    "entities": 2
@@ -818,6 +884,61 @@
    "entities": 3
   },
   {
+   "uid": "include/bw_io.c",
+   "path": "modules/include.bw_io.c.jsonl",
+   "entities": 6
+  },
+  {
+   "uid": "include/bw_io.h",
+   "path": "modules/include.bw_io.h.jsonl",
+   "entities": 5
+  },
+  {
+   "uid": "include/bw_jump.S",
+   "path": "modules/include.bw_jump.S.jsonl",
+   "entities": 2
+  },
+  {
+   "uid": "include/bw_loader.c",
+   "path": "modules/include.bw_loader.c.jsonl",
+   "entities": 10
+  },
+  {
+   "uid": "include/bw_loader.h",
+   "path": "modules/include.bw_loader.h.jsonl",
+   "entities": 9
+  },
+  {
+   "uid": "include/bw_pipeline.c",
+   "path": "modules/include.bw_pipeline.c.jsonl",
+   "entities": 6
+  },
+  {
+   "uid": "include/bw_pipeline.h",
+   "path": "modules/include.bw_pipeline.h.jsonl",
+   "entities": 4
+  },
+  {
+   "uid": "include/bw_slot.c",
+   "path": "modules/include.bw_slot.c.jsonl",
+   "entities": 7
+  },
+  {
+   "uid": "include/bw_slot.h",
+   "path": "modules/include.bw_slot.h.jsonl",
+   "entities": 8
+  },
+  {
+   "uid": "include/bw_stealth.c",
+   "path": "modules/include.bw_stealth.c.jsonl",
+   "entities": 40
+  },
+  {
+   "uid": "include/bw_stealth.h",
+   "path": "modules/include.bw_stealth.h.jsonl",
+   "entities": 21
+  },
+  {
    "uid": "include/c2_rest_api.h",
    "path": "modules/include.c2_rest_api.h.jsonl",
    "entities": 2
@@ -850,7 +971,7 @@
   {
    "uid": "include/config.h",
    "path": "modules/include.config.h.jsonl",
-   "entities": 21
+   "entities": 22
   },
   {
    "uid": "include/config_autogen.c",
@@ -1145,7 +1266,7 @@
  ],
  "warnings": {
   "path": "warnings.jsonl",
-  "total": 646
+  "total": 769
  },
  "usage": [
   "grep -h '\"name\":\"<Name>\"' readmenator-apidocs/api/modules/*.jsonl",

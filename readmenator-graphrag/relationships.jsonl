@@ -140,14 +140,14 @@
 {"confidence": "INFERRED", "description": "concept bdd appears in test_replay_protection.py", "relation": "documents", "source": "concept:bdd", "target": "file:tests/test_replay_protection.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept bdd appears in test_runtime_random.py", "relation": "documents", "source": "concept:bdd", "target": "file:tests/test_runtime_random.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept bdd appears in test_stage.py", "relation": "documents", "source": "concept:bdd", "target": "file:tests/test_stage.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "beacon depends_on aes", "relation": "depends_on", "source": "concept:beacon", "target": "concept:aes", "weight": 0.6}
 {"confidence": "INFERRED", "description": "beacon depends_on bof", "relation": "depends_on", "source": "concept:beacon", "target": "concept:bof", "weight": 0.6}
 {"confidence": "INFERRED", "description": "beacon depends_on bsb", "relation": "depends_on", "source": "concept:beacon", "target": "concept:bsb", "weight": 0.6}
 {"confidence": "INFERRED", "description": "beacon depends_on config", "relation": "depends_on", "source": "concept:beacon", "target": "concept:config", "weight": 0.6}
 {"confidence": "INFERRED", "description": "beacon consumes error", "relation": "depends_on", "source": "concept:beacon", "target": "concept:error", "weight": 0.6}
 {"confidence": "INFERRED", "description": "beacon depends_on include", "relation": "depends_on", "source": "concept:beacon", "target": "concept:include", "weight": 0.6}
 {"confidence": "INFERRED", "description": "beacon consumes int", "relation": "depends_on", "source": "concept:beacon", "target": "concept:int", "weight": 0.6}
-{"confidence": "INFERRED", "description": "beacon depends_on key", "relation": "depends_on", "source": "concept:beacon", "target": "concept:key", "weight": 0.6}
-{"confidence": "INFERRED", "description": "beacon consumes parse", "relation": "depends_on", "source": "concept:beacon", "target": "concept:parse", "weight": 0.6}
+{"confidence": "INFERRED", "description": "beacon depends_on load", "relation": "depends_on", "source": "concept:beacon", "target": "concept:load", "weight": 0.6}
 {"confidence": "INFERRED", "description": "beacon depends_on process", "relation": "depends_on", "source": "concept:beacon", "target": "concept:process", "weight": 0.6}
 {"confidence": "INFERRED", "description": "beacon depends_on returns", "relation": "depends_on", "source": "concept:beacon", "target": "concept:returns", "weight": 0.6}
 {"confidence": "INFERRED", "description": "beacon depends_on server", "relation": "depends_on", "source": "concept:beacon", "target": "concept:server", "weight": 0.6}
@@ -155,6 +155,7 @@
 {"confidence": "INFERRED", "description": "concept beacon appears in beacon.c", "relation": "documents", "source": "concept:beacon", "target": "file:beacons/v1/beacon.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept beacon appears in beacon.c", "relation": "documents", "source": "concept:beacon", "target": "file:beacons/v2/beacon.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept beacon appears in beacon.c", "relation": "documents", "source": "concept:beacon", "target": "file:beacons/v3/beacon.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept beacon appears in beacon.c", "relation": "documents", "source": "concept:beacon", "target": "file:beacons/v4/beacon.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept beacon appears in cat.c", "relation": "documents", "source": "concept:beacon", "target": "file:bof/cat/cat.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept beacon appears in bof.c", "relation": "documents", "source": "concept:beacon", "target": "file:bof/desktop_vnc/bof.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept beacon appears in beacon_api.h", "relation": "documents", "source": "concept:beacon", "target": "file:bof/include/beacon_api.h", "weight": 0.45}
@@ -213,8 +214,9 @@
 {"confidence": "INFERRED", "description": "bof depends_on error", "relation": "depends_on", "source": "concept:bof", "target": "concept:error", "weight": 0.6}
 {"confidence": "INFERRED", "description": "bof depends_on include", "relation": "depends_on", "source": "concept:bof", "target": "concept:include", "weight": 0.6}
 {"confidence": "INFERRED", "description": "bof depends_on int", "relation": "depends_on", "source": "concept:bof", "target": "concept:int", "weight": 0.6}
-{"confidence": "INFERRED", "description": "bof consumes parse", "relation": "depends_on", "source": "concept:bof", "target": "concept:parse", "weight": 0.6}
+{"confidence": "INFERRED", "description": "bof depends_on read", "relation": "depends_on", "source": "concept:bof", "target": "concept:read", "weight": 0.6}
 {"confidence": "INFERRED", "description": "bof depends_on returns", "relation": "depends_on", "source": "concept:bof", "target": "concept:returns", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept bof appears in beacon.c", "relation": "documents", "source": "concept:bof", "target": "file:beacons/v4/beacon.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept bof appears in bof.c", "relation": "documents", "source": "concept:bof", "target": "file:bof.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept bof appears in bof.c", "relation": "documents", "source": "concept:bof", "target": "file:bof/cat/bof.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept bof appears in cat.c", "relation": "documents", "source": "concept:bof", "target": "file:bof/cat/cat.c", "weight": 0.45}
@@ -234,6 +236,8 @@
 {"confidence": "INFERRED", "description": "concept bof appears in bof_api_versioning.h", "relation": "documents", "source": "concept:bof", "target": "file:include/bof_api_versioning.h", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept bof appears in bof_path_traversal_hardening.h", "relation": "documents", "source": "concept:bof", "target": "file:include/bof_path_traversal_hardening.h", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept bof appears in bof_streaming_(large_outputs).h", "relation": "documents", "source": "concept:bof", "target": "file:include/bof_streaming_(large_outputs).h", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept bof appears in bw_loader.c", "relation": "documents", "source": "concept:bof", "target": "file:include/bw_loader.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept bof appears in bw_loader.h", "relation": "documents", "source": "concept:bof", "target": "file:include/bw_loader.h", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept bof appears in config.c", "relation": "documents", "source": "concept:bof", "target": "file:include/config.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept bof appears in config.h", "relation": "documents", "source": "concept:bof", "target": "file:include/config.h", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept bof appears in config_autogen.c", "relation": "documents", "source": "concept:bof", "target": "file:include/config_autogen.c", "weight": 0.45}
@@ -269,6 +273,8 @@
 {"confidence": "INFERRED", "description": "concept bof appears in test_c2_server.py", "relation": "documents", "source": "concept:bof", "target": "file:tests/test_c2_server.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept bof appears in test_certificate_pinning.py", "relation": "documents", "source": "concept:bof", "target": "file:tests/test_certificate_pinning.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept bof appears in test_install_deploy.py", "relation": "documents", "source": "concept:bof", "target": "file:tests/test_install_deploy.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "bsb depends_on include", "relation": "depends_on", "source": "concept:bsb", "target": "concept:include", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept bsb appears in beacon.c", "relation": "documents", "source": "concept:bsb", "target": "file:beacons/v4/beacon.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept bsb appears in bof.c", "relation": "documents", "source": "concept:bsb", "target": "file:bof/desktop_vnc/bof.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept bsb appears in beacon_api.h", "relation": "documents", "source": "concept:bsb", "target": "file:bof/include/beacon_api.h", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept bsb appears in syscalls.h", "relation": "documents", "source": "concept:bsb", "target": "file:bof/include/syscalls.h", "weight": 0.45}
@@ -289,6 +295,7 @@
 {"confidence": "INFERRED", "description": "concept bsb appears in test_config.py", "relation": "documents", "source": "concept:bsb", "target": "file:tests/test_config.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept bsb appears in test_hkdf_key_derivation_c.c", "relation": "documents", "source": "concept:bsb", "target": "file:tests/test_hkdf_key_derivation_c.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept bsb appears in test_iv_generation_c.c", "relation": "documents", "source": "concept:bsb", "target": "file:tests/test_iv_generation_c.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept build appears in beacon.c", "relation": "documents", "source": "concept:build", "target": "file:beacons/v4/beacon.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept build appears in bof.c", "relation": "documents", "source": "concept:build", "target": "file:bof/desktop_vnc/bof.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept build appears in server.py", "relation": "documents", "source": "concept:build", "target": "file:c2/server.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept build appears in cJSON.c", "relation": "documents", "source": "concept:build", "target": "file:cJSON.c", "weight": 0.45}
@@ -314,7 +321,6 @@
 {"confidence": "INFERRED", "description": "bytes depends_on aes", "relation": "depends_on", "source": "concept:bytes", "target": "concept:aes", "weight": 0.6}
 {"confidence": "INFERRED", "description": "bytes depends_on bsb", "relation": "depends_on", "source": "concept:bytes", "target": "concept:bsb", "weight": 0.6}
 {"confidence": "INFERRED", "description": "bytes depends_on include", "relation": "depends_on", "source": "concept:bytes", "target": "concept:include", "weight": 0.6}
-{"confidence": "INFERRED", "description": "bytes depends_on key", "relation": "depends_on", "source": "concept:bytes", "target": "concept:key", "weight": 0.6}
 {"confidence": "INFERRED", "description": "concept bytes appears in aes.c", "relation": "documents", "source": "concept:bytes", "target": "file:aes.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept bytes appears in server.py", "relation": "documents", "source": "concept:bytes", "target": "file:c2/server.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept bytes appears in cJSON.c", "relation": "documents", "source": "concept:bytes", "target": "file:cJSON.c", "weight": 0.45}
@@ -358,10 +364,13 @@
 {"confidence": "INFERRED", "description": "command depends_on beacon", "relation": "depends_on", "source": "concept:command", "target": "concept:beacon", "weight": 0.6}
 {"confidence": "INFERRED", "description": "command depends_on bsb", "relation": "depends_on", "source": "concept:command", "target": "concept:bsb", "weight": 0.6}
 {"confidence": "INFERRED", "description": "command depends_on config", "relation": "depends_on", "source": "concept:command", "target": "concept:config", "weight": 0.6}
+{"confidence": "INFERRED", "description": "command depends_on include", "relation": "depends_on", "source": "concept:command", "target": "concept:include", "weight": 0.6}
 {"confidence": "INFERRED", "description": "command depends_on returns", "relation": "depends_on", "source": "concept:command", "target": "concept:returns", "weight": 0.6}
+{"confidence": "INFERRED", "description": "command depends_on server", "relation": "depends_on", "source": "concept:command", "target": "concept:server", "weight": 0.6}
 {"confidence": "INFERRED", "description": "concept command appears in beacon.c", "relation": "documents", "source": "concept:command", "target": "file:beacons/v1/beacon.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept command appears in beacon.c", "relation": "documents", "source": "concept:command", "target": "file:beacons/v2/beacon.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept command appears in beacon.c", "relation": "documents", "source": "concept:command", "target": "file:beacons/v3/beacon.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept command appears in beacon.c", "relation": "documents", "source": "concept:command", "target": "file:beacons/v4/beacon.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept command appears in server.py", "relation": "documents", "source": "concept:command", "target": "file:c2/server.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept command appears in contract_agent.py", "relation": "documents", "source": "concept:command", "target": "file:contract_agent.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept command appears in gopher_c2.py", "relation": "documents", "source": "concept:command", "target": "file:gopher_c2.py", "weight": 0.45}
@@ -381,31 +390,16 @@
 {"confidence": "INFERRED", "description": "concept command appears in test_certificate_pinning.py", "relation": "documents", "source": "concept:command", "target": "file:tests/test_certificate_pinning.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept command appears in test_execve_command.py", "relation": "documents", "source": "concept:command", "target": "file:tests/test_execve_command.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept command appears in test_replay_protection.py", "relation": "documents", "source": "concept:command", "target": "file:tests/test_replay_protection.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept complete appears in server.py", "relation": "documents", "source": "concept:complete", "target": "file:c2/server.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept complete appears in test_async_i_o_for_beacon.py", "relation": "documents", "source": "concept:complete", "target": "file:mutants/tests/test_async_i_o_for_beacon.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept complete appears in test_beacon_heartbeat___health_endpoint.py", "relation": "documents", "source": "concept:complete", "target": "file:mutants/tests/test_beacon_heartbeat___health_endpoint.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept complete appears in test_bof_api_versioning.py", "relation": "documents", "source": "concept:complete", "target": "file:mutants/tests/test_bof_api_versioning.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept complete appears in test_bof_path_traversal_hardening.py", "relation": "documents", "source": "concept:complete", "target": "file:mutants/tests/test_bof_path_traversal_hardening.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept complete appears in test_bof_streaming_(large_outputs).py", "relation": "documents", "source": "concept:complete", "target": "file:mutants/tests/test_bof_streaming_(large_outputs).py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept complete appears in test_c2_rest_api.py", "relation": "documents", "source": "concept:complete", "target": "file:mutants/tests/test_c2_rest_api.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept complete appears in test_certificate_pinning___tofu.py", "relation": "documents", "source": "concept:complete", "target": "file:mutants/tests/test_certificate_pinning___tofu.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept complete appears in test_command_execution_via_execve.py", "relation": "documents", "source": "concept:complete", "target": "file:mutants/tests/test_command_execution_via_execve.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept complete appears in test_hkdf_key_derivation.py", "relation": "documents", "source": "concept:complete", "target": "file:mutants/tests/test_hkdf_key_derivation.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept complete appears in test_iv_generation_with_entropy_verification.py", "relation": "documents", "source": "concept:complete", "target": "file:mutants/tests/test_iv_generation_with_entropy_verification.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept complete appears in test_mutation_testing_integration.py", "relation": "documents", "source": "concept:complete", "target": "file:mutants/tests/test_mutation_testing_integration.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept complete appears in test_replay_protection.py", "relation": "documents", "source": "concept:complete", "target": "file:mutants/tests/test_replay_protection.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept complete appears in test_socks5___http_proxy_support.py", "relation": "documents", "source": "concept:complete", "target": "file:mutants/tests/test_socks5___http_proxy_support.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept complete appears in test_structured_jsonl_logging.py", "relation": "documents", "source": "concept:complete", "target": "file:mutants/tests/test_structured_jsonl_logging.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept complete appears in test_tls_client_certificate_authentication.py", "relation": "documents", "source": "concept:complete", "target": "file:mutants/tests/test_tls_client_certificate_authentication.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept complete appears in test_unified_config_schema.py", "relation": "documents", "source": "concept:complete", "target": "file:mutants/tests/test_unified_config_schema.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "config depends_on beacon", "relation": "depends_on", "source": "concept:config", "target": "concept:beacon", "weight": 0.6}
 {"confidence": "INFERRED", "description": "config depends_on bsb", "relation": "depends_on", "source": "concept:config", "target": "concept:bsb", "weight": 0.6}
 {"confidence": "INFERRED", "description": "config depends_on derived", "relation": "depends_on", "source": "concept:config", "target": "concept:derived", "weight": 0.6}
 {"confidence": "INFERRED", "description": "config depends_on error", "relation": "depends_on", "source": "concept:config", "target": "concept:error", "weight": 0.6}
+{"confidence": "INFERRED", "description": "config depends_on file", "relation": "depends_on", "source": "concept:config", "target": "concept:file", "weight": 0.6}
 {"confidence": "INFERRED", "description": "config depends_on generated", "relation": "depends_on", "source": "concept:config", "target": "concept:generated", "weight": 0.6}
 {"confidence": "INFERRED", "description": "config depends_on include", "relation": "depends_on", "source": "concept:config", "target": "concept:include", "weight": 0.6}
 {"confidence": "INFERRED", "description": "config depends_on json", "relation": "depends_on", "source": "concept:config", "target": "concept:json", "weight": 0.6}
 {"confidence": "INFERRED", "description": "config depends_on key", "relation": "depends_on", "source": "concept:config", "target": "concept:key", "weight": 0.6}
+{"confidence": "INFERRED", "description": "config depends_on load", "relation": "depends_on", "source": "concept:config", "target": "concept:load", "weight": 0.6}
 {"confidence": "INFERRED", "description": "config depends_on returns", "relation": "depends_on", "source": "concept:config", "target": "concept:returns", "weight": 0.6}
 {"confidence": "INFERRED", "description": "config depends_on server", "relation": "depends_on", "source": "concept:config", "target": "concept:server", "weight": 0.6}
 {"confidence": "INFERRED", "description": "concept config appears in server.py", "relation": "documents", "source": "concept:config", "target": "file:c2/server.py", "weight": 0.45}
@@ -565,6 +559,26 @@
 {"confidence": "INFERRED", "description": "concept derived appears in test_hkdf_key_derivation.py", "relation": "documents", "source": "concept:derived", "target": "file:tests/test_hkdf_key_derivation.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept derived appears in test_hkdf_key_derivation_c.c", "relation": "documents", "source": "concept:derived", "target": "file:tests/test_hkdf_key_derivation_c.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept derived appears in test_stage.py", "relation": "documents", "source": "concept:derived", "target": "file:tests/test_stage.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept elf appears in beacon.c", "relation": "documents", "source": "concept:elf", "target": "file:beacons/v4/beacon.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept elf appears in server.py", "relation": "documents", "source": "concept:elf", "target": "file:c2/server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept elf appears in stage_oneliner.sh", "relation": "documents", "source": "concept:elf", "target": "file:c2/stage_oneliner.sh", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept elf appears in stage_payload.py", "relation": "documents", "source": "concept:elf", "target": "file:c2/stage_payload.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept elf appears in beacon_common.c", "relation": "documents", "source": "concept:elf", "target": "file:include/beacon_common.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept elf appears in beacon_common.h", "relation": "documents", "source": "concept:elf", "target": "file:include/beacon_common.h", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept elf appears in bw_jump.S", "relation": "documents", "source": "concept:elf", "target": "file:include/bw_jump.S", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept elf appears in bw_loader.c", "relation": "documents", "source": "concept:elf", "target": "file:include/bw_loader.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept elf appears in bw_loader.h", "relation": "documents", "source": "concept:elf", "target": "file:include/bw_loader.h", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept elf appears in beacon3.c", "relation": "documents", "source": "concept:elf", "target": "file:legacy/beacon3.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept elf appears in beacon5.c", "relation": "documents", "source": "concept:elf", "target": "file:legacy/beacon5.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept elf appears in beacon6.c", "relation": "documents", "source": "concept:elf", "target": "file:legacy/beacon6.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept elf appears in beacon_p2p.c", "relation": "documents", "source": "concept:elf", "target": "file:legacy/beacon_p2p.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept elf appears in gopher_beacon.c", "relation": "documents", "source": "concept:elf", "target": "file:legacy/gopher_beacon.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept elf appears in v1_gopher_beacon.c", "relation": "documents", "source": "concept:elf", "target": "file:legacy/v1_gopher_beacon.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept elf appears in test_beacon_build.py", "relation": "documents", "source": "concept:elf", "target": "file:mutants/tests/test_beacon_build.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept elf appears in test_bof_compile.py", "relation": "documents", "source": "concept:elf", "target": "file:mutants/tests/test_bof_compile.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept elf appears in test_beacon_build.py", "relation": "documents", "source": "concept:elf", "target": "file:tests/test_beacon_build.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept elf appears in test_bof_compile.py", "relation": "documents", "source": "concept:elf", "target": "file:tests/test_bof_compile.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept elf appears in test_stage.py", "relation": "documents", "source": "concept:elf", "target": "file:tests/test_stage.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept encrypt appears in aes.c", "relation": "documents", "source": "concept:encrypt", "target": "file:aes.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept encrypt appears in aes.h", "relation": "documents", "source": "concept:encrypt", "target": "file:aes.h", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept encrypt appears in server.py", "relation": "documents", "source": "concept:encrypt", "target": "file:c2/server.py", "weight": 0.45}
@@ -594,6 +608,8 @@
 {"confidence": "INFERRED", "description": "concept error appears in beacon.h", "relation": "documents", "source": "concept:error", "target": "file:include/beacon.h", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept error appears in beacon_common.c", "relation": "documents", "source": "concept:error", "target": "file:include/beacon_common.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept error appears in beacon_common.h", "relation": "documents", "source": "concept:error", "target": "file:include/beacon_common.h", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept error appears in bw_loader.c", "relation": "documents", "source": "concept:error", "target": "file:include/bw_loader.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept error appears in bw_loader.h", "relation": "documents", "source": "concept:error", "target": "file:include/bw_loader.h", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept error appears in cJSON.c", "relation": "documents", "source": "concept:error", "target": "file:include/cJSON.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept error appears in cJSON.h", "relation": "documents", "source": "concept:error", "target": "file:include/cJSON.h", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept error appears in config.c", "relation": "documents", "source": "concept:error", "target": "file:include/config.c", "weight": 0.45}
@@ -612,6 +628,7 @@
 {"confidence": "INFERRED", "description": "concept fail appears in cJSON.c", "relation": "documents", "source": "concept:fail", "target": "file:cJSON.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept fail appears in beacon_common.c", "relation": "documents", "source": "concept:fail", "target": "file:include/beacon_common.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept fail appears in beacon_common.h", "relation": "documents", "source": "concept:fail", "target": "file:include/beacon_common.h", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept fail appears in bw_loader.c", "relation": "documents", "source": "concept:fail", "target": "file:include/bw_loader.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept fail appears in cJSON.c", "relation": "documents", "source": "concept:fail", "target": "file:include/cJSON.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept fail appears in test_async_i_o_for_beacon.py", "relation": "documents", "source": "concept:fail", "target": "file:mutants/tests/test_async_i_o_for_beacon.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept fail appears in test_beacon_heartbeat___health_endpoint.py", "relation": "documents", "source": "concept:fail", "target": "file:mutants/tests/test_beacon_heartbeat___health_endpoint.py", "weight": 0.45}
@@ -653,6 +670,24 @@
 {"confidence": "INFERRED", "description": "concept fails appears in test_hkdf_key_derivation_c.c", "relation": "documents", "source": "concept:fails", "target": "file:tests/test_hkdf_key_derivation_c.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept fails appears in test_iv_generation.py", "relation": "documents", "source": "concept:fails", "target": "file:tests/test_iv_generation.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept fails appears in test_stage.py", "relation": "documents", "source": "concept:fails", "target": "file:tests/test_stage.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept file appears in bof.c", "relation": "documents", "source": "concept:file", "target": "file:bof/desktop_vnc/bof.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept file appears in server.py", "relation": "documents", "source": "concept:file", "target": "file:c2/server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept file appears in bw_io.c", "relation": "documents", "source": "concept:file", "target": "file:include/bw_io.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept file appears in bw_io.h", "relation": "documents", "source": "concept:file", "target": "file:include/bw_io.h", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept file appears in bw_loader.c", "relation": "documents", "source": "concept:file", "target": "file:include/bw_loader.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept file appears in bw_loader.h", "relation": "documents", "source": "concept:file", "target": "file:include/bw_loader.h", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept file appears in config.c", "relation": "documents", "source": "concept:file", "target": "file:include/config.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept file appears in config_autogen.c", "relation": "documents", "source": "concept:file", "target": "file:include/config_autogen.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept file appears in config_py.py", "relation": "documents", "source": "concept:file", "target": "file:include/config_py.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept file appears in config_py_autogen.py", "relation": "documents", "source": "concept:file", "target": "file:include/config_py_autogen.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept file appears in test_c2_server.py", "relation": "documents", "source": "concept:file", "target": "file:mutants/tests/test_c2_server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept file appears in test_config.py", "relation": "documents", "source": "concept:file", "target": "file:mutants/tests/test_config.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept file appears in mutation_test_c.py", "relation": "documents", "source": "concept:file", "target": "file:scripts/mutation_test_c.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept file appears in test_bof_path_traversal.py", "relation": "documents", "source": "concept:file", "target": "file:tests/test_bof_path_traversal.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept file appears in test_c2_server.py", "relation": "documents", "source": "concept:file", "target": "file:tests/test_c2_server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept file appears in test_config.py", "relation": "documents", "source": "concept:file", "target": "file:tests/test_config.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept file appears in test_runtime_random.py", "relation": "documents", "source": "concept:file", "target": "file:tests/test_runtime_random.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept file appears in test_stage.py", "relation": "documents", "source": "concept:file", "target": "file:tests/test_stage.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "generated depends_on include", "relation": "depends_on", "source": "concept:generated", "target": "concept:include", "weight": 0.6}
 {"confidence": "INFERRED", "description": "generated depends_on process", "relation": "depends_on", "source": "concept:generated", "target": "concept:process", "weight": 0.6}
 {"confidence": "INFERRED", "description": "concept generated appears in server.py", "relation": "documents", "source": "concept:generated", "target": "file:c2/server.py", "weight": 0.45}
@@ -720,7 +755,6 @@
 {"confidence": "INFERRED", "description": "concept generated appears in test_runtime_random.py", "relation": "documents", "source": "concept:generated", "target": "file:tests/test_runtime_random.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "get consumes error", "relation": "depends_on", "source": "concept:get", "target": "concept:error", "weight": 0.6}
 {"confidence": "INFERRED", "description": "get consumes int", "relation": "depends_on", "source": "concept:get", "target": "concept:int", "weight": 0.6}
-{"confidence": "INFERRED", "description": "get consumes parse", "relation": "depends_on", "source": "concept:get", "target": "concept:parse", "weight": 0.6}
 {"confidence": "INFERRED", "description": "concept get appears in aes.c", "relation": "documents", "source": "concept:get", "target": "file:aes.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept get appears in is_sudo.c", "relation": "documents", "source": "concept:get", "target": "file:bof/is_sudo/is_sudo.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept get appears in server.py", "relation": "documents", "source": "concept:get", "target": "file:c2/server.py", "weight": 0.45}
@@ -825,6 +859,17 @@
 {"confidence": "INFERRED", "description": "concept include appears in bof_api_versioning.h", "relation": "documents", "source": "concept:include", "target": "file:include/bof_api_versioning.h", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept include appears in bof_path_traversal_hardening.h", "relation": "documents", "source": "concept:include", "target": "file:include/bof_path_traversal_hardening.h", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept include appears in bof_streaming_(large_outputs).h", "relation": "documents", "source": "concept:include", "target": "file:include/bof_streaming_(large_outputs).h", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept include appears in bw_io.c", "relation": "documents", "source": "concept:include", "target": "file:include/bw_io.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept include appears in bw_io.h", "relation": "documents", "source": "concept:include", "target": "file:include/bw_io.h", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept include appears in bw_jump.S", "relation": "documents", "source": "concept:include", "target": "file:include/bw_jump.S", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept include appears in bw_loader.c", "relation": "documents", "source": "concept:include", "target": "file:include/bw_loader.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept include appears in bw_loader.h", "relation": "documents", "source": "concept:include", "target": "file:include/bw_loader.h", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept include appears in bw_pipeline.c", "relation": "documents", "source": "concept:include", "target": "file:include/bw_pipeline.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept include appears in bw_pipeline.h", "relation": "documents", "source": "concept:include", "target": "file:include/bw_pipeline.h", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept include appears in bw_slot.c", "relation": "documents", "source": "concept:include", "target": "file:include/bw_slot.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept include appears in bw_slot.h", "relation": "documents", "source": "concept:include", "target": "file:include/bw_slot.h", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept include appears in bw_stealth.c", "relation": "documents", "source": "concept:include", "target": "file:include/bw_stealth.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept include appears in bw_stealth.h", "relation": "documents", "source": "concept:include", "target": "file:include/bw_stealth.h", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept include appears in c2_rest_api.h", "relation": "documents", "source": "concept:include", "target": "file:include/c2_rest_api.h", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept include appears in cJSON.c", "relation": "documents", "source": "concept:include", "target": "file:include/cJSON.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept include appears in cJSON.h", "relation": "documents", "source": "concept:include", "target": "file:include/cJSON.h", "weight": 0.45}
@@ -920,29 +965,35 @@
 {"confidence": "INFERRED", "description": "concept key appears in test_hkdf_key_derivation_c.c", "relation": "documents", "source": "concept:key", "target": "file:tests/test_hkdf_key_derivation_c.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept key appears in test_runtime_random.py", "relation": "documents", "source": "concept:key", "target": "file:tests/test_runtime_random.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept key appears in test_stage.py", "relation": "documents", "source": "concept:key", "target": "file:tests/test_stage.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept length appears in beacon.h", "relation": "documents", "source": "concept:length", "target": "file:beacon.h", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept length appears in beacon_api.h", "relation": "documents", "source": "concept:length", "target": "file:bof/include/beacon_api.h", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept length appears in bof.c", "relation": "documents", "source": "concept:length", "target": "file:bof/suid_enum/bof.c", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept length appears in cJSON.c", "relation": "documents", "source": "concept:length", "target": "file:cJSON.c", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept length appears in beacon.h", "relation": "documents", "source": "concept:length", "target": "file:include/beacon.h", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept length appears in beacon_common.c", "relation": "documents", "source": "concept:length", "target": "file:include/beacon_common.c", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept length appears in beacon_common.h", "relation": "documents", "source": "concept:length", "target": "file:include/beacon_common.h", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept length appears in cJSON.c", "relation": "documents", "source": "concept:length", "target": "file:include/cJSON.c", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept length appears in beacon_p2p.c", "relation": "documents", "source": "concept:length", "target": "file:legacy/beacon_p2p.c", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept length appears in test_certificate_pinning.py", "relation": "documents", "source": "concept:length", "target": "file:mutants/tests/test_certificate_pinning.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept length appears in test_certificate_pinning.py", "relation": "documents", "source": "concept:length", "target": "file:tests/test_certificate_pinning.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept length appears in test_certificate_pinning_c.c", "relation": "documents", "source": "concept:length", "target": "file:tests/test_certificate_pinning_c.c", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept length appears in test_hkdf_key_derivation.py", "relation": "documents", "source": "concept:length", "target": "file:tests/test_hkdf_key_derivation.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept length appears in test_hkdf_key_derivation_c.c", "relation": "documents", "source": "concept:length", "target": "file:tests/test_hkdf_key_derivation_c.c", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept length appears in test_iv_generation.py", "relation": "documents", "source": "concept:length", "target": "file:tests/test_iv_generation.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept length appears in test_iv_generation_c.c", "relation": "documents", "source": "concept:length", "target": "file:tests/test_iv_generation_c.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "load depends_on include", "relation": "depends_on", "source": "concept:load", "target": "concept:include", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept load appears in beacon.c", "relation": "documents", "source": "concept:load", "target": "file:beacons/v4/beacon.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept load appears in bof.c", "relation": "documents", "source": "concept:load", "target": "file:bof/desktop_vnc/bof.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept load appears in server.py", "relation": "documents", "source": "concept:load", "target": "file:c2/server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept load appears in generate_parsers.py", "relation": "documents", "source": "concept:load", "target": "file:config/generate_parsers.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept load appears in bw_loader.c", "relation": "documents", "source": "concept:load", "target": "file:include/bw_loader.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept load appears in bw_loader.h", "relation": "documents", "source": "concept:load", "target": "file:include/bw_loader.h", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept load appears in bw_slot.c", "relation": "documents", "source": "concept:load", "target": "file:include/bw_slot.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept load appears in bw_slot.h", "relation": "documents", "source": "concept:load", "target": "file:include/bw_slot.h", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept load appears in config.c", "relation": "documents", "source": "concept:load", "target": "file:include/config.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept load appears in config.h", "relation": "documents", "source": "concept:load", "target": "file:include/config.h", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept load appears in config_autogen.c", "relation": "documents", "source": "concept:load", "target": "file:include/config_autogen.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept load appears in config_autogen.h", "relation": "documents", "source": "concept:load", "target": "file:include/config_autogen.h", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept load appears in config_py.py", "relation": "documents", "source": "concept:load", "target": "file:include/config_py.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept load appears in config_py_autogen.py", "relation": "documents", "source": "concept:load", "target": "file:include/config_py_autogen.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept load appears in test_config.py", "relation": "documents", "source": "concept:load", "target": "file:mutants/tests/test_config.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept load appears in test_certificate_pinning_c.c", "relation": "documents", "source": "concept:load", "target": "file:tests/test_certificate_pinning_c.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept load appears in test_config.py", "relation": "documents", "source": "concept:load", "target": "file:tests/test_config.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept load appears in test_hkdf_key_derivation.py", "relation": "documents", "source": "concept:load", "target": "file:tests/test_hkdf_key_derivation.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept load appears in test_hkdf_key_derivation_c.c", "relation": "documents", "source": "concept:load", "target": "file:tests/test_hkdf_key_derivation_c.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "must depends_on beacon", "relation": "depends_on", "source": "concept:must", "target": "concept:beacon", "weight": 0.6}
 {"confidence": "INFERRED", "description": "must depends_on bsb", "relation": "depends_on", "source": "concept:must", "target": "concept:bsb", "weight": 0.6}
 {"confidence": "INFERRED", "description": "must depends_on config", "relation": "depends_on", "source": "concept:must", "target": "concept:config", "weight": 0.6}
 {"confidence": "INFERRED", "description": "must depends_on derived", "relation": "depends_on", "source": "concept:must", "target": "concept:derived", "weight": 0.6}
+{"confidence": "INFERRED", "description": "must depends_on file", "relation": "depends_on", "source": "concept:must", "target": "concept:file", "weight": 0.6}
 {"confidence": "INFERRED", "description": "must depends_on generated", "relation": "depends_on", "source": "concept:must", "target": "concept:generated", "weight": 0.6}
 {"confidence": "INFERRED", "description": "must depends_on json", "relation": "depends_on", "source": "concept:must", "target": "concept:json", "weight": 0.6}
 {"confidence": "INFERRED", "description": "must depends_on key", "relation": "depends_on", "source": "concept:must", "target": "concept:key", "weight": 0.6}
+{"confidence": "INFERRED", "description": "must depends_on load", "relation": "depends_on", "source": "concept:must", "target": "concept:load", "weight": 0.6}
 {"confidence": "INFERRED", "description": "must depends_on returns", "relation": "depends_on", "source": "concept:must", "target": "concept:returns", "weight": 0.6}
 {"confidence": "INFERRED", "description": "must depends_on server", "relation": "depends_on", "source": "concept:must", "target": "concept:server", "weight": 0.6}
 {"confidence": "INFERRED", "description": "concept must appears in server.py", "relation": "documents", "source": "concept:must", "target": "file:c2/server.py", "weight": 0.45}
@@ -1049,9 +1100,11 @@
 {"confidence": "INFERRED", "description": "not depends_on bsb", "relation": "depends_on", "source": "concept:not", "target": "concept:bsb", "weight": 0.6}
 {"confidence": "INFERRED", "description": "not depends_on config", "relation": "depends_on", "source": "concept:not", "target": "concept:config", "weight": 0.6}
 {"confidence": "INFERRED", "description": "not depends_on derived", "relation": "depends_on", "source": "concept:not", "target": "concept:derived", "weight": 0.6}
+{"confidence": "INFERRED", "description": "not depends_on file", "relation": "depends_on", "source": "concept:not", "target": "concept:file", "weight": 0.6}
 {"confidence": "INFERRED", "description": "not depends_on generated", "relation": "depends_on", "source": "concept:not", "target": "concept:generated", "weight": 0.6}
 {"confidence": "INFERRED", "description": "not depends_on json", "relation": "depends_on", "source": "concept:not", "target": "concept:json", "weight": 0.6}
 {"confidence": "INFERRED", "description": "not depends_on key", "relation": "depends_on", "source": "concept:not", "target": "concept:key", "weight": 0.6}
+{"confidence": "INFERRED", "description": "not depends_on load", "relation": "depends_on", "source": "concept:not", "target": "concept:load", "weight": 0.6}
 {"confidence": "INFERRED", "description": "not depends_on returns", "relation": "depends_on", "source": "concept:not", "target": "concept:returns", "weight": 0.6}
 {"confidence": "INFERRED", "description": "not depends_on server", "relation": "depends_on", "source": "concept:not", "target": "concept:server", "weight": 0.6}
 {"confidence": "INFERRED", "description": "concept not appears in aes.c", "relation": "documents", "source": "concept:not", "target": "file:aes.c", "weight": 0.45}
@@ -1104,9 +1157,10 @@
 {"confidence": "INFERRED", "description": "concept null appears in test_hkdf_key_derivation_c.c", "relation": "documents", "source": "concept:null", "target": "file:tests/test_hkdf_key_derivation_c.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept null appears in test_iv_generation_c.c", "relation": "documents", "source": "concept:null", "target": "file:tests/test_iv_generation_c.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "output consumes error", "relation": "depends_on", "source": "concept:output", "target": "concept:error", "weight": 0.6}
+{"confidence": "INFERRED", "description": "output depends_on include", "relation": "depends_on", "source": "concept:output", "target": "concept:include", "weight": 0.6}
 {"confidence": "INFERRED", "description": "output consumes int", "relation": "depends_on", "source": "concept:output", "target": "concept:int", "weight": 0.6}
-{"confidence": "INFERRED", "description": "output consumes parse", "relation": "depends_on", "source": "concept:output", "target": "concept:parse", "weight": 0.6}
 {"confidence": "INFERRED", "description": "concept output appears in beacon.h", "relation": "documents", "source": "concept:output", "target": "file:beacon.h", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept output appears in beacon.c", "relation": "documents", "source": "concept:output", "target": "file:beacons/v4/beacon.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept output appears in cat.c", "relation": "documents", "source": "concept:output", "target": "file:bof/cat/cat.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept output appears in bof.c", "relation": "documents", "source": "concept:output", "target": "file:bof/desktop_vnc/bof.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept output appears in beacon_api.h", "relation": "documents", "source": "concept:output", "target": "file:bof/include/beacon_api.h", "weight": 0.45}
@@ -1135,22 +1189,6 @@
 {"confidence": "INFERRED", "description": "concept output appears in test_config.py", "relation": "documents", "source": "concept:output", "target": "file:tests/test_config.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept output appears in test_execve_command.py", "relation": "documents", "source": "concept:output", "target": "file:tests/test_execve_command.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept output appears in test_install_deploy.py", "relation": "documents", "source": "concept:output", "target": "file:tests/test_install_deploy.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept parse appears in beacon.h", "relation": "documents", "source": "concept:parse", "target": "file:beacon.h", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept parse appears in bof.c", "relation": "documents", "source": "concept:parse", "target": "file:bof/desktop_vnc/bof.c", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept parse appears in beacon_api.h", "relation": "documents", "source": "concept:parse", "target": "file:bof/include/beacon_api.h", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept parse appears in cJSON.c", "relation": "documents", "source": "concept:parse", "target": "file:cJSON.c", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept parse appears in cJSON.h", "relation": "documents", "source": "concept:parse", "target": "file:cJSON.h", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept parse appears in beacon.h", "relation": "documents", "source": "concept:parse", "target": "file:include/beacon.h", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept parse appears in beacon_common.c", "relation": "documents", "source": "concept:parse", "target": "file:include/beacon_common.c", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept parse appears in cJSON.c", "relation": "documents", "source": "concept:parse", "target": "file:include/cJSON.c", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept parse appears in cJSON.h", "relation": "documents", "source": "concept:parse", "target": "file:include/cJSON.h", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept parse appears in config.c", "relation": "documents", "source": "concept:parse", "target": "file:include/config.c", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept parse appears in config_autogen.c", "relation": "documents", "source": "concept:parse", "target": "file:include/config_autogen.c", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept parse appears in beacon_p2p.c", "relation": "documents", "source": "concept:parse", "target": "file:legacy/beacon_p2p.c", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept parse appears in test_c2_http_e2e.py", "relation": "documents", "source": "concept:parse", "target": "file:mutants/tests/test_c2_http_e2e.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept parse appears in test_config.py", "relation": "documents", "source": "concept:parse", "target": "file:mutants/tests/test_config.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept parse appears in test_c2_http_e2e.py", "relation": "documents", "source": "concept:parse", "target": "file:tests/test_c2_http_e2e.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept parse appears in test_config.py", "relation": "documents", "source": "concept:parse", "target": "file:tests/test_config.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept path appears in bof.c", "relation": "documents", "source": "concept:path", "target": "file:bof/suid_enum/bof.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept path appears in server.py", "relation": "documents", "source": "concept:path", "target": "file:c2/server.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept path appears in bof_path_traversal_hardening.h", "relation": "documents", "source": "concept:path", "target": "file:include/bof_path_traversal_hardening.h", "weight": 0.45}
@@ -1229,6 +1267,8 @@
 {"confidence": "INFERRED", "description": "concept process appears in beacon_heartbeat___health_endpoint.h", "relation": "documents", "source": "concept:process", "target": "file:include/beacon_heartbeat___health_endpoint.h", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept process appears in bof_api_versioning.h", "relation": "documents", "source": "concept:process", "target": "file:include/bof_api_versioning.h", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept process appears in bof_path_traversal_hardening.h", "relation": "documents", "source": "concept:process", "target": "file:include/bof_path_traversal_hardening.h", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept process appears in bw_stealth.c", "relation": "documents", "source": "concept:process", "target": "file:include/bw_stealth.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept process appears in bw_stealth.h", "relation": "documents", "source": "concept:process", "target": "file:include/bw_stealth.h", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept process appears in c2_rest_api.h", "relation": "documents", "source": "concept:process", "target": "file:include/c2_rest_api.h", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept process appears in cJSON.c", "relation": "documents", "source": "concept:process", "target": "file:include/cJSON.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept process appears in certificate_pinning___tofu.h", "relation": "documents", "source": "concept:process", "target": "file:include/certificate_pinning___tofu.h", "weight": 0.45}
@@ -1271,6 +1311,25 @@
 {"confidence": "INFERRED", "description": "concept process appears in structured_jsonl_logging.c", "relation": "documents", "source": "concept:process", "target": "file:src/structured_jsonl_logging.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept process appears in tls_client_certificate_authentication.c", "relation": "documents", "source": "concept:process", "target": "file:src/tls_client_certificate_authentication.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept process appears in unified_config_schema.c", "relation": "documents", "source": "concept:process", "target": "file:src/unified_config_schema.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept read appears in cat.c", "relation": "documents", "source": "concept:read", "target": "file:bof/cat/cat.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept read appears in beacon_api.h", "relation": "documents", "source": "concept:read", "target": "file:bof/include/beacon_api.h", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept read appears in syscalls.h", "relation": "documents", "source": "concept:read", "target": "file:bof/include/syscalls.h", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept read appears in is_sudo.c", "relation": "documents", "source": "concept:read", "target": "file:bof/is_sudo/is_sudo.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept read appears in userenum.c", "relation": "documents", "source": "concept:read", "target": "file:bof/userenum/userenum.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept read appears in whoami.c", "relation": "documents", "source": "concept:read", "target": "file:bof/whoami/whoami.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept read appears in server.py", "relation": "documents", "source": "concept:read", "target": "file:c2/server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept read appears in cJSON.c", "relation": "documents", "source": "concept:read", "target": "file:cJSON.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept read appears in beacon_common.c", "relation": "documents", "source": "concept:read", "target": "file:include/beacon_common.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept read appears in bw_io.c", "relation": "documents", "source": "concept:read", "target": "file:include/bw_io.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept read appears in bw_io.h", "relation": "documents", "source": "concept:read", "target": "file:include/bw_io.h", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept read appears in bw_loader.c", "relation": "documents", "source": "concept:read", "target": "file:include/bw_loader.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept read appears in bw_stealth.c", "relation": "documents", "source": "concept:read", "target": "file:include/bw_stealth.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept read appears in cJSON.c", "relation": "documents", "source": "concept:read", "target": "file:include/cJSON.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept read appears in config.c", "relation": "documents", "source": "concept:read", "target": "file:include/config.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept read appears in config_autogen.c", "relation": "documents", "source": "concept:read", "target": "file:include/config_autogen.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept read appears in issudo.c", "relation": "documents", "source": "concept:read", "target": "file:issudo.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept read appears in test_c2_http_e2e.py", "relation": "documents", "source": "concept:read", "target": "file:mutants/tests/test_c2_http_e2e.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept read appears in test_c2_http_e2e.py", "relation": "documents", "source": "concept:read", "target": "file:tests/test_c2_http_e2e.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept return appears in syscalls.h", "relation": "documents", "source": "concept:return", "target": "file:bof/include/syscalls.h", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept return appears in server.py", "relation": "documents", "source": "concept:return", "target": "file:c2/server.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept return appears in cJSON.c", "relation": "documents", "source": "concept:return", "target": "file:cJSON.c", "weight": 0.45}
@@ -1311,10 +1370,13 @@
 {"confidence": "INFERRED", "description": "concept returns appears in test_hkdf_key_derivation.py", "relation": "documents", "source": "concept:returns", "target": "file:tests/test_hkdf_key_derivation.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept returns appears in test_iv_generation.py", "relation": "documents", "source": "concept:returns", "target": "file:tests/test_iv_generation.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept returns appears in test_iv_generation_c.c", "relation": "documents", "source": "concept:returns", "target": "file:tests/test_iv_generation_c.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "run depends_on include", "relation": "depends_on", "source": "concept:run", "target": "concept:include", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept run appears in beacon.c", "relation": "documents", "source": "concept:run", "target": "file:beacons/v4/beacon.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept run appears in server.py", "relation": "documents", "source": "concept:run", "target": "file:c2/server.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept run appears in contract_agent.py", "relation": "documents", "source": "concept:run", "target": "file:contract_agent.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept run appears in beacon_common.c", "relation": "documents", "source": "concept:run", "target": "file:include/beacon_common.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept run appears in beacon_common.h", "relation": "documents", "source": "concept:run", "target": "file:include/beacon_common.h", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept run appears in bw_pipeline.c", "relation": "documents", "source": "concept:run", "target": "file:include/bw_pipeline.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept run appears in config_autogen.c", "relation": "documents", "source": "concept:run", "target": "file:include/config_autogen.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept run appears in config_py_autogen.py", "relation": "documents", "source": "concept:run", "target": "file:include/config_py_autogen.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept run appears in install.sh", "relation": "documents", "source": "concept:run", "target": "file:install.sh", "weight": 0.45}
@@ -1343,9 +1405,11 @@
 {"confidence": "INFERRED", "description": "server depends_on bsb", "relation": "depends_on", "source": "concept:server", "target": "concept:bsb", "weight": 0.6}
 {"confidence": "INFERRED", "description": "server depends_on config", "relation": "depends_on", "source": "concept:server", "target": "concept:config", "weight": 0.6}
 {"confidence": "INFERRED", "description": "server depends_on derived", "relation": "depends_on", "source": "concept:server", "target": "concept:derived", "weight": 0.6}
+{"confidence": "INFERRED", "description": "server depends_on file", "relation": "depends_on", "source": "concept:server", "target": "concept:file", "weight": 0.6}
 {"confidence": "INFERRED", "description": "server depends_on generated", "relation": "depends_on", "source": "concept:server", "target": "concept:generated", "weight": 0.6}
 {"confidence": "INFERRED", "description": "server depends_on json", "relation": "depends_on", "source": "concept:server", "target": "concept:json", "weight": 0.6}
 {"confidence": "INFERRED", "description": "server depends_on key", "relation": "depends_on", "source": "concept:server", "target": "concept:key", "weight": 0.6}
+{"confidence": "INFERRED", "description": "server depends_on load", "relation": "depends_on", "source": "concept:server", "target": "concept:load", "weight": 0.6}
 {"confidence": "INFERRED", "description": "server depends_on returns", "relation": "depends_on", "source": "concept:server", "target": "concept:returns", "weight": 0.6}
 {"confidence": "INFERRED", "description": "concept server appears in bof.c", "relation": "documents", "source": "concept:server", "target": "file:bof/desktop_vnc/bof.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept server appears in server.py", "relation": "documents", "source": "concept:server", "target": "file:c2/server.py", "weight": 0.45}
@@ -1388,6 +1452,31 @@
 {"confidence": "INFERRED", "description": "concept size appears in config_autogen.h", "relation": "documents", "source": "concept:size", "target": "file:include/config_autogen.h", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept size appears in issudo.c", "relation": "documents", "source": "concept:size", "target": "file:issudo.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept size appears in beacon5.c", "relation": "documents", "source": "concept:size", "target": "file:legacy/beacon5.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "source consumes error", "relation": "depends_on", "source": "concept:source", "target": "concept:error", "weight": 0.6}
+{"confidence": "INFERRED", "description": "source depends_on include", "relation": "depends_on", "source": "concept:source", "target": "concept:include", "weight": 0.6}
+{"confidence": "INFERRED", "description": "source consumes int", "relation": "depends_on", "source": "concept:source", "target": "concept:int", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept source appears in beacon.c", "relation": "documents", "source": "concept:source", "target": "file:beacons/v1/beacon.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept source appears in beacon.c", "relation": "documents", "source": "concept:source", "target": "file:beacons/v2/beacon.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept source appears in beacon.c", "relation": "documents", "source": "concept:source", "target": "file:beacons/v3/beacon.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept source appears in beacon.c", "relation": "documents", "source": "concept:source", "target": "file:beacons/v4/beacon.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept source appears in beacon_common.c", "relation": "documents", "source": "concept:source", "target": "file:include/beacon_common.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept source appears in beacon_common.h", "relation": "documents", "source": "concept:source", "target": "file:include/beacon_common.h", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept source appears in bw_io.c", "relation": "documents", "source": "concept:source", "target": "file:include/bw_io.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept source appears in bw_loader.c", "relation": "documents", "source": "concept:source", "target": "file:include/bw_loader.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept source appears in bw_pipeline.c", "relation": "documents", "source": "concept:source", "target": "file:include/bw_pipeline.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept source appears in bw_slot.c", "relation": "documents", "source": "concept:source", "target": "file:include/bw_slot.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept source appears in bw_stealth.c", "relation": "documents", "source": "concept:source", "target": "file:include/bw_stealth.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept source appears in config.c", "relation": "documents", "source": "concept:source", "target": "file:include/config.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept source appears in config_autogen.c", "relation": "documents", "source": "concept:source", "target": "file:include/config_autogen.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept source appears in beacon3.c", "relation": "documents", "source": "concept:source", "target": "file:legacy/beacon3.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept source appears in beacon5.c", "relation": "documents", "source": "concept:source", "target": "file:legacy/beacon5.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept source appears in beacon6.c", "relation": "documents", "source": "concept:source", "target": "file:legacy/beacon6.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept source appears in beacon_p2p.c", "relation": "documents", "source": "concept:source", "target": "file:legacy/beacon_p2p.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept source appears in gopher_beacon.c", "relation": "documents", "source": "concept:source", "target": "file:legacy/gopher_beacon.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept source appears in v1_gopher_beacon.c", "relation": "documents", "source": "concept:source", "target": "file:legacy/v1_gopher_beacon.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept source appears in test_config.py", "relation": "documents", "source": "concept:source", "target": "file:mutants/tests/test_config.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept source appears in mutation_test_c.py", "relation": "documents", "source": "concept:source", "target": "file:scripts/mutation_test_c.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept source appears in test_config.py", "relation": "documents", "source": "concept:source", "target": "file:tests/test_config.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept specification appears in test_async_i_o_for_beacon.py", "relation": "documents", "source": "concept:specification", "target": "file:mutants/tests/test_async_i_o_for_beacon.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept specification appears in test_beacon_common.c_extraction.py", "relation": "documents", "source": "concept:specification", "target": "file:mutants/tests/test_beacon_common.c_extraction.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept specification appears in test_beacon_heartbeat___health_endpoint.py", "relation": "documents", "source": "concept:specification", "target": "file:mutants/tests/test_beacon_heartbeat___health_endpoint.py", "weight": 0.45}
@@ -1432,31 +1521,6 @@
 {"confidence": "INFERRED", "description": "concept style appears in test_tls_client_certificate_authentication.py", "relation": "documents", "source": "concept:style", "target": "file:mutants/tests/test_tls_client_certificate_authentication.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept style appears in test_unified_config_schema.py", "relation": "documents", "source": "concept:style", "target": "file:mutants/tests/test_unified_config_schema.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept style appears in test_c2_http_e2e.py", "relation": "documents", "source": "concept:style", "target": "file:tests/test_c2_http_e2e.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "then depends_on beacon", "relation": "depends_on", "source": "concept:then", "target": "concept:beacon", "weight": 0.6}
-{"confidence": "INFERRED", "description": "then depends_on bsb", "relation": "depends_on", "source": "concept:then", "target": "concept:bsb", "weight": 0.6}
-{"confidence": "INFERRED", "description": "then depends_on config", "relation": "depends_on", "source": "concept:then", "target": "concept:config", "weight": 0.6}
-{"confidence": "INFERRED", "description": "then depends_on derived", "relation": "depends_on", "source": "concept:then", "target": "concept:derived", "weight": 0.6}
-{"confidence": "INFERRED", "description": "then depends_on generated", "relation": "depends_on", "source": "concept:then", "target": "concept:generated", "weight": 0.6}
-{"confidence": "INFERRED", "description": "then depends_on json", "relation": "depends_on", "source": "concept:then", "target": "concept:json", "weight": 0.6}
-{"confidence": "INFERRED", "description": "then depends_on key", "relation": "depends_on", "source": "concept:then", "target": "concept:key", "weight": 0.6}
-{"confidence": "INFERRED", "description": "then depends_on returns", "relation": "depends_on", "source": "concept:then", "target": "concept:returns", "weight": 0.6}
-{"confidence": "INFERRED", "description": "then depends_on server", "relation": "depends_on", "source": "concept:then", "target": "concept:server", "weight": 0.6}
-{"confidence": "INFERRED", "description": "concept then appears in beacon_api.h", "relation": "documents", "source": "concept:then", "target": "file:bof/include/beacon_api.h", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept then appears in test_beacon_build.py", "relation": "documents", "source": "concept:then", "target": "file:mutants/tests/test_beacon_build.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept then appears in test_c2_server.py", "relation": "documents", "source": "concept:then", "target": "file:mutants/tests/test_c2_server.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept then appears in test_certificate_pinning.py", "relation": "documents", "source": "concept:then", "target": "file:mutants/tests/test_certificate_pinning.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept then appears in test_crypto.py", "relation": "documents", "source": "concept:then", "target": "file:mutants/tests/test_crypto.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept then appears in test_beacon_build.py", "relation": "documents", "source": "concept:then", "target": "file:tests/test_beacon_build.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept then appears in test_bof_path_traversal.py", "relation": "documents", "source": "concept:then", "target": "file:tests/test_bof_path_traversal.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept then appears in test_c2_server.py", "relation": "documents", "source": "concept:then", "target": "file:tests/test_c2_server.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept then appears in test_certificate_pinning.py", "relation": "documents", "source": "concept:then", "target": "file:tests/test_certificate_pinning.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept then appears in test_crypto.py", "relation": "documents", "source": "concept:then", "target": "file:tests/test_crypto.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept then appears in test_execve_command.py", "relation": "documents", "source": "concept:then", "target": "file:tests/test_execve_command.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept then appears in test_hkdf_key_derivation.py", "relation": "documents", "source": "concept:then", "target": "file:tests/test_hkdf_key_derivation.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept then appears in test_iv_generation.py", "relation": "documents", "source": "concept:then", "target": "file:tests/test_iv_generation.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept then appears in test_replay_protection.py", "relation": "documents", "source": "concept:then", "target": "file:tests/test_replay_protection.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept then appears in test_runtime_random.py", "relation": "documents", "source": "concept:then", "target": "file:tests/test_runtime_random.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept then appears in test_stage.py", "relation": "documents", "source": "concept:then", "target": "file:tests/test_stage.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept until appears in server.py", "relation": "documents", "source": "concept:until", "target": "file:c2/server.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept until appears in test_async_i_o_for_beacon.py", "relation": "documents", "source": "concept:until", "target": "file:mutants/tests/test_async_i_o_for_beacon.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept until appears in test_beacon_heartbeat___health_endpoint.py", "relation": "documents", "source": "concept:until", "target": "file:mutants/tests/test_beacon_heartbeat___health_endpoint.py", "weight": 0.45}
@@ -1495,45 +1559,24 @@
 {"confidence": "INFERRED", "description": "concept value appears in test_hkdf_key_derivation.py", "relation": "documents", "source": "concept:value", "target": "file:tests/test_hkdf_key_derivation.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept value appears in test_iv_generation.py", "relation": "documents", "source": "concept:value", "target": "file:tests/test_iv_generation.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept value appears in test_replay_protection.py", "relation": "documents", "source": "concept:value", "target": "file:tests/test_replay_protection.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept via appears in beacon_api.h", "relation": "documents", "source": "concept:via", "target": "file:bof/include/beacon_api.h", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept via appears in server.py", "relation": "documents", "source": "concept:via", "target": "file:c2/server.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept via appears in stage_payload.py", "relation": "documents", "source": "concept:via", "target": "file:c2/stage_payload.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept via appears in contract_agent.py", "relation": "documents", "source": "concept:via", "target": "file:contract_agent.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept via appears in beacon_common.c", "relation": "documents", "source": "concept:via", "target": "file:include/beacon_common.c", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept via appears in command_execution_via_execve.h", "relation": "documents", "source": "concept:via", "target": "file:include/command_execution_via_execve.h", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept via appears in command_execution_via_execve.c", "relation": "documents", "source": "concept:via", "target": "file:mutants/src/command_execution_via_execve.c", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept via appears in test_command_execution_via_execve.py", "relation": "documents", "source": "concept:via", "target": "file:mutants/tests/test_command_execution_via_execve.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept via appears in test_command_execution_via_execve_c.c", "relation": "documents", "source": "concept:via", "target": "file:mutants/tests/test_command_execution_via_execve_c.c", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept via appears in test_config.py", "relation": "documents", "source": "concept:via", "target": "file:mutants/tests/test_config.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept via appears in test_install_deploy.py", "relation": "documents", "source": "concept:via", "target": "file:mutants/tests/test_install_deploy.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept via appears in command_execution_via_execve.c", "relation": "documents", "source": "concept:via", "target": "file:src/command_execution_via_execve.c", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept via appears in test_c2_beacon_bof_integration.py", "relation": "documents", "source": "concept:via", "target": "file:tests/test_c2_beacon_bof_integration.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept via appears in test_config.py", "relation": "documents", "source": "concept:via", "target": "file:tests/test_config.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept via appears in test_execve_command.py", "relation": "documents", "source": "concept:via", "target": "file:tests/test_execve_command.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept via appears in test_hkdf_key_derivation.py", "relation": "documents", "source": "concept:via", "target": "file:tests/test_hkdf_key_derivation.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept via appears in test_install_deploy.py", "relation": "documents", "source": "concept:via", "target": "file:tests/test_install_deploy.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "when depends_on bsb", "relation": "depends_on", "source": "concept:when", "target": "concept:bsb", "weight": 0.6}
-{"confidence": "INFERRED", "description": "when depends_on config", "relation": "depends_on", "source": "concept:when", "target": "concept:config", "weight": 0.6}
-{"confidence": "INFERRED", "description": "when depends_on json", "relation": "depends_on", "source": "concept:when", "target": "concept:json", "weight": 0.6}
-{"confidence": "INFERRED", "description": "when depends_on key", "relation": "depends_on", "source": "concept:when", "target": "concept:key", "weight": 0.6}
-{"confidence": "INFERRED", "description": "when depends_on returns", "relation": "depends_on", "source": "concept:when", "target": "concept:returns", "weight": 0.6}
-{"confidence": "INFERRED", "description": "concept when appears in server.py", "relation": "documents", "source": "concept:when", "target": "file:c2/server.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept when appears in cJSON.c", "relation": "documents", "source": "concept:when", "target": "file:cJSON.c", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept when appears in cJSON.c", "relation": "documents", "source": "concept:when", "target": "file:include/cJSON.c", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept when appears in test_c2_http_e2e.py", "relation": "documents", "source": "concept:when", "target": "file:mutants/tests/test_c2_http_e2e.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept when appears in test_certificate_pinning.py", "relation": "documents", "source": "concept:when", "target": "file:mutants/tests/test_certificate_pinning.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept when appears in test_install_deploy.py", "relation": "documents", "source": "concept:when", "target": "file:mutants/tests/test_install_deploy.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept when appears in test_bof_path_traversal.py", "relation": "documents", "source": "concept:when", "target": "file:tests/test_bof_path_traversal.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept when appears in test_c2_http_e2e.py", "relation": "documents", "source": "concept:when", "target": "file:tests/test_c2_http_e2e.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept when appears in test_certificate_pinning.py", "relation": "documents", "source": "concept:when", "target": "file:tests/test_certificate_pinning.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept when appears in test_certificate_pinning_c.c", "relation": "documents", "source": "concept:when", "target": "file:tests/test_certificate_pinning_c.c", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept when appears in test_execve_command.py", "relation": "documents", "source": "concept:when", "target": "file:tests/test_execve_command.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept when appears in test_hkdf_key_derivation.py", "relation": "documents", "source": "concept:when", "target": "file:tests/test_hkdf_key_derivation.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept when appears in test_install_deploy.py", "relation": "documents", "source": "concept:when", "target": "file:tests/test_install_deploy.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept when appears in test_iv_generation.py", "relation": "documents", "source": "concept:when", "target": "file:tests/test_iv_generation.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept when appears in test_replay_protection.py", "relation": "documents", "source": "concept:when", "target": "file:tests/test_replay_protection.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept when appears in test_runtime_random.py", "relation": "documents", "source": "concept:when", "target": "file:tests/test_runtime_random.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept when appears in test_stage.py", "relation": "documents", "source": "concept:when", "target": "file:tests/test_stage.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept write appears in syscalls.h", "relation": "documents", "source": "concept:write", "target": "file:bof/include/syscalls.h", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept write appears in contract_agent.py", "relation": "documents", "source": "concept:write", "target": "file:contract_agent.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept write appears in beacon_common.c", "relation": "documents", "source": "concept:write", "target": "file:include/beacon_common.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept write appears in beacon_common.h", "relation": "documents", "source": "concept:write", "target": "file:include/beacon_common.h", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept write appears in bw_io.c", "relation": "documents", "source": "concept:write", "target": "file:include/bw_io.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept write appears in bw_io.h", "relation": "documents", "source": "concept:write", "target": "file:include/bw_io.h", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept write appears in bw_stealth.c", "relation": "documents", "source": "concept:write", "target": "file:include/bw_stealth.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept write appears in config.c", "relation": "documents", "source": "concept:write", "target": "file:include/config.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept write appears in beacon3.c", "relation": "documents", "source": "concept:write", "target": "file:legacy/beacon3.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept write appears in beacon5.c", "relation": "documents", "source": "concept:write", "target": "file:legacy/beacon5.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept write appears in beacon6.c", "relation": "documents", "source": "concept:write", "target": "file:legacy/beacon6.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept write appears in beacon_p2p.c", "relation": "documents", "source": "concept:write", "target": "file:legacy/beacon_p2p.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept write appears in gopher_beacon.c", "relation": "documents", "source": "concept:write", "target": "file:legacy/gopher_beacon.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept write appears in v1_gopher_beacon.c", "relation": "documents", "source": "concept:write", "target": "file:legacy/v1_gopher_beacon.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept write appears in test_c2_http_e2e.py", "relation": "documents", "source": "concept:write", "target": "file:mutants/tests/test_c2_http_e2e.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept write appears in test_config.py", "relation": "documents", "source": "concept:write", "target": "file:mutants/tests/test_config.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept write appears in test_c2_http_e2e.py", "relation": "documents", "source": "concept:write", "target": "file:tests/test_c2_http_e2e.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept write appears in test_config.py", "relation": "documents", "source": "concept:write", "target": "file:tests/test_config.py", "weight": 0.45}
 {"confidence": "EXTRACTED", "description": "aes.c imports external string.h", "relation": "imports", "source": "file:aes.c", "target": "ext:string.h", "weight": 0.85}
 {"confidence": "EXTRACTED", "description": "aes.c imports aes.h", "relation": "resolved_imports", "source": "file:aes.c", "target": "file:aes.h", "weight": 0.85}
 {"confidence": "EXTRACTED", "description": "aes.c defines function AES_CBC_decrypt_buffer", "relation": "defines", "source": "file:aes.c", "target": "sym:aes.c::AES_CBC_decrypt_buffer@552", "weight": 0.7}
@@ -1668,6 +1711,53 @@
 {"confidence": "EXTRACTED", "description": "beacon.c defines function infrastructure", "relation": "defines", "source": "file:beacons/v3/beacon.c", "target": "sym:beacons/v3/beacon.c::infrastructure@8", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "beacon.c defines function main", "relation": "defines", "source": "file:beacons/v3/beacon.c", "target": "sym:beacons/v3/beacon.c::main@207", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "beacon.c defines function report_result", "relation": "defines", "source": "file:beacons/v3/beacon.c", "target": "sym:beacons/v3/beacon.c::report_result@62", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon.c imports external arpa/inet.h", "relation": "imports", "source": "file:beacons/v4/beacon.c", "target": "ext:arpa/inet.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "beacon.c imports external errno.h", "relation": "imports", "source": "file:beacons/v4/beacon.c", "target": "ext:errno.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "beacon.c imports external fcntl.h", "relation": "imports", "source": "file:beacons/v4/beacon.c", "target": "ext:fcntl.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "beacon.c imports external ifaddrs.h", "relation": "imports", "source": "file:beacons/v4/beacon.c", "target": "ext:ifaddrs.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "beacon.c imports external netinet/in.h", "relation": "imports", "source": "file:beacons/v4/beacon.c", "target": "ext:netinet/in.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "beacon.c imports external pwd.h", "relation": "imports", "source": "file:beacons/v4/beacon.c", "target": "ext:pwd.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "beacon.c imports external signal.h", "relation": "imports", "source": "file:beacons/v4/beacon.c", "target": "ext:signal.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "beacon.c imports external stdarg.h", "relation": "imports", "source": "file:beacons/v4/beacon.c", "target": "ext:stdarg.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "beacon.c imports external stdint.h", "relation": "imports", "source": "file:beacons/v4/beacon.c", "target": "ext:stdint.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "beacon.c imports external stdio.h", "relation": "imports", "source": "file:beacons/v4/beacon.c", "target": "ext:stdio.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "beacon.c imports external stdlib.h", "relation": "imports", "source": "file:beacons/v4/beacon.c", "target": "ext:stdlib.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "beacon.c imports external string.h", "relation": "imports", "source": "file:beacons/v4/beacon.c", "target": "ext:string.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "beacon.c imports external sys/socket.h", "relation": "imports", "source": "file:beacons/v4/beacon.c", "target": "ext:sys/socket.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "beacon.c imports external sys/types.h", "relation": "imports", "source": "file:beacons/v4/beacon.c", "target": "ext:sys/types.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "beacon.c imports external sys/utsname.h", "relation": "imports", "source": "file:beacons/v4/beacon.c", "target": "ext:sys/utsname.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "beacon.c imports external sys/wait.h", "relation": "imports", "source": "file:beacons/v4/beacon.c", "target": "ext:sys/wait.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "beacon.c imports external time.h", "relation": "imports", "source": "file:beacons/v4/beacon.c", "target": "ext:time.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "beacon.c imports external unistd.h", "relation": "imports", "source": "file:beacons/v4/beacon.c", "target": "ext:unistd.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "beacon.c imports beacon_common.h", "relation": "resolved_imports", "source": "file:beacons/v4/beacon.c", "target": "file:include/beacon_common.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "beacon.c imports bw_io.h", "relation": "resolved_imports", "source": "file:beacons/v4/beacon.c", "target": "file:include/bw_io.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "beacon.c imports bw_loader.h", "relation": "resolved_imports", "source": "file:beacons/v4/beacon.c", "target": "file:include/bw_loader.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "beacon.c imports bw_pipeline.h", "relation": "resolved_imports", "source": "file:beacons/v4/beacon.c", "target": "file:include/bw_pipeline.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "beacon.c imports bw_slot.h", "relation": "resolved_imports", "source": "file:beacons/v4/beacon.c", "target": "file:include/bw_slot.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "beacon.c imports bw_stealth.h", "relation": "resolved_imports", "source": "file:beacons/v4/beacon.c", "target": "file:include/bw_stealth.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "beacon.c defines macro BSB_BUILD_NONCE", "relation": "defines", "source": "file:beacons/v4/beacon.c", "target": "sym:beacons/v4/beacon.c::BSB_BUILD_NONCE@39", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon.c defines macro BSB_MAX_ARGS", "relation": "defines", "source": "file:beacons/v4/beacon.c", "target": "sym:beacons/v4/beacon.c::BSB_MAX_ARGS@44", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon.c defines macro BSB_OUTPUT_MAX", "relation": "defines", "source": "file:beacons/v4/beacon.c", "target": "sym:beacons/v4/beacon.c::BSB_OUTPUT_MAX@43", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon.c defines macro _GNU_SOURCE", "relation": "defines", "source": "file:beacons/v4/beacon.c", "target": "sym:beacons/v4/beacon.c::_GNU_SOURCE@10", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon.c defines function bsb_hex_decode", "relation": "defines", "source": "file:beacons/v4/beacon.c", "target": "sym:beacons/v4/beacon.c::bsb_hex_decode@90", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon.c defines function cfg_seal", "relation": "defines", "source": "file:beacons/v4/beacon.c", "target": "sym:beacons/v4/beacon.c::cfg_seal@58", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon.c defines function cfg_unseal", "relation": "defines", "source": "file:beacons/v4/beacon.c", "target": "sym:beacons/v4/beacon.c::cfg_unseal@67", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon.c defines function compile_message", "relation": "defines", "source": "file:beacons/v4/beacon.c", "target": "sym:beacons/v4/beacon.c::compile_message@204", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon.c defines function cvm_call", "relation": "defines", "source": "file:beacons/v4/beacon.c", "target": "sym:beacons/v4/beacon.c::cvm_call@267", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon.c defines function cvm_execute", "relation": "defines", "source": "file:beacons/v4/beacon.c", "target": "sym:beacons/v4/beacon.c::cvm_execute@214", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon.c defines function cvm_list", "relation": "defines", "source": "file:beacons/v4/beacon.c", "target": "sym:beacons/v4/beacon.c::cvm_list@284", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon.c defines function cvm_load", "relation": "defines", "source": "file:beacons/v4/beacon.c", "target": "sym:beacons/v4/beacon.c::cvm_load@243", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon.c defines function elf_child", "relation": "defines", "source": "file:beacons/v4/beacon.c", "target": "sym:beacons/v4/beacon.c::elf_child@309", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon.c defines struct elf_job", "relation": "defines", "source": "file:beacons/v4/beacon.c", "target": "sym:beacons/v4/beacon.c::elf_job@304", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon.c defines function execute_bof", "relation": "defines", "source": "file:beacons/v4/beacon.c", "target": "sym:beacons/v4/beacon.c::execute_bof@395", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon.c defines function execute_command", "relation": "defines", "source": "file:beacons/v4/beacon.c", "target": "sym:beacons/v4/beacon.c::execute_command@440", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon.c defines function main", "relation": "defines", "source": "file:beacons/v4/beacon.c", "target": "sym:beacons/v4/beacon.c::main@534", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon.c defines function on_signal", "relation": "defines", "source": "file:beacons/v4/beacon.c", "target": "sym:beacons/v4/beacon.c::on_signal@52", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon.c defines function recon_output", "relation": "defines", "source": "file:beacons/v4/beacon.c", "target": "sym:beacons/v4/beacon.c::recon_output@371", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon.c defines function report_result", "relation": "defines", "source": "file:beacons/v4/beacon.c", "target": "sym:beacons/v4/beacon.c::report_result@130", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon.c defines function run_elf_payload", "relation": "defines", "source": "file:beacons/v4/beacon.c", "target": "sym:beacons/v4/beacon.c::run_elf_payload@321", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon.c defines function sleep_sealed", "relation": "defines", "source": "file:beacons/v4/beacon.c", "target": "sym:beacons/v4/beacon.c::sleep_sealed@76", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "beacon.c defines function wipe_state", "relation": "defines", "source": "file:beacons/v4/beacon.c", "target": "sym:beacons/v4/beacon.c::wipe_state@84", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "bof.c imports beacon.h", "relation": "resolved_imports", "source": "file:bof.c", "target": "file:beacon.h", "weight": 0.85}
 {"confidence": "EXTRACTED", "description": "bof.c defines function __attribute__", "relation": "defines", "source": "file:bof.c", "target": "sym:bof.c::__attribute__@4", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "bof.c imports beacon_api.h", "relation": "resolved_imports", "source": "file:bof/cat/bof.c", "target": "file:bof/include/beacon_api.h", "weight": 0.85}
@@ -2402,6 +2492,200 @@
 {"confidence": "EXTRACTED", "description": "bof_path_traversal_hardening.h defines function bof_path_traversal_hardening_process", "relation": "defines", "source": "file:include/bof_path_traversal_hardening.h", "target": "sym:include/bof_path_traversal_hardening.h::bof_path_traversal_hardening_process@4", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "bof_streaming_(large_outputs).h defines macro BOF_STREAMING_", "relation": "defines", "source": "file:include/bof_streaming_(large_outputs).h", "target": "sym:include/bof_streaming_(large_outputs).h::BOF_STREAMING_@2", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "bof_streaming_(large_outputs).h defines function bof_streaming_", "relation": "defines", "source": "file:include/bof_streaming_(large_outputs).h", "target": "sym:include/bof_streaming_(large_outputs).h::bof_streaming_@4", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_io.c imports external errno.h", "relation": "imports", "source": "file:include/bw_io.c", "target": "ext:errno.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_io.c imports external fcntl.h", "relation": "imports", "source": "file:include/bw_io.c", "target": "ext:fcntl.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_io.c imports external stdlib.h", "relation": "imports", "source": "file:include/bw_io.c", "target": "ext:stdlib.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_io.c imports external sys/mman.h", "relation": "imports", "source": "file:include/bw_io.c", "target": "ext:sys/mman.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_io.c imports external sys/stat.h", "relation": "imports", "source": "file:include/bw_io.c", "target": "ext:sys/stat.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_io.c imports external sys/syscall.h", "relation": "imports", "source": "file:include/bw_io.c", "target": "ext:sys/syscall.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_io.c imports external unistd.h", "relation": "imports", "source": "file:include/bw_io.c", "target": "ext:unistd.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_io.c imports bw_io.h", "relation": "resolved_imports", "source": "file:include/bw_io.c", "target": "file:include/bw_io.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_io.c defines macro _GNU_SOURCE", "relation": "defines", "source": "file:include/bw_io.c", "target": "sym:include/bw_io.c::_GNU_SOURCE@2", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_io.c defines function bw_memfd_new", "relation": "defines", "source": "file:include/bw_io.c", "target": "sym:include/bw_io.c::bw_memfd_new@15", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_io.c defines function bw_read_fd_all", "relation": "defines", "source": "file:include/bw_io.c", "target": "sym:include/bw_io.c::bw_read_fd_all@36", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_io.c defines function bw_read_file", "relation": "defines", "source": "file:include/bw_io.c", "target": "sym:include/bw_io.c::bw_read_file@74", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_io.c defines function bw_write_all", "relation": "defines", "source": "file:include/bw_io.c", "target": "sym:include/bw_io.c::bw_write_all@20", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_io.h imports external stddef.h", "relation": "imports", "source": "file:include/bw_io.h", "target": "ext:stddef.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_io.h imports external stdint.h", "relation": "imports", "source": "file:include/bw_io.h", "target": "ext:stdint.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_io.h defines macro BW_IO_H", "relation": "defines", "source": "file:include/bw_io.h", "target": "sym:include/bw_io.h::BW_IO_H@2", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_io.h defines function bw_memfd_new", "relation": "defines", "source": "file:include/bw_io.h", "target": "sym:include/bw_io.h::bw_memfd_new@7", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_io.h defines function bw_read_fd_all", "relation": "defines", "source": "file:include/bw_io.h", "target": "sym:include/bw_io.h::bw_read_fd_all@9", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_io.h defines function bw_read_file", "relation": "defines", "source": "file:include/bw_io.h", "target": "sym:include/bw_io.h::bw_read_file@10", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_io.h defines function bw_write_all", "relation": "defines", "source": "file:include/bw_io.h", "target": "sym:include/bw_io.h::bw_write_all@8", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_jump.S defines function bw_elf_jump", "relation": "defines", "source": "file:include/bw_jump.S", "target": "sym:include/bw_jump.S::bw_elf_jump@4", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_loader.c imports external elf.h", "relation": "imports", "source": "file:include/bw_loader.c", "target": "ext:elf.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_loader.c imports external errno.h", "relation": "imports", "source": "file:include/bw_loader.c", "target": "ext:errno.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_loader.c imports external fcntl.h", "relation": "imports", "source": "file:include/bw_loader.c", "target": "ext:fcntl.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_loader.c imports external stdint.h", "relation": "imports", "source": "file:include/bw_loader.c", "target": "ext:stdint.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_loader.c imports external stdio.h", "relation": "imports", "source": "file:include/bw_loader.c", "target": "ext:stdio.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_loader.c imports external stdlib.h", "relation": "imports", "source": "file:include/bw_loader.c", "target": "ext:stdlib.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_loader.c imports external string.h", "relation": "imports", "source": "file:include/bw_loader.c", "target": "ext:string.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_loader.c imports external sys/mman.h", "relation": "imports", "source": "file:include/bw_loader.c", "target": "ext:sys/mman.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_loader.c imports external sys/stat.h", "relation": "imports", "source": "file:include/bw_loader.c", "target": "ext:sys/stat.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_loader.c imports external sys/types.h", "relation": "imports", "source": "file:include/bw_loader.c", "target": "ext:sys/types.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_loader.c imports external time.h", "relation": "imports", "source": "file:include/bw_loader.c", "target": "ext:time.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_loader.c imports external unistd.h", "relation": "imports", "source": "file:include/bw_loader.c", "target": "ext:unistd.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_loader.c imports bw_loader.h", "relation": "resolved_imports", "source": "file:include/bw_loader.c", "target": "file:include/bw_loader.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_loader.c defines macro ELF_FAIL", "relation": "defines", "source": "file:include/bw_loader.c", "target": "sym:include/bw_loader.c::ELF_FAIL@389", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_loader.c defines macro _GNU_SOURCE", "relation": "defines", "source": "file:include/bw_loader.c", "target": "sym:include/bw_loader.c::_GNU_SOURCE@2", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_loader.c defines function bw_bof_invoke", "relation": "defines", "source": "file:include/bw_loader.c", "target": "sym:include/bw_loader.c::bw_bof_invoke@370", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_loader.c defines function bw_bof_load", "relation": "defines", "source": "file:include/bw_loader.c", "target": "sym:include/bw_loader.c::bw_bof_load@128", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_loader.c defines function bw_bof_load_file", "relation": "defines", "source": "file:include/bw_loader.c", "target": "sym:include/bw_loader.c::bw_bof_load_file@354", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_loader.c defines function bw_bof_release", "relation": "defines", "source": "file:include/bw_loader.c", "target": "sym:include/bw_loader.c::bw_bof_release@116", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_loader.c defines struct bw_bof_sym", "relation": "defines", "source": "file:include/bw_loader.c", "target": "sym:include/bw_loader.c::bw_bof_sym@95", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_loader.c defines function bw_bof_sym_lookup", "relation": "defines", "source": "file:include/bw_loader.c", "target": "sym:include/bw_loader.c::bw_bof_sym_lookup@108", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_loader.c defines function bw_elf_last_error", "relation": "defines", "source": "file:include/bw_loader.c", "target": "sym:include/bw_loader.c::bw_elf_last_error@384", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_loader.c defines function bw_elf_load", "relation": "defines", "source": "file:include/bw_loader.c", "target": "sym:include/bw_loader.c::bw_elf_load@391", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_loader.c defines function bw_elf_set_error", "relation": "defines", "source": "file:include/bw_loader.c", "target": "sym:include/bw_loader.c::bw_elf_set_error@379", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_loader.c defines function bw_exit", "relation": "defines", "source": "file:include/bw_loader.c", "target": "sym:include/bw_loader.c::bw_exit@85", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_loader.c defines function bw_now_ns", "relation": "defines", "source": "file:include/bw_loader.c", "target": "sym:include/bw_loader.c::bw_now_ns@20", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_loader.c defines function bw_now_ns_export", "relation": "defines", "source": "file:include/bw_loader.c", "target": "sym:include/bw_loader.c::bw_now_ns_export@90", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_loader.c defines function bw_print", "relation": "defines", "source": "file:include/bw_loader.c", "target": "sym:include/bw_loader.c::bw_print@66", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_loader.c defines function bw_read", "relation": "defines", "source": "file:include/bw_loader.c", "target": "sym:include/bw_loader.c::bw_read@80", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_loader.c defines function range_ok", "relation": "defines", "source": "file:include/bw_loader.c", "target": "sym:include/bw_loader.c::range_ok@27", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_loader.c defines function read_fd_all", "relation": "defines", "source": "file:include/bw_loader.c", "target": "sym:include/bw_loader.c::read_fd_all@32", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_loader.h imports external stddef.h", "relation": "imports", "source": "file:include/bw_loader.h", "target": "ext:stddef.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_loader.h imports external stdint.h", "relation": "imports", "source": "file:include/bw_loader.h", "target": "ext:stdint.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_loader.h defines macro BW_LOADER_H", "relation": "defines", "source": "file:include/bw_loader.h", "target": "sym:include/bw_loader.h::BW_LOADER_H@2", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_loader.h defines struct bw_bof_ctx", "relation": "defines", "source": "file:include/bw_loader.h", "target": "sym:include/bw_loader.h::bw_bof_ctx@7", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_loader.h defines function bw_bof_invoke", "relation": "defines", "source": "file:include/bw_loader.h", "target": "sym:include/bw_loader.h::bw_bof_invoke@19", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_loader.h defines function bw_bof_load", "relation": "defines", "source": "file:include/bw_loader.h", "target": "sym:include/bw_loader.h::bw_bof_load@17", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_loader.h defines function bw_bof_load_file", "relation": "defines", "source": "file:include/bw_loader.h", "target": "sym:include/bw_loader.h::bw_bof_load_file@18", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_loader.h defines function bw_bof_release", "relation": "defines", "source": "file:include/bw_loader.h", "target": "sym:include/bw_loader.h::bw_bof_release@16", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_loader.h defines function bw_elf_jump", "relation": "defines", "source": "file:include/bw_loader.h", "target": "sym:include/bw_loader.h::bw_elf_jump@23", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_loader.h defines function bw_elf_last_error", "relation": "defines", "source": "file:include/bw_loader.h", "target": "sym:include/bw_loader.h::bw_elf_last_error@22", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_loader.h defines function bw_elf_load", "relation": "defines", "source": "file:include/bw_loader.h", "target": "sym:include/bw_loader.h::bw_elf_load@21", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_pipeline.c imports external errno.h", "relation": "imports", "source": "file:include/bw_pipeline.c", "target": "ext:errno.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_pipeline.c imports external fcntl.h", "relation": "imports", "source": "file:include/bw_pipeline.c", "target": "ext:fcntl.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_pipeline.c imports external stdio.h", "relation": "imports", "source": "file:include/bw_pipeline.c", "target": "ext:stdio.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_pipeline.c imports external stdlib.h", "relation": "imports", "source": "file:include/bw_pipeline.c", "target": "ext:stdlib.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_pipeline.c imports external string.h", "relation": "imports", "source": "file:include/bw_pipeline.c", "target": "ext:string.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_pipeline.c imports external sys/types.h", "relation": "imports", "source": "file:include/bw_pipeline.c", "target": "ext:sys/types.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_pipeline.c imports external sys/wait.h", "relation": "imports", "source": "file:include/bw_pipeline.c", "target": "ext:sys/wait.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_pipeline.c imports external unistd.h", "relation": "imports", "source": "file:include/bw_pipeline.c", "target": "ext:unistd.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_pipeline.c imports bw_io.h", "relation": "resolved_imports", "source": "file:include/bw_pipeline.c", "target": "file:include/bw_io.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_pipeline.c imports bw_pipeline.h", "relation": "resolved_imports", "source": "file:include/bw_pipeline.c", "target": "file:include/bw_pipeline.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_pipeline.c defines macro _GNU_SOURCE", "relation": "defines", "source": "file:include/bw_pipeline.c", "target": "sym:include/bw_pipeline.c::_GNU_SOURCE@2", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_pipeline.c defines function bw_compile_free", "relation": "defines", "source": "file:include/bw_pipeline.c", "target": "sym:include/bw_pipeline.c::bw_compile_free@146", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_pipeline.c defines function bw_pipeline_compile", "relation": "defines", "source": "file:include/bw_pipeline.c", "target": "sym:include/bw_pipeline.c::bw_pipeline_compile@81", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_pipeline.c defines function ld_main", "relation": "defines", "source": "file:include/bw_pipeline.c", "target": "sym:include/bw_pipeline.c::ld_main@19", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_pipeline.c defines function minigcc_main", "relation": "defines", "source": "file:include/bw_pipeline.c", "target": "sym:include/bw_pipeline.c::minigcc_main@18", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_pipeline.c defines function run_ld", "relation": "defines", "source": "file:include/bw_pipeline.c", "target": "sym:include/bw_pipeline.c::run_ld@64", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_pipeline.c defines function run_tool", "relation": "defines", "source": "file:include/bw_pipeline.c", "target": "sym:include/bw_pipeline.c::run_tool@32", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_pipeline.c defines function wait_child", "relation": "defines", "source": "file:include/bw_pipeline.c", "target": "sym:include/bw_pipeline.c::wait_child@21", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_pipeline.h imports external stddef.h", "relation": "imports", "source": "file:include/bw_pipeline.h", "target": "ext:stddef.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_pipeline.h imports external stdint.h", "relation": "imports", "source": "file:include/bw_pipeline.h", "target": "ext:stdint.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_pipeline.h defines macro BW_PIPELINE_H", "relation": "defines", "source": "file:include/bw_pipeline.h", "target": "sym:include/bw_pipeline.h::BW_PIPELINE_H@2", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_pipeline.h defines struct bw_compile", "relation": "defines", "source": "file:include/bw_pipeline.h", "target": "sym:include/bw_pipeline.h::bw_compile@7", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_pipeline.h defines function bw_compile_free", "relation": "defines", "source": "file:include/bw_pipeline.h", "target": "sym:include/bw_pipeline.h::bw_compile_free@20", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_pipeline.h defines function bw_pipeline_compile", "relation": "defines", "source": "file:include/bw_pipeline.h", "target": "sym:include/bw_pipeline.h::bw_pipeline_compile@19", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_slot.c imports external cvm.h", "relation": "imports", "source": "file:include/bw_slot.c", "target": "ext:cvm.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_slot.c imports external stdlib.h", "relation": "imports", "source": "file:include/bw_slot.c", "target": "ext:stdlib.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_slot.c imports external string.h", "relation": "imports", "source": "file:include/bw_slot.c", "target": "ext:string.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_slot.c imports bw_slot.h", "relation": "resolved_imports", "source": "file:include/bw_slot.c", "target": "file:include/bw_slot.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_slot.c imports bw_stealth.h", "relation": "resolved_imports", "source": "file:include/bw_slot.c", "target": "file:include/bw_stealth.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_slot.c defines macro _GNU_SOURCE", "relation": "defines", "source": "file:include/bw_slot.c", "target": "sym:include/bw_slot.c::_GNU_SOURCE@2", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_slot.c defines function bw_slot_call", "relation": "defines", "source": "file:include/bw_slot.c", "target": "sym:include/bw_slot.c::bw_slot_call@213", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_slot.c defines function bw_slot_destroy_all", "relation": "defines", "source": "file:include/bw_slot.c", "target": "sym:include/bw_slot.c::bw_slot_destroy_all@295", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_slot.c defines function bw_slot_drop", "relation": "defines", "source": "file:include/bw_slot.c", "target": "sym:include/bw_slot.c::bw_slot_drop@286", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_slot.c defines function bw_slot_list", "relation": "defines", "source": "file:include/bw_slot.c", "target": "sym:include/bw_slot.c::bw_slot_list@302", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_slot.c defines function bw_slot_load", "relation": "defines", "source": "file:include/bw_slot.c", "target": "sym:include/bw_slot.c::bw_slot_load@156", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_slot.c defines function call_func", "relation": "defines", "source": "file:include/bw_slot.c", "target": "sym:include/bw_slot.c::call_func@90", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_slot.c defines function data_r64", "relation": "defines", "source": "file:include/bw_slot.c", "target": "sym:include/bw_slot.c::data_r64@45", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_slot.c defines function data_w64", "relation": "defines", "source": "file:include/bw_slot.c", "target": "sym:include/bw_slot.c::data_w64@53", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_slot.c defines function ensure_guest_stack", "relation": "defines", "source": "file:include/bw_slot.c", "target": "sym:include/bw_slot.c::ensure_guest_stack@59", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_slot.c defines function find_slot", "relation": "defines", "source": "file:include/bw_slot.c", "target": "sym:include/bw_slot.c::find_slot@127", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_slot.c defines function free_slot", "relation": "defines", "source": "file:include/bw_slot.c", "target": "sym:include/bw_slot.c::free_slot@135", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_slot.c defines function func_name", "relation": "defines", "source": "file:include/bw_slot.c", "target": "sym:include/bw_slot.c::func_name@13", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_slot.c defines function reset_frames", "relation": "defines", "source": "file:include/bw_slot.c", "target": "sym:include/bw_slot.c::reset_frames@81", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_slot.c defines function resolve_func", "relation": "defines", "source": "file:include/bw_slot.c", "target": "sym:include/bw_slot.c::resolve_func@24", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_slot.c defines function slot_release", "relation": "defines", "source": "file:include/bw_slot.c", "target": "sym:include/bw_slot.c::slot_release@143", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_slot.c defines function slot_save_globals", "relation": "defines", "source": "file:include/bw_slot.c", "target": "sym:include/bw_slot.c::slot_save_globals@196", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_slot.h imports external stddef.h", "relation": "imports", "source": "file:include/bw_slot.h", "target": "ext:stddef.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_slot.h imports external stdint.h", "relation": "imports", "source": "file:include/bw_slot.h", "target": "ext:stdint.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_slot.h imports external stdio.h", "relation": "imports", "source": "file:include/bw_slot.h", "target": "ext:stdio.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_slot.h defines macro BW_MAX_SLOTS", "relation": "defines", "source": "file:include/bw_slot.h", "target": "sym:include/bw_slot.h::BW_MAX_SLOTS@8", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_slot.h defines macro BW_SLOT_H", "relation": "defines", "source": "file:include/bw_slot.h", "target": "sym:include/bw_slot.h::BW_SLOT_H@2", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_slot.h defines struct bw_slot", "relation": "defines", "source": "file:include/bw_slot.h", "target": "sym:include/bw_slot.h::bw_slot@10", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_slot.h defines function bw_slot_call", "relation": "defines", "source": "file:include/bw_slot.h", "target": "sym:include/bw_slot.h::bw_slot_call@23", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_slot.h defines function bw_slot_destroy_all", "relation": "defines", "source": "file:include/bw_slot.h", "target": "sym:include/bw_slot.h::bw_slot_destroy_all@26", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_slot.h defines function bw_slot_drop", "relation": "defines", "source": "file:include/bw_slot.h", "target": "sym:include/bw_slot.h::bw_slot_drop@25", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_slot.h defines function bw_slot_list", "relation": "defines", "source": "file:include/bw_slot.h", "target": "sym:include/bw_slot.h::bw_slot_list@27", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_slot.h defines function bw_slot_load", "relation": "defines", "source": "file:include/bw_slot.h", "target": "sym:include/bw_slot.h::bw_slot_load@21", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c imports external errno.h", "relation": "imports", "source": "file:include/bw_stealth.c", "target": "ext:errno.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c imports external sched.h", "relation": "imports", "source": "file:include/bw_stealth.c", "target": "ext:sched.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c imports external stdint.h", "relation": "imports", "source": "file:include/bw_stealth.c", "target": "ext:stdint.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c imports external stdio.h", "relation": "imports", "source": "file:include/bw_stealth.c", "target": "ext:stdio.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c imports external stdlib.h", "relation": "imports", "source": "file:include/bw_stealth.c", "target": "ext:stdlib.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c imports external string.h", "relation": "imports", "source": "file:include/bw_stealth.c", "target": "ext:string.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c imports external time.h", "relation": "imports", "source": "file:include/bw_stealth.c", "target": "ext:time.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c imports external unistd.h", "relation": "imports", "source": "file:include/bw_stealth.c", "target": "ext:unistd.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c imports bw_stealth.h", "relation": "resolved_imports", "source": "file:include/bw_stealth.c", "target": "file:include/bw_stealth.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines macro PR_SET_DUMPABLE", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::PR_SET_DUMPABLE@31", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines macro PR_SET_NAME", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::PR_SET_NAME@30", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines macro PR_SET_NO_NEW_PRIVS", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::PR_SET_NO_NEW_PRIVS@32", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines macro QR", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::QR@170", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines macro SYS_close", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::SYS_close@19", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines macro SYS_getpid", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::SYS_getpid@23", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines macro SYS_getrandom", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::SYS_getrandom@28", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines macro SYS_nanosleep", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::SYS_nanosleep@22", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines macro SYS_open", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::SYS_open@18", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines macro SYS_prctl", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::SYS_prctl@26", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines macro SYS_read", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::SYS_read@16", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines macro SYS_readlink", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::SYS_readlink@25", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines macro SYS_rt_sigaction", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::SYS_rt_sigaction@20", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines macro SYS_rt_sigprocmask", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::SYS_rt_sigprocmask@21", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines macro SYS_setrlimit", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::SYS_setrlimit@27", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines macro SYS_unlink", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::SYS_unlink@24", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines macro SYS_write", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::SYS_write@17", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines macro _GNU_SOURCE", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::_GNU_SOURCE@2", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines function bw_chacha20_xor", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::bw_chacha20_xor@229", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines function bw_getrandom", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::bw_getrandom@63", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines function bw_harden_process", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::bw_harden_process@89", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines function bw_masquerade", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::bw_masquerade@110", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines function bw_panic", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::bw_panic@271", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines function bw_sc0", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::bw_sc0@49", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines function bw_sc1", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::bw_sc1@50", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines function bw_sc2", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::bw_sc2@51", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines function bw_sc3", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::bw_sc3@52", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines function bw_sc4", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::bw_sc4@53", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines function bw_sc5", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::bw_sc5@54", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines function bw_sc6", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::bw_sc6@58", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines function bw_scrub", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::bw_scrub@81", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines function bw_seal", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::bw_seal@246", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines function bw_seal_init", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::bw_seal_init@213", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines function bw_seal_random_nonce", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::bw_seal_random_nonce@221", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines function bw_self_delete", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::bw_self_delete@153", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines function bw_sleep_ms", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::bw_sleep_ms@260", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines function bw_traced", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::bw_traced@125", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines function bw_wipe_environ", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::bw_wipe_environ@100", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines function chacha20_block", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::chacha20_block@178", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines variable environ", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::environ@34", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines function raw6", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::raw6@36", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.c defines function rotl32", "relation": "defines", "source": "file:include/bw_stealth.c", "target": "sym:include/bw_stealth.c::rotl32@168", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.h imports external stddef.h", "relation": "imports", "source": "file:include/bw_stealth.h", "target": "ext:stddef.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_stealth.h imports external stdint.h", "relation": "imports", "source": "file:include/bw_stealth.h", "target": "ext:stdint.h", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bw_stealth.h defines macro BW_STEALTH_H", "relation": "defines", "source": "file:include/bw_stealth.h", "target": "sym:include/bw_stealth.h::BW_STEALTH_H@2", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.h defines function bw_chacha20_xor", "relation": "defines", "source": "file:include/bw_stealth.h", "target": "sym:include/bw_stealth.h::bw_chacha20_xor@26", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.h defines function bw_getrandom", "relation": "defines", "source": "file:include/bw_stealth.h", "target": "sym:include/bw_stealth.h::bw_getrandom@15", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.h defines function bw_harden_process", "relation": "defines", "source": "file:include/bw_stealth.h", "target": "sym:include/bw_stealth.h::bw_harden_process@18", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.h defines function bw_masquerade", "relation": "defines", "source": "file:include/bw_stealth.h", "target": "sym:include/bw_stealth.h::bw_masquerade@20", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.h defines function bw_panic", "relation": "defines", "source": "file:include/bw_stealth.h", "target": "sym:include/bw_stealth.h::bw_panic@23", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.h defines function bw_sc0", "relation": "defines", "source": "file:include/bw_stealth.h", "target": "sym:include/bw_stealth.h::bw_sc0@7", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.h defines function bw_sc1", "relation": "defines", "source": "file:include/bw_stealth.h", "target": "sym:include/bw_stealth.h::bw_sc1@8", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.h defines function bw_sc2", "relation": "defines", "source": "file:include/bw_stealth.h", "target": "sym:include/bw_stealth.h::bw_sc2@9", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.h defines function bw_sc3", "relation": "defines", "source": "file:include/bw_stealth.h", "target": "sym:include/bw_stealth.h::bw_sc3@10", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.h defines function bw_sc4", "relation": "defines", "source": "file:include/bw_stealth.h", "target": "sym:include/bw_stealth.h::bw_sc4@11", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.h defines function bw_sc5", "relation": "defines", "source": "file:include/bw_stealth.h", "target": "sym:include/bw_stealth.h::bw_sc5@12", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.h defines function bw_sc6", "relation": "defines", "source": "file:include/bw_stealth.h", "target": "sym:include/bw_stealth.h::bw_sc6@13", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.h defines function bw_scrub", "relation": "defines", "source": "file:include/bw_stealth.h", "target": "sym:include/bw_stealth.h::bw_scrub@16", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.h defines function bw_seal", "relation": "defines", "source": "file:include/bw_stealth.h", "target": "sym:include/bw_stealth.h::bw_seal@27", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.h defines function bw_seal_init", "relation": "defines", "source": "file:include/bw_stealth.h", "target": "sym:include/bw_stealth.h::bw_seal_init@25", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.h defines function bw_seal_random_nonce", "relation": "defines", "source": "file:include/bw_stealth.h", "target": "sym:include/bw_stealth.h::bw_seal_random_nonce@28", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.h defines function bw_self_delete", "relation": "defines", "source": "file:include/bw_stealth.h", "target": "sym:include/bw_stealth.h::bw_self_delete@22", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.h defines function bw_sleep_ms", "relation": "defines", "source": "file:include/bw_stealth.h", "target": "sym:include/bw_stealth.h::bw_sleep_ms@29", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.h defines function bw_traced", "relation": "defines", "source": "file:include/bw_stealth.h", "target": "sym:include/bw_stealth.h::bw_traced@21", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bw_stealth.h defines function bw_wipe_environ", "relation": "defines", "source": "file:include/bw_stealth.h", "target": "sym:include/bw_stealth.h::bw_wipe_environ@19", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "c2_rest_api.h defines macro C2_REST_API_H", "relation": "defines", "source": "file:include/c2_rest_api.h", "target": "sym:include/c2_rest_api.h::C2_REST_API_H@2", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "c2_rest_api.h defines function c2_rest_api_process", "relation": "defines", "source": "file:include/c2_rest_api.h", "target": "sym:include/c2_rest_api.h::c2_rest_api_process@4", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "cJSON.c imports external ctype.h", "relation": "imports", "source": "file:include/cJSON.c", "target": "ext:ctype.h", "weight": 0.85}
@@ -2597,10 +2881,10 @@
 {"confidence": "EXTRACTED", "description": "config.c defines macro HKDF_INFO_HMAC", "relation": "defines", "source": "file:include/config.c", "target": "sym:include/config.c::HKDF_INFO_HMAC@290", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "config.c defines macro HKDF_SALT", "relation": "defines", "source": "file:include/config.c", "target": "sym:include/config.c::HKDF_SALT@288", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "config.c defines macro _POSIX_C_SOURCE", "relation": "defines", "source": "file:include/config.c", "target": "sym:include/config.c::_POSIX_C_SOURCE@13", "weight": 0.7}
-{"confidence": "EXTRACTED", "description": "config.c defines function binary_dir", "relation": "defines", "source": "file:include/config.c", "target": "sym:include/config.c::binary_dir@798", "weight": 0.7}
-{"confidence": "EXTRACTED", "description": "config.c defines function bsb_config_load", "relation": "defines", "source": "file:include/config.c", "target": "sym:include/config.c::bsb_config_load@655", "weight": 0.7}
-{"confidence": "EXTRACTED", "description": "config.c defines function bsb_config_load_default", "relation": "defines", "source": "file:include/config.c", "target": "sym:include/config.c::bsb_config_load_default@820", "weight": 0.7}
-{"confidence": "EXTRACTED", "description": "config.c defines function bsb_config_sleep_seconds", "relation": "defines", "source": "file:include/config.c", "target": "sym:include/config.c::bsb_config_sleep_seconds@853", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "config.c defines function binary_dir", "relation": "defines", "source": "file:include/config.c", "target": "sym:include/config.c::binary_dir@860", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "config.c defines function bsb_config_load", "relation": "defines", "source": "file:include/config.c", "target": "sym:include/config.c::bsb_config_load@709", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "config.c defines function bsb_config_load_default", "relation": "defines", "source": "file:include/config.c", "target": "sym:include/config.c::bsb_config_load_default@882", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "config.c defines function bsb_config_sleep_seconds", "relation": "defines", "source": "file:include/config.c", "target": "sym:include/config.c::bsb_config_sleep_seconds@915", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "config.c defines function derive_keys_from_master", "relation": "defines", "source": "file:include/config.c", "target": "sym:include/config.c::derive_keys_from_master@345", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "config.c defines function expect", "relation": "defines", "source": "file:include/config.c", "target": "sym:include/config.c::expect@156", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "config.c defines function find_matching_brace", "relation": "defines", "source": "file:include/config.c", "target": "sym:include/config.c::find_matching_brace@167", "weight": 0.7}
@@ -2609,11 +2893,12 @@
 {"confidence": "EXTRACTED", "description": "config.c defines function hkdf_extract", "relation": "defines", "source": "file:include/config.c", "target": "sym:include/config.c::hkdf_extract@299", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "config.c defines function hkdf_sha256", "relation": "defines", "source": "file:include/config.c", "target": "sym:include/config.c::hkdf_sha256@337", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "config.c defines function hmac_sha256", "relation": "defines", "source": "file:include/config.c", "target": "sym:include/config.c::hmac_sha256@292", "weight": 0.7}
-{"confidence": "EXTRACTED", "description": "config.c defines function parse_backoff", "relation": "defines", "source": "file:include/config.c", "target": "sym:include/config.c::parse_backoff@620", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "config.c defines function parse_backoff", "relation": "defines", "source": "file:include/config.c", "target": "sym:include/config.c::parse_backoff@674", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "config.c defines function parse_bof", "relation": "defines", "source": "file:include/config.c", "target": "sym:include/config.c::parse_bof@586", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "config.c defines function parse_c2", "relation": "defines", "source": "file:include/config.c", "target": "sym:include/config.c::parse_c2@375", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "config.c defines function parse_crypto", "relation": "defines", "source": "file:include/config.c", "target": "sym:include/config.c::parse_crypto@419", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "config.c defines function parse_network", "relation": "defines", "source": "file:include/config.c", "target": "sym:include/config.c::parse_network@518", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "config.c defines function parse_stealth", "relation": "defines", "source": "file:include/config.c", "target": "sym:include/config.c::parse_stealth@620", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "config.c defines function parse_timing", "relation": "defines", "source": "file:include/config.c", "target": "sym:include/config.c::parse_timing@474", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "config.c defines function read_bool", "relation": "defines", "source": "file:include/config.c", "target": "sym:include/config.c::read_bool@137", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "config.c defines function read_int", "relation": "defines", "source": "file:include/config.c", "target": "sym:include/config.c::read_int@113", "weight": 0.7}
@@ -2634,15 +2919,16 @@
 {"confidence": "EXTRACTED", "description": "config.h defines macro BSB_MAX_USER_AGENTS", "relation": "defines", "source": "file:include/config.h", "target": "sym:include/config.h::BSB_MAX_USER_AGENTS@26", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "config.h defines macro BSB_REPORT_URI_DEFAULT", "relation": "defines", "source": "file:include/config.h", "target": "sym:include/config.h::BSB_REPORT_URI_DEFAULT@28", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "config.h defines macro BSB_USER_AGENT_LEN", "relation": "defines", "source": "file:include/config.h", "target": "sym:include/config.h::BSB_USER_AGENT_LEN@27", "weight": 0.7}
-{"confidence": "EXTRACTED", "description": "config.h defines struct bsb_backoff_config_t", "relation": "defines", "source": "file:include/config.h", "target": "sym:include/config.h::bsb_backoff_config_t@70", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "config.h defines struct bsb_backoff_config_t", "relation": "defines", "source": "file:include/config.h", "target": "sym:include/config.h::bsb_backoff_config_t@80", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "config.h defines struct bsb_bof_t", "relation": "defines", "source": "file:include/config.h", "target": "sym:include/config.h::bsb_bof_t@64", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "config.h defines struct bsb_c2_t", "relation": "defines", "source": "file:include/config.h", "target": "sym:include/config.h::bsb_c2_t@30", "weight": 0.7}
-{"confidence": "EXTRACTED", "description": "config.h defines function bsb_config_load", "relation": "defines", "source": "file:include/config.h", "target": "sym:include/config.h::bsb_config_load@89", "weight": 0.7}
-{"confidence": "EXTRACTED", "description": "config.h defines function bsb_config_load_default", "relation": "defines", "source": "file:include/config.h", "target": "sym:include/config.h::bsb_config_load_default@92", "weight": 0.7}
-{"confidence": "EXTRACTED", "description": "config.h defines function bsb_config_sleep_seconds", "relation": "defines", "source": "file:include/config.h", "target": "sym:include/config.h::bsb_config_sleep_seconds@95", "weight": 0.7}
-{"confidence": "EXTRACTED", "description": "config.h defines struct bsb_config_t", "relation": "defines", "source": "file:include/config.h", "target": "sym:include/config.h::bsb_config_t@76", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "config.h defines function bsb_config_load", "relation": "defines", "source": "file:include/config.h", "target": "sym:include/config.h::bsb_config_load@100", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "config.h defines function bsb_config_load_default", "relation": "defines", "source": "file:include/config.h", "target": "sym:include/config.h::bsb_config_load_default@103", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "config.h defines function bsb_config_sleep_seconds", "relation": "defines", "source": "file:include/config.h", "target": "sym:include/config.h::bsb_config_sleep_seconds@106", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "config.h defines struct bsb_config_t", "relation": "defines", "source": "file:include/config.h", "target": "sym:include/config.h::bsb_config_t@86", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "config.h defines struct bsb_crypto_t", "relation": "defines", "source": "file:include/config.h", "target": "sym:include/config.h::bsb_crypto_t@38", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "config.h defines struct bsb_network_t", "relation": "defines", "source": "file:include/config.h", "target": "sym:include/config.h::bsb_network_t@56", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "config.h defines struct bsb_stealth_t", "relation": "defines", "source": "file:include/config.h", "target": "sym:include/config.h::bsb_stealth_t@70", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "config.h defines struct bsb_timing_t", "relation": "defines", "source": "file:include/config.h", "target": "sym:include/config.h::bsb_timing_t@48", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "config_autogen.c imports external ctype.h", "relation": "imports", "source": "file:include/config_autogen.c", "target": "ext:ctype.h", "weight": 0.85}
 {"confidence": "EXTRACTED", "description": "config_autogen.c imports external limits.h", "relation": "imports", "source": "file:include/config_autogen.c", "target": "ext:limits.h", "weight": 0.85}
@@ -2689,9 +2975,9 @@
 {"confidence": "EXTRACTED", "description": "config_py.py imports external cryptography.hazmat.primitives.kdf.hkdf", "relation": "imports", "source": "file:include/config_py.py", "target": "ext:cryptography.hazmat.primitives.kdf.hkdf", "weight": 0.85}
 {"confidence": "EXTRACTED", "description": "config_py.py imports external json", "relation": "imports", "source": "file:include/config_py.py", "target": "ext:json", "weight": 0.85}
 {"confidence": "EXTRACTED", "description": "config_py.py imports external re", "relation": "imports", "source": "file:include/config_py.py", "target": "ext:re", "weight": 0.85}
-{"confidence": "EXTRACTED", "description": "config_py.py defines function _deep_merge", "relation": "defines", "source": "file:include/config_py.py", "target": "sym:include/config_py.py::_deep_merge@84", "weight": 0.7}
-{"confidence": "EXTRACTED", "description": "config_py.py defines function _derive_keys", "relation": "defines", "source": "file:include/config_py.py", "target": "sym:include/config_py.py::_derive_keys@65", "weight": 0.7}
-{"confidence": "EXTRACTED", "description": "config_py.py defines function load_config", "relation": "defines", "source": "file:include/config_py.py", "target": "sym:include/config_py.py::load_config@94", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "config_py.py defines function _deep_merge", "relation": "defines", "source": "file:include/config_py.py", "target": "sym:include/config_py.py::_deep_merge@92", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "config_py.py defines function _derive_keys", "relation": "defines", "source": "file:include/config_py.py", "target": "sym:include/config_py.py::_derive_keys@73", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "config_py.py defines function load_config", "relation": "defines", "source": "file:include/config_py.py", "target": "sym:include/config_py.py::load_config@102", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "config_py_autogen.py imports external cryptography.hazmat.backends", "relation": "imports", "source": "file:include/config_py_autogen.py", "target": "ext:cryptography.hazmat.backends", "weight": 0.85}
 {"confidence": "EXTRACTED", "description": "config_py_autogen.py imports external cryptography.hazmat.primitives", "relation": "imports", "source": "file:include/config_py_autogen.py", "target": "ext:cryptography.hazmat.primitives", "weight": 0.85}
 {"confidence": "EXTRACTED", "description": "config_py_autogen.py imports external cryptography.hazmat.primitives.kdf.hkdf", "relation": "imports", "source": "file:include/config_py_autogen.py", "target": "ext:cryptography.hazmat.primitives.kdf.hkdf", "weight": 0.85}
@@ -4147,8 +4433,8 @@
 {"confidence": "INFERRED", "description": "write_spec calls ensure_dir", "relation": "calls", "source": "sym:contract_agent.py::write_spec@62", "target": "sym:contract_agent.py::ensure_dir@29", "weight": 1.0}
 {"confidence": "INFERRED", "description": "handle_client calls decrypt_data", "relation": "calls", "source": "sym:gopher_c2.py::handle_client@49", "target": "sym:gopher_c2.py::decrypt_data@40", "weight": 1.0}
 {"confidence": "INFERRED", "description": "handle_client calls encrypt_data", "relation": "calls", "source": "sym:gopher_c2.py::handle_client@49", "target": "sym:gopher_c2.py::encrypt_data@30", "weight": 1.0}
-{"confidence": "INFERRED", "description": "load_config calls _deep_merge", "relation": "calls", "source": "sym:include/config_py.py::load_config@94", "target": "sym:include/config_py.py::_deep_merge@84", "weight": 1.0}
-{"confidence": "INFERRED", "description": "load_config calls _derive_keys", "relation": "calls", "source": "sym:include/config_py.py::load_config@94", "target": "sym:include/config_py.py::_derive_keys@65", "weight": 1.0}
+{"confidence": "INFERRED", "description": "load_config calls _deep_merge", "relation": "calls", "source": "sym:include/config_py.py::load_config@102", "target": "sym:include/config_py.py::_deep_merge@92", "weight": 1.0}
+{"confidence": "INFERRED", "description": "load_config calls _derive_keys", "relation": "calls", "source": "sym:include/config_py.py::load_config@102", "target": "sym:include/config_py.py::_derive_keys@73", "weight": 1.0}
 {"confidence": "INFERRED", "description": "load_config calls _deep_merge", "relation": "calls", "source": "sym:include/config_py_autogen.py::load_config@89", "target": "sym:include/config_py_autogen.py::_deep_merge@80", "weight": 1.0}
 {"confidence": "INFERRED", "description": "load_config calls _derive_keys", "relation": "calls", "source": "sym:include/config_py_autogen.py::load_config@89", "target": "sym:include/config_py_autogen.py::_derive_keys@59", "weight": 1.0}
 {"confidence": "INFERRED", "description": "ensure_beacon calls compile_beacon", "relation": "calls", "source": "sym:mutants/tests/test_beacon_build.py::ensure_beacon@70", "target": "sym:mutants/tests/test_beacon_build.py::compile_beacon@43", "weight": 1.0}

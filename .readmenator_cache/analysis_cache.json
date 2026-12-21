@@ -3,7 +3,7 @@
     "god_nodes": [
       [
         "cJSON.h",
-        28.0
+        30.0
       ],
       [
         "c2/server.py",
@@ -15,11 +15,15 @@
       ],
       [
         "include/beacon_common.h",
-        18.3
+        20.3
       ],
       [
         "include/cJSON.c",
         16.5
+      ],
+      [
+        "beacons/v4/beacon.c",
+        16.3
       ],
       [
         "include/config_py.py",
@@ -36,62 +40,61 @@
       [
         "cJSON.c",
         14.5
-      ],
-      [
-        "include/config.h",
-        14.1
       ]
     ],
     "communities": [
       {
         "id": 0,
-        "label": "legacy",
+        "label": "include: cJSON",
         "file_ids": [
-          "include/beacon_common.h",
-          "beacons/v1/beacon.c",
-          "beacons/v2/beacon.c",
-          "aes.c",
-          "cJSON.h",
-          "legacy/v1_gopher_beacon.c",
-          "include/cJSON.h",
-          "beacon.h",
-          "include/beacon_common.c",
-          "legacy/gopher_beacon.c",
-          "legacy/beacon5.c",
-          "legacy/beacon_p2p.c",
-          "bof.c",
-          "cJSON.c",
-          "legacy/beacon3.c",
-          "beacons/v3/beacon.c",
-          "include/cJSON.c",
           "tests/test_iv_generation_c.c",
           "legacy/beacon6.c",
+          "aes.c",
+          "include/beacon_common.h",
+          "cJSON.h",
+          "include/cJSON.h",
+          "beacons/v1/beacon.c",
+          "legacy/beacon_p2p.c",
+          "include/beacon_common.c",
+          "beacon.h",
+          "beacons/v3/beacon.c",
+          "cJSON.c",
+          "legacy/beacon3.c",
+          "include/bw_loader.h",
+          "include/bw_loader.c",
+          "bof.c",
+          "legacy/v1_gopher_beacon.c",
+          "legacy/gopher_beacon.c",
+          "legacy/beacon5.c",
+          "beacons/v2/beacon.c",
+          "beacons/v4/beacon.c",
+          "include/cJSON.c",
           "aes.h"
         ],
-        "cohesion": 0.8947368421052632,
-        "size": 20
+        "cohesion": 0.8260869565217391,
+        "size": 23
       },
       {
         "id": 1,
         "label": "c2",
         "file_ids": [
+          "c2/__init__.py",
           "tests/test_c2_beacon_bof_integration.py",
-          "tests/test_crypto.py",
-          "tests/test_bof_path_traversal.py",
-          "tests/test_c2_server.py",
-          "tests/test_runtime_random.py",
-          "tests/test_hkdf_key_derivation.py",
-          "tests/test_stage.py",
           "include/config_py.py",
-          "mutants/tests/test_certificate_pinning.py",
           "tests/test_iv_generation.py",
-          "tests/test_replay_protection.py",
+          "mutants/tests/test_certificate_pinning.py",
+          "tests/test_stage.py",
+          "c2/server.py",
+          "tests/test_c2_server.py",
+          "tests/test_hkdf_key_derivation.py",
+          "tests/test_crypto.py",
           "tests/test_c2_http_e2e.py",
           "mutants/tests/test_c2_server.py",
-          "c2/server.py",
-          "c2/__init__.py",
           "mutants/tests/test_c2_http_e2e.py",
-          "tests/test_certificate_pinning.py"
+          "tests/test_certificate_pinning.py",
+          "tests/test_runtime_random.py",
+          "tests/test_replay_protection.py",
+          "tests/test_bof_path_traversal.py"
         ],
         "cohesion": 1.0,
         "size": 17
@@ -100,13 +103,13 @@
         "id": 2,
         "label": "bof/include",
         "file_ids": [
-          "bof/cat/bof.c",
-          "bof/include/syscalls.h",
-          "bof/desktop_vnc/bof.c",
           "bof/is_sudo/bof.c",
+          "bof/cat/bof.c",
           "bof/suid_enum/bof.c",
-          "bof/whoami/bof.c",
           "bof/include/beacon_api.h",
+          "bof/desktop_vnc/bof.c",
+          "bof/include/syscalls.h",
+          "bof/whoami/bof.c",
           "bof/userenum/bof.c"
         ],
         "cohesion": 1.0,
@@ -116,12 +119,12 @@
         "id": 3,
         "label": "include: aes",
         "file_ids": [
-          "include/aes.c",
           "tests/crypto_harness.c",
-          "mutants/tests/crypto_harness.c",
           "include/aes.h",
+          "mutants/tests/crypto_harness.c",
           "include/aes_cfb.h",
-          "include/aes_cfb.c"
+          "include/aes_cfb.c",
+          "include/aes.c"
         ],
         "cohesion": 0.625,
         "size": 6
@@ -130,95 +133,119 @@
         "id": 4,
         "label": "include: config",
         "file_ids": [
-          "include/config.h",
-          "tests/test_certificate_pinning_c.c",
-          "include/config.c",
           "tests/test_hkdf_key_derivation_c.c",
           "mutants/tests/config_harness.c",
-          "tests/config_harness.c"
+          "include/config.c",
+          "tests/test_certificate_pinning_c.c",
+          "tests/config_harness.c",
+          "include/config.h"
         ],
         "cohesion": 0.8333333333333334,
         "size": 6
       },
       {
         "id": 5,
-        "label": "mutants/src: async_i_o_for_beacon",
+        "label": "include: bw_pipeline",
         "file_ids": [
-          "mutants/src/async_i_o_for_beacon.c",
-          "src/async_i_o_for_beacon.c",
-          "include/async_i_o_for_beacon.h"
+          "include/bw_pipeline.c",
+          "include/bw_pipeline.h",
+          "include/bw_io.c",
+          "include/bw_io.h"
         ],
-        "cohesion": 1.0,
-        "size": 3
+        "cohesion": 0.6,
+        "size": 4
       },
       {
         "id": 6,
-        "label": "mutants/src: beacon_common.c_extraction",
+        "label": "include: bw_stealth",
         "file_ids": [
-          "include/beacon_common.c_extraction.h",
-          "src/beacon_common.c_extraction.c",
-          "mutants/src/beacon_common.c_extraction.c"
+          "include/bw_slot.h",
+          "include/bw_slot.c",
+          "include/bw_stealth.c",
+          "include/bw_stealth.h"
         ],
-        "cohesion": 1.0,
-        "size": 3
+        "cohesion": 0.6,
+        "size": 4
       },
       {
         "id": 7,
-        "label": "mutants/src: beacon_heartbeat___health_endpoint",
+        "label": "mutants/src: async_i_o_for_beacon",
         "file_ids": [
-          "mutants/src/beacon_heartbeat___health_endpoint.c",
-          "include/beacon_heartbeat___health_endpoint.h",
-          "src/beacon_heartbeat___health_endpoint.c"
+          "include/async_i_o_for_beacon.h",
+          "src/async_i_o_for_beacon.c",
+          "mutants/src/async_i_o_for_beacon.c"
         ],
         "cohesion": 1.0,
         "size": 3
       },
       {
         "id": 8,
-        "label": "mutants/src: bof_api_versioning",
+        "label": "mutants/src: beacon_common.c_extraction",
         "file_ids": [
-          "include/bof_api_versioning.h",
-          "mutants/src/bof_api_versioning.c",
-          "src/bof_api_versioning.c"
+          "src/beacon_common.c_extraction.c",
+          "mutants/src/beacon_common.c_extraction.c",
+          "include/beacon_common.c_extraction.h"
         ],
         "cohesion": 1.0,
         "size": 3
       },
       {
         "id": 9,
-        "label": "mutants/src: bof_path_traversal_hardening",
+        "label": "mutants/src: beacon_heartbeat___health_endpoint",
         "file_ids": [
-          "src/bof_path_traversal_hardening.c",
-          "mutants/src/bof_path_traversal_hardening.c",
-          "include/bof_path_traversal_hardening.h"
+          "mutants/src/beacon_heartbeat___health_endpoint.c",
+          "src/beacon_heartbeat___health_endpoint.c",
+          "include/beacon_heartbeat___health_endpoint.h"
         ],
         "cohesion": 1.0,
         "size": 3
       },
       {
         "id": 10,
-        "label": "mutants/src: bof_streaming_(large_outputs)",
+        "label": "mutants/src: bof_api_versioning",
         "file_ids": [
-          "include/bof_streaming_(large_outputs).h",
-          "mutants/src/bof_streaming_(large_outputs).c",
-          "src/bof_streaming_(large_outputs).c"
+          "mutants/src/bof_api_versioning.c",
+          "src/bof_api_versioning.c",
+          "include/bof_api_versioning.h"
         ],
         "cohesion": 1.0,
         "size": 3
       },
       {
         "id": 11,
-        "label": "mutants/src: c2_rest_api",
+        "label": "mutants/src: bof_path_traversal_hardening",
         "file_ids": [
-          "src/c2_rest_api.c",
-          "mutants/src/c2_rest_api.c",
-          "include/c2_rest_api.h"
+          "include/bof_path_traversal_hardening.h",
+          "src/bof_path_traversal_hardening.c",
+          "mutants/src/bof_path_traversal_hardening.c"
         ],
         "cohesion": 1.0,
         "size": 3
       },
       {
         "id": 12,
+        "label": "mutants/src: bof_streaming_(large_outputs)",
+        "file_ids": [
+          "mutants/src/bof_streaming_(large_outputs).c",
+          "src/bof_streaming_(large_outputs).c",
+          "include/bof_streaming_(large_outputs).h"
+        ],
+        "cohesion": 1.0,
+        "size": 3
+      },
+      {
+        "id": 13,
+        "label": "mutants/src: c2_rest_api",
+        "file_ids": [
+          "mutants/src/c2_rest_api.c",
+          "include/c2_rest_api.h",
+          "src/c2_rest_api.c"
+        ],
+        "cohesion": 1.0,
+        "size": 3
+      },
+      {
+        "id": 14,
         "label": "mutants/src: certificate_pinning___tofu",
         "file_ids": [
           "src/certificate_pinning___tofu.c",
@@ -229,51 +256,51 @@
         "size": 3
       },
       {
-        "id": 13,
+        "id": 15,
         "label": "mutants/src: command_execution_via_execve",
         "file_ids": [
           "include/command_execution_via_execve.h",
-          "src/command_execution_via_execve.c",
-          "mutants/src/command_execution_via_execve.c"
-        ],
-        "cohesion": 1.0,
-        "size": 3
-      },
-      {
-        "id": 14,
-        "label": "mutants/src: containerized_build_+_sbom",
-        "file_ids": [
-          "mutants/src/containerized_build_+_sbom.c",
-          "include/containerized_build_+_sbom.h",
-          "src/containerized_build_+_sbom.c"
-        ],
-        "cohesion": 1.0,
-        "size": 3
-      },
-      {
-        "id": 15,
-        "label": "mutants/src: hkdf_key_derivation",
-        "file_ids": [
-          "src/hkdf_key_derivation.c",
-          "mutants/src/hkdf_key_derivation.c",
-          "include/hkdf_key_derivation.h"
+          "mutants/src/command_execution_via_execve.c",
+          "src/command_execution_via_execve.c"
         ],
         "cohesion": 1.0,
         "size": 3
       },
       {
         "id": 16,
-        "label": "mutants/src: iv_generation_with_entropy_verification",
+        "label": "mutants/src: containerized_build_+_sbom",
         "file_ids": [
-          "src/iv_generation_with_entropy_verification.c",
-          "include/iv_generation_with_entropy_verification.h",
-          "mutants/src/iv_generation_with_entropy_verification.c"
+          "mutants/src/containerized_build_+_sbom.c",
+          "src/containerized_build_+_sbom.c",
+          "include/containerized_build_+_sbom.h"
         ],
         "cohesion": 1.0,
         "size": 3
       },
       {
         "id": 17,
+        "label": "mutants/src: hkdf_key_derivation",
+        "file_ids": [
+          "mutants/src/hkdf_key_derivation.c",
+          "include/hkdf_key_derivation.h",
+          "src/hkdf_key_derivation.c"
+        ],
+        "cohesion": 1.0,
+        "size": 3
+      },
+      {
+        "id": 18,
+        "label": "mutants/src: iv_generation_with_entropy_verification",
+        "file_ids": [
+          "mutants/src/iv_generation_with_entropy_verification.c",
+          "include/iv_generation_with_entropy_verification.h",
+          "src/iv_generation_with_entropy_verification.c"
+        ],
+        "cohesion": 1.0,
+        "size": 3
+      },
+      {
+        "id": 19,
         "label": "mutants/src: mutation_testing_integration",
         "file_ids": [
           "mutants/src/mutation_testing_integration.c",
@@ -284,73 +311,73 @@
         "size": 3
       },
       {
-        "id": 18,
+        "id": 20,
         "label": "mutants/src: pre-commit_+_ci_hardening",
         "file_ids": [
           "src/pre-commit_+_ci_hardening.c",
-          "include/pre-commit_+_ci_hardening.h",
-          "mutants/src/pre-commit_+_ci_hardening.c"
-        ],
-        "cohesion": 1.0,
-        "size": 3
-      },
-      {
-        "id": 19,
-        "label": "mutants/src: replay_protection",
-        "file_ids": [
-          "include/replay_protection.h",
-          "mutants/src/replay_protection.c",
-          "src/replay_protection.c"
-        ],
-        "cohesion": 1.0,
-        "size": 3
-      },
-      {
-        "id": 20,
-        "label": "mutants/src: socks5___http_proxy_support",
-        "file_ids": [
-          "mutants/src/socks5___http_proxy_support.c",
-          "src/socks5___http_proxy_support.c",
-          "include/socks5___http_proxy_support.h"
+          "mutants/src/pre-commit_+_ci_hardening.c",
+          "include/pre-commit_+_ci_hardening.h"
         ],
         "cohesion": 1.0,
         "size": 3
       },
       {
         "id": 21,
-        "label": "mutants/src: structured_jsonl_logging",
+        "label": "mutants/src: replay_protection",
         "file_ids": [
-          "include/structured_jsonl_logging.h",
-          "mutants/src/structured_jsonl_logging.c",
-          "src/structured_jsonl_logging.c"
+          "src/replay_protection.c",
+          "mutants/src/replay_protection.c",
+          "include/replay_protection.h"
         ],
         "cohesion": 1.0,
         "size": 3
       },
       {
         "id": 22,
-        "label": "mutants/src: tls_client_certificate_authentication",
+        "label": "mutants/src: socks5___http_proxy_support",
         "file_ids": [
-          "src/tls_client_certificate_authentication.c",
-          "include/tls_client_certificate_authentication.h",
-          "mutants/src/tls_client_certificate_authentication.c"
+          "mutants/src/socks5___http_proxy_support.c",
+          "include/socks5___http_proxy_support.h",
+          "src/socks5___http_proxy_support.c"
         ],
         "cohesion": 1.0,
         "size": 3
       },
       {
         "id": 23,
-        "label": "mutants/src: unified_config_schema",
+        "label": "mutants/src: structured_jsonl_logging",
         "file_ids": [
-          "mutants/src/unified_config_schema.c",
-          "include/unified_config_schema.h",
-          "src/unified_config_schema.c"
+          "src/structured_jsonl_logging.c",
+          "mutants/src/structured_jsonl_logging.c",
+          "include/structured_jsonl_logging.h"
         ],
         "cohesion": 1.0,
         "size": 3
       },
       {
         "id": 24,
+        "label": "mutants/src: tls_client_certificate_authentication",
+        "file_ids": [
+          "mutants/src/tls_client_certificate_authentication.c",
+          "src/tls_client_certificate_authentication.c",
+          "include/tls_client_certificate_authentication.h"
+        ],
+        "cohesion": 1.0,
+        "size": 3
+      },
+      {
+        "id": 25,
+        "label": "mutants/src: unified_config_schema",
+        "file_ids": [
+          "src/unified_config_schema.c",
+          "mutants/src/unified_config_schema.c",
+          "include/unified_config_schema.h"
+        ],
+        "cohesion": 1.0,
+        "size": 3
+      },
+      {
+        "id": 26,
         "label": "include: config_autogen",
         "file_ids": [
           "include/config_autogen.c",
@@ -362,42 +389,42 @@
     ],
     "surprising_connections": [
       [
-        "bof.c",
-        "include/config.c",
-        7,
-        "{0, 4}"
+        "include/bw_io.c",
+        "mutants/tests/crypto_harness.c",
+        8,
+        "{0, 3, 5}"
       ],
       [
-        "bof.c",
-        "mutants/tests/config_harness.c",
-        7,
-        "{0, 4}"
+        "include/bw_io.c",
+        "tests/crypto_harness.c",
+        8,
+        "{0, 3, 5}"
       ],
       [
-        "bof.c",
-        "tests/config_harness.c",
-        7,
-        "{0, 4}"
+        "include/bw_loader.c",
+        "mutants/tests/crypto_harness.c",
+        8,
+        "{0, 3}"
       ],
       [
-        "bof.c",
-        "tests/test_certificate_pinning_c.c",
-        7,
-        "{0, 4}"
+        "include/bw_loader.c",
+        "tests/crypto_harness.c",
+        8,
+        "{0, 3}"
       ],
       [
-        "bof.c",
-        "tests/test_hkdf_key_derivation_c.c",
-        7,
-        "{0, 4}"
+        "include/bw_pipeline.c",
+        "mutants/tests/crypto_harness.c",
+        8,
+        "{0, 3, 5}"
       ]
     ],
     "suggested_questions": [
-      "What does cJSON.h depend on, and what depends on it? (12 connections)",
+      "What does cJSON.h depend on, and what depends on it? (13 connections)",
       "What does server.py depend on, and what depends on it? (12 connections)",
       "What does aes.h depend on, and what depends on it? (10 connections)",
-      "How are the 20 files in 'legacy' related to each other?",
-      "Why are bof.c and config.c connected through 7 hops across 2 communities?"
+      "How are the 23 files in 'include: cJSON' related to each other?",
+      "Why are bw_io.c and crypto_harness.c connected through 8 hops across 3 communities?"
     ]
   },
   "layers": {
@@ -408,6 +435,7 @@
     "beacons/v1/beacon.c": "utility",
     "beacons/v2/beacon.c": "utility",
     "beacons/v3/beacon.c": "utility",
+    "beacons/v4/beacon.c": "utility",
     "bof/cat/bof.c": "utility",
     "bof/cat/cat.c": "utility",
     "bof/desktop_vnc/bof.c": "utility",
@@ -443,6 +471,17 @@
     "include/bof_api_versioning.h": "presentation",
     "include/bof_path_traversal_hardening.h": "utility",
     "include/bof_streaming_(large_outputs).h": "utility",
+    "include/bw_io.c": "utility",
+    "include/bw_io.h": "utility",
+    "include/bw_jump.S": "utility",
+    "include/bw_loader.c": "utility",
+    "include/bw_loader.h": "utility",
+    "include/bw_pipeline.c": "utility",
+    "include/bw_pipeline.h": "utility",
+    "include/bw_slot.c": "utility",
+    "include/bw_slot.h": "utility",
+    "include/bw_stealth.c": "utility",
+    "include/bw_stealth.h": "utility",
     "include/c2_rest_api.h": "presentation",
     "include/cJSON.c": "utility",
     "include/cJSON.h": "utility",

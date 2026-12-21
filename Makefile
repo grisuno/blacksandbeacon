@@ -27,6 +27,8 @@ CC          ?= gcc
 CFLAGS      ?= -Wall -Wextra -O2 -g
 BOF_CFLAGS  ?= -fPIC -nostdlib -m64 -O2 -Wall -Wextra -fno-builtin
 LDFLAGS     ?= -rdynamic -lcurl -lssl -lcrypto
+TOOLS       ?= $(HOME)/src_note/c/boot/repo
+CVM2        ?= $(TOOLS)/cvm/cvm2
 
 BUILD_DIR   = build
 BOF_OUT     = $(BUILD_DIR)/bof
@@ -66,11 +68,25 @@ endef
 BEACON_V1   = $(BUILD_DIR)/beacon-v1
 BEACON_V2   = $(BUILD_DIR)/beacon-v2
 BEACON_V3   = $(BUILD_DIR)/beacon-v3
+BEACON_V4   = $(BUILD_DIR)/beacon-bw
+
+BW_SRC      = beacons/v4/beacon.c $(COMMON_SRC) \
+              include/bw_stealth.c include/bw_pipeline.c include/bw_slot.c \
+              include/bw_io.c include/bw_loader.c include/bw_jump.S
+BW_OBJ      = $(BUILD_DIR)/minigcc.o $(BUILD_DIR)/ld.o
+BW_CFLAGS   = $(CFLAGS) -DCVM_STANDALONE -DCVM_NO_MAIN -I$(CVM2)
+HAS_BW_TOOLS := $(shell test -f $(TOOLS)/miniGCC/minigcc.c && test -f $(TOOLS)/ld/ld.c && test -f $(CVM2)/cvm.c && echo yes || echo no)
+
+ifeq ($(HAS_BW_TOOLS),yes)
+BEACON_MAIN = $(BEACON_V4)
+else
+BEACON_MAIN = $(BEACON_V1)
+endif
 
 BOFS        = whoami is_sudo cat userenum suid_enum desktop_vnc
 BOF_OBJS    = $(addprefix $(BOF_OUT)/,$(addsuffix .x64.o,$(BOFS)))
 
-.PHONY: all help beacon beacon-v1 beacon-v2 beacon-v3 all-beacons bofs \
+.PHONY: all help beacon beacon-v1 beacon-v2 beacon-v3 beacon-bw all-beacons bofs \
         bof-whoami bof-is_sudo bof-cat bof-userenum bof-suid_enum c2 test config \
         install install-beacon install-bofs uninstall \
         clean distclean
@@ -81,11 +97,12 @@ help:
 	@echo "Black Sand Beacon - Makefile"
 	@echo ""
 	@echo "Targets:"
-	@echo "  make beacon       - build v1 beacon (default)"
+	@echo "  make beacon       - build canonical beacon (v4 BlackWraith variant when tools exist, else v1)"
+	@echo "  make beacon-bw    - build v4 compile-on-victim BlackWraith variant (needs TOOLS)"
 	@echo "  make beacon-v1    - build beacons/v1/beacon.c"
 	@echo "  make beacon-v2    - build beacons/v2/beacon.c"
 	@echo "  make beacon-v3    - build beacons/v3/beacon.c"
-	@echo "  make all-beacons  - build all three"
+	@echo "  make all-beacons  - build all variants"
 	@echo "  make bofs         - build all BOF .x64.o"
 	@echo "  make bof-<name>   - build one BOF (whoami|is_sudo|cat|userenum|suid_enum)"
 	@echo "  make c2           - install Python deps for c2/server.py"
@@ -125,14 +142,14 @@ $(BEACON_V1): beacons/v1/beacon.c $(COMMON_SRC) include/config.h include/aes.h i
 # build/beacon is the canonical "just run me" artifact. It is a
 # copy of beacon-v1 placed next to a staged config.json so the
 # search order resolves without any env vars.
-$(BUILD_DIR)/beacon: $(BEACON_V1) | $(CONFIG)
-	install -m 0755 $(BEACON_V1) $@
+$(BUILD_DIR)/beacon: $(BEACON_MAIN) | $(CONFIG)
+	install -m 0755 $< $@
 	@if [ ! -e $(BUILD_DIR)/config.json ]; then \
 	    install -m 0600 $(CONFIG) $(BUILD_DIR)/config.json; \
 	    echo "[stage] $(BUILD_DIR)/config.json"; \
 	fi
 	@echo "[stage] $@"
-	@# convenience symlink for users who want the explicit version
+	@# keep the compatibility symlink expected by existing operators
 	@ln -sf beacon $(BUILD_DIR)/beacon-v1 2>/dev/null || true
 
 beacon-v2: $(BEACON_V2)
@@ -147,7 +164,29 @@ $(BEACON_V3): beacons/v3/beacon.c $(COMMON_SRC) include/config.h include/aes.h i
 	$(require-dev-headers)
 	$(CC) $(CFLAGS) $(COMMON_HDR) -I beacons/v3 -o $@ $< $(COMMON_SRC) $(LDFLAGS)
 
+beacon-bw:
+	@if [ "$(HAS_BW_TOOLS)" != "yes" ]; then \
+	    echo "ERROR: BlackWraith compile-on-victim toolchain not found under $(TOOLS)"; \
+	    echo "Set TOOLS=/path/to/boot/repo (needs miniGCC, ld and cvm/cvm2)."; \
+	    exit 1; \
+	fi
+	@$(MAKE) --no-print-directory $(BEACON_V4)
+
+$(BUILD_DIR)/minigcc.o: $(TOOLS)/miniGCC/minigcc.c | $(BUILD_DIR)
+	$(CC) $(CFLAGS) -Dmain=minigcc_main -c -o $@ $<
+
+$(BUILD_DIR)/ld.o: $(TOOLS)/ld/ld.c | $(BUILD_DIR)
+	$(CC) $(CFLAGS) -Dmain=ld_main -c -o $@ $<
+
+$(BEACON_V4): $(BW_SRC) $(BW_OBJ) | $(BUILD_DIR)
+	$(require-dev-headers)
+	$(CC) $(BW_CFLAGS) $(COMMON_HDR) -I beacons/v4 -o $@ $(BW_SRC) $(BW_OBJ) $(CVM2)/cvm.c $(LDFLAGS)
+
 all-beacons: $(BEACON_V1) $(BEACON_V2) $(BEACON_V3)
+ifneq ($(HAS_BW_TOOLS),yes)
+else
+all-beacons: $(BEACON_V4)
+endif
 
 # --- BOFs ---
 bofs: $(BOF_OBJS)

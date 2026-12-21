@@ -2,7 +2,7 @@
 
 [Back to index](index.md)
 
-[A](#a) | [B](#b) | [C](#c) | [D](#d) | [E](#e) | [F](#f) | [G](#g) | [H](#h) | [I](#i) | [K](#k) | [L](#l) | [M](#m) | [N](#n) | [O](#o) | [P](#p) | [R](#r) | [S](#s) | [T](#t) | [U](#u) | [V](#v) | [W](#w) | [X](#x)
+[A](#a) | [B](#b) | [C](#c) | [D](#d) | [E](#e) | [F](#f) | [G](#g) | [H](#h) | [I](#i) | [K](#k) | [L](#l) | [M](#m) | [N](#n) | [O](#o) | [P](#p) | [Q](#q) | [R](#r) | [S](#s) | [T](#t) | [U](#u) | [V](#v) | [W](#w) | [X](#x)
 
 <a id="a"></a>
 
@@ -201,6 +201,7 @@
 - [`bsb_backoff_t`](modules/include.config_autogen.h.md#bsb_backoff_t) struct in `include/config_autogen.h`
 - [`bsb_bof_t`](modules/include.config.h.md#bsb_bof_t) struct in `include/config.h`
 - [`bsb_bof_t`](modules/include.config_autogen.h.md#bsb_bof_t) struct in `include/config_autogen.h`
+- [`BSB_BUILD_NONCE`](modules/beacons.v4.beacon.c.md#bsb_build_nonce) macro in `beacons/v4/beacon.c`
 - [`bsb_c2_t`](modules/include.config.h.md#bsb_c2_t) struct in `include/config.h`
 - [`bsb_c2_t`](modules/include.config_autogen.h.md#bsb_c2_t) struct in `include/config_autogen.h`
 - [`BSB_CMD_ID_MAX`](modules/include.beacon_common.h.md#bsb_cmd_id_max) macro in `include/beacon_common.h`
@@ -228,6 +229,7 @@
 - [`bsb_crypto_t`](modules/include.config_autogen.h.md#bsb_crypto_t) struct in `include/config_autogen.h`
 - [`bsb_generate_secure_iv`](modules/include.beacon_common.c.md#bsb_generate_secure_iv) function in `include/beacon_common.c`
 - [`bsb_generate_secure_iv`](modules/include.beacon_common.h.md#bsb_generate_secure_iv) function in `include/beacon_common.h`
+- [`BSB_MAX_ARGS`](modules/beacons.v4.beacon.c.md#bsb_max_args) macro in `beacons/v4/beacon.c`
 - [`BSB_MAX_CLIENT_ID`](modules/include.config.h.md#bsb_max_client_id) macro in `include/config.h`
 - [`BSB_MAX_URI`](modules/include.config.h.md#bsb_max_uri) macro in `include/config.h`
 - [`BSB_MAX_URL`](modules/include.config.h.md#bsb_max_url) macro in `include/config.h`
@@ -239,12 +241,14 @@
 - [`bsb_output_cleanup`](modules/include.beacon_common.h.md#bsb_output_cleanup) function in `include/beacon_common.h`
 - [`bsb_output_init`](modules/include.beacon_common.c.md#bsb_output_init) function in `include/beacon_common.c`
 - [`bsb_output_init`](modules/include.beacon_common.h.md#bsb_output_init) function in `include/beacon_common.h`
+- [`BSB_OUTPUT_MAX`](modules/beacons.v4.beacon.c.md#bsb_output_max) macro in `beacons/v4/beacon.c`
 - [`bsb_output_meta_t`](modules/include.beacon_common.c.md#bsb_output_meta_t) struct in `include/beacon_common.c`
 - [`bsb_output_reset`](modules/include.beacon_common.c.md#bsb_output_reset) function in `include/beacon_common.c`
 - [`bsb_output_reset`](modules/include.beacon_common.h.md#bsb_output_reset) function in `include/beacon_common.h`
 - [`BSB_OUTPUT_TRUNCATION_MARKER`](modules/include.beacon_common.h.md#bsb_output_truncation_marker) macro in `include/beacon_common.h`
 - [`BSB_REPORT_URI_DEFAULT`](modules/include.config.h.md#bsb_report_uri_default) macro in `include/config.h`
 - [`bsb_server_t`](modules/include.config_autogen.h.md#bsb_server_t) struct in `include/config_autogen.h`
+- [`bsb_stealth_t`](modules/include.config.h.md#bsb_stealth_t) struct in `include/config.h`
 - [`bsb_timing_t`](modules/include.config.h.md#bsb_timing_t) struct in `include/config.h`
 - [`bsb_timing_t`](modules/include.config_autogen.h.md#bsb_timing_t) struct in `include/config_autogen.h`
 - [`BSB_USER_AGENT_LEN`](modules/include.config.h.md#bsb_user_agent_len) macro in `include/config.h`
@@ -257,6 +261,87 @@
 - [`buffer_at_offset`](modules/include.cJSON.c.md#buffer_at_offset) macro in `include/cJSON.c`
 - [`build_stage_config`](modules/c2.server.py.md#build_stage_config) function in `c2.server`
 - [`build_stage_oneliner`](modules/c2.server.py.md#build_stage_oneliner) function in `c2.server`
+- [`bw_bof_ctx`](modules/include.bw_loader.h.md#bw_bof_ctx) struct in `include/bw_loader.h`
+- [`bw_bof_invoke`](modules/include.bw_loader.c.md#bw_bof_invoke) function in `include/bw_loader.c`
+- [`bw_bof_invoke`](modules/include.bw_loader.h.md#bw_bof_invoke) function in `include/bw_loader.h`
+- [`bw_bof_load`](modules/include.bw_loader.c.md#bw_bof_load) function in `include/bw_loader.c`
+- [`bw_bof_load`](modules/include.bw_loader.h.md#bw_bof_load) function in `include/bw_loader.h`
+- [`bw_bof_load_file`](modules/include.bw_loader.c.md#bw_bof_load_file) function in `include/bw_loader.c`
+- [`bw_bof_load_file`](modules/include.bw_loader.h.md#bw_bof_load_file) function in `include/bw_loader.h`
+- [`bw_bof_release`](modules/include.bw_loader.c.md#bw_bof_release) function in `include/bw_loader.c`
+- [`bw_bof_release`](modules/include.bw_loader.h.md#bw_bof_release) function in `include/bw_loader.h`
+- [`bw_bof_sym`](modules/include.bw_loader.c.md#bw_bof_sym) struct in `include/bw_loader.c`
+- [`bw_chacha20_xor`](modules/include.bw_stealth.c.md#bw_chacha20_xor) function in `include/bw_stealth.c`
+- [`bw_chacha20_xor`](modules/include.bw_stealth.h.md#bw_chacha20_xor) function in `include/bw_stealth.h`
+- [`bw_compile`](modules/include.bw_pipeline.h.md#bw_compile) struct in `include/bw_pipeline.h`
+- [`bw_compile_free`](modules/include.bw_pipeline.c.md#bw_compile_free) function in `include/bw_pipeline.c`
+- [`bw_compile_free`](modules/include.bw_pipeline.h.md#bw_compile_free) function in `include/bw_pipeline.h`
+- [`bw_elf_jump`](modules/include.bw_jump.S.md#bw_elf_jump) function in `include/bw_jump.S`
+- [`bw_elf_jump`](modules/include.bw_loader.h.md#bw_elf_jump) function in `include/bw_loader.h`
+- [`bw_elf_last_error`](modules/include.bw_loader.c.md#bw_elf_last_error) function in `include/bw_loader.c`
+- [`bw_elf_last_error`](modules/include.bw_loader.h.md#bw_elf_last_error) function in `include/bw_loader.h`
+- [`bw_elf_load`](modules/include.bw_loader.c.md#bw_elf_load) function in `include/bw_loader.c`
+- [`bw_elf_load`](modules/include.bw_loader.h.md#bw_elf_load) function in `include/bw_loader.h`
+- [`bw_getrandom`](modules/include.bw_stealth.c.md#bw_getrandom) function in `include/bw_stealth.c`
+- [`bw_getrandom`](modules/include.bw_stealth.h.md#bw_getrandom) function in `include/bw_stealth.h`
+- [`bw_harden_process`](modules/include.bw_stealth.c.md#bw_harden_process) function in `include/bw_stealth.c`
+- [`bw_harden_process`](modules/include.bw_stealth.h.md#bw_harden_process) function in `include/bw_stealth.h`
+- [`bw_masquerade`](modules/include.bw_stealth.c.md#bw_masquerade) function in `include/bw_stealth.c`
+- [`bw_masquerade`](modules/include.bw_stealth.h.md#bw_masquerade) function in `include/bw_stealth.h`
+- [`BW_MAX_SLOTS`](modules/include.bw_slot.h.md#bw_max_slots) macro in `include/bw_slot.h`
+- [`bw_memfd_new`](modules/include.bw_io.c.md#bw_memfd_new) function in `include/bw_io.c`
+- [`bw_memfd_new`](modules/include.bw_io.h.md#bw_memfd_new) function in `include/bw_io.h`
+- [`bw_panic`](modules/include.bw_stealth.c.md#bw_panic) function in `include/bw_stealth.c`
+- [`bw_panic`](modules/include.bw_stealth.h.md#bw_panic) function in `include/bw_stealth.h`
+- [`bw_pipeline_compile`](modules/include.bw_pipeline.c.md#bw_pipeline_compile) function in `include/bw_pipeline.c`
+- [`bw_pipeline_compile`](modules/include.bw_pipeline.h.md#bw_pipeline_compile) function in `include/bw_pipeline.h`
+- [`bw_read_fd_all`](modules/include.bw_io.c.md#bw_read_fd_all) function in `include/bw_io.c`
+- [`bw_read_fd_all`](modules/include.bw_io.h.md#bw_read_fd_all) function in `include/bw_io.h`
+- [`bw_read_file`](modules/include.bw_io.c.md#bw_read_file) function in `include/bw_io.c`
+- [`bw_read_file`](modules/include.bw_io.h.md#bw_read_file) function in `include/bw_io.h`
+- [`bw_sc0`](modules/include.bw_stealth.c.md#bw_sc0) function in `include/bw_stealth.c`
+- [`bw_sc0`](modules/include.bw_stealth.h.md#bw_sc0) function in `include/bw_stealth.h`
+- [`bw_sc1`](modules/include.bw_stealth.c.md#bw_sc1) function in `include/bw_stealth.c`
+- [`bw_sc1`](modules/include.bw_stealth.h.md#bw_sc1) function in `include/bw_stealth.h`
+- [`bw_sc2`](modules/include.bw_stealth.c.md#bw_sc2) function in `include/bw_stealth.c`
+- [`bw_sc2`](modules/include.bw_stealth.h.md#bw_sc2) function in `include/bw_stealth.h`
+- [`bw_sc3`](modules/include.bw_stealth.c.md#bw_sc3) function in `include/bw_stealth.c`
+- [`bw_sc3`](modules/include.bw_stealth.h.md#bw_sc3) function in `include/bw_stealth.h`
+- [`bw_sc4`](modules/include.bw_stealth.c.md#bw_sc4) function in `include/bw_stealth.c`
+- [`bw_sc4`](modules/include.bw_stealth.h.md#bw_sc4) function in `include/bw_stealth.h`
+- [`bw_sc5`](modules/include.bw_stealth.c.md#bw_sc5) function in `include/bw_stealth.c`
+- [`bw_sc5`](modules/include.bw_stealth.h.md#bw_sc5) function in `include/bw_stealth.h`
+- [`bw_sc6`](modules/include.bw_stealth.c.md#bw_sc6) function in `include/bw_stealth.c`
+- [`bw_sc6`](modules/include.bw_stealth.h.md#bw_sc6) function in `include/bw_stealth.h`
+- [`bw_scrub`](modules/include.bw_stealth.c.md#bw_scrub) function in `include/bw_stealth.c`
+- [`bw_scrub`](modules/include.bw_stealth.h.md#bw_scrub) function in `include/bw_stealth.h`
+- [`bw_seal`](modules/include.bw_stealth.c.md#bw_seal) function in `include/bw_stealth.c`
+- [`bw_seal`](modules/include.bw_stealth.h.md#bw_seal) function in `include/bw_stealth.h`
+- [`bw_seal_init`](modules/include.bw_stealth.c.md#bw_seal_init) function in `include/bw_stealth.c`
+- [`bw_seal_init`](modules/include.bw_stealth.h.md#bw_seal_init) function in `include/bw_stealth.h`
+- [`bw_seal_random_nonce`](modules/include.bw_stealth.c.md#bw_seal_random_nonce) function in `include/bw_stealth.c`
+- [`bw_seal_random_nonce`](modules/include.bw_stealth.h.md#bw_seal_random_nonce) function in `include/bw_stealth.h`
+- [`bw_self_delete`](modules/include.bw_stealth.c.md#bw_self_delete) function in `include/bw_stealth.c`
+- [`bw_self_delete`](modules/include.bw_stealth.h.md#bw_self_delete) function in `include/bw_stealth.h`
+- [`bw_sleep_ms`](modules/include.bw_stealth.c.md#bw_sleep_ms) function in `include/bw_stealth.c`
+- [`bw_sleep_ms`](modules/include.bw_stealth.h.md#bw_sleep_ms) function in `include/bw_stealth.h`
+- [`bw_slot`](modules/include.bw_slot.h.md#bw_slot) struct in `include/bw_slot.h`
+- [`bw_slot_call`](modules/include.bw_slot.c.md#bw_slot_call) function in `include/bw_slot.c`
+- [`bw_slot_call`](modules/include.bw_slot.h.md#bw_slot_call) function in `include/bw_slot.h`
+- [`bw_slot_destroy_all`](modules/include.bw_slot.c.md#bw_slot_destroy_all) function in `include/bw_slot.c`
+- [`bw_slot_destroy_all`](modules/include.bw_slot.h.md#bw_slot_destroy_all) function in `include/bw_slot.h`
+- [`bw_slot_drop`](modules/include.bw_slot.c.md#bw_slot_drop) function in `include/bw_slot.c`
+- [`bw_slot_drop`](modules/include.bw_slot.h.md#bw_slot_drop) function in `include/bw_slot.h`
+- [`bw_slot_list`](modules/include.bw_slot.c.md#bw_slot_list) function in `include/bw_slot.c`
+- [`bw_slot_list`](modules/include.bw_slot.h.md#bw_slot_list) function in `include/bw_slot.h`
+- [`bw_slot_load`](modules/include.bw_slot.c.md#bw_slot_load) function in `include/bw_slot.c`
+- [`bw_slot_load`](modules/include.bw_slot.h.md#bw_slot_load) function in `include/bw_slot.h`
+- [`bw_traced`](modules/include.bw_stealth.c.md#bw_traced) function in `include/bw_stealth.c`
+- [`bw_traced`](modules/include.bw_stealth.h.md#bw_traced) function in `include/bw_stealth.h`
+- [`bw_wipe_environ`](modules/include.bw_stealth.c.md#bw_wipe_environ) function in `include/bw_stealth.c`
+- [`bw_wipe_environ`](modules/include.bw_stealth.h.md#bw_wipe_environ) function in `include/bw_stealth.h`
+- [`bw_write_all`](modules/include.bw_io.c.md#bw_write_all) function in `include/bw_io.c`
+- [`bw_write_all`](modules/include.bw_io.h.md#bw_write_all) function in `include/bw_io.h`
 
 <a id="c"></a>
 
@@ -573,10 +658,13 @@
 
 - [`ECB`](modules/aes.h.md#ecb) macro in `aes.h`
 - [`ECB`](modules/include.aes.h.md#ecb) macro in `include/aes.h`
+- [`ELF_FAIL`](modules/include.bw_loader.c.md#elf_fail) macro in `include/bw_loader.c`
+- [`elf_job`](modules/beacons.v4.beacon.c.md#elf_job) struct in `beacons/v4/beacon.c`
 - [`encrypt_data`](modules/c2.server.py.md#encrypt_data) function in `c2.server`
 - [`encrypt_data`](modules/gopher_c2.py.md#encrypt_data) function in `gopher_c2`
 - [`encrypt_data_replay`](modules/c2.server.py.md#encrypt_data_replay) function in `c2.server`
 - [`ensure_dir`](modules/contract_agent.py.md#ensure_dir) function in `contract_agent`
+- [`environ`](modules/include.bw_stealth.c.md#environ) variable in `include/bw_stealth.c`
 - [`error`](modules/cJSON.c.md#error) struct in `cJSON.c`
 - [`error`](modules/include.cJSON.c.md#error) struct in `include/cJSON.c`
 - [`exec_cmd`](modules/include.beacon_common.c.md#exec_cmd) function in `include/beacon_common.c`
@@ -647,8 +735,14 @@
 - [`_GNU_SOURCE`](modules/beacons.v1.beacon.c.md#_gnu_source) macro in `beacons/v1/beacon.c`
 - [`_GNU_SOURCE`](modules/beacons.v2.beacon.c.md#_gnu_source) macro in `beacons/v2/beacon.c`
 - [`_GNU_SOURCE`](modules/beacons.v3.beacon.c.md#_gnu_source) macro in `beacons/v3/beacon.c`
+- [`_GNU_SOURCE`](modules/beacons.v4.beacon.c.md#_gnu_source) macro in `beacons/v4/beacon.c`
 - [`_GNU_SOURCE`](modules/include.beacon_common.c.md#_gnu_source) macro in `include/beacon_common.c`
 - [`_GNU_SOURCE`](modules/include.beacon_common.h.md#_gnu_source) macro in `include/beacon_common.h`
+- [`_GNU_SOURCE`](modules/include.bw_io.c.md#_gnu_source) macro in `include/bw_io.c`
+- [`_GNU_SOURCE`](modules/include.bw_loader.c.md#_gnu_source) macro in `include/bw_loader.c`
+- [`_GNU_SOURCE`](modules/include.bw_pipeline.c.md#_gnu_source) macro in `include/bw_pipeline.c`
+- [`_GNU_SOURCE`](modules/include.bw_slot.c.md#_gnu_source) macro in `include/bw_slot.c`
+- [`_GNU_SOURCE`](modules/include.bw_stealth.c.md#_gnu_source) macro in `include/bw_stealth.c`
 - [`_GNU_SOURCE`](modules/legacy.beacon3.c.md#_gnu_source) macro in `legacy/beacon3.c`
 - [`_GNU_SOURCE`](modules/legacy.beacon5.c.md#_gnu_source) macro in `legacy/beacon5.c`
 - [`_GNU_SOURCE`](modules/legacy.beacon6.c.md#_gnu_source) macro in `legacy/beacon6.c`
@@ -742,6 +836,7 @@
 
 ## L
 
+- [`ld_main`](modules/include.bw_pipeline.c.md#ld_main) function in `include/bw_pipeline.c`
 - [`linux_dirent64`](modules/bof.suid_enum.bof.c.md#linux_dirent64) struct in `bof/suid_enum/bof.c`
 - [`linux_stat`](modules/bof.suid_enum.bof.c.md#linux_stat) struct in `bof/suid_enum/bof.c`
 - [`load_config`](modules/include.config_py.py.md#load_config) function in `include.config_py`
@@ -757,6 +852,7 @@
 - [`main`](modules/beacons.v1.beacon.c.md#main) function in `beacons/v1/beacon.c`
 - [`main`](modules/beacons.v2.beacon.c.md#main) function in `beacons/v2/beacon.c`
 - [`main`](modules/beacons.v3.beacon.c.md#main) function in `beacons/v3/beacon.c`
+- [`main`](modules/beacons.v4.beacon.c.md#main) function in `beacons/v4/beacon.c`
 - [`main`](modules/c2.server.py.md#main) function in `c2.server`
 - [`main`](modules/c2.stage_payload.py.md#main) function in `c2.stage_payload`
 - [`main`](modules/config.generate_parsers.py.md#main) function in `config.generate_parsers`
@@ -802,6 +898,7 @@
 - [`mesh_propagate`](modules/legacy.beacon5.c.md#mesh_propagate) function in `legacy/beacon5.c`
 - [`mesh_send_message`](modules/legacy.beacon5.c.md#mesh_send_message) function in `legacy/beacon5.c`
 - [`mesh_send_to_peer`](modules/legacy.beacon5.c.md#mesh_send_to_peer) function in `legacy/beacon5.c`
+- [`minigcc_main`](modules/include.bw_pipeline.c.md#minigcc_main) function in `include/bw_pipeline.c`
 - [`MSG_NOSIGNAL_FLAG`](modules/bof.desktop_vnc.bof.c.md#msg_nosignal_flag) macro in `bof/desktop_vnc/bof.c`
 - [`Multiply`](modules/aes.c.md#multiply) macro in `aes.c`
 - [`Multiply`](modules/include.aes.c.md#multiply) macro in `include/aes.c`
@@ -867,10 +964,19 @@
 - [`PORT`](modules/gopher_c2.py.md#port) constant in `gopher_c2`
 - [`_POSIX_C_SOURCE`](modules/include.config.c.md#_posix_c_source) macro in `include/config.c`
 - [`_POSIX_C_SOURCE`](modules/include.config_autogen.c.md#_posix_c_source) macro in `include/config_autogen.c`
+- [`PR_SET_DUMPABLE`](modules/include.bw_stealth.c.md#pr_set_dumpable) macro in `include/bw_stealth.c`
+- [`PR_SET_NAME`](modules/include.bw_stealth.c.md#pr_set_name) macro in `include/bw_stealth.c`
+- [`PR_SET_NO_NEW_PRIVS`](modules/include.bw_stealth.c.md#pr_set_no_new_privs) macro in `include/bw_stealth.c`
 - [`PRE`](modules/include.pre-commit___ci_hardening.h.md#pre) macro in `include/pre-commit_+_ci_hardening.h`
 - [`printbuffer`](modules/cJSON.c.md#printbuffer) struct in `cJSON.c`
 - [`printbuffer`](modules/include.cJSON.c.md#printbuffer) struct in `include/cJSON.c`
 - [`process_contract`](modules/contract_agent.py.md#process_contract) function in `contract_agent`
+
+<a id="q"></a>
+
+## Q
+
+- [`QR`](modules/include.bw_stealth.c.md#qr) macro in `include/bw_stealth.c`
 
 <a id="r"></a>
 
@@ -968,6 +1074,7 @@
 - [`SYS_close`](modules/bof.is_sudo.is_sudo.c.md#sys_close) macro in `bof/is_sudo/is_sudo.c`
 - [`SYS_close`](modules/bof.userenum.userenum.c.md#sys_close) macro in `bof/userenum/userenum.c`
 - [`SYS_close`](modules/bof.whoami.whoami.c.md#sys_close) macro in `bof/whoami/whoami.c`
+- [`SYS_close`](modules/include.bw_stealth.c.md#sys_close) macro in `include/bw_stealth.c`
 - [`SYS_close`](modules/issudo.c.md#sys_close) macro in `issudo.c`
 - [`SYS_dup2`](modules/bof.include.syscalls.h.md#sys_dup2) macro in `bof/include/syscalls.h`
 - [`SYS_execve`](modules/bof.include.syscalls.h.md#sys_execve) macro in `bof/include/syscalls.h`
@@ -979,11 +1086,13 @@
 - [`SYS_geteuid`](modules/bof.include.syscalls.h.md#sys_geteuid) macro in `bof/include/syscalls.h`
 - [`SYS_getgid`](modules/bof.include.syscalls.h.md#sys_getgid) macro in `bof/include/syscalls.h`
 - [`SYS_getpid`](modules/bof.include.syscalls.h.md#sys_getpid) macro in `bof/include/syscalls.h`
+- [`SYS_getpid`](modules/include.bw_stealth.c.md#sys_getpid) macro in `include/bw_stealth.c`
 - [`SYS_getppid`](modules/bof.include.syscalls.h.md#sys_getppid) macro in `bof/include/syscalls.h`
 - [`SYS_getpwnam_r`](modules/bof.include.syscalls.h.md#sys_getpwnam_r) macro in `bof/include/syscalls.h`
 - [`SYS_getpwuid_r`](modules/bof.include.syscalls.h.md#sys_getpwuid_r) macro in `bof/include/syscalls.h`
 - [`SYS_getpwuid_r`](modules/bof.is_sudo.is_sudo.c.md#sys_getpwuid_r) macro in `bof/is_sudo/is_sudo.c`
 - [`SYS_getpwuid_r`](modules/issudo.c.md#sys_getpwuid_r) macro in `issudo.c`
+- [`SYS_getrandom`](modules/include.bw_stealth.c.md#sys_getrandom) macro in `include/bw_stealth.c`
 - [`SYS_getuid`](modules/bof.include.syscalls.h.md#sys_getuid) macro in `bof/include/syscalls.h`
 - [`SYS_getuid`](modules/bof.is_sudo.is_sudo.c.md#sys_getuid) macro in `bof/is_sudo/is_sudo.c`
 - [`SYS_getuid`](modules/bof.whoami.whoami.c.md#sys_getuid) macro in `bof/whoami/whoami.c`
@@ -994,7 +1103,9 @@
 - [`SYS_lstat`](modules/bof.suid_enum.bof.c.md#sys_lstat) macro in `bof/suid_enum/bof.c`
 - [`SYS_mmap`](modules/bof.include.syscalls.h.md#sys_mmap) macro in `bof/include/syscalls.h`
 - [`SYS_munmap`](modules/bof.include.syscalls.h.md#sys_munmap) macro in `bof/include/syscalls.h`
+- [`SYS_nanosleep`](modules/include.bw_stealth.c.md#sys_nanosleep) macro in `include/bw_stealth.c`
 - [`SYS_open`](modules/bof.include.syscalls.h.md#sys_open) macro in `bof/include/syscalls.h`
+- [`SYS_open`](modules/include.bw_stealth.c.md#sys_open) macro in `include/bw_stealth.c`
 - [`SYS_openat`](modules/bof.cat.cat.c.md#sys_openat) macro in `bof/cat/cat.c`
 - [`SYS_openat`](modules/bof.include.syscalls.h.md#sys_openat) macro in `bof/include/syscalls.h`
 - [`SYS_openat`](modules/bof.is_sudo.is_sudo.c.md#sys_openat) macro in `bof/is_sudo/is_sudo.c`
@@ -1002,15 +1113,23 @@
 - [`SYS_openat`](modules/bof.whoami.whoami.c.md#sys_openat) macro in `bof/whoami/whoami.c`
 - [`SYS_openat`](modules/issudo.c.md#sys_openat) macro in `issudo.c`
 - [`SYS_pipe`](modules/bof.include.syscalls.h.md#sys_pipe) macro in `bof/include/syscalls.h`
+- [`SYS_prctl`](modules/include.bw_stealth.c.md#sys_prctl) macro in `include/bw_stealth.c`
 - [`SYS_read`](modules/bof.cat.cat.c.md#sys_read) macro in `bof/cat/cat.c`
 - [`SYS_read`](modules/bof.include.syscalls.h.md#sys_read) macro in `bof/include/syscalls.h`
 - [`SYS_read`](modules/bof.is_sudo.is_sudo.c.md#sys_read) macro in `bof/is_sudo/is_sudo.c`
 - [`SYS_read`](modules/bof.userenum.userenum.c.md#sys_read) macro in `bof/userenum/userenum.c`
 - [`SYS_read`](modules/bof.whoami.whoami.c.md#sys_read) macro in `bof/whoami/whoami.c`
+- [`SYS_read`](modules/include.bw_stealth.c.md#sys_read) macro in `include/bw_stealth.c`
 - [`SYS_read`](modules/issudo.c.md#sys_read) macro in `issudo.c`
+- [`SYS_readlink`](modules/include.bw_stealth.c.md#sys_readlink) macro in `include/bw_stealth.c`
+- [`SYS_rt_sigaction`](modules/include.bw_stealth.c.md#sys_rt_sigaction) macro in `include/bw_stealth.c`
+- [`SYS_rt_sigprocmask`](modules/include.bw_stealth.c.md#sys_rt_sigprocmask) macro in `include/bw_stealth.c`
+- [`SYS_setrlimit`](modules/include.bw_stealth.c.md#sys_setrlimit) macro in `include/bw_stealth.c`
 - [`SYS_stat`](modules/bof.include.syscalls.h.md#sys_stat) macro in `bof/include/syscalls.h`
+- [`SYS_unlink`](modules/include.bw_stealth.c.md#sys_unlink) macro in `include/bw_stealth.c`
 - [`SYS_wait4`](modules/bof.include.syscalls.h.md#sys_wait4) macro in `bof/include/syscalls.h`
 - [`SYS_write`](modules/bof.include.syscalls.h.md#sys_write) macro in `bof/include/syscalls.h`
+- [`SYS_write`](modules/include.bw_stealth.c.md#sys_write) macro in `include/bw_stealth.c`
 - [`syscall0`](modules/bof.include.syscalls.h.md#syscall0) function in `bof/include/syscalls.h`
 - [`syscall1`](modules/bof.include.syscalls.h.md#syscall1) function in `bof/include/syscalls.h`
 - [`syscall2`](modules/bof.include.syscalls.h.md#syscall2) function in `bof/include/syscalls.h`

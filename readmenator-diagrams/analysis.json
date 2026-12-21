@@ -1,19 +1,19 @@
 {
  "metadata": {
-  "generated_at": "2026-12-20T05:52:27.413701+00:00",
-  "source_tree_hash": "b185193553bb8716f1a0ec610302f505f4ba3a09b3cc3540029cf375d795cda9",
+  "generated_at": "2026-12-21T02:24:50.117569+00:00",
+  "source_tree_hash": "510226f45640ce497e37af07772b905d77708a0f09079a9c0adbb100b8e379ce",
   "repo_name": "blacksandbeacon",
   "depth_level": 2,
   "depth_cap": 3,
   "file_coverage_summary": {
-   "total_files": 181,
-   "analyzed": 181,
+   "total_files": 193,
+   "analyzed": 193,
    "not_analyzed": 0,
    "not_analyzed_by_reason": {}
   },
   "tree_spec": {}
  },
- "description": "Static architecture map of 181 files (c, h, py, sh) in 25 components: legacy, c2, bof/include, include: aes, include: config, mutants/src: async_i_o_for_beacon, mutants/src: beacon_common.c_extraction, mutants/src: beacon_heartbeat___health_endpoint. Structure is extracted statically without LLM calls; component prose may be enriched locally.",
+ "description": "Static architecture map of 193 files (S, c, h, py, sh) in 27 components: include: cJSON, c2, bof/include, include: aes, include: config, include: bw_pipeline, include: bw_stealth, mutants/src: async_i_o_for_beacon. Structure is extracted statically without LLM calls; component prose may be enriched locally.",
  "files": {
   "aes.c": {
    "language": "c",
@@ -42,6 +42,10 @@
   "beacons/v3/beacon.c": {
    "language": "c",
    "symbols": 7
+  },
+  "beacons/v4/beacon.c": {
+   "language": "c",
+   "symbols": 23
   },
   "bof.c": {
    "language": "c",
@@ -183,6 +187,50 @@
    "language": "h",
    "symbols": 2
   },
+  "include/bw_io.c": {
+   "language": "c",
+   "symbols": 5
+  },
+  "include/bw_io.h": {
+   "language": "h",
+   "symbols": 5
+  },
+  "include/bw_jump.S": {
+   "language": "S",
+   "symbols": 1
+  },
+  "include/bw_loader.c": {
+   "language": "c",
+   "symbols": 18
+  },
+  "include/bw_loader.h": {
+   "language": "h",
+   "symbols": 9
+  },
+  "include/bw_pipeline.c": {
+   "language": "c",
+   "symbols": 8
+  },
+  "include/bw_pipeline.h": {
+   "language": "h",
+   "symbols": 4
+  },
+  "include/bw_slot.c": {
+   "language": "c",
+   "symbols": 17
+  },
+  "include/bw_slot.h": {
+   "language": "h",
+   "symbols": 8
+  },
+  "include/bw_stealth.c": {
+   "language": "c",
+   "symbols": 42
+  },
+  "include/bw_stealth.h": {
+   "language": "h",
+   "symbols": 21
+  },
   "include/c2_rest_api.h": {
    "language": "h",
    "symbols": 2
@@ -205,11 +253,11 @@
   },
   "include/config.c": {
    "language": "c",
-   "symbols": 28
+   "symbols": 29
   },
   "include/config.h": {
    "language": "h",
-   "symbols": 21
+   "symbols": 22
   },
   "include/config_autogen.c": {
    "language": "c",
@@ -1436,6 +1484,190 @@
    "end_line": 298,
    "type": "FUNCTION",
    "content_hash": "edc233234ef9a0f7"
+  },
+  "beacons/v4/beacon.c|beacons/v4/beacon.c::_GNU_SOURCE": {
+   "file_path": "beacons/v4/beacon.c",
+   "qualified_name": "beacons/v4/beacon.c::_GNU_SOURCE",
+   "start_line": 10,
+   "end_line": 38,
+   "type": "FUNCTION",
+   "content_hash": "3ebf5fe60f5dc7cf"
+  },
+  "beacons/v4/beacon.c|beacons/v4/beacon.c::BSB_BUILD_NONCE": {
+   "file_path": "beacons/v4/beacon.c",
+   "qualified_name": "beacons/v4/beacon.c::BSB_BUILD_NONCE",
+   "start_line": 39,
+   "end_line": 42,
+   "type": "FUNCTION",
+   "content_hash": "59b83d6765be08f5"
+  },
+  "beacons/v4/beacon.c|beacons/v4/beacon.c::BSB_OUTPUT_MAX": {
+   "file_path": "beacons/v4/beacon.c",
+   "qualified_name": "beacons/v4/beacon.c::BSB_OUTPUT_MAX",
+   "start_line": 43,
+   "end_line": 43,
+   "type": "FUNCTION",
+   "content_hash": "a2339dc792d0d0ce"
+  },
+  "beacons/v4/beacon.c|beacons/v4/beacon.c::BSB_MAX_ARGS": {
+   "file_path": "beacons/v4/beacon.c",
+   "qualified_name": "beacons/v4/beacon.c::BSB_MAX_ARGS",
+   "start_line": 44,
+   "end_line": 51,
+   "type": "FUNCTION",
+   "content_hash": "c12af72c0a3705f2"
+  },
+  "beacons/v4/beacon.c|beacons/v4/beacon.c::on_signal": {
+   "file_path": "beacons/v4/beacon.c",
+   "qualified_name": "beacons/v4/beacon.c::on_signal",
+   "start_line": 52,
+   "end_line": 57,
+   "type": "FUNCTION",
+   "content_hash": "355c07311fa6c889"
+  },
+  "beacons/v4/beacon.c|beacons/v4/beacon.c::cfg_seal": {
+   "file_path": "beacons/v4/beacon.c",
+   "qualified_name": "beacons/v4/beacon.c::cfg_seal",
+   "start_line": 58,
+   "end_line": 66,
+   "type": "FUNCTION",
+   "content_hash": "e547cb894cebe959"
+  },
+  "beacons/v4/beacon.c|beacons/v4/beacon.c::cfg_unseal": {
+   "file_path": "beacons/v4/beacon.c",
+   "qualified_name": "beacons/v4/beacon.c::cfg_unseal",
+   "start_line": 67,
+   "end_line": 75,
+   "type": "FUNCTION",
+   "content_hash": "31da2792b2a25871"
+  },
+  "beacons/v4/beacon.c|beacons/v4/beacon.c::sleep_sealed": {
+   "file_path": "beacons/v4/beacon.c",
+   "qualified_name": "beacons/v4/beacon.c::sleep_sealed",
+   "start_line": 76,
+   "end_line": 83,
+   "type": "FUNCTION",
+   "content_hash": "4ffa5725462f9ae1"
+  },
+  "beacons/v4/beacon.c|beacons/v4/beacon.c::wipe_state": {
+   "file_path": "beacons/v4/beacon.c",
+   "qualified_name": "beacons/v4/beacon.c::wipe_state",
+   "start_line": 84,
+   "end_line": 89,
+   "type": "FUNCTION",
+   "content_hash": "2e716642511540a8"
+  },
+  "beacons/v4/beacon.c|beacons/v4/beacon.c::bsb_hex_decode": {
+   "file_path": "beacons/v4/beacon.c",
+   "qualified_name": "beacons/v4/beacon.c::bsb_hex_decode",
+   "start_line": 90,
+   "end_line": 129,
+   "type": "FUNCTION",
+   "content_hash": "37a5e6498a1671e0"
+  },
+  "beacons/v4/beacon.c|beacons/v4/beacon.c::report_result": {
+   "file_path": "beacons/v4/beacon.c",
+   "qualified_name": "beacons/v4/beacon.c::report_result",
+   "start_line": 130,
+   "end_line": 203,
+   "type": "FUNCTION",
+   "content_hash": "d52852daf58130c3"
+  },
+  "beacons/v4/beacon.c|beacons/v4/beacon.c::compile_message": {
+   "file_path": "beacons/v4/beacon.c",
+   "qualified_name": "beacons/v4/beacon.c::compile_message",
+   "start_line": 204,
+   "end_line": 213,
+   "type": "FUNCTION",
+   "content_hash": "b21edc8ca179222e"
+  },
+  "beacons/v4/beacon.c|beacons/v4/beacon.c::cvm_execute": {
+   "file_path": "beacons/v4/beacon.c",
+   "qualified_name": "beacons/v4/beacon.c::cvm_execute",
+   "start_line": 214,
+   "end_line": 242,
+   "type": "FUNCTION",
+   "content_hash": "e5ab7778222a8ea1"
+  },
+  "beacons/v4/beacon.c|beacons/v4/beacon.c::cvm_load": {
+   "file_path": "beacons/v4/beacon.c",
+   "qualified_name": "beacons/v4/beacon.c::cvm_load",
+   "start_line": 243,
+   "end_line": 266,
+   "type": "FUNCTION",
+   "content_hash": "d260f91a9fe020ab"
+  },
+  "beacons/v4/beacon.c|beacons/v4/beacon.c::cvm_call": {
+   "file_path": "beacons/v4/beacon.c",
+   "qualified_name": "beacons/v4/beacon.c::cvm_call",
+   "start_line": 267,
+   "end_line": 283,
+   "type": "FUNCTION",
+   "content_hash": "d243ed0fd9872382"
+  },
+  "beacons/v4/beacon.c|beacons/v4/beacon.c::cvm_list": {
+   "file_path": "beacons/v4/beacon.c",
+   "qualified_name": "beacons/v4/beacon.c::cvm_list",
+   "start_line": 284,
+   "end_line": 303,
+   "type": "FUNCTION",
+   "content_hash": "6ab1f09f0e8b570f"
+  },
+  "beacons/v4/beacon.c|beacons/v4/beacon.c::elf_job": {
+   "file_path": "beacons/v4/beacon.c",
+   "qualified_name": "beacons/v4/beacon.c::elf_job",
+   "start_line": 304,
+   "end_line": 308,
+   "type": "CLASS",
+   "content_hash": "32d393075eaac106"
+  },
+  "beacons/v4/beacon.c|beacons/v4/beacon.c::elf_child": {
+   "file_path": "beacons/v4/beacon.c",
+   "qualified_name": "beacons/v4/beacon.c::elf_child",
+   "start_line": 309,
+   "end_line": 320,
+   "type": "FUNCTION",
+   "content_hash": "14bdbc0e13b94945"
+  },
+  "beacons/v4/beacon.c|beacons/v4/beacon.c::run_elf_payload": {
+   "file_path": "beacons/v4/beacon.c",
+   "qualified_name": "beacons/v4/beacon.c::run_elf_payload",
+   "start_line": 321,
+   "end_line": 370,
+   "type": "FUNCTION",
+   "content_hash": "da4b762859d00d80"
+  },
+  "beacons/v4/beacon.c|beacons/v4/beacon.c::recon_output": {
+   "file_path": "beacons/v4/beacon.c",
+   "qualified_name": "beacons/v4/beacon.c::recon_output",
+   "start_line": 371,
+   "end_line": 394,
+   "type": "FUNCTION",
+   "content_hash": "0d20e378a3e79311"
+  },
+  "beacons/v4/beacon.c|beacons/v4/beacon.c::execute_bof": {
+   "file_path": "beacons/v4/beacon.c",
+   "qualified_name": "beacons/v4/beacon.c::execute_bof",
+   "start_line": 395,
+   "end_line": 439,
+   "type": "FUNCTION",
+   "content_hash": "331317d3fd8326f7"
+  },
+  "beacons/v4/beacon.c|beacons/v4/beacon.c::execute_command": {
+   "file_path": "beacons/v4/beacon.c",
+   "qualified_name": "beacons/v4/beacon.c::execute_command",
+   "start_line": 440,
+   "end_line": 533,
+   "type": "FUNCTION",
+   "content_hash": "31aa9ff45e8d2932"
+  },
+  "beacons/v4/beacon.c|beacons/v4/beacon.c::main": {
+   "file_path": "beacons/v4/beacon.c",
+   "qualified_name": "beacons/v4/beacon.c::main",
+   "start_line": 534,
+   "end_line": 633,
+   "type": "FUNCTION",
+   "content_hash": "60022cb4a72a30e6"
   },
   "bof.c|bof.c::__attribute__": {
    "file_path": "bof.c",
@@ -5565,6 +5797,1110 @@
    "type": "FUNCTION",
    "content_hash": "c9bfb486bc0fa45f"
   },
+  "include/bw_io.c|include/bw_io.c::_GNU_SOURCE": {
+   "file_path": "include/bw_io.c",
+   "qualified_name": "include/bw_io.c::_GNU_SOURCE",
+   "start_line": 2,
+   "end_line": 14,
+   "type": "FUNCTION",
+   "content_hash": "795bedb3570443ab"
+  },
+  "include/bw_io.c|include/bw_io.c::bw_memfd_new": {
+   "file_path": "include/bw_io.c",
+   "qualified_name": "include/bw_io.c::bw_memfd_new",
+   "start_line": 15,
+   "end_line": 19,
+   "type": "FUNCTION",
+   "content_hash": "46ca2b7a36207666"
+  },
+  "include/bw_io.c|include/bw_io.c::bw_write_all": {
+   "file_path": "include/bw_io.c",
+   "qualified_name": "include/bw_io.c::bw_write_all",
+   "start_line": 20,
+   "end_line": 35,
+   "type": "FUNCTION",
+   "content_hash": "366f07e5ead2cb3b"
+  },
+  "include/bw_io.c|include/bw_io.c::bw_read_fd_all": {
+   "file_path": "include/bw_io.c",
+   "qualified_name": "include/bw_io.c::bw_read_fd_all",
+   "start_line": 36,
+   "end_line": 73,
+   "type": "FUNCTION",
+   "content_hash": "901f887cda6dea0e"
+  },
+  "include/bw_io.c|include/bw_io.c::bw_read_file": {
+   "file_path": "include/bw_io.c",
+   "qualified_name": "include/bw_io.c::bw_read_file",
+   "start_line": 74,
+   "end_line": 83,
+   "type": "FUNCTION",
+   "content_hash": "9a83b335c14c5471"
+  },
+  "include/bw_io.h|include/bw_io.h::BW_IO_H": {
+   "file_path": "include/bw_io.h",
+   "qualified_name": "include/bw_io.h::BW_IO_H",
+   "start_line": 2,
+   "end_line": 6,
+   "type": "FUNCTION",
+   "content_hash": "30ae16d1a5ca4c6e"
+  },
+  "include/bw_io.h|include/bw_io.h::bw_memfd_new": {
+   "file_path": "include/bw_io.h",
+   "qualified_name": "include/bw_io.h::bw_memfd_new",
+   "start_line": 7,
+   "end_line": 7,
+   "type": "FUNCTION",
+   "content_hash": "4fb2297989fd74e5"
+  },
+  "include/bw_io.h|include/bw_io.h::bw_write_all": {
+   "file_path": "include/bw_io.h",
+   "qualified_name": "include/bw_io.h::bw_write_all",
+   "start_line": 8,
+   "end_line": 8,
+   "type": "FUNCTION",
+   "content_hash": "32f9dc265b2620e1"
+  },
+  "include/bw_io.h|include/bw_io.h::bw_read_fd_all": {
+   "file_path": "include/bw_io.h",
+   "qualified_name": "include/bw_io.h::bw_read_fd_all",
+   "start_line": 9,
+   "end_line": 9,
+   "type": "FUNCTION",
+   "content_hash": "a7b4798a38d15faa"
+  },
+  "include/bw_io.h|include/bw_io.h::bw_read_file": {
+   "file_path": "include/bw_io.h",
+   "qualified_name": "include/bw_io.h::bw_read_file",
+   "start_line": 10,
+   "end_line": 12,
+   "type": "FUNCTION",
+   "content_hash": "f6f2e87bdd84cdb1"
+  },
+  "include/bw_jump.S|include/bw_jump.S::bw_elf_jump": {
+   "file_path": "include/bw_jump.S",
+   "qualified_name": "include/bw_jump.S::bw_elf_jump",
+   "start_line": 4,
+   "end_line": 9,
+   "type": "FUNCTION",
+   "content_hash": "29ff30cae3661586"
+  },
+  "include/bw_loader.c|include/bw_loader.c::_GNU_SOURCE": {
+   "file_path": "include/bw_loader.c",
+   "qualified_name": "include/bw_loader.c::_GNU_SOURCE",
+   "start_line": 2,
+   "end_line": 19,
+   "type": "FUNCTION",
+   "content_hash": "30378829161d620e"
+  },
+  "include/bw_loader.c|include/bw_loader.c::bw_now_ns": {
+   "file_path": "include/bw_loader.c",
+   "qualified_name": "include/bw_loader.c::bw_now_ns",
+   "start_line": 20,
+   "end_line": 26,
+   "type": "FUNCTION",
+   "content_hash": "63a958a7ef948bfb"
+  },
+  "include/bw_loader.c|include/bw_loader.c::range_ok": {
+   "file_path": "include/bw_loader.c",
+   "qualified_name": "include/bw_loader.c::range_ok",
+   "start_line": 27,
+   "end_line": 31,
+   "type": "FUNCTION",
+   "content_hash": "b033256b8bafa580"
+  },
+  "include/bw_loader.c|include/bw_loader.c::read_fd_all": {
+   "file_path": "include/bw_loader.c",
+   "qualified_name": "include/bw_loader.c::read_fd_all",
+   "start_line": 32,
+   "end_line": 65,
+   "type": "FUNCTION",
+   "content_hash": "d8a9c02f60558eb1"
+  },
+  "include/bw_loader.c|include/bw_loader.c::bw_print": {
+   "file_path": "include/bw_loader.c",
+   "qualified_name": "include/bw_loader.c::bw_print",
+   "start_line": 66,
+   "end_line": 79,
+   "type": "FUNCTION",
+   "content_hash": "cf0608e290b795b4"
+  },
+  "include/bw_loader.c|include/bw_loader.c::bw_read": {
+   "file_path": "include/bw_loader.c",
+   "qualified_name": "include/bw_loader.c::bw_read",
+   "start_line": 80,
+   "end_line": 84,
+   "type": "FUNCTION",
+   "content_hash": "6dfaafe5497aab0e"
+  },
+  "include/bw_loader.c|include/bw_loader.c::bw_exit": {
+   "file_path": "include/bw_loader.c",
+   "qualified_name": "include/bw_loader.c::bw_exit",
+   "start_line": 85,
+   "end_line": 89,
+   "type": "FUNCTION",
+   "content_hash": "74575f5c19419be5"
+  },
+  "include/bw_loader.c|include/bw_loader.c::bw_now_ns_export": {
+   "file_path": "include/bw_loader.c",
+   "qualified_name": "include/bw_loader.c::bw_now_ns_export",
+   "start_line": 90,
+   "end_line": 94,
+   "type": "FUNCTION",
+   "content_hash": "d2ee6a02fa978e96"
+  },
+  "include/bw_loader.c|include/bw_loader.c::bw_bof_sym": {
+   "file_path": "include/bw_loader.c",
+   "qualified_name": "include/bw_loader.c::bw_bof_sym",
+   "start_line": 95,
+   "end_line": 107,
+   "type": "CLASS",
+   "content_hash": "21a6764f288a53c4"
+  },
+  "include/bw_loader.c|include/bw_loader.c::bw_bof_sym_lookup": {
+   "file_path": "include/bw_loader.c",
+   "qualified_name": "include/bw_loader.c::bw_bof_sym_lookup",
+   "start_line": 108,
+   "end_line": 115,
+   "type": "FUNCTION",
+   "content_hash": "4739b8948c3e42c3"
+  },
+  "include/bw_loader.c|include/bw_loader.c::bw_bof_release": {
+   "file_path": "include/bw_loader.c",
+   "qualified_name": "include/bw_loader.c::bw_bof_release",
+   "start_line": 116,
+   "end_line": 127,
+   "type": "FUNCTION",
+   "content_hash": "4ac01c480672597f"
+  },
+  "include/bw_loader.c|include/bw_loader.c::bw_bof_load": {
+   "file_path": "include/bw_loader.c",
+   "qualified_name": "include/bw_loader.c::bw_bof_load",
+   "start_line": 128,
+   "end_line": 353,
+   "type": "FUNCTION",
+   "content_hash": "8e2d67cd8d89f3d3"
+  },
+  "include/bw_loader.c|include/bw_loader.c::bw_bof_load_file": {
+   "file_path": "include/bw_loader.c",
+   "qualified_name": "include/bw_loader.c::bw_bof_load_file",
+   "start_line": 354,
+   "end_line": 369,
+   "type": "FUNCTION",
+   "content_hash": "7a46d424f812d694"
+  },
+  "include/bw_loader.c|include/bw_loader.c::bw_bof_invoke": {
+   "file_path": "include/bw_loader.c",
+   "qualified_name": "include/bw_loader.c::bw_bof_invoke",
+   "start_line": 370,
+   "end_line": 378,
+   "type": "FUNCTION",
+   "content_hash": "681b229924ecb1b2"
+  },
+  "include/bw_loader.c|include/bw_loader.c::bw_elf_set_error": {
+   "file_path": "include/bw_loader.c",
+   "qualified_name": "include/bw_loader.c::bw_elf_set_error",
+   "start_line": 379,
+   "end_line": 383,
+   "type": "FUNCTION",
+   "content_hash": "45cb20c94e9e7f12"
+  },
+  "include/bw_loader.c|include/bw_loader.c::bw_elf_last_error": {
+   "file_path": "include/bw_loader.c",
+   "qualified_name": "include/bw_loader.c::bw_elf_last_error",
+   "start_line": 384,
+   "end_line": 388,
+   "type": "FUNCTION",
+   "content_hash": "8732c244c9230a42"
+  },
+  "include/bw_loader.c|include/bw_loader.c::ELF_FAIL": {
+   "file_path": "include/bw_loader.c",
+   "qualified_name": "include/bw_loader.c::ELF_FAIL",
+   "start_line": 389,
+   "end_line": 390,
+   "type": "FUNCTION",
+   "content_hash": "b32a6b99fcef6a2c"
+  },
+  "include/bw_loader.c|include/bw_loader.c::bw_elf_load": {
+   "file_path": "include/bw_loader.c",
+   "qualified_name": "include/bw_loader.c::bw_elf_load",
+   "start_line": 391,
+   "end_line": 571,
+   "type": "FUNCTION",
+   "content_hash": "2a3fe382d635aa70"
+  },
+  "include/bw_loader.h|include/bw_loader.h::BW_LOADER_H": {
+   "file_path": "include/bw_loader.h",
+   "qualified_name": "include/bw_loader.h::BW_LOADER_H",
+   "start_line": 2,
+   "end_line": 6,
+   "type": "FUNCTION",
+   "content_hash": "ffde2887bda72d94"
+  },
+  "include/bw_loader.h|include/bw_loader.h::bw_bof_ctx": {
+   "file_path": "include/bw_loader.h",
+   "qualified_name": "include/bw_loader.h::bw_bof_ctx",
+   "start_line": 7,
+   "end_line": 15,
+   "type": "CLASS",
+   "content_hash": "663d4647a073dd38"
+  },
+  "include/bw_loader.h|include/bw_loader.h::bw_bof_release": {
+   "file_path": "include/bw_loader.h",
+   "qualified_name": "include/bw_loader.h::bw_bof_release",
+   "start_line": 16,
+   "end_line": 16,
+   "type": "FUNCTION",
+   "content_hash": "3bc19a968859a1d8"
+  },
+  "include/bw_loader.h|include/bw_loader.h::bw_bof_load": {
+   "file_path": "include/bw_loader.h",
+   "qualified_name": "include/bw_loader.h::bw_bof_load",
+   "start_line": 17,
+   "end_line": 17,
+   "type": "FUNCTION",
+   "content_hash": "7c1ec61207736bc9"
+  },
+  "include/bw_loader.h|include/bw_loader.h::bw_bof_load_file": {
+   "file_path": "include/bw_loader.h",
+   "qualified_name": "include/bw_loader.h::bw_bof_load_file",
+   "start_line": 18,
+   "end_line": 18,
+   "type": "FUNCTION",
+   "content_hash": "7dc8d258c14bef9c"
+  },
+  "include/bw_loader.h|include/bw_loader.h::bw_bof_invoke": {
+   "file_path": "include/bw_loader.h",
+   "qualified_name": "include/bw_loader.h::bw_bof_invoke",
+   "start_line": 19,
+   "end_line": 20,
+   "type": "FUNCTION",
+   "content_hash": "aaa9d9a431c143e3"
+  },
+  "include/bw_loader.h|include/bw_loader.h::bw_elf_load": {
+   "file_path": "include/bw_loader.h",
+   "qualified_name": "include/bw_loader.h::bw_elf_load",
+   "start_line": 21,
+   "end_line": 21,
+   "type": "FUNCTION",
+   "content_hash": "7fac0c379411d9ca"
+  },
+  "include/bw_loader.h|include/bw_loader.h::bw_elf_last_error": {
+   "file_path": "include/bw_loader.h",
+   "qualified_name": "include/bw_loader.h::bw_elf_last_error",
+   "start_line": 22,
+   "end_line": 22,
+   "type": "FUNCTION",
+   "content_hash": "cd8d8855208b9ded"
+  },
+  "include/bw_loader.h|include/bw_loader.h::bw_elf_jump": {
+   "file_path": "include/bw_loader.h",
+   "qualified_name": "include/bw_loader.h::bw_elf_jump",
+   "start_line": 23,
+   "end_line": 25,
+   "type": "FUNCTION",
+   "content_hash": "a183e83ebd5b2983"
+  },
+  "include/bw_pipeline.c|include/bw_pipeline.c::_GNU_SOURCE": {
+   "file_path": "include/bw_pipeline.c",
+   "qualified_name": "include/bw_pipeline.c::_GNU_SOURCE",
+   "start_line": 2,
+   "end_line": 17,
+   "type": "FUNCTION",
+   "content_hash": "9fdbb90ef43cc017"
+  },
+  "include/bw_pipeline.c|include/bw_pipeline.c::minigcc_main": {
+   "file_path": "include/bw_pipeline.c",
+   "qualified_name": "include/bw_pipeline.c::minigcc_main",
+   "start_line": 18,
+   "end_line": 18,
+   "type": "FUNCTION",
+   "content_hash": "0c68db826ae76802"
+  },
+  "include/bw_pipeline.c|include/bw_pipeline.c::ld_main": {
+   "file_path": "include/bw_pipeline.c",
+   "qualified_name": "include/bw_pipeline.c::ld_main",
+   "start_line": 19,
+   "end_line": 20,
+   "type": "FUNCTION",
+   "content_hash": "45ec8401101088bd"
+  },
+  "include/bw_pipeline.c|include/bw_pipeline.c::wait_child": {
+   "file_path": "include/bw_pipeline.c",
+   "qualified_name": "include/bw_pipeline.c::wait_child",
+   "start_line": 21,
+   "end_line": 31,
+   "type": "FUNCTION",
+   "content_hash": "23406d7507064af0"
+  },
+  "include/bw_pipeline.c|include/bw_pipeline.c::run_tool": {
+   "file_path": "include/bw_pipeline.c",
+   "qualified_name": "include/bw_pipeline.c::run_tool",
+   "start_line": 32,
+   "end_line": 63,
+   "type": "FUNCTION",
+   "content_hash": "dd627effdeecf1ea"
+  },
+  "include/bw_pipeline.c|include/bw_pipeline.c::run_ld": {
+   "file_path": "include/bw_pipeline.c",
+   "qualified_name": "include/bw_pipeline.c::run_ld",
+   "start_line": 64,
+   "end_line": 80,
+   "type": "FUNCTION",
+   "content_hash": "06efd959fe4746da"
+  },
+  "include/bw_pipeline.c|include/bw_pipeline.c::bw_pipeline_compile": {
+   "file_path": "include/bw_pipeline.c",
+   "qualified_name": "include/bw_pipeline.c::bw_pipeline_compile",
+   "start_line": 81,
+   "end_line": 145,
+   "type": "FUNCTION",
+   "content_hash": "8659a9dd7e7b1a7b"
+  },
+  "include/bw_pipeline.c|include/bw_pipeline.c::bw_compile_free": {
+   "file_path": "include/bw_pipeline.c",
+   "qualified_name": "include/bw_pipeline.c::bw_compile_free",
+   "start_line": 146,
+   "end_line": 168,
+   "type": "FUNCTION",
+   "content_hash": "361cf78d76df1bf6"
+  },
+  "include/bw_pipeline.h|include/bw_pipeline.h::BW_PIPELINE_H": {
+   "file_path": "include/bw_pipeline.h",
+   "qualified_name": "include/bw_pipeline.h::BW_PIPELINE_H",
+   "start_line": 2,
+   "end_line": 6,
+   "type": "FUNCTION",
+   "content_hash": "058249e23902ecf1"
+  },
+  "include/bw_pipeline.h|include/bw_pipeline.h::bw_compile": {
+   "file_path": "include/bw_pipeline.h",
+   "qualified_name": "include/bw_pipeline.h::bw_compile",
+   "start_line": 7,
+   "end_line": 18,
+   "type": "CLASS",
+   "content_hash": "24f9f4ac6defd3e0"
+  },
+  "include/bw_pipeline.h|include/bw_pipeline.h::bw_pipeline_compile": {
+   "file_path": "include/bw_pipeline.h",
+   "qualified_name": "include/bw_pipeline.h::bw_pipeline_compile",
+   "start_line": 19,
+   "end_line": 19,
+   "type": "FUNCTION",
+   "content_hash": "fc1ffaa2137c7ac0"
+  },
+  "include/bw_pipeline.h|include/bw_pipeline.h::bw_compile_free": {
+   "file_path": "include/bw_pipeline.h",
+   "qualified_name": "include/bw_pipeline.h::bw_compile_free",
+   "start_line": 20,
+   "end_line": 22,
+   "type": "FUNCTION",
+   "content_hash": "dfa64b7c91998438"
+  },
+  "include/bw_slot.c|include/bw_slot.c::_GNU_SOURCE": {
+   "file_path": "include/bw_slot.c",
+   "qualified_name": "include/bw_slot.c::_GNU_SOURCE",
+   "start_line": 2,
+   "end_line": 12,
+   "type": "FUNCTION",
+   "content_hash": "5eef87e2d0d93b01"
+  },
+  "include/bw_slot.c|include/bw_slot.c::func_name": {
+   "file_path": "include/bw_slot.c",
+   "qualified_name": "include/bw_slot.c::func_name",
+   "start_line": 13,
+   "end_line": 23,
+   "type": "FUNCTION",
+   "content_hash": "f95125a74dbe247b"
+  },
+  "include/bw_slot.c|include/bw_slot.c::resolve_func": {
+   "file_path": "include/bw_slot.c",
+   "qualified_name": "include/bw_slot.c::resolve_func",
+   "start_line": 24,
+   "end_line": 44,
+   "type": "FUNCTION",
+   "content_hash": "41547a9a430f91d4"
+  },
+  "include/bw_slot.c|include/bw_slot.c::data_r64": {
+   "file_path": "include/bw_slot.c",
+   "qualified_name": "include/bw_slot.c::data_r64",
+   "start_line": 45,
+   "end_line": 52,
+   "type": "FUNCTION",
+   "content_hash": "cdedec8c646b512c"
+  },
+  "include/bw_slot.c|include/bw_slot.c::data_w64": {
+   "file_path": "include/bw_slot.c",
+   "qualified_name": "include/bw_slot.c::data_w64",
+   "start_line": 53,
+   "end_line": 58,
+   "type": "FUNCTION",
+   "content_hash": "af0842cde6d3c486"
+  },
+  "include/bw_slot.c|include/bw_slot.c::ensure_guest_stack": {
+   "file_path": "include/bw_slot.c",
+   "qualified_name": "include/bw_slot.c::ensure_guest_stack",
+   "start_line": 59,
+   "end_line": 80,
+   "type": "FUNCTION",
+   "content_hash": "96f055e28a43e78a"
+  },
+  "include/bw_slot.c|include/bw_slot.c::reset_frames": {
+   "file_path": "include/bw_slot.c",
+   "qualified_name": "include/bw_slot.c::reset_frames",
+   "start_line": 81,
+   "end_line": 89,
+   "type": "FUNCTION",
+   "content_hash": "1cba1b85e7ece7c6"
+  },
+  "include/bw_slot.c|include/bw_slot.c::call_func": {
+   "file_path": "include/bw_slot.c",
+   "qualified_name": "include/bw_slot.c::call_func",
+   "start_line": 90,
+   "end_line": 126,
+   "type": "FUNCTION",
+   "content_hash": "f4b453121c75d2ad"
+  },
+  "include/bw_slot.c|include/bw_slot.c::find_slot": {
+   "file_path": "include/bw_slot.c",
+   "qualified_name": "include/bw_slot.c::find_slot",
+   "start_line": 127,
+   "end_line": 134,
+   "type": "FUNCTION",
+   "content_hash": "f97d9dd902825ceb"
+  },
+  "include/bw_slot.c|include/bw_slot.c::free_slot": {
+   "file_path": "include/bw_slot.c",
+   "qualified_name": "include/bw_slot.c::free_slot",
+   "start_line": 135,
+   "end_line": 142,
+   "type": "FUNCTION",
+   "content_hash": "ae7e27cdbc6e908c"
+  },
+  "include/bw_slot.c|include/bw_slot.c::slot_release": {
+   "file_path": "include/bw_slot.c",
+   "qualified_name": "include/bw_slot.c::slot_release",
+   "start_line": 143,
+   "end_line": 155,
+   "type": "FUNCTION",
+   "content_hash": "f740be50a536dfaf"
+  },
+  "include/bw_slot.c|include/bw_slot.c::bw_slot_load": {
+   "file_path": "include/bw_slot.c",
+   "qualified_name": "include/bw_slot.c::bw_slot_load",
+   "start_line": 156,
+   "end_line": 195,
+   "type": "FUNCTION",
+   "content_hash": "4deb48d23f915c74"
+  },
+  "include/bw_slot.c|include/bw_slot.c::slot_save_globals": {
+   "file_path": "include/bw_slot.c",
+   "qualified_name": "include/bw_slot.c::slot_save_globals",
+   "start_line": 196,
+   "end_line": 212,
+   "type": "FUNCTION",
+   "content_hash": "693f1ecd18ca9e68"
+  },
+  "include/bw_slot.c|include/bw_slot.c::bw_slot_call": {
+   "file_path": "include/bw_slot.c",
+   "qualified_name": "include/bw_slot.c::bw_slot_call",
+   "start_line": 213,
+   "end_line": 285,
+   "type": "FUNCTION",
+   "content_hash": "192439b5b238a850"
+  },
+  "include/bw_slot.c|include/bw_slot.c::bw_slot_drop": {
+   "file_path": "include/bw_slot.c",
+   "qualified_name": "include/bw_slot.c::bw_slot_drop",
+   "start_line": 286,
+   "end_line": 294,
+   "type": "FUNCTION",
+   "content_hash": "c5464efafedef535"
+  },
+  "include/bw_slot.c|include/bw_slot.c::bw_slot_destroy_all": {
+   "file_path": "include/bw_slot.c",
+   "qualified_name": "include/bw_slot.c::bw_slot_destroy_all",
+   "start_line": 295,
+   "end_line": 301,
+   "type": "FUNCTION",
+   "content_hash": "3d7167a277b6eb96"
+  },
+  "include/bw_slot.c|include/bw_slot.c::bw_slot_list": {
+   "file_path": "include/bw_slot.c",
+   "qualified_name": "include/bw_slot.c::bw_slot_list",
+   "start_line": 302,
+   "end_line": 313,
+   "type": "FUNCTION",
+   "content_hash": "335c35ddf834de24"
+  },
+  "include/bw_slot.h|include/bw_slot.h::BW_SLOT_H": {
+   "file_path": "include/bw_slot.h",
+   "qualified_name": "include/bw_slot.h::BW_SLOT_H",
+   "start_line": 2,
+   "end_line": 7,
+   "type": "FUNCTION",
+   "content_hash": "a21aaea26a86e132"
+  },
+  "include/bw_slot.h|include/bw_slot.h::BW_MAX_SLOTS": {
+   "file_path": "include/bw_slot.h",
+   "qualified_name": "include/bw_slot.h::BW_MAX_SLOTS",
+   "start_line": 8,
+   "end_line": 9,
+   "type": "FUNCTION",
+   "content_hash": "6366e01212fbe765"
+  },
+  "include/bw_slot.h|include/bw_slot.h::bw_slot": {
+   "file_path": "include/bw_slot.h",
+   "qualified_name": "include/bw_slot.h::bw_slot",
+   "start_line": 10,
+   "end_line": 20,
+   "type": "CLASS",
+   "content_hash": "4e3875cd15d23e26"
+  },
+  "include/bw_slot.h|include/bw_slot.h::bw_slot_load": {
+   "file_path": "include/bw_slot.h",
+   "qualified_name": "include/bw_slot.h::bw_slot_load",
+   "start_line": 21,
+   "end_line": 22,
+   "type": "FUNCTION",
+   "content_hash": "a94abeeb40154bbb"
+  },
+  "include/bw_slot.h|include/bw_slot.h::bw_slot_call": {
+   "file_path": "include/bw_slot.h",
+   "qualified_name": "include/bw_slot.h::bw_slot_call",
+   "start_line": 23,
+   "end_line": 24,
+   "type": "FUNCTION",
+   "content_hash": "ddfcf13ad97539f3"
+  },
+  "include/bw_slot.h|include/bw_slot.h::bw_slot_drop": {
+   "file_path": "include/bw_slot.h",
+   "qualified_name": "include/bw_slot.h::bw_slot_drop",
+   "start_line": 25,
+   "end_line": 25,
+   "type": "FUNCTION",
+   "content_hash": "de04c22755274da7"
+  },
+  "include/bw_slot.h|include/bw_slot.h::bw_slot_destroy_all": {
+   "file_path": "include/bw_slot.h",
+   "qualified_name": "include/bw_slot.h::bw_slot_destroy_all",
+   "start_line": 26,
+   "end_line": 26,
+   "type": "FUNCTION",
+   "content_hash": "009ce6dd7698053c"
+  },
+  "include/bw_slot.h|include/bw_slot.h::bw_slot_list": {
+   "file_path": "include/bw_slot.h",
+   "qualified_name": "include/bw_slot.h::bw_slot_list",
+   "start_line": 27,
+   "end_line": 29,
+   "type": "FUNCTION",
+   "content_hash": "d11ba88f27be8e74"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::_GNU_SOURCE": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::_GNU_SOURCE",
+   "start_line": 2,
+   "end_line": 15,
+   "type": "FUNCTION",
+   "content_hash": "cf158778b6c3ff31"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::SYS_read": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::SYS_read",
+   "start_line": 16,
+   "end_line": 16,
+   "type": "FUNCTION",
+   "content_hash": "e1c196f17ed9f1ae"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::SYS_write": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::SYS_write",
+   "start_line": 17,
+   "end_line": 17,
+   "type": "FUNCTION",
+   "content_hash": "9c1f0a2f51ec5444"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::SYS_open": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::SYS_open",
+   "start_line": 18,
+   "end_line": 18,
+   "type": "FUNCTION",
+   "content_hash": "7a15e85dad13bc11"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::SYS_close": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::SYS_close",
+   "start_line": 19,
+   "end_line": 19,
+   "type": "FUNCTION",
+   "content_hash": "5b1e6f597943512d"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::SYS_rt_sigaction": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::SYS_rt_sigaction",
+   "start_line": 20,
+   "end_line": 20,
+   "type": "FUNCTION",
+   "content_hash": "9473e9ad33d34fa6"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::SYS_rt_sigprocmask": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::SYS_rt_sigprocmask",
+   "start_line": 21,
+   "end_line": 21,
+   "type": "FUNCTION",
+   "content_hash": "6ce7212a8e512f35"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::SYS_nanosleep": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::SYS_nanosleep",
+   "start_line": 22,
+   "end_line": 22,
+   "type": "FUNCTION",
+   "content_hash": "1980880e3f045ccf"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::SYS_getpid": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::SYS_getpid",
+   "start_line": 23,
+   "end_line": 23,
+   "type": "FUNCTION",
+   "content_hash": "16634f7ecb1f3d68"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::SYS_unlink": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::SYS_unlink",
+   "start_line": 24,
+   "end_line": 24,
+   "type": "FUNCTION",
+   "content_hash": "878349f9f9bd704a"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::SYS_readlink": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::SYS_readlink",
+   "start_line": 25,
+   "end_line": 25,
+   "type": "FUNCTION",
+   "content_hash": "b5b26e29cce34399"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::SYS_prctl": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::SYS_prctl",
+   "start_line": 26,
+   "end_line": 26,
+   "type": "FUNCTION",
+   "content_hash": "54d4ac3f6f4ccae3"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::SYS_setrlimit": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::SYS_setrlimit",
+   "start_line": 27,
+   "end_line": 27,
+   "type": "FUNCTION",
+   "content_hash": "d7ad29d96307338c"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::SYS_getrandom": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::SYS_getrandom",
+   "start_line": 28,
+   "end_line": 29,
+   "type": "FUNCTION",
+   "content_hash": "9fc501aabaeaa6d9"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::PR_SET_NAME": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::PR_SET_NAME",
+   "start_line": 30,
+   "end_line": 30,
+   "type": "FUNCTION",
+   "content_hash": "4e6f4c890353da78"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::PR_SET_DUMPABLE": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::PR_SET_DUMPABLE",
+   "start_line": 31,
+   "end_line": 31,
+   "type": "FUNCTION",
+   "content_hash": "aa35b32a7db1828e"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::PR_SET_NO_NEW_PRIVS": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::PR_SET_NO_NEW_PRIVS",
+   "start_line": 32,
+   "end_line": 33,
+   "type": "FUNCTION",
+   "content_hash": "1ea1706d072126c1"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::environ": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::environ",
+   "start_line": 34,
+   "end_line": 35,
+   "type": "FUNCTION",
+   "content_hash": "f8c12f7ffab4633b"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::raw6": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::raw6",
+   "start_line": 36,
+   "end_line": 48,
+   "type": "FUNCTION",
+   "content_hash": "dcf0863f9c8ec7ef"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::bw_sc0": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::bw_sc0",
+   "start_line": 49,
+   "end_line": 49,
+   "type": "FUNCTION",
+   "content_hash": "c45af052ee9271b9"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::bw_sc1": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::bw_sc1",
+   "start_line": 50,
+   "end_line": 50,
+   "type": "FUNCTION",
+   "content_hash": "3403842a46733efc"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::bw_sc2": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::bw_sc2",
+   "start_line": 51,
+   "end_line": 51,
+   "type": "FUNCTION",
+   "content_hash": "abc049cd682e313e"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::bw_sc3": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::bw_sc3",
+   "start_line": 52,
+   "end_line": 52,
+   "type": "FUNCTION",
+   "content_hash": "68b60a3a84371c85"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::bw_sc4": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::bw_sc4",
+   "start_line": 53,
+   "end_line": 53,
+   "type": "FUNCTION",
+   "content_hash": "f9f456e06b2f1630"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::bw_sc5": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::bw_sc5",
+   "start_line": 54,
+   "end_line": 57,
+   "type": "FUNCTION",
+   "content_hash": "684a00f54f8bb72b"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::bw_sc6": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::bw_sc6",
+   "start_line": 58,
+   "end_line": 62,
+   "type": "FUNCTION",
+   "content_hash": "d9967adde5704a5f"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::bw_getrandom": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::bw_getrandom",
+   "start_line": 63,
+   "end_line": 80,
+   "type": "FUNCTION",
+   "content_hash": "82f76b8ddc0e7e6b"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::bw_scrub": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::bw_scrub",
+   "start_line": 81,
+   "end_line": 88,
+   "type": "FUNCTION",
+   "content_hash": "16782ab4edfdc504"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::bw_harden_process": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::bw_harden_process",
+   "start_line": 89,
+   "end_line": 99,
+   "type": "FUNCTION",
+   "content_hash": "a0a25cd6be8b65b3"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::bw_wipe_environ": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::bw_wipe_environ",
+   "start_line": 100,
+   "end_line": 109,
+   "type": "FUNCTION",
+   "content_hash": "30c4a430977d1302"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::bw_masquerade": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::bw_masquerade",
+   "start_line": 110,
+   "end_line": 124,
+   "type": "FUNCTION",
+   "content_hash": "81e21fad5609b043"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::bw_traced": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::bw_traced",
+   "start_line": 125,
+   "end_line": 152,
+   "type": "FUNCTION",
+   "content_hash": "f55a1f4d6f8e10c9"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::bw_self_delete": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::bw_self_delete",
+   "start_line": 153,
+   "end_line": 167,
+   "type": "FUNCTION",
+   "content_hash": "0084b83d5df67abe"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::rotl32": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::rotl32",
+   "start_line": 168,
+   "end_line": 169,
+   "type": "FUNCTION",
+   "content_hash": "a697de50eac4b05f"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::QR": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::QR",
+   "start_line": 170,
+   "end_line": 177,
+   "type": "FUNCTION",
+   "content_hash": "6be6cef92226c9a6"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::chacha20_block": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::chacha20_block",
+   "start_line": 178,
+   "end_line": 212,
+   "type": "FUNCTION",
+   "content_hash": "71fa0d89184cd04e"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::bw_seal_init": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::bw_seal_init",
+   "start_line": 213,
+   "end_line": 220,
+   "type": "FUNCTION",
+   "content_hash": "4cfd346ec72a24db"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::bw_seal_random_nonce": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::bw_seal_random_nonce",
+   "start_line": 221,
+   "end_line": 228,
+   "type": "FUNCTION",
+   "content_hash": "edb65a6350b73200"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::bw_chacha20_xor": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::bw_chacha20_xor",
+   "start_line": 229,
+   "end_line": 245,
+   "type": "FUNCTION",
+   "content_hash": "fd4b8117760383bb"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::bw_seal": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::bw_seal",
+   "start_line": 246,
+   "end_line": 259,
+   "type": "FUNCTION",
+   "content_hash": "9bd3ed945b2c74b8"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::bw_sleep_ms": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::bw_sleep_ms",
+   "start_line": 260,
+   "end_line": 270,
+   "type": "FUNCTION",
+   "content_hash": "dbe1bf0d4afaabfa"
+  },
+  "include/bw_stealth.c|include/bw_stealth.c::bw_panic": {
+   "file_path": "include/bw_stealth.c",
+   "qualified_name": "include/bw_stealth.c::bw_panic",
+   "start_line": 271,
+   "end_line": 275,
+   "type": "FUNCTION",
+   "content_hash": "552455a7f44de590"
+  },
+  "include/bw_stealth.h|include/bw_stealth.h::BW_STEALTH_H": {
+   "file_path": "include/bw_stealth.h",
+   "qualified_name": "include/bw_stealth.h::BW_STEALTH_H",
+   "start_line": 2,
+   "end_line": 6,
+   "type": "FUNCTION",
+   "content_hash": "99b9c9e5a271eccf"
+  },
+  "include/bw_stealth.h|include/bw_stealth.h::bw_sc0": {
+   "file_path": "include/bw_stealth.h",
+   "qualified_name": "include/bw_stealth.h::bw_sc0",
+   "start_line": 7,
+   "end_line": 7,
+   "type": "FUNCTION",
+   "content_hash": "09ea3e9e4c31cc8b"
+  },
+  "include/bw_stealth.h|include/bw_stealth.h::bw_sc1": {
+   "file_path": "include/bw_stealth.h",
+   "qualified_name": "include/bw_stealth.h::bw_sc1",
+   "start_line": 8,
+   "end_line": 8,
+   "type": "FUNCTION",
+   "content_hash": "1f4e396465d22a84"
+  },
+  "include/bw_stealth.h|include/bw_stealth.h::bw_sc2": {
+   "file_path": "include/bw_stealth.h",
+   "qualified_name": "include/bw_stealth.h::bw_sc2",
+   "start_line": 9,
+   "end_line": 9,
+   "type": "FUNCTION",
+   "content_hash": "9ade4ac8586fcb65"
+  },
+  "include/bw_stealth.h|include/bw_stealth.h::bw_sc3": {
+   "file_path": "include/bw_stealth.h",
+   "qualified_name": "include/bw_stealth.h::bw_sc3",
+   "start_line": 10,
+   "end_line": 10,
+   "type": "FUNCTION",
+   "content_hash": "fa5a917663bc25be"
+  },
+  "include/bw_stealth.h|include/bw_stealth.h::bw_sc4": {
+   "file_path": "include/bw_stealth.h",
+   "qualified_name": "include/bw_stealth.h::bw_sc4",
+   "start_line": 11,
+   "end_line": 11,
+   "type": "FUNCTION",
+   "content_hash": "95f661831193d658"
+  },
+  "include/bw_stealth.h|include/bw_stealth.h::bw_sc5": {
+   "file_path": "include/bw_stealth.h",
+   "qualified_name": "include/bw_stealth.h::bw_sc5",
+   "start_line": 12,
+   "end_line": 12,
+   "type": "FUNCTION",
+   "content_hash": "118ec6713ca9cfd3"
+  },
+  "include/bw_stealth.h|include/bw_stealth.h::bw_sc6": {
+   "file_path": "include/bw_stealth.h",
+   "qualified_name": "include/bw_stealth.h::bw_sc6",
+   "start_line": 13,
+   "end_line": 14,
+   "type": "FUNCTION",
+   "content_hash": "67e2380e06e6e98e"
+  },
+  "include/bw_stealth.h|include/bw_stealth.h::bw_getrandom": {
+   "file_path": "include/bw_stealth.h",
+   "qualified_name": "include/bw_stealth.h::bw_getrandom",
+   "start_line": 15,
+   "end_line": 15,
+   "type": "FUNCTION",
+   "content_hash": "1bb0b5a019b4e1c2"
+  },
+  "include/bw_stealth.h|include/bw_stealth.h::bw_scrub": {
+   "file_path": "include/bw_stealth.h",
+   "qualified_name": "include/bw_stealth.h::bw_scrub",
+   "start_line": 16,
+   "end_line": 17,
+   "type": "FUNCTION",
+   "content_hash": "5ca82f74784e81cf"
+  },
+  "include/bw_stealth.h|include/bw_stealth.h::bw_harden_process": {
+   "file_path": "include/bw_stealth.h",
+   "qualified_name": "include/bw_stealth.h::bw_harden_process",
+   "start_line": 18,
+   "end_line": 18,
+   "type": "FUNCTION",
+   "content_hash": "cee4d4d8d397c80c"
+  },
+  "include/bw_stealth.h|include/bw_stealth.h::bw_wipe_environ": {
+   "file_path": "include/bw_stealth.h",
+   "qualified_name": "include/bw_stealth.h::bw_wipe_environ",
+   "start_line": 19,
+   "end_line": 19,
+   "type": "FUNCTION",
+   "content_hash": "48abec9efd92e1ed"
+  },
+  "include/bw_stealth.h|include/bw_stealth.h::bw_masquerade": {
+   "file_path": "include/bw_stealth.h",
+   "qualified_name": "include/bw_stealth.h::bw_masquerade",
+   "start_line": 20,
+   "end_line": 20,
+   "type": "FUNCTION",
+   "content_hash": "fc71bc34d63befd8"
+  },
+  "include/bw_stealth.h|include/bw_stealth.h::bw_traced": {
+   "file_path": "include/bw_stealth.h",
+   "qualified_name": "include/bw_stealth.h::bw_traced",
+   "start_line": 21,
+   "end_line": 21,
+   "type": "FUNCTION",
+   "content_hash": "7952c5d1250cd73c"
+  },
+  "include/bw_stealth.h|include/bw_stealth.h::bw_self_delete": {
+   "file_path": "include/bw_stealth.h",
+   "qualified_name": "include/bw_stealth.h::bw_self_delete",
+   "start_line": 22,
+   "end_line": 22,
+   "type": "FUNCTION",
+   "content_hash": "d0f567cbde60100b"
+  },
+  "include/bw_stealth.h|include/bw_stealth.h::bw_panic": {
+   "file_path": "include/bw_stealth.h",
+   "qualified_name": "include/bw_stealth.h::bw_panic",
+   "start_line": 23,
+   "end_line": 24,
+   "type": "FUNCTION",
+   "content_hash": "ff441015912ec78c"
+  },
+  "include/bw_stealth.h|include/bw_stealth.h::bw_seal_init": {
+   "file_path": "include/bw_stealth.h",
+   "qualified_name": "include/bw_stealth.h::bw_seal_init",
+   "start_line": 25,
+   "end_line": 25,
+   "type": "FUNCTION",
+   "content_hash": "8648630ae18b6975"
+  },
+  "include/bw_stealth.h|include/bw_stealth.h::bw_chacha20_xor": {
+   "file_path": "include/bw_stealth.h",
+   "qualified_name": "include/bw_stealth.h::bw_chacha20_xor",
+   "start_line": 26,
+   "end_line": 26,
+   "type": "FUNCTION",
+   "content_hash": "2d14cd071554d2b2"
+  },
+  "include/bw_stealth.h|include/bw_stealth.h::bw_seal": {
+   "file_path": "include/bw_stealth.h",
+   "qualified_name": "include/bw_stealth.h::bw_seal",
+   "start_line": 27,
+   "end_line": 27,
+   "type": "FUNCTION",
+   "content_hash": "ec806c4d4c9923e1"
+  },
+  "include/bw_stealth.h|include/bw_stealth.h::bw_seal_random_nonce": {
+   "file_path": "include/bw_stealth.h",
+   "qualified_name": "include/bw_stealth.h::bw_seal_random_nonce",
+   "start_line": 28,
+   "end_line": 28,
+   "type": "FUNCTION",
+   "content_hash": "e5ba66a304d5ede1"
+  },
+  "include/bw_stealth.h|include/bw_stealth.h::bw_sleep_ms": {
+   "file_path": "include/bw_stealth.h",
+   "qualified_name": "include/bw_stealth.h::bw_sleep_ms",
+   "start_line": 29,
+   "end_line": 31,
+   "type": "FUNCTION",
+   "content_hash": "e4fa3c5b8084051c"
+  },
   "include/c2_rest_api.h|include/c2_rest_api.h::C2_REST_API_H": {
    "file_path": "include/c2_rest_api.h",
    "qualified_name": "include/c2_rest_api.h::C2_REST_API_H",
@@ -6517,45 +7853,53 @@
    "type": "FUNCTION",
    "content_hash": "d52db989a566d25b"
   },
+  "include/config.c|include/config.c::parse_stealth": {
+   "file_path": "include/config.c",
+   "qualified_name": "include/config.c::parse_stealth",
+   "start_line": 620,
+   "end_line": 673,
+   "type": "FUNCTION",
+   "content_hash": "bbccd12abf700a58"
+  },
   "include/config.c|include/config.c::parse_backoff": {
    "file_path": "include/config.c",
    "qualified_name": "include/config.c::parse_backoff",
-   "start_line": 620,
-   "end_line": 654,
+   "start_line": 674,
+   "end_line": 708,
    "type": "FUNCTION",
-   "content_hash": "b57e536dbae539d5"
+   "content_hash": "6a309cf558bbbae6"
   },
   "include/config.c|include/config.c::bsb_config_load": {
    "file_path": "include/config.c",
    "qualified_name": "include/config.c::bsb_config_load",
-   "start_line": 655,
-   "end_line": 797,
+   "start_line": 709,
+   "end_line": 859,
    "type": "FUNCTION",
-   "content_hash": "2693561091397f94"
+   "content_hash": "4fd076dc75abaf95"
   },
   "include/config.c|include/config.c::binary_dir": {
    "file_path": "include/config.c",
    "qualified_name": "include/config.c::binary_dir",
-   "start_line": 798,
-   "end_line": 819,
+   "start_line": 860,
+   "end_line": 881,
    "type": "FUNCTION",
-   "content_hash": "dd0bfbff65dafe2c"
+   "content_hash": "daf7cd15d600707e"
   },
   "include/config.c|include/config.c::bsb_config_load_default": {
    "file_path": "include/config.c",
    "qualified_name": "include/config.c::bsb_config_load_default",
-   "start_line": 820,
-   "end_line": 852,
+   "start_line": 882,
+   "end_line": 914,
    "type": "FUNCTION",
-   "content_hash": "b8343ffc23eda41b"
+   "content_hash": "6797e28a1500dc35"
   },
   "include/config.c|include/config.c::bsb_config_sleep_seconds": {
    "file_path": "include/config.c",
    "qualified_name": "include/config.c::bsb_config_sleep_seconds",
-   "start_line": 853,
-   "end_line": 872,
+   "start_line": 915,
+   "end_line": 934,
    "type": "FUNCTION",
-   "content_hash": "92e79b4a1dfd62eb"
+   "content_hash": "a496c141c3ec749a"
   },
   "include/config.h|include/config.h::BSB_CONFIG_H": {
    "file_path": "include/config.h",
@@ -6685,45 +8029,53 @@
    "type": "CLASS",
    "content_hash": "772d35c688818977"
   },
+  "include/config.h|include/config.h::bsb_stealth_t": {
+   "file_path": "include/config.h",
+   "qualified_name": "include/config.h::bsb_stealth_t",
+   "start_line": 70,
+   "end_line": 79,
+   "type": "CLASS",
+   "content_hash": "1a952142119757ce"
+  },
   "include/config.h|include/config.h::bsb_backoff_config_t": {
    "file_path": "include/config.h",
    "qualified_name": "include/config.h::bsb_backoff_config_t",
-   "start_line": 70,
-   "end_line": 75,
+   "start_line": 80,
+   "end_line": 85,
    "type": "CLASS",
-   "content_hash": "df5602eb541ce131"
+   "content_hash": "943f01945a779d8c"
   },
   "include/config.h|include/config.h::bsb_config_t": {
    "file_path": "include/config.h",
    "qualified_name": "include/config.h::bsb_config_t",
-   "start_line": 76,
-   "end_line": 88,
+   "start_line": 86,
+   "end_line": 99,
    "type": "CLASS",
-   "content_hash": "93c72f73a9acd5d8"
+   "content_hash": "fd48fa99b3f35f53"
   },
   "include/config.h|include/config.h::bsb_config_load": {
    "file_path": "include/config.h",
    "qualified_name": "include/config.h::bsb_config_load",
-   "start_line": 89,
-   "end_line": 91,
+   "start_line": 100,
+   "end_line": 102,
    "type": "FUNCTION",
-   "content_hash": "df58d52b909c51c1"
+   "content_hash": "738d54b9fa2ace87"
   },
   "include/config.h|include/config.h::bsb_config_load_default": {
    "file_path": "include/config.h",
    "qualified_name": "include/config.h::bsb_config_load_default",
-   "start_line": 92,
-   "end_line": 94,
+   "start_line": 103,
+   "end_line": 105,
    "type": "FUNCTION",
-   "content_hash": "dc4c456b35c9ece7"
+   "content_hash": "267fe5474567bf06"
   },
   "include/config.h|include/config.h::bsb_config_sleep_seconds": {
    "file_path": "include/config.h",
    "qualified_name": "include/config.h::bsb_config_sleep_seconds",
-   "start_line": 95,
-   "end_line": 97,
+   "start_line": 106,
+   "end_line": 108,
    "type": "FUNCTION",
-   "content_hash": "07a3ecf119504fdd"
+   "content_hash": "7d8227e94c5a697e"
   },
   "include/config_autogen.c|include/config_autogen.c::_POSIX_C_SOURCE": {
    "file_path": "include/config_autogen.c",
@@ -6968,26 +8320,26 @@
   "include/config_py.py|include/config_py.py::_derive_keys": {
    "file_path": "include/config_py.py",
    "qualified_name": "include/config_py.py::_derive_keys",
-   "start_line": 65,
-   "end_line": 83,
+   "start_line": 73,
+   "end_line": 91,
    "type": "FUNCTION",
-   "content_hash": "a2f004d0fb641e0f"
+   "content_hash": "3a723b0c63fc6682"
   },
   "include/config_py.py|include/config_py.py::_deep_merge": {
    "file_path": "include/config_py.py",
    "qualified_name": "include/config_py.py::_deep_merge",
-   "start_line": 84,
-   "end_line": 93,
+   "start_line": 92,
+   "end_line": 101,
    "type": "FUNCTION",
-   "content_hash": "52058bce629b3226"
+   "content_hash": "8b4f7e78d2edf1fa"
   },
   "include/config_py.py|include/config_py.py::load_config": {
    "file_path": "include/config_py.py",
    "qualified_name": "include/config_py.py::load_config",
-   "start_line": 94,
-   "end_line": 146,
+   "start_line": 102,
+   "end_line": 154,
    "type": "FUNCTION",
-   "content_hash": "3054c993e8fb80f8"
+   "content_hash": "f5813c91f1a5cf43"
   },
   "include/config_py_autogen.py|include/config_py_autogen.py::_derive_keys": {
    "file_path": "include/config_py_autogen.py",
@@ -12488,8 +13840,8 @@
  },
  "components": [
   {
-   "name": "legacy",
-   "description": "legacy groups 20 files (c, h) around BEACON_COMMON_H, _GNU_SOURCE, BSB_OUTPUT_BUFFER_DEFAULT, BSB_OUTPUT_TRUNCATION_MARKER, http_response_t. tiny-AES-c (https://github.com/kokke/tiny-AES-c)",
+   "name": "include: cJSON",
+   "description": "include: cJSON groups 23 files (c, h) around BEACON_COMMON_H, _GNU_SOURCE, BSB_OUTPUT_BUFFER_DEFAULT, BSB_OUTPUT_TRUNCATION_MARKER, http_response_t. tiny-AES-c (https://github.com/kokke/tiny-AES-c)",
    "key_entities": [
     {
      "qualified_name": "include/beacon_common.h::BEACON_COMMON_H",
@@ -12669,6 +14021,34 @@
       "beacons/v3/beacon.c::report_result",
       "beacons/v3/beacon.c::execute_command",
       "beacons/v3/beacon.c::main"
+     ]
+    },
+    {
+     "file_path": "beacons/v4/beacon.c",
+     "methods": [
+      "beacons/v4/beacon.c::_GNU_SOURCE",
+      "beacons/v4/beacon.c::BSB_BUILD_NONCE",
+      "beacons/v4/beacon.c::BSB_OUTPUT_MAX",
+      "beacons/v4/beacon.c::BSB_MAX_ARGS",
+      "beacons/v4/beacon.c::on_signal",
+      "beacons/v4/beacon.c::cfg_seal",
+      "beacons/v4/beacon.c::cfg_unseal",
+      "beacons/v4/beacon.c::sleep_sealed",
+      "beacons/v4/beacon.c::wipe_state",
+      "beacons/v4/beacon.c::bsb_hex_decode",
+      "beacons/v4/beacon.c::report_result",
+      "beacons/v4/beacon.c::compile_message",
+      "beacons/v4/beacon.c::cvm_execute",
+      "beacons/v4/beacon.c::cvm_load",
+      "beacons/v4/beacon.c::cvm_call",
+      "beacons/v4/beacon.c::cvm_list",
+      "beacons/v4/beacon.c::elf_job",
+      "beacons/v4/beacon.c::elf_child",
+      "beacons/v4/beacon.c::run_elf_payload",
+      "beacons/v4/beacon.c::recon_output",
+      "beacons/v4/beacon.c::execute_bof",
+      "beacons/v4/beacon.c::execute_command",
+      "beacons/v4/beacon.c::main"
      ]
     },
     {
@@ -12962,6 +14342,43 @@
       "include/beacon_common.h::bsb_command_id_seen",
       "include/beacon_common.h::bsb_command_id_remember",
       "include/beacon_common.h::bsb_backoff_reset"
+     ]
+    },
+    {
+     "file_path": "include/bw_loader.c",
+     "methods": [
+      "include/bw_loader.c::_GNU_SOURCE",
+      "include/bw_loader.c::bw_now_ns",
+      "include/bw_loader.c::range_ok",
+      "include/bw_loader.c::read_fd_all",
+      "include/bw_loader.c::bw_print",
+      "include/bw_loader.c::bw_read",
+      "include/bw_loader.c::bw_exit",
+      "include/bw_loader.c::bw_now_ns_export",
+      "include/bw_loader.c::bw_bof_sym",
+      "include/bw_loader.c::bw_bof_sym_lookup",
+      "include/bw_loader.c::bw_bof_release",
+      "include/bw_loader.c::bw_bof_load",
+      "include/bw_loader.c::bw_bof_load_file",
+      "include/bw_loader.c::bw_bof_invoke",
+      "include/bw_loader.c::bw_elf_set_error",
+      "include/bw_loader.c::bw_elf_last_error",
+      "include/bw_loader.c::ELF_FAIL",
+      "include/bw_loader.c::bw_elf_load"
+     ]
+    },
+    {
+     "file_path": "include/bw_loader.h",
+     "methods": [
+      "include/bw_loader.h::BW_LOADER_H",
+      "include/bw_loader.h::bw_bof_ctx",
+      "include/bw_loader.h::bw_bof_release",
+      "include/bw_loader.h::bw_bof_load",
+      "include/bw_loader.h::bw_bof_load_file",
+      "include/bw_loader.h::bw_bof_invoke",
+      "include/bw_loader.h::bw_elf_load",
+      "include/bw_loader.h::bw_elf_last_error",
+      "include/bw_loader.h::bw_elf_jump"
      ]
     },
     {
@@ -13396,7 +14813,7 @@
    "components": [
     {
      "name": "beacons",
-     "description": "beacons groups 3 files (c) around _GNU_SOURCE, report_result, execute_command, main, _GNU_SOURCE.",
+     "description": "beacons groups 4 files (c) around _GNU_SOURCE, report_result, execute_command, main, _GNU_SOURCE.",
      "key_entities": [
       {
        "qualified_name": "beacons/v1/beacon.c::_GNU_SOURCE",
@@ -13485,6 +14902,34 @@
         "beacons/v3/beacon.c::execute_command",
         "beacons/v3/beacon.c::main"
        ]
+      },
+      {
+       "file_path": "beacons/v4/beacon.c",
+       "methods": [
+        "beacons/v4/beacon.c::_GNU_SOURCE",
+        "beacons/v4/beacon.c::BSB_BUILD_NONCE",
+        "beacons/v4/beacon.c::BSB_OUTPUT_MAX",
+        "beacons/v4/beacon.c::BSB_MAX_ARGS",
+        "beacons/v4/beacon.c::on_signal",
+        "beacons/v4/beacon.c::cfg_seal",
+        "beacons/v4/beacon.c::cfg_unseal",
+        "beacons/v4/beacon.c::sleep_sealed",
+        "beacons/v4/beacon.c::wipe_state",
+        "beacons/v4/beacon.c::bsb_hex_decode",
+        "beacons/v4/beacon.c::report_result",
+        "beacons/v4/beacon.c::compile_message",
+        "beacons/v4/beacon.c::cvm_execute",
+        "beacons/v4/beacon.c::cvm_load",
+        "beacons/v4/beacon.c::cvm_call",
+        "beacons/v4/beacon.c::cvm_list",
+        "beacons/v4/beacon.c::elf_job",
+        "beacons/v4/beacon.c::elf_child",
+        "beacons/v4/beacon.c::run_elf_payload",
+        "beacons/v4/beacon.c::recon_output",
+        "beacons/v4/beacon.c::execute_bof",
+        "beacons/v4/beacon.c::execute_command",
+        "beacons/v4/beacon.c::main"
+       ]
       }
      ],
      "component_id": "1.1",
@@ -13492,7 +14937,7 @@
      "components": [],
      "components_relations": [],
      "layer": "utility",
-     "symbol_count": 22,
+     "symbol_count": 45,
      "top_symbols": [
       {
        "n": "_GNU_SOURCE",
@@ -13507,11 +14952,11 @@
        "k": "function"
       }
      ],
-     "top_symbols_more": 11
+     "top_symbols_more": 30
     },
     {
      "name": "include",
-     "description": "include groups 4 files (c, h) around BEACON_COMMON_H, _GNU_SOURCE, BSB_OUTPUT_BUFFER_DEFAULT, BSB_OUTPUT_TRUNCATION_MARKER, http_response_t. BSB_OLD_LIBCURL_COMPAT: old-toolchain guards applied by bof_delivery.",
+     "description": "include groups 6 files (c, h) around BEACON_COMMON_H, _GNU_SOURCE, BSB_OUTPUT_BUFFER_DEFAULT, BSB_OUTPUT_TRUNCATION_MARKER, http_response_t. BSB_OLD_LIBCURL_COMPAT: old-toolchain guards applied by bof_delivery.",
      "key_entities": [
       {
        "qualified_name": "include/beacon_common.h::BEACON_COMMON_H",
@@ -13674,6 +15119,43 @@
         "include/beacon_common.h::bsb_command_id_seen",
         "include/beacon_common.h::bsb_command_id_remember",
         "include/beacon_common.h::bsb_backoff_reset"
+       ]
+      },
+      {
+       "file_path": "include/bw_loader.c",
+       "methods": [
+        "include/bw_loader.c::_GNU_SOURCE",
+        "include/bw_loader.c::bw_now_ns",
+        "include/bw_loader.c::range_ok",
+        "include/bw_loader.c::read_fd_all",
+        "include/bw_loader.c::bw_print",
+        "include/bw_loader.c::bw_read",
+        "include/bw_loader.c::bw_exit",
+        "include/bw_loader.c::bw_now_ns_export",
+        "include/bw_loader.c::bw_bof_sym",
+        "include/bw_loader.c::bw_bof_sym_lookup",
+        "include/bw_loader.c::bw_bof_release",
+        "include/bw_loader.c::bw_bof_load",
+        "include/bw_loader.c::bw_bof_load_file",
+        "include/bw_loader.c::bw_bof_invoke",
+        "include/bw_loader.c::bw_elf_set_error",
+        "include/bw_loader.c::bw_elf_last_error",
+        "include/bw_loader.c::ELF_FAIL",
+        "include/bw_loader.c::bw_elf_load"
+       ]
+      },
+      {
+       "file_path": "include/bw_loader.h",
+       "methods": [
+        "include/bw_loader.h::BW_LOADER_H",
+        "include/bw_loader.h::bw_bof_ctx",
+        "include/bw_loader.h::bw_bof_release",
+        "include/bw_loader.h::bw_bof_load",
+        "include/bw_loader.h::bw_bof_load_file",
+        "include/bw_loader.h::bw_bof_invoke",
+        "include/bw_loader.h::bw_elf_load",
+        "include/bw_loader.h::bw_elf_last_error",
+        "include/bw_loader.h::bw_elf_jump"
        ]
       },
       {
@@ -13857,7 +15339,7 @@
      "components": [],
      "components_relations": [],
      "layer": "utility",
-     "symbol_count": 267,
+     "symbol_count": 294,
      "top_symbols": [
       {
        "n": "BEACON_COMMON_H",
@@ -13872,7 +15354,7 @@
        "k": "macro"
       }
      ],
-     "top_symbols_more": 164
+     "top_symbols_more": 184
     },
     {
      "name": "legacy",
@@ -14632,9 +16114,9 @@
      "relation": "calls into",
      "src_name": "beacons",
      "dst_name": "include",
-     "evidence": "3 imports, 61 calls across the boundary",
-     "import_count": 3,
-     "call_count": 61,
+     "evidence": "5 imports, 84 calls across the boundary",
+     "import_count": 5,
+     "call_count": 84,
      "key_edges": [
       {
        "source": "beacons/v1/beacon.c|beacons/v1/beacon.c::report_result",
@@ -15344,8 +16826,8 @@
      "relation": "depends on",
      "src_name": "beacons",
      "dst_name": "root",
-     "evidence": "3 imports, 0 calls across the boundary",
-     "import_count": 3,
+     "evidence": "4 imports, 0 calls across the boundary",
+     "import_count": 4,
      "call_count": 0,
      "key_edges": [],
      "src_id": "1.1",
@@ -15618,7 +17100,7 @@
     }
    ],
    "layer": "utility",
-   "symbol_count": 748,
+   "symbol_count": 798,
    "top_symbols": [
     {
      "n": "BEACON_COMMON_H",
@@ -15633,7 +17115,7 @@
      "k": "macro"
     }
    ],
-   "top_symbols_more": 269,
+   "top_symbols_more": 308,
    "hub": false
   },
   {
@@ -15643,20 +17125,20 @@
     {
      "qualified_name": "include/config_py.py::_derive_keys",
      "reference_file": "include/config_py.py",
-     "reference_start_line": 65,
-     "reference_end_line": 83
+     "reference_start_line": 73,
+     "reference_end_line": 91
     },
     {
      "qualified_name": "include/config_py.py::_deep_merge",
      "reference_file": "include/config_py.py",
-     "reference_start_line": 84,
-     "reference_end_line": 93
+     "reference_start_line": 92,
+     "reference_end_line": 101
     },
     {
      "qualified_name": "include/config_py.py::load_config",
      "reference_file": "include/config_py.py",
-     "reference_start_line": 94,
-     "reference_end_line": 146
+     "reference_start_line": 102,
+     "reference_end_line": 154
     },
     {
      "qualified_name": "c2/server.py::_random_free_port",
@@ -16166,20 +17648,20 @@
       {
        "qualified_name": "include/config_py.py::_derive_keys",
        "reference_file": "include/config_py.py",
-       "reference_start_line": 65,
-       "reference_end_line": 83
+       "reference_start_line": 73,
+       "reference_end_line": 91
       },
       {
        "qualified_name": "include/config_py.py::_deep_merge",
        "reference_file": "include/config_py.py",
-       "reference_start_line": 84,
-       "reference_end_line": 93
+       "reference_start_line": 92,
+       "reference_end_line": 101
       },
       {
        "qualified_name": "include/config_py.py::load_config",
        "reference_file": "include/config_py.py",
-       "reference_start_line": 94,
-       "reference_end_line": 146
+       "reference_start_line": 102,
+       "reference_end_line": 154
       }
      ],
      "source_cluster_ids": [],
@@ -19056,6 +20538,7 @@
       "include/config.c::parse_timing",
       "include/config.c::parse_network",
       "include/config.c::parse_bof",
+      "include/config.c::parse_stealth",
       "include/config.c::parse_backoff",
       "include/config.c::bsb_config_load",
       "include/config.c::binary_dir",
@@ -19082,6 +20565,7 @@
       "include/config.h::bsb_timing_t",
       "include/config.h::bsb_network_t",
       "include/config.h::bsb_bof_t",
+      "include/config.h::bsb_stealth_t",
       "include/config.h::bsb_backoff_config_t",
       "include/config.h::bsb_config_t",
       "include/config.h::bsb_config_load",
@@ -19212,6 +20696,7 @@
         "include/config.c::parse_timing",
         "include/config.c::parse_network",
         "include/config.c::parse_bof",
+        "include/config.c::parse_stealth",
         "include/config.c::parse_backoff",
         "include/config.c::bsb_config_load",
         "include/config.c::binary_dir",
@@ -19238,6 +20723,7 @@
         "include/config.h::bsb_timing_t",
         "include/config.h::bsb_network_t",
         "include/config.h::bsb_bof_t",
+        "include/config.h::bsb_stealth_t",
         "include/config.h::bsb_backoff_config_t",
         "include/config.h::bsb_config_t",
         "include/config.h::bsb_config_load",
@@ -19251,7 +20737,7 @@
      "components": [],
      "components_relations": [],
      "layer": "infrastructure",
-     "symbol_count": 49,
+     "symbol_count": 51,
      "top_symbols": [
       {
        "n": "BSB_CONFIG_H",
@@ -19266,7 +20752,7 @@
        "k": "macro"
       }
      ],
-     "top_symbols_more": 43
+     "top_symbols_more": 45
     },
     {
      "name": "mutants",
@@ -19710,7 +21196,7 @@
     }
    ],
    "layer": "infrastructure",
-   "symbol_count": 67,
+   "symbol_count": 69,
    "top_symbols": [
     {
      "n": "BSB_CONFIG_H",
@@ -19725,7 +21211,315 @@
      "k": "macro"
     }
    ],
-   "top_symbols_more": 56,
+   "top_symbols_more": 58,
+   "hub": false
+  },
+  {
+   "name": "include: bw_pipeline",
+   "description": "include: bw_pipeline groups 4 files (c, h) around BW_IO_H, bw_memfd_new, bw_write_all, bw_read_fd_all, bw_read_file.",
+   "key_entities": [
+    {
+     "qualified_name": "include/bw_io.h::BW_IO_H",
+     "reference_file": "include/bw_io.h",
+     "reference_start_line": 2,
+     "reference_end_line": 6
+    },
+    {
+     "qualified_name": "include/bw_io.h::bw_memfd_new",
+     "reference_file": "include/bw_io.h",
+     "reference_start_line": 7,
+     "reference_end_line": 7
+    },
+    {
+     "qualified_name": "include/bw_io.h::bw_write_all",
+     "reference_file": "include/bw_io.h",
+     "reference_start_line": 8,
+     "reference_end_line": 8
+    },
+    {
+     "qualified_name": "include/bw_io.h::bw_read_fd_all",
+     "reference_file": "include/bw_io.h",
+     "reference_start_line": 9,
+     "reference_end_line": 9
+    },
+    {
+     "qualified_name": "include/bw_io.h::bw_read_file",
+     "reference_file": "include/bw_io.h",
+     "reference_start_line": 10,
+     "reference_end_line": 12
+    },
+    {
+     "qualified_name": "include/bw_pipeline.h::BW_PIPELINE_H",
+     "reference_file": "include/bw_pipeline.h",
+     "reference_start_line": 2,
+     "reference_end_line": 6
+    },
+    {
+     "qualified_name": "include/bw_pipeline.h::bw_compile",
+     "reference_file": "include/bw_pipeline.h",
+     "reference_start_line": 7,
+     "reference_end_line": 18
+    },
+    {
+     "qualified_name": "include/bw_pipeline.h::bw_pipeline_compile",
+     "reference_file": "include/bw_pipeline.h",
+     "reference_start_line": 19,
+     "reference_end_line": 19
+    }
+   ],
+   "source_cluster_ids": [],
+   "file_methods": [
+    {
+     "file_path": "include/bw_io.c",
+     "methods": [
+      "include/bw_io.c::_GNU_SOURCE",
+      "include/bw_io.c::bw_memfd_new",
+      "include/bw_io.c::bw_write_all",
+      "include/bw_io.c::bw_read_fd_all",
+      "include/bw_io.c::bw_read_file"
+     ]
+    },
+    {
+     "file_path": "include/bw_io.h",
+     "methods": [
+      "include/bw_io.h::BW_IO_H",
+      "include/bw_io.h::bw_memfd_new",
+      "include/bw_io.h::bw_write_all",
+      "include/bw_io.h::bw_read_fd_all",
+      "include/bw_io.h::bw_read_file"
+     ]
+    },
+    {
+     "file_path": "include/bw_pipeline.c",
+     "methods": [
+      "include/bw_pipeline.c::_GNU_SOURCE",
+      "include/bw_pipeline.c::minigcc_main",
+      "include/bw_pipeline.c::ld_main",
+      "include/bw_pipeline.c::wait_child",
+      "include/bw_pipeline.c::run_tool",
+      "include/bw_pipeline.c::run_ld",
+      "include/bw_pipeline.c::bw_pipeline_compile",
+      "include/bw_pipeline.c::bw_compile_free"
+     ]
+    },
+    {
+     "file_path": "include/bw_pipeline.h",
+     "methods": [
+      "include/bw_pipeline.h::BW_PIPELINE_H",
+      "include/bw_pipeline.h::bw_compile",
+      "include/bw_pipeline.h::bw_pipeline_compile",
+      "include/bw_pipeline.h::bw_compile_free"
+     ]
+    }
+   ],
+   "component_id": "6",
+   "can_expand": false,
+   "components": [],
+   "components_relations": [],
+   "layer": "utility",
+   "symbol_count": 22,
+   "top_symbols": [
+    {
+     "n": "BW_IO_H",
+     "k": "macro"
+    },
+    {
+     "n": "bw_memfd_new",
+     "k": "function"
+    },
+    {
+     "n": "bw_write_all",
+     "k": "function"
+    }
+   ],
+   "top_symbols_more": 12,
+   "hub": false
+  },
+  {
+   "name": "include: bw_stealth",
+   "description": "include: bw_stealth groups 4 files (c, h) around BW_STEALTH_H, bw_sc0, bw_sc1, bw_sc2, bw_sc3.",
+   "key_entities": [
+    {
+     "qualified_name": "include/bw_stealth.h::BW_STEALTH_H",
+     "reference_file": "include/bw_stealth.h",
+     "reference_start_line": 2,
+     "reference_end_line": 6
+    },
+    {
+     "qualified_name": "include/bw_stealth.h::bw_sc0",
+     "reference_file": "include/bw_stealth.h",
+     "reference_start_line": 7,
+     "reference_end_line": 7
+    },
+    {
+     "qualified_name": "include/bw_stealth.h::bw_sc1",
+     "reference_file": "include/bw_stealth.h",
+     "reference_start_line": 8,
+     "reference_end_line": 8
+    },
+    {
+     "qualified_name": "include/bw_stealth.h::bw_sc2",
+     "reference_file": "include/bw_stealth.h",
+     "reference_start_line": 9,
+     "reference_end_line": 9
+    },
+    {
+     "qualified_name": "include/bw_stealth.h::bw_sc3",
+     "reference_file": "include/bw_stealth.h",
+     "reference_start_line": 10,
+     "reference_end_line": 10
+    },
+    {
+     "qualified_name": "include/bw_stealth.h::bw_sc4",
+     "reference_file": "include/bw_stealth.h",
+     "reference_start_line": 11,
+     "reference_end_line": 11
+    },
+    {
+     "qualified_name": "include/bw_stealth.h::bw_sc5",
+     "reference_file": "include/bw_stealth.h",
+     "reference_start_line": 12,
+     "reference_end_line": 12
+    },
+    {
+     "qualified_name": "include/bw_stealth.h::bw_sc6",
+     "reference_file": "include/bw_stealth.h",
+     "reference_start_line": 13,
+     "reference_end_line": 14
+    }
+   ],
+   "source_cluster_ids": [],
+   "file_methods": [
+    {
+     "file_path": "include/bw_slot.c",
+     "methods": [
+      "include/bw_slot.c::_GNU_SOURCE",
+      "include/bw_slot.c::func_name",
+      "include/bw_slot.c::resolve_func",
+      "include/bw_slot.c::data_r64",
+      "include/bw_slot.c::data_w64",
+      "include/bw_slot.c::ensure_guest_stack",
+      "include/bw_slot.c::reset_frames",
+      "include/bw_slot.c::call_func",
+      "include/bw_slot.c::find_slot",
+      "include/bw_slot.c::free_slot",
+      "include/bw_slot.c::slot_release",
+      "include/bw_slot.c::bw_slot_load",
+      "include/bw_slot.c::slot_save_globals",
+      "include/bw_slot.c::bw_slot_call",
+      "include/bw_slot.c::bw_slot_drop",
+      "include/bw_slot.c::bw_slot_destroy_all",
+      "include/bw_slot.c::bw_slot_list"
+     ]
+    },
+    {
+     "file_path": "include/bw_slot.h",
+     "methods": [
+      "include/bw_slot.h::BW_SLOT_H",
+      "include/bw_slot.h::BW_MAX_SLOTS",
+      "include/bw_slot.h::bw_slot",
+      "include/bw_slot.h::bw_slot_load",
+      "include/bw_slot.h::bw_slot_call",
+      "include/bw_slot.h::bw_slot_drop",
+      "include/bw_slot.h::bw_slot_destroy_all",
+      "include/bw_slot.h::bw_slot_list"
+     ]
+    },
+    {
+     "file_path": "include/bw_stealth.c",
+     "methods": [
+      "include/bw_stealth.c::_GNU_SOURCE",
+      "include/bw_stealth.c::SYS_read",
+      "include/bw_stealth.c::SYS_write",
+      "include/bw_stealth.c::SYS_open",
+      "include/bw_stealth.c::SYS_close",
+      "include/bw_stealth.c::SYS_rt_sigaction",
+      "include/bw_stealth.c::SYS_rt_sigprocmask",
+      "include/bw_stealth.c::SYS_nanosleep",
+      "include/bw_stealth.c::SYS_getpid",
+      "include/bw_stealth.c::SYS_unlink",
+      "include/bw_stealth.c::SYS_readlink",
+      "include/bw_stealth.c::SYS_prctl",
+      "include/bw_stealth.c::SYS_setrlimit",
+      "include/bw_stealth.c::SYS_getrandom",
+      "include/bw_stealth.c::PR_SET_NAME",
+      "include/bw_stealth.c::PR_SET_DUMPABLE",
+      "include/bw_stealth.c::PR_SET_NO_NEW_PRIVS",
+      "include/bw_stealth.c::environ",
+      "include/bw_stealth.c::raw6",
+      "include/bw_stealth.c::bw_sc0",
+      "include/bw_stealth.c::bw_sc1",
+      "include/bw_stealth.c::bw_sc2",
+      "include/bw_stealth.c::bw_sc3",
+      "include/bw_stealth.c::bw_sc4",
+      "include/bw_stealth.c::bw_sc5",
+      "include/bw_stealth.c::bw_sc6",
+      "include/bw_stealth.c::bw_getrandom",
+      "include/bw_stealth.c::bw_scrub",
+      "include/bw_stealth.c::bw_harden_process",
+      "include/bw_stealth.c::bw_wipe_environ",
+      "include/bw_stealth.c::bw_masquerade",
+      "include/bw_stealth.c::bw_traced",
+      "include/bw_stealth.c::bw_self_delete",
+      "include/bw_stealth.c::rotl32",
+      "include/bw_stealth.c::QR",
+      "include/bw_stealth.c::chacha20_block",
+      "include/bw_stealth.c::bw_seal_init",
+      "include/bw_stealth.c::bw_seal_random_nonce",
+      "include/bw_stealth.c::bw_chacha20_xor",
+      "include/bw_stealth.c::bw_seal",
+      "include/bw_stealth.c::bw_sleep_ms",
+      "include/bw_stealth.c::bw_panic"
+     ]
+    },
+    {
+     "file_path": "include/bw_stealth.h",
+     "methods": [
+      "include/bw_stealth.h::BW_STEALTH_H",
+      "include/bw_stealth.h::bw_sc0",
+      "include/bw_stealth.h::bw_sc1",
+      "include/bw_stealth.h::bw_sc2",
+      "include/bw_stealth.h::bw_sc3",
+      "include/bw_stealth.h::bw_sc4",
+      "include/bw_stealth.h::bw_sc5",
+      "include/bw_stealth.h::bw_sc6",
+      "include/bw_stealth.h::bw_getrandom",
+      "include/bw_stealth.h::bw_scrub",
+      "include/bw_stealth.h::bw_harden_process",
+      "include/bw_stealth.h::bw_wipe_environ",
+      "include/bw_stealth.h::bw_masquerade",
+      "include/bw_stealth.h::bw_traced",
+      "include/bw_stealth.h::bw_self_delete",
+      "include/bw_stealth.h::bw_panic",
+      "include/bw_stealth.h::bw_seal_init",
+      "include/bw_stealth.h::bw_chacha20_xor",
+      "include/bw_stealth.h::bw_seal",
+      "include/bw_stealth.h::bw_seal_random_nonce",
+      "include/bw_stealth.h::bw_sleep_ms"
+     ]
+    }
+   ],
+   "component_id": "7",
+   "can_expand": false,
+   "components": [],
+   "components_relations": [],
+   "layer": "utility",
+   "symbol_count": 88,
+   "top_symbols": [
+    {
+     "n": "BW_STEALTH_H",
+     "k": "macro"
+    },
+    {
+     "n": "bw_sc0",
+     "k": "function"
+    },
+    {
+     "n": "bw_sc1",
+     "k": "function"
+    }
+   ],
+   "top_symbols_more": 59,
    "hub": false
   },
   {
@@ -19779,7 +21573,7 @@
      ]
     }
    ],
-   "component_id": "6",
+   "component_id": "8",
    "can_expand": false,
    "components": [],
    "components_relations": [],
@@ -19830,7 +21624,7 @@
      "methods": []
     }
    ],
-   "component_id": "7",
+   "component_id": "9",
    "can_expand": false,
    "components": [],
    "components_relations": [],
@@ -19896,7 +21690,7 @@
      ]
     }
    ],
-   "component_id": "8",
+   "component_id": "10",
    "can_expand": false,
    "components": [],
    "components_relations": [],
@@ -19970,7 +21764,7 @@
      ]
     }
    ],
-   "component_id": "9",
+   "component_id": "11",
    "can_expand": false,
    "components": [],
    "components_relations": [],
@@ -20044,7 +21838,7 @@
      ]
     }
    ],
-   "component_id": "10",
+   "component_id": "12",
    "can_expand": false,
    "components": [],
    "components_relations": [],
@@ -20118,7 +21912,7 @@
      ]
     }
    ],
-   "component_id": "11",
+   "component_id": "13",
    "can_expand": false,
    "components": [],
    "components_relations": [],
@@ -20192,7 +21986,7 @@
      ]
     }
    ],
-   "component_id": "12",
+   "component_id": "14",
    "can_expand": false,
    "components": [],
    "components_relations": [],
@@ -20266,7 +22060,7 @@
      ]
     }
    ],
-   "component_id": "13",
+   "component_id": "15",
    "can_expand": false,
    "components": [],
    "components_relations": [],
@@ -20340,7 +22134,7 @@
      ]
     }
    ],
-   "component_id": "14",
+   "component_id": "16",
    "can_expand": false,
    "components": [],
    "components_relations": [],
@@ -20391,7 +22185,7 @@
      "methods": []
     }
    ],
-   "component_id": "15",
+   "component_id": "17",
    "can_expand": false,
    "components": [],
    "components_relations": [],
@@ -20457,7 +22251,7 @@
      ]
     }
    ],
-   "component_id": "16",
+   "component_id": "18",
    "can_expand": false,
    "components": [],
    "components_relations": [],
@@ -20531,7 +22325,7 @@
      ]
     }
    ],
-   "component_id": "17",
+   "component_id": "19",
    "can_expand": false,
    "components": [],
    "components_relations": [],
@@ -20605,7 +22399,7 @@
      ]
     }
    ],
-   "component_id": "18",
+   "component_id": "20",
    "can_expand": false,
    "components": [],
    "components_relations": [],
@@ -20656,7 +22450,7 @@
      "methods": []
     }
    ],
-   "component_id": "19",
+   "component_id": "21",
    "can_expand": false,
    "components": [],
    "components_relations": [],
@@ -20722,7 +22516,7 @@
      ]
     }
    ],
-   "component_id": "20",
+   "component_id": "22",
    "can_expand": false,
    "components": [],
    "components_relations": [],
@@ -20796,7 +22590,7 @@
      ]
     }
    ],
-   "component_id": "21",
+   "component_id": "23",
    "can_expand": false,
    "components": [],
    "components_relations": [],
@@ -20870,7 +22664,7 @@
      ]
     }
    ],
-   "component_id": "22",
+   "component_id": "24",
    "can_expand": false,
    "components": [],
    "components_relations": [],
@@ -20944,7 +22738,7 @@
      ]
     }
    ],
-   "component_id": "23",
+   "component_id": "25",
    "can_expand": false,
    "components": [],
    "components_relations": [],
@@ -21018,7 +22812,7 @@
      ]
     }
    ],
-   "component_id": "24",
+   "component_id": "26",
    "can_expand": false,
    "components": [],
    "components_relations": [],
@@ -21137,7 +22931,7 @@
      ]
     }
    ],
-   "component_id": "25",
+   "component_id": "27",
    "can_expand": false,
    "components": [],
    "components_relations": [],
@@ -21164,7 +22958,7 @@
  "components_relations": [
   {
    "relation": "calls into",
-   "src_name": "legacy",
+   "src_name": "include: cJSON",
    "dst_name": "bof/include",
    "evidence": "0 imports, 7 calls across the boundary",
    "import_count": 0,
@@ -21333,7 +23127,7 @@
   },
   {
    "relation": "depends on",
-   "src_name": "legacy",
+   "src_name": "include: cJSON",
    "dst_name": "include: aes",
    "evidence": "1 imports, 0 calls across the boundary",
    "import_count": 1,
@@ -21346,7 +23140,7 @@
   },
   {
    "relation": "depends on",
-   "src_name": "legacy",
+   "src_name": "include: cJSON",
    "dst_name": "include: config",
    "evidence": "1 imports, 0 calls across the boundary",
    "import_count": 1,
@@ -21359,8 +23153,533 @@
   },
   {
    "relation": "calls into",
+   "src_name": "include: cJSON",
+   "dst_name": "include: bw_pipeline",
+   "evidence": "2 imports, 6 calls across the boundary",
+   "import_count": 2,
+   "call_count": 6,
+   "key_edges": [
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::cvm_execute",
+     "target": "include/bw_pipeline.h|include/bw_pipeline.h::bw_pipeline_compile",
+     "call_sites": [
+      {
+       "line": 224,
+       "column": 9
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::cvm_execute",
+     "target": "include/bw_pipeline.h|include/bw_pipeline.h::bw_compile_free",
+     "call_sites": [
+      {
+       "line": 230,
+       "column": 4
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::cvm_load",
+     "target": "include/bw_pipeline.h|include/bw_pipeline.h::bw_pipeline_compile",
+     "call_sites": [
+      {
+       "line": 252,
+       "column": 9
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::cvm_load",
+     "target": "include/bw_pipeline.h|include/bw_pipeline.h::bw_compile_free",
+     "call_sites": [
+      {
+       "line": 258,
+       "column": 4
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::elf_child",
+     "target": "include/bw_io.h|include/bw_io.h::bw_memfd_new",
+     "call_sites": [
+      {
+       "line": 312,
+       "column": 13
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::elf_child",
+     "target": "include/bw_io.h|include/bw_io.h::bw_write_all",
+     "call_sites": [
+      {
+       "line": 314,
+       "column": 18
+      }
+     ],
+     "description": ""
+    }
+   ],
+   "src_id": "1",
+   "dst_id": "6",
+   "is_static": true,
+   "all_edges": [
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::cvm_execute",
+     "target": "include/bw_pipeline.h|include/bw_pipeline.h::bw_pipeline_compile",
+     "call_sites": [
+      {
+       "line": 224,
+       "column": 9
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::cvm_execute",
+     "target": "include/bw_pipeline.h|include/bw_pipeline.h::bw_compile_free",
+     "call_sites": [
+      {
+       "line": 230,
+       "column": 4
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::cvm_load",
+     "target": "include/bw_pipeline.h|include/bw_pipeline.h::bw_pipeline_compile",
+     "call_sites": [
+      {
+       "line": 252,
+       "column": 9
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::cvm_load",
+     "target": "include/bw_pipeline.h|include/bw_pipeline.h::bw_compile_free",
+     "call_sites": [
+      {
+       "line": 258,
+       "column": 4
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::elf_child",
+     "target": "include/bw_io.h|include/bw_io.h::bw_memfd_new",
+     "call_sites": [
+      {
+       "line": 312,
+       "column": 13
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::elf_child",
+     "target": "include/bw_io.h|include/bw_io.h::bw_write_all",
+     "call_sites": [
+      {
+       "line": 314,
+       "column": 18
+      }
+     ],
+     "description": ""
+    }
+   ]
+  },
+  {
+   "relation": "calls into",
+   "src_name": "include: cJSON",
+   "dst_name": "include: bw_stealth",
+   "evidence": "2 imports, 25 calls across the boundary",
+   "import_count": 2,
+   "call_count": 25,
+   "key_edges": [
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::cfg_seal",
+     "target": "include/bw_stealth.h|include/bw_stealth.h::bw_seal_random_nonce",
+     "call_sites": [
+      {
+       "line": 62,
+       "column": 4
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::cfg_seal",
+     "target": "include/bw_stealth.h|include/bw_stealth.h::bw_seal",
+     "call_sites": [
+      {
+       "line": 63,
+       "column": 4
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::cfg_unseal",
+     "target": "include/bw_stealth.h|include/bw_stealth.h::bw_seal",
+     "call_sites": [
+      {
+       "line": 71,
+       "column": 4
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::cfg_unseal",
+     "target": "include/bw_stealth.h|include/bw_stealth.h::bw_scrub",
+     "call_sites": [
+      {
+       "line": 72,
+       "column": 4
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::sleep_sealed",
+     "target": "include/bw_stealth.h|include/bw_stealth.h::bw_sleep_ms",
+     "call_sites": [
+      {
+       "line": 80,
+       "column": 4
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::wipe_state",
+     "target": "include/bw_slot.h|include/bw_slot.h::bw_slot_destroy_all",
+     "call_sites": [
+      {
+       "line": 86,
+       "column": 4
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::wipe_state",
+     "target": "include/bw_stealth.h|include/bw_stealth.h::bw_scrub",
+     "call_sites": [
+      {
+       "line": 87,
+       "column": 4
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::cvm_execute",
+     "target": "include/bw_slot.h|include/bw_slot.h::bw_slot_load",
+     "call_sites": [
+      {
+       "line": 231,
+       "column": 9
+      }
+     ],
+     "description": ""
+    }
+   ],
+   "src_id": "1",
+   "dst_id": "7",
+   "is_static": true,
+   "all_edges": [
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::cfg_seal",
+     "target": "include/bw_stealth.h|include/bw_stealth.h::bw_seal_random_nonce",
+     "call_sites": [
+      {
+       "line": 62,
+       "column": 4
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::cfg_seal",
+     "target": "include/bw_stealth.h|include/bw_stealth.h::bw_seal",
+     "call_sites": [
+      {
+       "line": 63,
+       "column": 4
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::cfg_unseal",
+     "target": "include/bw_stealth.h|include/bw_stealth.h::bw_seal",
+     "call_sites": [
+      {
+       "line": 71,
+       "column": 4
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::cfg_unseal",
+     "target": "include/bw_stealth.h|include/bw_stealth.h::bw_scrub",
+     "call_sites": [
+      {
+       "line": 72,
+       "column": 4
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::sleep_sealed",
+     "target": "include/bw_stealth.h|include/bw_stealth.h::bw_sleep_ms",
+     "call_sites": [
+      {
+       "line": 80,
+       "column": 4
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::wipe_state",
+     "target": "include/bw_slot.h|include/bw_slot.h::bw_slot_destroy_all",
+     "call_sites": [
+      {
+       "line": 86,
+       "column": 4
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::wipe_state",
+     "target": "include/bw_stealth.h|include/bw_stealth.h::bw_scrub",
+     "call_sites": [
+      {
+       "line": 87,
+       "column": 4
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::cvm_execute",
+     "target": "include/bw_slot.h|include/bw_slot.h::bw_slot_load",
+     "call_sites": [
+      {
+       "line": 231,
+       "column": 9
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::cvm_execute",
+     "target": "include/bw_stealth.h|include/bw_stealth.h::bw_scrub",
+     "call_sites": [
+      {
+       "line": 232,
+       "column": 4
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::cvm_execute",
+     "target": "include/bw_slot.h|include/bw_slot.h::bw_slot_call",
+     "call_sites": [
+      {
+       "line": 236,
+       "column": 9
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::cvm_execute",
+     "target": "include/bw_slot.h|include/bw_slot.h::bw_slot_drop",
+     "call_sites": [
+      {
+       "line": 237,
+       "column": 4
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::cvm_load",
+     "target": "include/bw_slot.h|include/bw_slot.h::bw_slot_load",
+     "call_sites": [
+      {
+       "line": 259,
+       "column": 9
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::cvm_load",
+     "target": "include/bw_stealth.h|include/bw_stealth.h::bw_scrub",
+     "call_sites": [
+      {
+       "line": 260,
+       "column": 4
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::cvm_call",
+     "target": "include/bw_slot.h|include/bw_slot.h::bw_slot_call",
+     "call_sites": [
+      {
+       "line": 279,
+       "column": 8
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::execute_command",
+     "target": "include/bw_stealth.h|include/bw_stealth.h::bw_scrub",
+     "call_sites": [
+      {
+       "line": 461,
+       "column": 8
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::execute_command",
+     "target": "include/bw_stealth.h|include/bw_stealth.h::bw_scrub",
+     "call_sites": [
+      {
+       "line": 472,
+       "column": 8
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::execute_command",
+     "target": "include/bw_stealth.h|include/bw_stealth.h::bw_scrub",
+     "call_sites": [
+      {
+       "line": 503,
+       "column": 12
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::execute_command",
+     "target": "include/bw_slot.h|include/bw_slot.h::bw_slot_drop",
+     "call_sites": [
+      {
+       "line": 520,
+       "column": 21
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::main",
+     "target": "include/bw_stealth.h|include/bw_stealth.h::bw_traced",
+     "call_sites": [
+      {
+       "line": 545,
+       "column": 34
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::main",
+     "target": "include/bw_stealth.h|include/bw_stealth.h::bw_harden_process",
+     "call_sites": [
+      {
+       "line": 550,
+       "column": 4
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::main",
+     "target": "include/bw_stealth.h|include/bw_stealth.h::bw_seal_init",
+     "call_sites": [
+      {
+       "line": 551,
+       "column": 4
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::main",
+     "target": "include/bw_stealth.h|include/bw_stealth.h::bw_self_delete",
+     "call_sites": [
+      {
+       "line": 553,
+       "column": 8
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::main",
+     "target": "include/bw_stealth.h|include/bw_stealth.h::bw_masquerade",
+     "call_sites": [
+      {
+       "line": 555,
+       "column": 8
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::main",
+     "target": "include/bw_stealth.h|include/bw_stealth.h::bw_wipe_environ",
+     "call_sites": [
+      {
+       "line": 557,
+       "column": 8
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "beacons/v4/beacon.c|beacons/v4/beacon.c::main",
+     "target": "include/bw_stealth.h|include/bw_stealth.h::bw_traced",
+     "call_sites": [
+      {
+       "line": 577,
+       "column": 38
+      }
+     ],
+     "description": ""
+    }
+   ]
+  },
+  {
+   "relation": "calls into",
    "src_name": "include: aes",
-   "dst_name": "legacy",
+   "dst_name": "include: cJSON",
    "evidence": "2 imports, 5 calls across the boundary",
    "import_count": 2,
    "call_count": 5,
@@ -21485,7 +23804,7 @@
   {
    "relation": "calls into",
    "src_name": "include: config",
-   "dst_name": "legacy",
+   "dst_name": "include: cJSON",
    "evidence": "0 imports, 1 calls across the boundary",
    "import_count": 0,
    "call_count": 1,
@@ -21495,7 +23814,7 @@
      "target": "include/beacon_common.c|include/beacon_common.c::rand",
      "call_sites": [
       {
-       "line": 869,
+       "line": 931,
        "column": 17
       }
      ],
@@ -21511,7 +23830,7 @@
      "target": "include/beacon_common.c|include/beacon_common.c::rand",
      "call_sites": [
       {
-       "line": 869,
+       "line": 931,
        "column": 17
       }
      ],

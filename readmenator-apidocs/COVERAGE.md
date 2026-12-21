@@ -1,6 +1,6 @@
 # Documentation Coverage
 
-Overall: **36.5%** (372 of 1019 public modules, types, and callables). Data members are excluded from the ratio.
+Overall: **32.7%** (374 of 1144 public modules, types, and callables). Data members are excluded from the ratio.
 
 [Back to index](index.md)
 
@@ -10,10 +10,10 @@ Overall: **36.5%** (372 of 1019 public modules, types, and callables). Data memb
 |---|---|---|---|
 | class | 1 | 1 | 100.0% |
 | constructor | 0 | 1 | 0.0% |
-| function | 208 | 510 | 40.8% |
-| macro | 71 | 312 | 22.8% |
-| module | 53 | 107 | 49.5% |
-| struct | 33 | 74 | 44.6% |
+| function | 208 | 589 | 35.3% |
+| macro | 73 | 340 | 21.5% |
+| module | 53 | 119 | 44.5% |
+| struct | 33 | 80 | 41.2% |
 | type_alias | 6 | 14 | 42.9% |
 
 ## By module (lowest first)
@@ -32,6 +32,16 @@ Overall: **36.5%** (372 of 1019 public modules, types, and callables). Data memb
 | [`include/bof_api_versioning.h`](modules/include.bof_api_versioning.h.md) | 0 | 2 | 0.0% |
 | [`include/bof_path_traversal_hardening.h`](modules/include.bof_path_traversal_hardening.h.md) | 0 | 2 | 0.0% |
 | [`include/bof_streaming_(large_outputs).h`](modules/include.bof_streaming__large_outputs_.h.md) | 0 | 3 | 0.0% |
+| [`include/bw_io.c`](modules/include.bw_io.c.md) | 0 | 6 | 0.0% |
+| [`include/bw_io.h`](modules/include.bw_io.h.md) | 0 | 5 | 0.0% |
+| [`include/bw_jump.S`](modules/include.bw_jump.S.md) | 0 | 2 | 0.0% |
+| [`include/bw_loader.c`](modules/include.bw_loader.c.md) | 0 | 10 | 0.0% |
+| [`include/bw_loader.h`](modules/include.bw_loader.h.md) | 0 | 9 | 0.0% |
+| [`include/bw_pipeline.c`](modules/include.bw_pipeline.c.md) | 0 | 6 | 0.0% |
+| [`include/bw_pipeline.h`](modules/include.bw_pipeline.h.md) | 0 | 4 | 0.0% |
+| [`include/bw_slot.c`](modules/include.bw_slot.c.md) | 0 | 7 | 0.0% |
+| [`include/bw_slot.h`](modules/include.bw_slot.h.md) | 0 | 8 | 0.0% |
+| [`include/bw_stealth.h`](modules/include.bw_stealth.h.md) | 0 | 21 | 0.0% |
 | [`include/c2_rest_api.h`](modules/include.c2_rest_api.h.md) | 0 | 2 | 0.0% |
 | [`include/certificate_pinning___tofu.h`](modules/include.certificate_pinning___tofu.h.md) | 0 | 2 | 0.0% |
 | [`include/command_execution_via_execve.h`](modules/include.command_execution_via_execve.h.md) | 0 | 2 | 0.0% |
@@ -45,12 +55,14 @@ Overall: **36.5%** (372 of 1019 public modules, types, and callables). Data memb
 | [`include/tls_client_certificate_authentication.h`](modules/include.tls_client_certificate_authentication.h.md) | 0 | 2 | 0.0% |
 | [`include/unified_config_schema.h`](modules/include.unified_config_schema.h.md) | 0 | 2 | 0.0% |
 | [`mutmut_config`](modules/mutmut_config.py.md) | 0 | 1 | 0.0% |
+| [`include/bw_stealth.c`](modules/include.bw_stealth.c.md) | 1 | 39 | 2.6% |
 | [`cJSON.c`](modules/cJSON.c.md) | 6 | 89 | 6.7% |
 | [`include/cJSON.c`](modules/include.cJSON.c.md) | 6 | 89 | 6.7% |
 | [`beacons/v2/beacon.c`](modules/beacons.v2.beacon.c.md) | 1 | 10 | 10.0% |
 | [`bof/include/syscalls.h`](modules/bof.include.syscalls.h.md) | 5 | 39 | 12.8% |
+| [`beacons/v4/beacon.c`](modules/beacons.v4.beacon.c.md) | 1 | 7 | 14.3% |
 | [`bof/desktop_vnc/bof.c`](modules/bof.desktop_vnc.bof.c.md) | 4 | 22 | 18.2% |
-| [`include/config.h`](modules/include.config.h.md) | 4 | 21 | 19.0% |
+| [`include/config.h`](modules/include.config.h.md) | 4 | 22 | 18.2% |
 | [`cJSON.h`](modules/cJSON.h.md) | 8 | 40 | 20.0% |
 | [`include/cJSON.h`](modules/include.cJSON.h.md) | 8 | 40 | 20.0% |
 | [`aes.h`](modules/aes.h.md) | 5 | 21 | 23.8% |
@@ -132,7 +144,7 @@ Overall: **36.5%** (372 of 1019 public modules, types, and callables). Data memb
 
 DOC001 undocumented public item, DOC002 parameter not documented, DOC003 documented parameter missing from the signature (stale doc), DOC004 return value not documented, DOC005 raised exception not documented.
 
-DOC001: 646
+DOC001: 769
 
 - DOC001 `aes.c:5` macro Nb is not documented
 - DOC001 `aes.c:7` macro KEYLEN_256 is not documented
@@ -187,6 +199,12 @@ DOC001: 646
 - DOC001 `beacons/v3/beacon.c:1` module beacons/v3/beacon.c is not documented
 - DOC001 `beacons/v3/beacon.c:8` function infrastructure is not documented
 - DOC001 `beacons/v3/beacon.c:207` function main is not documented
+- DOC001 `beacons/v4/beacon.c:1` module beacons/v4/beacon.c is not documented
+- DOC001 `beacons/v4/beacon.c:39` macro BSB_BUILD_NONCE is not documented
+- DOC001 `beacons/v4/beacon.c:43` macro BSB_OUTPUT_MAX is not documented
+- DOC001 `beacons/v4/beacon.c:44` macro BSB_MAX_ARGS is not documented
+- DOC001 `beacons/v4/beacon.c:304` struct elf_job is not documented
+- DOC001 `beacons/v4/beacon.c:534` function main is not documented
 - DOC001 `bof.c:4` function __attribute__ is not documented
 - DOC001 `bof/cat/bof.c:1` module bof/cat/bof.c is not documented
 - DOC001 `bof/cat/bof.c:15` function go is not documented
@@ -487,6 +505,122 @@ DOC001: 646
 - DOC001 `include/bof_streaming_(large_outputs).h:1` module include/bof_streaming_(large_outputs).h is not documented
 - DOC001 `include/bof_streaming_(large_outputs).h:2` macro BOF_STREAMING_ is not documented
 - DOC001 `include/bof_streaming_(large_outputs).h:4` function bof_streaming_ is not documented
+- DOC001 `include/bw_io.c:1` module include/bw_io.c is not documented
+- DOC001 `include/bw_io.c:2` macro _GNU_SOURCE is not documented
+- DOC001 `include/bw_io.c:15` function bw_memfd_new is not documented
+- DOC001 `include/bw_io.c:20` function bw_write_all is not documented
+- DOC001 `include/bw_io.c:36` function bw_read_fd_all is not documented
+- DOC001 `include/bw_io.c:74` function bw_read_file is not documented
+- DOC001 `include/bw_io.h:1` module include/bw_io.h is not documented
+- DOC001 `include/bw_io.h:7` function bw_memfd_new is not documented
+- DOC001 `include/bw_io.h:8` function bw_write_all is not documented
+- DOC001 `include/bw_io.h:9` function bw_read_fd_all is not documented
+- DOC001 `include/bw_io.h:10` function bw_read_file is not documented
+- DOC001 `include/bw_jump.S:1` module include/bw_jump.S is not documented
+- DOC001 `include/bw_jump.S:4` function bw_elf_jump is not documented
+- DOC001 `include/bw_loader.c:1` module include/bw_loader.c is not documented
+- DOC001 `include/bw_loader.c:2` macro _GNU_SOURCE is not documented
+- DOC001 `include/bw_loader.c:95` struct bw_bof_sym is not documented
+- DOC001 `include/bw_loader.c:116` function bw_bof_release is not documented
+- DOC001 `include/bw_loader.c:128` function bw_bof_load is not documented
+- DOC001 `include/bw_loader.c:354` function bw_bof_load_file is not documented
+- DOC001 `include/bw_loader.c:370` function bw_bof_invoke is not documented
+- DOC001 `include/bw_loader.c:384` function bw_elf_last_error is not documented
+- DOC001 `include/bw_loader.c:389` macro ELF_FAIL is not documented
+- DOC001 `include/bw_loader.c:391` function bw_elf_load is not documented
+- DOC001 `include/bw_loader.h:1` module include/bw_loader.h is not documented
+- DOC001 `include/bw_loader.h:7` struct bw_bof_ctx is not documented
+- DOC001 `include/bw_loader.h:16` function bw_bof_release is not documented
+- DOC001 `include/bw_loader.h:17` function bw_bof_load is not documented
+- DOC001 `include/bw_loader.h:18` function bw_bof_load_file is not documented
+- DOC001 `include/bw_loader.h:19` function bw_bof_invoke is not documented
+- DOC001 `include/bw_loader.h:21` function bw_elf_load is not documented
+- DOC001 `include/bw_loader.h:22` function bw_elf_last_error is not documented
+- DOC001 `include/bw_loader.h:23` function bw_elf_jump is not documented
+- DOC001 `include/bw_pipeline.c:1` module include/bw_pipeline.c is not documented
+- DOC001 `include/bw_pipeline.c:2` macro _GNU_SOURCE is not documented
+- DOC001 `include/bw_pipeline.c:18` function minigcc_main is not documented
+- DOC001 `include/bw_pipeline.c:19` function ld_main is not documented
+- DOC001 `include/bw_pipeline.c:81` function bw_pipeline_compile is not documented
+- DOC001 `include/bw_pipeline.c:146` function bw_compile_free is not documented
+- DOC001 `include/bw_pipeline.h:1` module include/bw_pipeline.h is not documented
+- DOC001 `include/bw_pipeline.h:7` struct bw_compile is not documented
+- DOC001 `include/bw_pipeline.h:19` function bw_pipeline_compile is not documented
+- DOC001 `include/bw_pipeline.h:20` function bw_compile_free is not documented
+- DOC001 `include/bw_slot.c:1` module include/bw_slot.c is not documented
+- DOC001 `include/bw_slot.c:2` macro _GNU_SOURCE is not documented
+- DOC001 `include/bw_slot.c:156` function bw_slot_load is not documented
+- DOC001 `include/bw_slot.c:213` function bw_slot_call is not documented
+- DOC001 `include/bw_slot.c:286` function bw_slot_drop is not documented
+- DOC001 `include/bw_slot.c:295` function bw_slot_destroy_all is not documented
+- DOC001 `include/bw_slot.c:302` function bw_slot_list is not documented
+- DOC001 `include/bw_slot.h:1` module include/bw_slot.h is not documented
+- DOC001 `include/bw_slot.h:8` macro BW_MAX_SLOTS is not documented
+- DOC001 `include/bw_slot.h:10` struct bw_slot is not documented
+- DOC001 `include/bw_slot.h:21` function bw_slot_load is not documented
+- DOC001 `include/bw_slot.h:23` function bw_slot_call is not documented
+- DOC001 `include/bw_slot.h:25` function bw_slot_drop is not documented
+- DOC001 `include/bw_slot.h:26` function bw_slot_destroy_all is not documented
+- DOC001 `include/bw_slot.h:27` function bw_slot_list is not documented
+- DOC001 `include/bw_stealth.c:1` module include/bw_stealth.c is not documented
+- DOC001 `include/bw_stealth.c:2` macro _GNU_SOURCE is not documented
+- DOC001 `include/bw_stealth.c:17` macro SYS_write is not documented
+- DOC001 `include/bw_stealth.c:18` macro SYS_open is not documented
+- DOC001 `include/bw_stealth.c:19` macro SYS_close is not documented
+- DOC001 `include/bw_stealth.c:20` macro SYS_rt_sigaction is not documented
+- DOC001 `include/bw_stealth.c:21` macro SYS_rt_sigprocmask is not documented
+- DOC001 `include/bw_stealth.c:22` macro SYS_nanosleep is not documented
+- DOC001 `include/bw_stealth.c:23` macro SYS_getpid is not documented
+- DOC001 `include/bw_stealth.c:24` macro SYS_unlink is not documented
+- DOC001 `include/bw_stealth.c:25` macro SYS_readlink is not documented
+- DOC001 `include/bw_stealth.c:26` macro SYS_prctl is not documented
+- DOC001 `include/bw_stealth.c:27` macro SYS_setrlimit is not documented
+- DOC001 `include/bw_stealth.c:28` macro SYS_getrandom is not documented
+- DOC001 `include/bw_stealth.c:30` macro PR_SET_NAME is not documented
+- DOC001 `include/bw_stealth.c:31` macro PR_SET_DUMPABLE is not documented
+- DOC001 `include/bw_stealth.c:32` macro PR_SET_NO_NEW_PRIVS is not documented
+- DOC001 `include/bw_stealth.c:49` function bw_sc0 is not documented
+- DOC001 `include/bw_stealth.c:50` function bw_sc1 is not documented
+- DOC001 `include/bw_stealth.c:51` function bw_sc2 is not documented
+- DOC001 `include/bw_stealth.c:52` function bw_sc3 is not documented
+- DOC001 `include/bw_stealth.c:53` function bw_sc4 is not documented
+- DOC001 `include/bw_stealth.c:54` function bw_sc5 is not documented
+- DOC001 `include/bw_stealth.c:58` function bw_sc6 is not documented
+- DOC001 `include/bw_stealth.c:63` function bw_getrandom is not documented
+- DOC001 `include/bw_stealth.c:81` function bw_scrub is not documented
+- DOC001 `include/bw_stealth.c:89` function bw_harden_process is not documented
+- DOC001 `include/bw_stealth.c:100` function bw_wipe_environ is not documented
+- DOC001 `include/bw_stealth.c:110` function bw_masquerade is not documented
+- DOC001 `include/bw_stealth.c:125` function bw_traced is not documented
+- DOC001 `include/bw_stealth.c:153` function bw_self_delete is not documented
+- DOC001 `include/bw_stealth.c:170` macro QR is not documented
+- DOC001 `include/bw_stealth.c:213` function bw_seal_init is not documented
+- DOC001 `include/bw_stealth.c:221` function bw_seal_random_nonce is not documented
+- DOC001 `include/bw_stealth.c:229` function bw_chacha20_xor is not documented
+- DOC001 `include/bw_stealth.c:246` function bw_seal is not documented
+- DOC001 `include/bw_stealth.c:260` function bw_sleep_ms is not documented
+- DOC001 `include/bw_stealth.c:271` function bw_panic is not documented
+- DOC001 `include/bw_stealth.h:1` module include/bw_stealth.h is not documented
+- DOC001 `include/bw_stealth.h:7` function bw_sc0 is not documented
+- DOC001 `include/bw_stealth.h:8` function bw_sc1 is not documented
+- DOC001 `include/bw_stealth.h:9` function bw_sc2 is not documented
+- DOC001 `include/bw_stealth.h:10` function bw_sc3 is not documented
+- DOC001 `include/bw_stealth.h:11` function bw_sc4 is not documented
+- DOC001 `include/bw_stealth.h:12` function bw_sc5 is not documented
+- DOC001 `include/bw_stealth.h:13` function bw_sc6 is not documented
+- DOC001 `include/bw_stealth.h:15` function bw_getrandom is not documented
+- DOC001 `include/bw_stealth.h:16` function bw_scrub is not documented
+- DOC001 `include/bw_stealth.h:18` function bw_harden_process is not documented
+- DOC001 `include/bw_stealth.h:19` function bw_wipe_environ is not documented
+- DOC001 `include/bw_stealth.h:20` function bw_masquerade is not documented
+- DOC001 `include/bw_stealth.h:21` function bw_traced is not documented
+- DOC001 `include/bw_stealth.h:22` function bw_self_delete is not documented
+- DOC001 `include/bw_stealth.h:23` function bw_panic is not documented
+- DOC001 `include/bw_stealth.h:25` function bw_seal_init is not documented
+- DOC001 `include/bw_stealth.h:26` function bw_chacha20_xor is not documented
+- DOC001 `include/bw_stealth.h:27` function bw_seal is not documented
+- DOC001 `include/bw_stealth.h:28` function bw_seal_random_nonce is not documented
+- DOC001 `include/bw_stealth.h:29` function bw_sleep_ms is not documented
 - DOC001 `include/c2_rest_api.h:1` module include/c2_rest_api.h is not documented
 - DOC001 `include/c2_rest_api.h:4` function c2_rest_api_process is not documented
 - DOC001 `include/cJSON.c:1` module include/cJSON.c is not documented
@@ -512,126 +646,4 @@ DOC001: 646
 - DOC001 `include/cJSON.c:485` struct printbuffer is not documented
 - DOC001 `include/cJSON.c:1143` function CJSON_PUBLIC is not documented
 - DOC001 `include/cJSON.c:1251` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:1256` macro cjson_min is not documented
-- DOC001 `include/cJSON.c:1333` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:1338` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:1369` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:1956` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2003` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2008` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2014` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2143` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2154` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2164` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2176` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2188` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2200` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2212` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2225` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2238` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2251` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2264` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2276` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2288` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2324` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2334` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2339` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2346` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2353` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2358` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2400` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2451` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2486` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2492` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2510` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2521` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2532` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2543` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2568` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2585` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2597` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2609` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2621` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2638` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2649` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2702` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2743` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2784` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:2832` function cJSON_Duplicate_rec is not documented
-- DOC001 `include/cJSON.c:2977` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:3027` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:3037` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:3047` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:3057` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:3067` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:3077` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:3087` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:3097` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:3107` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:3117` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:3127` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:3251` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.c:3256` function CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.h:1` module include/cJSON.h is not documented
-- DOC001 `include/cJSON.h:24` macro cJSON__h is not documented
-- DOC001 `include/cJSON.h:33` macro __WINDOWS__ is not documented
-- DOC001 `include/cJSON.h:50` macro CJSON_STDCALL is not documented
-- DOC001 `include/cJSON.h:54` macro CJSON_EXPORT_SYMBOLS is not documented
-- DOC001 `include/cJSON.h:58` macro CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.h:60` macro CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.h:62` macro CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.h:66` macro CJSON_STDCALL is not documented
-- DOC001 `include/cJSON.h:70` macro CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.h:72` macro CJSON_PUBLIC is not documented
-- DOC001 `include/cJSON.h:78` macro CJSON_VERSION_MINOR is not documented
-- DOC001 `include/cJSON.h:79` macro CJSON_VERSION_PATCH is not documented
-- DOC001 `include/cJSON.h:85` macro cJSON_False is not documented
-- DOC001 `include/cJSON.h:86` macro cJSON_True is not documented
-- DOC001 `include/cJSON.h:87` macro cJSON_NULL is not documented
-- DOC001 `include/cJSON.h:88` macro cJSON_Number is not documented
-- DOC001 `include/cJSON.h:89` macro cJSON_String is not documented
-- DOC001 `include/cJSON.h:90` macro cJSON_Array is not documented
-- DOC001 `include/cJSON.h:91` macro cJSON_Object is not documented
-- DOC001 `include/cJSON.h:92` macro cJSON_Raw is not documented
-- DOC001 `include/cJSON.h:94` macro cJSON_IsReference is not documented
-- DOC001 `include/cJSON.h:95` macro cJSON_StringIsConst is not documented
-- DOC001 `include/cJSON.h:123` struct cJSON_Hooks is not documented
-- DOC001 `include/cJSON.h:130` type_alias cJSON_bool is not documented
-- DOC001 `include/cJSON.h:136` macro CJSON_NESTING_LIMIT is not documented
-- DOC001 `include/cJSON.h:142` macro CJSON_CIRCULAR_LIMIT is not documented
-- DOC001 `include/cJSON.h:152` function cJSON_Parse is not documented
-- DOC001 `include/cJSON.h:161` function cJSON_GetErrorPtr is not documented
-- DOC001 `include/cJSON.h:247` function that is not documented
-- DOC001 `include/cJSON.h:286` function sensitive is not documented
-- DOC001 `include/cJSON.h:316` macro cJSON_SetNumberValue is not documented
-- DOC001 `include/certificate_pinning___tofu.h:1` module include/certificate_pinning___tofu.h is not documented
-- DOC001 `include/certificate_pinning___tofu.h:4` function certificate_pinning___tofu_process is not documented
-- DOC001 `include/command_execution_via_execve.h:1` module include/command_execution_via_execve.h is not documented
-- DOC001 `include/command_execution_via_execve.h:4` function command_execution_via_execve_process is not documented
-- DOC001 `include/config.c:1` module include/config.c is not documented
-- DOC001 `include/config.c:288` macro HKDF_SALT is not documented
-- DOC001 `include/config.c:289` macro HKDF_INFO_ENC is not documented
-- DOC001 `include/config.c:290` macro HKDF_INFO_HMAC is not documented
-- DOC001 `include/config.h:1` module include/config.h is not documented
-- DOC001 `include/config.h:19` macro BSB_CONFIG_PATH_DEFAULT is not documented
-- DOC001 `include/config.h:20` macro BSB_CONFIG_PATH_ENV is not documented
-- DOC001 `include/config.h:21` macro BSB_MAX_URL is not documented
-- DOC001 `include/config.h:22` macro BSB_MAX_URI is not documented
-- DOC001 `include/config.h:23` macro BSB_MAX_CLIENT_ID is not documented
-- DOC001 `include/config.h:24` macro BSB_AES_KEY_HEX_LEN is not documented
-- DOC001 `include/config.h:26` macro BSB_MAX_USER_AGENTS is not documented
-- DOC001 `include/config.h:27` macro BSB_USER_AGENT_LEN is not documented
-- DOC001 `include/config.h:28` macro BSB_REPORT_URI_DEFAULT is not documented
-- DOC001 `include/config.h:30` struct bsb_c2_t is not documented
-- DOC001 `include/config.h:38` struct bsb_crypto_t is not documented
-- DOC001 `include/config.h:48` struct bsb_timing_t is not documented
-- DOC001 `include/config.h:56` struct bsb_network_t is not documented
-- DOC001 `include/config.h:64` struct bsb_bof_t is not documented
-- DOC001 `include/config.h:70` struct bsb_backoff_config_t is not documented
-- DOC001 `include/config.h:76` struct bsb_config_t is not documented
-- DOC001 `include/config_autogen.c:1` module include/config_autogen.c is not documented
-- DOC001 `include/config_autogen.h:1` module include/config_autogen.h is not documented
-- DOC001 `include/config_autogen.h:11` struct bsb_c2_t is not documented
-- DOC001 `include/config_autogen.h:21` struct bsb_crypto_t is not documented
-- DOC001 `include/config_autogen.h:28` struct bsb_timing_t is not documented
-- ... 146 more in `api/warnings.jsonl`
+- ... 269 more in `api/warnings.jsonl`

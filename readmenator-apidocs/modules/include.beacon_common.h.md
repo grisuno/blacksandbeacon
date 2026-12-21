@@ -126,7 +126,7 @@ Call once at beacon startup. Returns 0 on success, -1 on allocation failure.
 
 **Returns:** `int`
 
-*Called by:* [`main`](beacons.v1.beacon.c.md#main), [`main`](beacons.v2.beacon.c.md#main), [`main`](beacons.v3.beacon.c.md#main)
+*Called by:* [`main`](beacons.v1.beacon.c.md#main), [`main`](beacons.v2.beacon.c.md#main), [`main`](beacons.v3.beacon.c.md#main), [`main`](beacons.v4.beacon.c.md#main)
 
 ---
 
@@ -144,7 +144,7 @@ Free the output buffer.
 
 Call at beacon shutdown.
 
-*Called by:* [`main`](beacons.v1.beacon.c.md#main), [`main`](beacons.v2.beacon.c.md#main), [`main`](beacons.v3.beacon.c.md#main)
+*Called by:* [`main`](beacons.v1.beacon.c.md#main), [`main`](beacons.v2.beacon.c.md#main), [`main`](beacons.v3.beacon.c.md#main), [`main`](beacons.v4.beacon.c.md#main)
 
 ---
 
@@ -287,7 +287,7 @@ Returns a struct with the response body, length, and status code. On error, data
 
 **Returns:** `http_response_t`
 
-*Called by:* [`main`](beacons.v1.beacon.c.md#main), [`main`](beacons.v2.beacon.c.md#main), [`main`](beacons.v3.beacon.c.md#main)
+*Called by:* [`main`](beacons.v1.beacon.c.md#main), [`main`](beacons.v2.beacon.c.md#main), [`main`](beacons.v3.beacon.c.md#main), [`main`](beacons.v4.beacon.c.md#main)
 
 ---
 
@@ -333,7 +333,7 @@ unsigned char *base64_decode(const char *input, int *len);
 
 **Returns:** `unsigned char *`
 
-*Called by:* [`main`](beacons.v1.beacon.c.md#main), [`main`](beacons.v2.beacon.c.md#main), [`main`](beacons.v3.beacon.c.md#main)
+*Called by:* [`main`](beacons.v1.beacon.c.md#main), [`main`](beacons.v2.beacon.c.md#main), [`main`](beacons.v3.beacon.c.md#main), [`main`](beacons.v4.beacon.c.md#main)
 
 ---
 
@@ -433,7 +433,7 @@ unsigned char *aes256_cfb_decrypt(const unsigned char *key, const unsigned char 
 
 **Returns:** `unsigned char *`
 
-*Called by:* [`main`](beacons.v1.beacon.c.md#main), [`main`](beacons.v2.beacon.c.md#main), [`main`](beacons.v3.beacon.c.md#main)
+*Called by:* [`main`](beacons.v1.beacon.c.md#main), [`main`](beacons.v2.beacon.c.md#main), [`main`](beacons.v3.beacon.c.md#main), [`main`](beacons.v4.beacon.c.md#main)
 
 ---
 
@@ -635,7 +635,7 @@ void bsb_backoff_init(bsb_backoff_t *bo, int base, int max);
 | `base` | `int` |  |  |
 | `max` | `int` |  |  |
 
-*Called by:* [`main`](beacons.v1.beacon.c.md#main), [`main`](beacons.v2.beacon.c.md#main), [`main`](beacons.v3.beacon.c.md#main)
+*Called by:* [`main`](beacons.v1.beacon.c.md#main), [`main`](beacons.v2.beacon.c.md#main), [`main`](beacons.v3.beacon.c.md#main), [`main`](beacons.v4.beacon.c.md#main)
 
 ---
 
@@ -657,7 +657,7 @@ int bsb_backoff_next(bsb_backoff_t *bo);
 
 **Returns:** `int`
 
-*Called by:* [`main`](beacons.v1.beacon.c.md#main), [`main`](beacons.v2.beacon.c.md#main), [`main`](beacons.v3.beacon.c.md#main)
+*Called by:* [`main`](beacons.v1.beacon.c.md#main), [`main`](beacons.v2.beacon.c.md#main), [`main`](beacons.v3.beacon.c.md#main), [`main`](beacons.v4.beacon.c.md#main)
 
 ---
 
@@ -701,7 +701,7 @@ Whether this id was already executed by this process.
 
 **Returns:** `int`
 
-*Called by:* [`main`](beacons.v1.beacon.c.md#main), [`main`](beacons.v2.beacon.c.md#main), [`main`](beacons.v3.beacon.c.md#main)
+*Called by:* [`main`](beacons.v1.beacon.c.md#main), [`main`](beacons.v2.beacon.c.md#main), [`main`](beacons.v3.beacon.c.md#main), [`main`](beacons.v4.beacon.c.md#main)
 
 ---
 
@@ -723,7 +723,7 @@ Remember one executed id (ring buffer of BSB_CMD_ID_MEMORY).
 |---|---|---|---|
 | `cmd_id` | `char *` |  |  |
 
-*Called by:* [`main`](beacons.v1.beacon.c.md#main), [`main`](beacons.v2.beacon.c.md#main), [`main`](beacons.v3.beacon.c.md#main)
+*Called by:* [`main`](beacons.v1.beacon.c.md#main), [`main`](beacons.v2.beacon.c.md#main), [`main`](beacons.v3.beacon.c.md#main), [`main`](beacons.v4.beacon.c.md#main)
 
 ---
 
@@ -743,7 +743,7 @@ void bsb_backoff_reset(bsb_backoff_t *bo);
 |---|---|---|---|
 | `bo` | `bsb_backoff_t *` |  |  |
 
-*Called by:* [`main`](beacons.v1.beacon.c.md#main), [`main`](beacons.v2.beacon.c.md#main), [`main`](beacons.v3.beacon.c.md#main)
+*Called by:* [`main`](beacons.v1.beacon.c.md#main), [`main`](beacons.v2.beacon.c.md#main), [`main`](beacons.v3.beacon.c.md#main), [`main`](beacons.v4.beacon.c.md#main)
 
 ---
 

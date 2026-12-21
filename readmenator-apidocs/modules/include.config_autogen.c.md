@@ -34,7 +34,7 @@ Returns 0 on success, -1 on error. On error, leaves a human-readable message in 
 
 **Returns:** `int`
 
-> **Inherited:** Documentation from [`bsb_config_load`](#bsb_config_load) (include/config.h:89).
+> **Inherited:** Documentation from [`bsb_config_load`](#bsb_config_load) (include/config.h:100).
 
 ---
 

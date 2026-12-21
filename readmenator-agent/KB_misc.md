@@ -45,6 +45,36 @@
   - `_GNU_SOURCE` (macro, line 12) `#define _GNU_SOURCE`
 - Depends on: `include/beacon_common.h`
 
+## beacons/v4/beacon.c
+- Layer: utility
+- Language: c
+- Symbols:
+  - `elf_job` (struct, line 304)
+  - `on_signal` (function, line 52) `static void on_signal(int sig)`
+  - `cfg_seal` (function, line 58) `static void cfg_seal(bsb_config_t *cfg)`
+  - `cfg_unseal` (function, line 67) `static void cfg_unseal(bsb_config_t *cfg)`
+  - `sleep_sealed` (function, line 76) `static void sleep_sealed(bsb_config_t *cfg, int seconds)`
+  - `wipe_state` (function, line 84) `static void wipe_state(bsb_config_t *cfg)`
+  - `bsb_hex_decode` (function, line 90) `static int bsb_hex_decode(const char *hex, uint8_t **out, size_t *out_len)`
+  - `report_result` (function, line 130) `static void report_result(const bsb_config_t *cfg, const char *command, const char *output,
+     ...`
+  - `compile_message` (function, line 204) `static char *compile_message(const char *fmt, ...)`
+  - `cvm_execute` (function, line 214) `static char *cvm_execute(const bsb_config_t *cfg, const uint8_t *src, size_t len)`
+  - `cvm_load` (function, line 243) `static char *cvm_load(const bsb_config_t *cfg, const char *slot, const uint8_t *src, size_t len)`
+  - `cvm_call` (function, line 267) `static char *cvm_call(const char *slot, const char *func, char *args_text)`
+  - `cvm_list` (function, line 284) `static char *cvm_list(void)`
+  - `elf_child` (function, line 309) `static int elf_child(void *arg)`
+  - `run_elf_payload` (function, line 321) `static char *run_elf_payload(const uint8_t *data, size_t len)`
+  - `recon_output` (function, line 371) `static char *recon_output(const bsb_config_t *cfg)`
+  - `execute_bof` (function, line 395) `static char *execute_bof(const bsb_config_t *cfg, const char *command)`
+  - `execute_command` (function, line 440) `static char *execute_command(const bsb_config_t *cfg, const char *command)`
+  - `main` (function, line 534) `int main(int argc, char **argv)`
+  - `_GNU_SOURCE` (macro, line 10) `#define _GNU_SOURCE`
+  - `BSB_BUILD_NONCE` (macro, line 39) `#define BSB_BUILD_NONCE`
+  - `BSB_OUTPUT_MAX` (macro, line 43) `#define BSB_OUTPUT_MAX`
+  - `BSB_MAX_ARGS` (macro, line 44) `#define BSB_MAX_ARGS`
+- Depends on: `include/beacon_common.h`, `include/bw_io.h`, `include/bw_loader.h`, `include/bw_pipeline.h`, `include/bw_slot.h`, `include/bw_stealth.h`
+
 ## bof/desktop_vnc/bof.c
 - Doc: u32: define DVNC_DEFAULT_SCALE 50 define DVNC_DEFAULT_PORT 5900 define DVNC_MAX_B64 (180 * 1024)...
 - Layer: utility

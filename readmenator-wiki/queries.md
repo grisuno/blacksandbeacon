@@ -4,7 +4,7 @@ Log each answered question here so the wiki compounds. Format: question, answer,
 
 ## Suggested
 
-### Q: What does cJSON.h depend on, and what depends on it? (12 connections)
+### Q: What does cJSON.h depend on, and what depends on it? (13 connections)
 
 - Status: unanswered
 
@@ -16,11 +16,11 @@ Log each answered question here so the wiki compounds. Format: question, answer,
 
 - Status: unanswered
 
-### Q: How are the 20 files in 'legacy' related to each other?
+### Q: How are the 23 files in 'include: cJSON' related to each other?
 
 - Status: unanswered
 
-### Q: Why are bof.c and config.c connected through 7 hops across 2 communities?
+### Q: Why are bw_io.c and crypto_harness.c connected through 8 hops across 3 communities?
 
 - Status: unanswered
 
