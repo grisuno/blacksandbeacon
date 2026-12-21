@@ -365,8 +365,22 @@ static void bsb_curl_pin_format(const char *in, char *out, size_t outsz)
     snprintf(out, outsz, "%s", in);
 }
 
-http_response_t https_request(const bsb_config_t *cfg, const char *url, const char *method,
-                              const char *post_data)
+static char g_bsb_lb2_session[256] = "";
+
+void bsb_set_lazybeacon_session(const char *session_id)
+{
+    if (!session_id)
+        session_id = "";
+    snprintf(g_bsb_lb2_session, sizeof(g_bsb_lb2_session), "%s", session_id);
+}
+
+const char *bsb_lazybeacon_session(void)
+{
+    return g_bsb_lb2_session;
+}
+
+http_response_t https_request_data(const bsb_config_t *cfg, const char *url, const char *method,
+                                  const unsigned char *post_data, size_t post_len)
 {
     http_response_t resp = {0};
     CURL *curl = curl_easy_init();
@@ -418,7 +432,6 @@ http_response_t https_request(const bsb_config_t *cfg, const char *url, const ch
     struct curl_slist *headers = NULL;
     if (strcmp(method, "POST") == 0)
     {
-        size_t post_len = post_data ? strlen(post_data) : 0;
         curl_easy_setopt(curl, CURLOPT_POST, 1L);
         if (post_data)
         {
@@ -430,10 +443,17 @@ http_response_t https_request(const bsb_config_t *cfg, const char *url, const ch
             curl_easy_setopt(curl, CURLOPT_POSTFIELDS, "");
             curl_easy_setopt(curl, CURLOPT_POSTFIELDSIZE, 0L);
         }
-        headers = curl_slist_append(headers, "Content-Type: text/plain");
+        headers = curl_slist_append(headers, "Content-Type: application/octet-stream");
         headers = curl_slist_append(headers, "Expect:");
-        curl_easy_setopt(curl, CURLOPT_HTTPHEADER, headers);
     }
+    if (g_bsb_lb2_session[0] != '\0')
+    {
+        char session_header[320];
+        snprintf(session_header, sizeof(session_header), "X-LazyBeacon-Session: %s", g_bsb_lb2_session);
+        headers = curl_slist_append(headers, session_header);
+    }
+    if (headers)
+        curl_easy_setopt(curl, CURLOPT_HTTPHEADER, headers);
 
     CURLcode res = curl_easy_perform(curl);
     if (headers)
@@ -453,6 +473,13 @@ http_response_t https_request(const bsb_config_t *cfg, const char *url, const ch
     resp.len = chunk.size;
     curl_easy_cleanup(curl);
     return resp;
+}
+
+http_response_t https_request(const bsb_config_t *cfg, const char *url, const char *method,
+                              const char *post_data)
+{
+    return https_request_data(cfg, url, method, (const unsigned char *)post_data,
+                              post_data ? strlen(post_data) : 0);
 }
 
 /* --- Base64 --- */

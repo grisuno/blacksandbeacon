@@ -39,6 +39,7 @@ int main(void)
     printf("c2.client_id=%s\n", cfg.c2.client_id);
     printf("c2.report_uri=%s\n", cfg.c2.report_uri);
     printf("crypto.aes_key_hex=%s\n", key_hex);
+    printf("crypto.protocol=%s\n", cfg.crypto.protocol);
     printf("crypto.mode=%s\n", cfg.crypto.mode);
     printf("timing.sleep_seconds=%d\n", cfg.timing.sleep_seconds);
     printf("timing.jitter_percent=%d\n", cfg.timing.jitter_percent);

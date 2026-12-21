@@ -35,8 +35,14 @@ BOF_OUT     = $(BUILD_DIR)/bof
 CONFIG      = config/config.json
 CONFIG_EX   = config/config.example.json
 
-COMMON_SRC = include/config.c include/aes.c include/aes_cfb.c include/cJSON.c include/beacon_common.c
-COMMON_HDR  = -I include
+LB2_SRC = include/lb2/lb2.c include/lb2/curve25519-donna.c include/lb2/randombytes_impl.c \
+          include/lb2/common/fips202.c include/lb2/common/sha2.c \
+          include/lb2/mlkem/cbd.c include/lb2/mlkem/indcpa.c include/lb2/mlkem/kem.c \
+          include/lb2/mlkem/ntt.c include/lb2/mlkem/poly.c include/lb2/mlkem/polyvec.c \
+          include/lb2/mlkem/reduce.c include/lb2/mlkem/symmetric-shake.c include/lb2/mlkem/verify.c
+
+COMMON_SRC = include/config.c include/aes.c include/aes_cfb.c include/cJSON.c include/beacon_common.c $(LB2_SRC)
+COMMON_HDR  = -I include -I include/lb2 -I include/lb2/mlkem -I include/lb2/common
 
 # --- header probe ---
 # A real `make beacon` build needs OpenSSL and libcurl headers.

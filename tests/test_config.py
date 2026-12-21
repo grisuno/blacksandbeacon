@@ -70,9 +70,8 @@ def test_default_load():
     assert out["timing.sleep_seconds"] == "6", out
     assert out["timing.jitter_percent"] == "20", out
     assert out["network.user_agents"] == "4", out
-    assert out["crypto.mode"] == "cfb", out
-    # AES key is the example value
-    assert out["crypto.aes_key_hex"] == "0123456789abcdef" * 4, out
+    assert out["crypto.protocol"] == "lazybeacon/2", out
+    assert out["crypto.aes_key_hex"] == "", out
     # default jitter is 20% of 6s = +/- 1, so result must be in [5, 7]
     sj = int(out["sleep_with_jitter"])
     assert 5 <= sj <= 7, f"sleep_with_jitter out of range: {sj}"

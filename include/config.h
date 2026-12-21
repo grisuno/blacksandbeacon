@@ -41,7 +41,8 @@ typedef struct
     uint8_t master_key[BSB_AES_KEY_BYTES];      /* New: master secret for HKDF */
     uint8_t encryption_key[BSB_AES_KEY_BYTES];  /* Derived: encryption key */
     uint8_t hmac_key[BSB_AES_KEY_BYTES];        /* Derived: HMAC key */
-    char mode[8];                               /* "cfb" (current) or "gcm" (future) */
+    char protocol[24];                          /* "lazybeacon/2" (unified hybrid PQ) */
+    char mode[16];                              /* legacy crypto mode when protocol is legacy */
     int replay_window_seconds;                  /* Replay protection window (default 300) */
 } bsb_crypto_t;
 

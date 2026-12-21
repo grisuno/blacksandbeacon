@@ -440,6 +440,11 @@ static void parse_crypto(const char *p, const char *end, bsb_config_t *cfg)
             if (!read_string(&p, end, master_hex, sizeof(master_hex)))
                 break;
         }
+        else if (!strcmp(key, "protocol"))
+        {
+            if (!read_string(&p, end, cfg->crypto.protocol, sizeof(cfg->crypto.protocol)))
+                break;
+        }
         else if (!strcmp(key, "mode"))
         {
             if (!read_string(&p, end, cfg->crypto.mode, sizeof(cfg->crypto.mode)))
@@ -747,6 +752,7 @@ int bsb_config_load(const char *path, bsb_config_t *cfg, char *err, size_t errle
     memset(cfg->crypto.master_key, 0, BSB_AES_KEY_BYTES);
     memset(cfg->crypto.encryption_key, 0, BSB_AES_KEY_BYTES);
     memset(cfg->crypto.hmac_key, 0, BSB_AES_KEY_BYTES);
+    snprintf(cfg->crypto.protocol, sizeof(cfg->crypto.protocol), "legacy");
     snprintf(cfg->crypto.mode, sizeof(cfg->crypto.mode), "cfb");
     cfg->crypto.replay_window_seconds = 300;  /* Replay protection window */
     /* c2.* defaults must match the C2 server's defaults so a
@@ -811,9 +817,12 @@ int bsb_config_load(const char *path, bsb_config_t *cfg, char *err, size_t errle
         else if (!strcmp(key, "crypto"))
         {
             parse_crypto(section_start, section_end, cfg);
-            /* validate that either master_key or legacy key was parsed */
+            /* LazyBeacon/2 is self-negotiating; legacy keys are only
+             * required by the retired legacy protocol path. */
+            int unified = (strncmp(cfg->crypto.protocol, "lazybeacon", 10) == 0);
             uint8_t zeros[BSB_AES_KEY_BYTES] = {0};
-            if (memcmp(cfg->crypto.master_key, zeros, BSB_AES_KEY_BYTES) == 0 &&
+            if (!unified &&
+                memcmp(cfg->crypto.master_key, zeros, BSB_AES_KEY_BYTES) == 0 &&
                 memcmp(cfg->crypto.key, zeros, BSB_AES_KEY_BYTES) == 0)
             {
                 if (err && errlen)
@@ -822,8 +831,8 @@ int bsb_config_load(const char *path, bsb_config_t *cfg, char *err, size_t errle
                 free(buf);
                 return -1;
             }
-            /* Derive encryption and HMAC keys from master key */
-            derive_keys_from_master(cfg);
+            if (cfg->crypto.master_key[0] != 0 || memcmp(cfg->crypto.master_key, zeros, BSB_AES_KEY_BYTES) != 0)
+                derive_keys_from_master(cfg);
             /* Validate replay_window_seconds is positive */
             if (cfg->crypto.replay_window_seconds <= 0)
             {

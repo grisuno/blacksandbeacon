@@ -118,6 +118,10 @@ void *get_or_create_trampoline(void *target, void *near_hint);
  * Uses config for timeouts, TLS verification, and user-agent. */
 http_response_t https_request(const bsb_config_t *cfg, const char *url, const char *method,
                               const char *post_data);
+http_response_t https_request_data(const bsb_config_t *cfg, const char *url, const char *method,
+                                  const unsigned char *data, size_t data_len);
+void bsb_set_lazybeacon_session(const char *session_id);
+const char *bsb_lazybeacon_session(void);
 
 /* Base64 encode/decode (OpenSSL BIO-based) */
 char *base64_encode(const unsigned char *input, int len);

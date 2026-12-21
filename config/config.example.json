@@ -9,9 +9,10 @@
     "upload_dir": "sessions/uploads"
   },
   "crypto": {
-    "aes_key_hex": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "aes_key_hex": "",
     "master_key_hex": "",
-    "mode": "cfb",
+    "protocol": "lazybeacon/2",
+    "mode": "hybrid_pq",
     "replay_window_seconds": 300
   },
   "timing": {

@@ -59,7 +59,7 @@ DEFAULTS = {
     "url": "http://127.0.0.1:7070",
     "uri": "/api/poll/",
     "report_uri": "/report/",
-    "aes_key_hex": "0123456789abcdef" * 4,
+    "aes_key_hex": "",
     "log_dir": "sessions/logs",
     "upload_dir": "sessions/uploads",
     "max_workers": 10,
@@ -107,9 +107,9 @@ def _ensure_stage_tls(cfg: Dict[str, Any]) -> None:
             from cryptography import x509
             from cryptography.x509.oid import NameOID
             from cryptography.hazmat.primitives import hashes, serialization
-            from cryptography.hazmat.primitives.asymmetric import rsa
+            from cryptography.hazmat.primitives.asymmetric import ec
 
-            key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+            key = ec.generate_private_key(ec.SECP256R1())
             subject = issuer = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, u"blacksandbeacon-stage")])
             now = datetime.now(timezone.utc)
             cert = (
