@@ -38,6 +38,14 @@
     "base_seconds": 6,
     "max_seconds": 300
   },
+  "stealth": {
+    "masq": "",
+    "self_delete": false,
+    "anti_debug": false,
+    "wipe_env": false,
+    "seal_state": true,
+    "compile_in_memory": true
+  },
   "server": {
     "max_workers": 10,
     "stage_token": "",

@@ -80,6 +80,28 @@ Depends on: `include/beacon_common.h`
 - `execute_command` (function) `beacons/v3/beacon.c:144` `static char *execute_command(const bsb_config_t *cfg, const char *command)`
 - `main` (function) `beacons/v3/beacon.c:207` `int main(void)`
 
+## beacons/v4/beacon.c
+Depends on: `include/beacon_common.h`, `include/bw_io.h`, `include/bw_loader.h`, `include/bw_pipeline.h`, `include/bw_slot.h`, `include/bw_stealth.h`
+- `on_signal` (function) `beacons/v4/beacon.c:52` `static void on_signal(int sig)`
+- `cfg_seal` (function) `beacons/v4/beacon.c:58` `static void cfg_seal(bsb_config_t *cfg)`
+- `cfg_unseal` (function) `beacons/v4/beacon.c:67` `static void cfg_unseal(bsb_config_t *cfg)`
+- `sleep_sealed` (function) `beacons/v4/beacon.c:76` `static void sleep_sealed(bsb_config_t *cfg, int seconds)`
+- `wipe_state` (function) `beacons/v4/beacon.c:84` `static void wipe_state(bsb_config_t *cfg)`
+- `bsb_hex_decode` (function) `beacons/v4/beacon.c:90` `static int bsb_hex_decode(const char *hex, uint8_t **out, size_t *out_len)`
+- `report_result` (function) `beacons/v4/beacon.c:130` `static void report_result(const bsb_config_t *cfg, const char *command, const char *output,
+     ...`
+- `compile_message` (function) `beacons/v4/beacon.c:204` `static char *compile_message(const char *fmt, ...)`
+- `cvm_execute` (function) `beacons/v4/beacon.c:214` `static char *cvm_execute(const bsb_config_t *cfg, const uint8_t *src, size_t len)`
+- `cvm_load` (function) `beacons/v4/beacon.c:243` `static char *cvm_load(const bsb_config_t *cfg, const char *slot, const uint8_t *src, size_t len)`
+- `cvm_call` (function) `beacons/v4/beacon.c:267` `static char *cvm_call(const char *slot, const char *func, char *args_text)`
+- `cvm_list` (function) `beacons/v4/beacon.c:284` `static char *cvm_list(void)`
+- `elf_child` (function) `beacons/v4/beacon.c:309` `static int elf_child(void *arg)`
+- `run_elf_payload` (function) `beacons/v4/beacon.c:321` `static char *run_elf_payload(const uint8_t *data, size_t len)`
+- `recon_output` (function) `beacons/v4/beacon.c:371` `static char *recon_output(const bsb_config_t *cfg)`
+- `execute_bof` (function) `beacons/v4/beacon.c:395` `static char *execute_bof(const bsb_config_t *cfg, const char *command)`
+- `execute_command` (function) `beacons/v4/beacon.c:440` `static char *execute_command(const bsb_config_t *cfg, const char *command)`
+- `main` (function) `beacons/v4/beacon.c:534` `int main(int argc, char **argv)`
+
 ## bof/cat/bof.c
 Depends on: `bof/include/beacon_api.h`, `bof/include/syscalls.h`
 - `go` (function) `bof/cat/bof.c:15` `void go(char *args, int alen)`

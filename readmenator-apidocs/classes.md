@@ -21,8 +21,13 @@ Project types nested under the project types they derive from. External bases ar
 - [`bsb_network_t`](modules/include.config_autogen.h.md#bsb_network_t) struct in `include/config_autogen.h`
 - [`bsb_output_meta_t`](modules/include.beacon_common.c.md#bsb_output_meta_t) struct in `include/beacon_common.c`
 - [`bsb_server_t`](modules/include.config_autogen.h.md#bsb_server_t) struct in `include/config_autogen.h`
+- [`bsb_stealth_t`](modules/include.config.h.md#bsb_stealth_t) struct in `include/config.h`
 - [`bsb_timing_t`](modules/include.config.h.md#bsb_timing_t) struct in `include/config.h`
 - [`bsb_timing_t`](modules/include.config_autogen.h.md#bsb_timing_t) struct in `include/config_autogen.h`
+- [`bw_bof_ctx`](modules/include.bw_loader.h.md#bw_bof_ctx) struct in `include/bw_loader.h`
+- [`bw_bof_sym`](modules/include.bw_loader.c.md#bw_bof_sym) struct in `include/bw_loader.c`
+- [`bw_compile`](modules/include.bw_pipeline.h.md#bw_compile) struct in `include/bw_pipeline.h`
+- [`bw_slot`](modules/include.bw_slot.h.md#bw_slot) struct in `include/bw_slot.h`
 - [`C2State`](modules/c2.server.py.md#c2state) class in `c2.server`
 - [`cJSON`](modules/cJSON.h.md#cjson) struct in `cJSON.h`
 - [`cJSON`](modules/include.cJSON.h.md#cjson) struct in `include/cJSON.h`
@@ -33,6 +38,7 @@ Project types nested under the project types they derive from. External bases ar
 - [`datap`](modules/beacon.h.md#datap) struct in `beacon.h`
 - [`datap`](modules/bof.include.beacon_api.h.md#datap) struct in `bof/include/beacon_api.h`
 - [`datap`](modules/include.beacon.h.md#datap) struct in `include/beacon.h`
+- [`elf_job`](modules/beacons.v4.beacon.c.md#elf_job) struct in `beacons/v4/beacon.c`
 - [`error`](modules/cJSON.c.md#error) struct in `cJSON.c`
 - [`error`](modules/include.cJSON.c.md#error) struct in `include/cJSON.c`
 - [`http_response_t`](modules/include.beacon_common.h.md#http_response_t) struct in `include/beacon_common.h`

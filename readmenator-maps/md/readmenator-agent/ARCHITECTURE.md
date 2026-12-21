@@ -6,6 +6,12 @@
 - `beacons/v1/beacon.c` -> `include/beacon_common.h`
 - `beacons/v2/beacon.c` -> `include/beacon_common.h`
 - `beacons/v3/beacon.c` -> `include/beacon_common.h`
+- `beacons/v4/beacon.c` -> `include/beacon_common.h`
+- `beacons/v4/beacon.c` -> `include/bw_io.h`
+- `beacons/v4/beacon.c` -> `include/bw_loader.h`
+- `beacons/v4/beacon.c` -> `include/bw_pipeline.h`
+- `beacons/v4/beacon.c` -> `include/bw_slot.h`
+- `beacons/v4/beacon.c` -> `include/bw_stealth.h`
 - `bof.c` -> `beacon.h`
 - `bof/cat/bof.c` -> `bof/include/beacon_api.h`
 - `bof/cat/bof.c` -> `bof/include/syscalls.h`
@@ -28,6 +34,13 @@
 - `include/beacon_common.c` -> `include/beacon_common.h`
 - `include/beacon_common.c` -> `include/cJSON.h`
 - `include/beacon_common.h` -> `include/config.h`
+- `include/bw_io.c` -> `include/bw_io.h`
+- `include/bw_loader.c` -> `include/bw_loader.h`
+- `include/bw_pipeline.c` -> `include/bw_io.h`
+- `include/bw_pipeline.c` -> `include/bw_pipeline.h`
+- `include/bw_slot.c` -> `include/bw_slot.h`
+- `include/bw_slot.c` -> `include/bw_stealth.h`
+- `include/bw_stealth.c` -> `include/bw_stealth.h`
 - `include/cJSON.c` -> `include/cJSON.h`
 - `include/config.c` -> `include/config.h`
 - `include/config_autogen.c` -> `include/config_autogen.h`
@@ -106,6 +119,7 @@
 - `beacons/v1/beacon.c` -> openssl/rand.h, pwd.h, stdio.h, stdlib.h, string.h, time.h, unistd.h
 - `beacons/v2/beacon.c` -> arpa/inet.h, netinet/in.h, openssl/rand.h, pthread.h, pwd.h, stdio.h, stdlib.h, string.h, sys/socket.h, time.h, unistd.h
 - `beacons/v3/beacon.c` -> openssl/rand.h, pwd.h, stdio.h, stdlib.h, string.h, time.h, unistd.h
+- `beacons/v4/beacon.c` -> arpa/inet.h, errno.h, fcntl.h, ifaddrs.h, netinet/in.h, pwd.h, signal.h, stdarg.h, stdint.h, stdio.h, stdlib.h, string.h, sys/socket.h, sys/types.h, sys/utsname.h, sys/wait.h, time.h, unistd.h
 - `bof/include/beacon_api.h` -> stdarg.h, stddef.h, stdint.h
 - `bof/include/syscalls.h` -> stddef.h
 - `c2/server.py` -> base64, concurrent.futures, copy, cryptography, cryptography.hazmat.backends, cryptography.hazmat.primitives, cryptography.hazmat.primitives.asymmetric, cryptography.hazmat.primitives.ciphers, cryptography.x509.oid, csv, datetime, hashlib, hmac, json, logging, os, pathlib, random, secrets, socket, ssl, subprocess, sys, threading, time, typing, urllib.parse
@@ -122,6 +136,16 @@
 - `include/beacon.h` -> stdarg.h, stdint.h
 - `include/beacon_common.c` -> arpa/inet.h, curl/curl.h, dlfcn.h, elf.h, fcntl.h, net/if.h, netdb.h, netinet/in.h, openssl/bio.h, openssl/buffer.h, openssl/hmac.h, openssl/rand.h, openssl/sha.h, signal.h, stdarg.h, stdio.h, stdlib.h, string.h, sys/ioctl.h, sys/mman.h, sys/socket.h, sys/wait.h, unistd.h
 - `include/beacon_common.h` -> stddef.h, stdint.h, sys/types.h
+- `include/bw_io.c` -> errno.h, fcntl.h, stdlib.h, sys/mman.h, sys/stat.h, sys/syscall.h, unistd.h
+- `include/bw_io.h` -> stddef.h, stdint.h
+- `include/bw_loader.c` -> elf.h, errno.h, fcntl.h, stdint.h, stdio.h, stdlib.h, string.h, sys/mman.h, sys/stat.h, sys/types.h, time.h, unistd.h
+- `include/bw_loader.h` -> stddef.h, stdint.h
+- `include/bw_pipeline.c` -> errno.h, fcntl.h, stdio.h, stdlib.h, string.h, sys/types.h, sys/wait.h, unistd.h
+- `include/bw_pipeline.h` -> stddef.h, stdint.h
+- `include/bw_slot.c` -> cvm.h, stdlib.h, string.h
+- `include/bw_slot.h` -> stddef.h, stdint.h, stdio.h
+- `include/bw_stealth.c` -> errno.h, sched.h, stdint.h, stdio.h, stdlib.h, string.h, time.h, unistd.h
+- `include/bw_stealth.h` -> stddef.h, stdint.h
 - `include/cJSON.c` -> ctype.h, float.h, limits.h, locale.h, math.h, stdio.h, stdlib.h, string.h
 - `include/cJSON.h` -> stddef.h
 - `include/config.c` -> ctype.h, limits.h, openssl/hmac.h, openssl/sha.h, stdio.h, stdlib.h, string.h, time.h, unistd.h

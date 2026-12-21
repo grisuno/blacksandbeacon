@@ -7,10 +7,13 @@ Files.
 
 This repository contains:
 
-* **Beacons** in `beacons/v1/`, `beacons/v2/`, `beacons/v3/`
-  Three variants of the same HTTPS/CFB beacon. v1 is the canonical
-  pull-mode beacon. v2 adds mesh/p2p discovery. v3 is an
-  experimental branch.
+* **Beacons** in `beacons/v1/`, `beacons/v2/`, `beacons/v3/`, `beacons/v4/`
+  v1 is the canonical pull-mode beacon; v2 adds mesh/p2p discovery; v3 is
+  experimental; v4 is the BlackWraith variant: in-process miniGCC/ld
+  compilation from tasking into sealed resident CVM slots, direct-syscall
+  stealth primitives, W^X reflective ELF loading, optional process
+  masquerade/environment wipe/self-delete and idle-state config sealing.
+  Wire protocol and BOF support remain BSB-compatible.
 * **BOFs** in `bof/<name>/bof.c`
   Position-independent ELF objects the beacon can fetch and execute
   in memory. The six included are: `whoami`, `is_sudo`, `cat`,
@@ -52,12 +55,26 @@ pip install -r requirements.txt
 
 ```
 make config        # one-time: copies config.example.json -> config.json
-make beacon        # builds build/beacon (runnable, with build/config.json staged next to it)
+make beacon        # builds v4 (when TOOLS toolchain exists) or v1
+make beacon-bw     # builds the v4 BlackWraith compile-on-victim beacon
 make bofs          # builds all BOFs into build/bof/*.x64.o
-make all-beacons   # builds v1, v2, v3
+make all-beacons   # builds v1, v2, v3 (and v4 when tools exist)
 make test          # runs the full test suite
 make clean         # removes build/
 ```
+
+`beacon-bw` needs the sibling miniGCC, ld and cvm2 sources:
+
+```sh
+make TOOLS=/home/<user>/src_note/c/boot/repo beacon-bw
+```
+
+`TOOLS` defaults to `~/src_note/c/boot/repo`. When the toolchain is absent,
+`make beacon` falls back to v1 with the same wire protocol. The v4 config
+adds a `stealth` section (`masq`, `self_delete`, `anti_debug`, `wipe_env`,
+`seal_state`, `compile_in_memory`); tasking adds `execute <hex-c-source>`,
+`load <slot> <hex>`, `call <slot> <fn> [u64...]`, `list`, `unload <slot>`,
+`elf <hex>` and `recon` alongside `bof:` and shell commands.
 
 After `make beacon`, the binary is ready to run:
 

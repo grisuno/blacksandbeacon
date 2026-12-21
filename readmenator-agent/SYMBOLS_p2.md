@@ -3,6 +3,29 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `cJSON_SetIntValue` | macro | `cJSON.h:312` | `#define cJSON_SetIntValue(object, number)` |
+| `cJSON_SetNumberValue` | macro | `cJSON.h:316` | `#define cJSON_SetNumberValue(object, number)` |
+| `cJSON_String` | macro | `cJSON.h:89` | `#define cJSON_String` |
+| `cJSON_StringIsConst` | macro | `cJSON.h:95` | `#define cJSON_StringIsConst` |
+| `cJSON_True` | macro | `cJSON.h:86` | `#define cJSON_True` |
+| `cJSON__h` | macro | `cJSON.h:24` | `#define cJSON__h` |
+| `cJSON_bool` | type_alias | `cJSON.h:130` | `typedef int cJSON_bool;` |
+| `next` | variable | `cJSON.h:27` | `extern "C" { #endif #if !defined(__WINDOWS__) && \ (defined(WIN32) \|\| defined(WIN64) \|\| defined(_MSC_VER) \|\|...` |
+| `sensitive` | function | `cJSON.h:286` | `* sensitive (1) or case insensitive (0) */ CJSON_PUBLIC(cJSON_bool) cJSON_Compare(const cJSON *const a, const cJSON...` |
+| `that` | function | `cJSON.h:247` | `* that (item->type & cJSON_StringIsConst) is zero before writing to `item->string` */ CJSON_PUBLIC(cJSON_bool)...` |
+| `c_field_name` | function | `config/generate_parsers.py:48` | `def c_field_name(json_name)` |
+| `c_type_from_schema` | function | `config/generate_parsers.py:30` | `def c_type_from_schema(prop, required)` |
+| `generate_c_parser` | function | `config/generate_parsers.py:136` | `def generate_c_parser(schema)` |
+| `generate_c_structs` | function | `config/generate_parsers.py:53` | `def generate_c_structs(schema)` |
+| `generate_python_loader` | function | `config/generate_parsers.py:465` | `def generate_python_loader(schema)` |
+| `load_schema` | function | `config/generate_parsers.py:25` | `def load_schema()` |
+| `main` | function | `config/generate_parsers.py:615` | `def main()` |
+| `ensure_dir` | function | `contract_agent.py:29` | `def ensure_dir(path)` |
+| `extract_contracts` | function | `contract_agent.py:41` | `def extract_contracts(claude_content)` |
+| `git` | function | `contract_agent.py:33` | `def git()` |
+| `git_commit_and_branch` | function | `contract_agent.py:275` | `def git_commit_and_branch(contract_name)` |
+| `main` | function | `contract_agent.py:316` | `def main()` |
+| `make_target` | function | `contract_agent.py:37` | `def make_target(target)` |
 | `process_contract` | function | `contract_agent.py:289` | `def process_contract(contract_name, body)` |
 | `run_asan` | function | `contract_agent.py:256` | `def run_asan()` |
 | `run_c_tests` | function | `contract_agent.py:223` | `def run_c_tests()` |
@@ -216,6 +239,144 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `bof_path_traversal_hardening_process` | function | `include/bof_path_traversal_hardening.h:4` | `bool bof_path_traversal_hardening_process(void);` |
 | `BOF_STREAMING_` | macro | `include/bof_streaming_(large_outputs).h:2` | `#define BOF_STREAMING_(LARGE_OUTPUTS)` |
 | `bof_streaming_` | function | `include/bof_streaming_(large_outputs).h:4` | `bool bof_streaming_(large_outputs)_process(void);` |
+| `_GNU_SOURCE` | macro | `include/bw_io.c:2` | `#define _GNU_SOURCE` |
+| `bw_memfd_new` | function | `include/bw_io.c:15` | `int bw_memfd_new(const char *name)` |
+| `bw_read_fd_all` | function | `include/bw_io.c:36` | `uint8_t *bw_read_fd_all(int fd, size_t *out_len)` |
+| `bw_read_file` | function | `include/bw_io.c:74` | `uint8_t *bw_read_file(const char *path, size_t *out_len)` |
+| `bw_write_all` | function | `include/bw_io.c:20` | `int bw_write_all(int fd, const void *buf, size_t len)` |
+| `BW_IO_H` | macro | `include/bw_io.h:2` | `#define BW_IO_H` |
+| `bw_memfd_new` | function | `include/bw_io.h:7` | `int bw_memfd_new(const char *name);` |
+| `bw_read_fd_all` | function | `include/bw_io.h:9` | `uint8_t *bw_read_fd_all(int fd, size_t *out_len);` |
+| `bw_read_file` | function | `include/bw_io.h:10` | `uint8_t *bw_read_file(const char *path, size_t *out_len);` |
+| `bw_write_all` | function | `include/bw_io.h:8` | `int bw_write_all(int fd, const void *buf, size_t len);` |
+| `bw_elf_jump` | function | `include/bw_jump.S:4` | `` |
+| `ELF_FAIL` | macro | `include/bw_loader.c:389` | `#define ELF_FAIL(why)` |
+| `_GNU_SOURCE` | macro | `include/bw_loader.c:2` | `#define _GNU_SOURCE` |
+| `bw_bof_invoke` | function | `include/bw_loader.c:370` | `int bw_bof_invoke(struct bw_bof_ctx *ctx, int argc, char **argv)` |
+| `bw_bof_load` | function | `include/bw_loader.c:128` | `int bw_bof_load(uint8_t *img, size_t len, struct bw_bof_ctx *ctx)` |
+| `bw_bof_load_file` | function | `include/bw_loader.c:354` | `int bw_bof_load_file(const char *path, struct bw_bof_ctx *ctx)` |
+| `bw_bof_release` | function | `include/bw_loader.c:116` | `void bw_bof_release(struct bw_bof_ctx *ctx)` |
+| `bw_bof_sym` | struct | `include/bw_loader.c:95` | `` |
+| `bw_bof_sym_lookup` | function | `include/bw_loader.c:108` | `static uintptr_t bw_bof_sym_lookup(const char *name)` |
+| `bw_elf_last_error` | function | `include/bw_loader.c:384` | `const char *bw_elf_last_error(void)` |
+| `bw_elf_load` | function | `include/bw_loader.c:391` | `int bw_elf_load(int fd, uintptr_t *entry_out, uintptr_t *sp_out)` |
+| `bw_elf_set_error` | function | `include/bw_loader.c:379` | `static void bw_elf_set_error(const char *why)` |
+| `bw_exit` | function | `include/bw_loader.c:85` | `static void bw_exit(int code)` |
+| `bw_now_ns` | function | `include/bw_loader.c:20` | `static unsigned long bw_now_ns(void)` |
+| `bw_now_ns_export` | function | `include/bw_loader.c:90` | `static unsigned long bw_now_ns_export(void)` |
+| `bw_print` | function | `include/bw_loader.c:66` | `static void bw_print(const char *s, int len)` |
+| `bw_read` | function | `include/bw_loader.c:80` | `static int bw_read(char *buf, int len)` |
+| `range_ok` | function | `include/bw_loader.c:27` | `static int range_ok(size_t off, size_t size, size_t len)` |
+| `read_fd_all` | function | `include/bw_loader.c:32` | `static uint8_t *read_fd_all(int fd, size_t *out_len)` |
+| `BW_LOADER_H` | macro | `include/bw_loader.h:2` | `#define BW_LOADER_H` |
+| `bw_bof_ctx` | struct | `include/bw_loader.h:7` | `` |
+| `bw_bof_invoke` | function | `include/bw_loader.h:19` | `int bw_bof_invoke(struct bw_bof_ctx *ctx, int argc, char **argv);` |
+| `bw_bof_load` | function | `include/bw_loader.h:17` | `int bw_bof_load(uint8_t *img, size_t len, struct bw_bof_ctx *ctx);` |
+| `bw_bof_load_file` | function | `include/bw_loader.h:18` | `int bw_bof_load_file(const char *path, struct bw_bof_ctx *ctx);` |
+| `bw_bof_release` | function | `include/bw_loader.h:16` | `void bw_bof_release(struct bw_bof_ctx *ctx);` |
+| `bw_elf_jump` | function | `include/bw_loader.h:23` | `void bw_elf_jump(uintptr_t entry, uintptr_t sp) __attribute__((noreturn));` |
+| `bw_elf_last_error` | function | `include/bw_loader.h:22` | `const char *bw_elf_last_error(void);` |
+| `bw_elf_load` | function | `include/bw_loader.h:21` | `int bw_elf_load(int fd, uintptr_t *entry_out, uintptr_t *sp_out);` |
+| `_GNU_SOURCE` | macro | `include/bw_pipeline.c:2` | `#define _GNU_SOURCE` |
+| `bw_compile_free` | function | `include/bw_pipeline.c:146` | `void bw_compile_free(struct bw_compile *c)` |
+| `bw_pipeline_compile` | function | `include/bw_pipeline.c:81` | `int bw_pipeline_compile(const uint8_t *src, size_t srclen, struct bw_compile *out)` |
+| `ld_main` | function | `include/bw_pipeline.c:19` | `int ld_main(int argc, char **argv);` |
+| `minigcc_main` | function | `include/bw_pipeline.c:18` | `int minigcc_main(int argc, char **argv);` |
+| `run_ld` | function | `include/bw_pipeline.c:64` | `static int run_ld(int in_fd, int out_fd, const char *fmt, int err_fd)` |
+| `run_tool` | function | `include/bw_pipeline.c:32` | `static int run_tool(int (*fn)(int, char **), int argc, char **argv, int out_fd, int err_fd)` |
+| `wait_child` | function | `include/bw_pipeline.c:21` | `static int wait_child(pid_t pid, int *status)` |
+| `BW_PIPELINE_H` | macro | `include/bw_pipeline.h:2` | `#define BW_PIPELINE_H` |
+| `bw_compile` | struct | `include/bw_pipeline.h:7` | `` |
+| `bw_compile_free` | function | `include/bw_pipeline.h:20` | `void bw_compile_free(struct bw_compile *c);` |
+| `bw_pipeline_compile` | function | `include/bw_pipeline.h:19` | `int bw_pipeline_compile(const uint8_t *src, size_t srclen, struct bw_compile *out);` |
+| `_GNU_SOURCE` | macro | `include/bw_slot.c:2` | `#define _GNU_SOURCE` |
+| `bw_slot_call` | function | `include/bw_slot.c:213` | `int bw_slot_call(struct bw_slot *slots, int max, const char *name, const char *func, int argc,   ...` |
+| `bw_slot_destroy_all` | function | `include/bw_slot.c:295` | `void bw_slot_destroy_all(struct bw_slot *slots, int max)` |
+| `bw_slot_drop` | function | `include/bw_slot.c:286` | `int bw_slot_drop(struct bw_slot *slots, int max, const char *name)` |
+| `bw_slot_list` | function | `include/bw_slot.c:302` | `int bw_slot_list(struct bw_slot *slots, int max, FILE *out)` |
+| `bw_slot_load` | function | `include/bw_slot.c:156` | `int bw_slot_load(struct bw_slot *slots, int max, const char *name, const uint8_t *data,          ...` |
+| `call_func` | function | `include/bw_slot.c:90` | `static int call_func(CvmState *vm, uint32_t idx, int argc, uint64_t *args, int64_t *ret)` |
+| `data_r64` | function | `include/bw_slot.c:45` | `static uint64_t data_r64(CvmState *vm, size_t off)` |
+| `data_w64` | function | `include/bw_slot.c:53` | `static void data_w64(CvmState *vm, size_t off, uint64_t v)` |
+| `ensure_guest_stack` | function | `include/bw_slot.c:59` | `static void ensure_guest_stack(CvmState *vm)` |
+| `find_slot` | function | `include/bw_slot.c:127` | `static struct bw_slot *find_slot(struct bw_slot *slots, int max, const char *name)` |
+| `free_slot` | function | `include/bw_slot.c:135` | `static struct bw_slot *free_slot(struct bw_slot *slots, int max)` |
+| `func_name` | function | `include/bw_slot.c:13` | `static const char *func_name(CvmState *vm, uint32_t idx)` |
+| `reset_frames` | function | `include/bw_slot.c:81` | `static void reset_frames(CvmState *vm)` |
+| `resolve_func` | function | `include/bw_slot.c:24` | `static int resolve_func(CvmState *vm, const char *name, uint32_t *out)` |
+| `slot_release` | function | `include/bw_slot.c:143` | `static void slot_release(struct bw_slot *s)` |
+| `slot_save_globals` | function | `include/bw_slot.c:196` | `static int slot_save_globals(struct bw_slot *s, CvmState *vm)` |
+| `BW_MAX_SLOTS` | macro | `include/bw_slot.h:8` | `#define BW_MAX_SLOTS` |
+| `BW_SLOT_H` | macro | `include/bw_slot.h:2` | `#define BW_SLOT_H` |
+| `bw_slot` | struct | `include/bw_slot.h:10` | `` |
+| `bw_slot_call` | function | `include/bw_slot.h:23` | `int bw_slot_call(struct bw_slot *slots, int max, const char *name, const char *func, int argc, uint64_t *args...` |
+| `bw_slot_destroy_all` | function | `include/bw_slot.h:26` | `void bw_slot_destroy_all(struct bw_slot *slots, int max);` |
+| `bw_slot_drop` | function | `include/bw_slot.h:25` | `int bw_slot_drop(struct bw_slot *slots, int max, const char *name);` |
+| `bw_slot_list` | function | `include/bw_slot.h:27` | `int bw_slot_list(struct bw_slot *slots, int max, FILE *out);` |
+| `bw_slot_load` | function | `include/bw_slot.h:21` | `int bw_slot_load(struct bw_slot *slots, int max, const char *name, const uint8_t *data, size_t len, char *err...` |
+| `PR_SET_DUMPABLE` | macro | `include/bw_stealth.c:31` | `#define PR_SET_DUMPABLE` |
+| `PR_SET_NAME` | macro | `include/bw_stealth.c:30` | `#define PR_SET_NAME` |
+| `PR_SET_NO_NEW_PRIVS` | macro | `include/bw_stealth.c:32` | `#define PR_SET_NO_NEW_PRIVS` |
+| `QR` | macro | `include/bw_stealth.c:170` | `#define QR(a, b, c, d)` |
+| `SYS_close` | macro | `include/bw_stealth.c:19` | `#define SYS_close` |
+| `SYS_getpid` | macro | `include/bw_stealth.c:23` | `#define SYS_getpid` |
+| `SYS_getrandom` | macro | `include/bw_stealth.c:28` | `#define SYS_getrandom` |
+| `SYS_nanosleep` | macro | `include/bw_stealth.c:22` | `#define SYS_nanosleep` |
+| `SYS_open` | macro | `include/bw_stealth.c:18` | `#define SYS_open` |
+| `SYS_prctl` | macro | `include/bw_stealth.c:26` | `#define SYS_prctl` |
+| `SYS_read` | macro | `include/bw_stealth.c:16` | `#define SYS_read` |
+| `SYS_readlink` | macro | `include/bw_stealth.c:25` | `#define SYS_readlink` |
+| `SYS_rt_sigaction` | macro | `include/bw_stealth.c:20` | `#define SYS_rt_sigaction` |
+| `SYS_rt_sigprocmask` | macro | `include/bw_stealth.c:21` | `#define SYS_rt_sigprocmask` |
+| `SYS_setrlimit` | macro | `include/bw_stealth.c:27` | `#define SYS_setrlimit` |
+| `SYS_unlink` | macro | `include/bw_stealth.c:24` | `#define SYS_unlink` |
+| `SYS_write` | macro | `include/bw_stealth.c:17` | `#define SYS_write` |
+| `_GNU_SOURCE` | macro | `include/bw_stealth.c:2` | `#define _GNU_SOURCE` |
+| `bw_chacha20_xor` | function | `include/bw_stealth.c:229` | `void bw_chacha20_xor(uint8_t *p, size_t n, const uint8_t key[32], const uint8_t nonce[12])` |
+| `bw_getrandom` | function | `include/bw_stealth.c:63` | `int bw_getrandom(void *buf, size_t len)` |
+| `bw_harden_process` | function | `include/bw_stealth.c:89` | `int bw_harden_process(void)` |
+| `bw_masquerade` | function | `include/bw_stealth.c:110` | `void bw_masquerade(const char *name, char *argv0)` |
+| `bw_panic` | function | `include/bw_stealth.c:271` | `void bw_panic(void)` |
+| `bw_sc0` | function | `include/bw_stealth.c:49` | `long bw_sc0(long nr)` |
+| `bw_sc1` | function | `include/bw_stealth.c:50` | `long bw_sc1(long nr, long a)` |
+| `bw_sc2` | function | `include/bw_stealth.c:51` | `long bw_sc2(long nr, long a, long b)` |
+| `bw_sc3` | function | `include/bw_stealth.c:52` | `long bw_sc3(long nr, long a, long b, long c)` |
+| `bw_sc4` | function | `include/bw_stealth.c:53` | `long bw_sc4(long nr, long a, long b, long c, long d)` |
+| `bw_sc5` | function | `include/bw_stealth.c:54` | `long bw_sc5(long nr, long a, long b, long c, long d, long e)` |
+| `bw_sc6` | function | `include/bw_stealth.c:58` | `long bw_sc6(long nr, long a, long b, long c, long d, long e, long f)` |
+| `bw_scrub` | function | `include/bw_stealth.c:81` | `void bw_scrub(void *p, size_t n)` |
+| `bw_seal` | function | `include/bw_stealth.c:246` | `void bw_seal(uint8_t *p, size_t n, const uint8_t nonce8[8])` |
+| `bw_seal_init` | function | `include/bw_stealth.c:213` | `void bw_seal_init(void)` |
+| `bw_seal_random_nonce` | function | `include/bw_stealth.c:221` | `void bw_seal_random_nonce(uint8_t nonce[8])` |
+| `bw_self_delete` | function | `include/bw_stealth.c:153` | `void bw_self_delete(void)` |
+| `bw_sleep_ms` | function | `include/bw_stealth.c:260` | `void bw_sleep_ms(unsigned ms)` |
+| `bw_traced` | function | `include/bw_stealth.c:125` | `int bw_traced(void)` |
+| `bw_wipe_environ` | function | `include/bw_stealth.c:100` | `void bw_wipe_environ(void)` |
+| `chacha20_block` | function | `include/bw_stealth.c:178` | `static void chacha20_block(const uint8_t key[32], uint32_t counter, const uint8_t nonce[12],     ...` |
+| `environ` | variable | `include/bw_stealth.c:34` | `extern char **environ;` |
+| `raw6` | function | `include/bw_stealth.c:36` | `static inline long raw6(long n, long a, long b, long c, long d, long e, long f)` |
+| `rotl32` | function | `include/bw_stealth.c:168` | `static uint32_t rotl32(uint32_t x, int n)` |
+| `BW_STEALTH_H` | macro | `include/bw_stealth.h:2` | `#define BW_STEALTH_H` |
+| `bw_chacha20_xor` | function | `include/bw_stealth.h:26` | `void bw_chacha20_xor(uint8_t *p, size_t n, const uint8_t key[32], const uint8_t nonce[12]);` |
+| `bw_getrandom` | function | `include/bw_stealth.h:15` | `int bw_getrandom(void *buf, size_t len);` |
+| `bw_harden_process` | function | `include/bw_stealth.h:18` | `int bw_harden_process(void);` |
+| `bw_masquerade` | function | `include/bw_stealth.h:20` | `void bw_masquerade(const char *name, char *argv0);` |
+| `bw_panic` | function | `include/bw_stealth.h:23` | `void bw_panic(void) __attribute__((noreturn));` |
+| `bw_sc0` | function | `include/bw_stealth.h:7` | `long bw_sc0(long nr);` |
+| `bw_sc1` | function | `include/bw_stealth.h:8` | `long bw_sc1(long nr, long a);` |
+| `bw_sc2` | function | `include/bw_stealth.h:9` | `long bw_sc2(long nr, long a, long b);` |
+| `bw_sc3` | function | `include/bw_stealth.h:10` | `long bw_sc3(long nr, long a, long b, long c);` |
+| `bw_sc4` | function | `include/bw_stealth.h:11` | `long bw_sc4(long nr, long a, long b, long c, long d);` |
+| `bw_sc5` | function | `include/bw_stealth.h:12` | `long bw_sc5(long nr, long a, long b, long c, long d, long e);` |
+| `bw_sc6` | function | `include/bw_stealth.h:13` | `long bw_sc6(long nr, long a, long b, long c, long d, long e, long f);` |
+| `bw_scrub` | function | `include/bw_stealth.h:16` | `void bw_scrub(void *p, size_t n);` |
+| `bw_seal` | function | `include/bw_stealth.h:27` | `void bw_seal(uint8_t *p, size_t n, const uint8_t nonce[8]);` |
+| `bw_seal_init` | function | `include/bw_stealth.h:25` | `void bw_seal_init(void);` |
+| `bw_seal_random_nonce` | function | `include/bw_stealth.h:28` | `void bw_seal_random_nonce(uint8_t nonce[8]);` |
+| `bw_self_delete` | function | `include/bw_stealth.h:22` | `void bw_self_delete(void);` |
+| `bw_sleep_ms` | function | `include/bw_stealth.h:29` | `void bw_sleep_ms(unsigned ms);` |
+| `bw_traced` | function | `include/bw_stealth.h:21` | `int bw_traced(void);` |
+| `bw_wipe_environ` | function | `include/bw_stealth.h:19` | `void bw_wipe_environ(void);` |
 | `C2_REST_API_H` | macro | `include/c2_rest_api.h:2` | `#define C2_REST_API_H` |
 | `c2_rest_api_process` | function | `include/c2_rest_api.h:4` | `bool c2_rest_api_process(void);` |
 | `CJSON_PUBLIC` | function | `include/cJSON.c:96` | `CJSON_PUBLIC(const char *) cJSON_GetErrorPtr(void)` |
@@ -335,166 +496,5 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `print_value` | function | `include/cJSON.c:1450` | `static cJSON_bool print_value(const cJSON *const item, printbuffer *const output_buffer)` |
 | `printbuffer` | struct | `include/cJSON.c:485` | `` |
 | `replace_item_in_object` | function | `include/cJSON.c:2461` | `static cJSON_bool replace_item_in_object(cJSON *object, const char *string, cJSON *replacement,  ...` |
-| `skip_multiline_comment` | function | `include/cJSON.c:2937` | `static void skip_multiline_comment(char **input)` |
-| `skip_oneline_comment` | function | `include/cJSON.c:2923` | `static void skip_oneline_comment(char **input)` |
-| `skip_utf8_bom` | function | `include/cJSON.c:1127` | `static parse_buffer *skip_utf8_bom(parse_buffer *const buffer)` |
-| `static_strlen` | macro | `include/cJSON.c:186` | `#define static_strlen(string_literal)` |
-| `suffix_object` | function | `include/cJSON.c:2020` | `static void suffix_object(cJSON *prev, cJSON *item)` |
-| `true` | macro | `include/cJSON.c:65` | `#define true` |
-| `update_offset` | function | `include/cJSON.c:583` | `static void update_offset(printbuffer *const buffer)` |
-| `utf16_literal_to_utf8` | function | `include/cJSON.c:710` | `static unsigned char utf16_literal_to_utf8(const unsigned char *const input_pointer,             ...` |
-| `CJSON_CDECL` | macro | `include/cJSON.h:49` | `#define CJSON_CDECL` |
-| `CJSON_CDECL` | macro | `include/cJSON.h:65` | `#define CJSON_CDECL` |
-| `CJSON_CIRCULAR_LIMIT` | macro | `include/cJSON.h:142` | `#define CJSON_CIRCULAR_LIMIT` |
-| `CJSON_EXPORT_SYMBOLS` | macro | `include/cJSON.h:54` | `#define CJSON_EXPORT_SYMBOLS` |
-| `CJSON_NESTING_LIMIT` | macro | `include/cJSON.h:136` | `#define CJSON_NESTING_LIMIT` |
-| `CJSON_PUBLIC` | macro | `include/cJSON.h:58` | `#define CJSON_PUBLIC(type)` |
-| `CJSON_PUBLIC` | macro | `include/cJSON.h:60` | `#define CJSON_PUBLIC(type)` |
-| `CJSON_PUBLIC` | macro | `include/cJSON.h:62` | `#define CJSON_PUBLIC(type)` |
-| `CJSON_PUBLIC` | macro | `include/cJSON.h:70` | `#define CJSON_PUBLIC(type)` |
-| `CJSON_PUBLIC` | macro | `include/cJSON.h:72` | `#define CJSON_PUBLIC(type)` |
-| `CJSON_STDCALL` | macro | `include/cJSON.h:50` | `#define CJSON_STDCALL` |
-| `CJSON_STDCALL` | macro | `include/cJSON.h:66` | `#define CJSON_STDCALL` |
-| `CJSON_VERSION_MAJOR` | macro | `include/cJSON.h:77` | `#define CJSON_VERSION_MAJOR` |
-| `CJSON_VERSION_MINOR` | macro | `include/cJSON.h:78` | `#define CJSON_VERSION_MINOR` |
-| `CJSON_VERSION_PATCH` | macro | `include/cJSON.h:79` | `#define CJSON_VERSION_PATCH` |
-| `__WINDOWS__` | macro | `include/cJSON.h:33` | `#define __WINDOWS__` |
-| `cJSON` | struct | `include/cJSON.h:98` | `` |
-| `cJSON_Array` | macro | `include/cJSON.h:90` | `#define cJSON_Array` |
-| `cJSON_ArrayForEach` | macro | `include/cJSON.h:331` | `#define cJSON_ArrayForEach(element, array)` |
-| `cJSON_False` | macro | `include/cJSON.h:85` | `#define cJSON_False` |
-| `cJSON_GetErrorPtr` | function | `include/cJSON.h:161` | `* a pointer to the error so will match cJSON_GetErrorPtr(). */ CJSON_PUBLIC(cJSON *) cJSON_ParseWithOpts(const char...` |
-| `cJSON_Hooks` | struct | `include/cJSON.h:123` | `` |
-| `cJSON_Invalid` | macro | `include/cJSON.h:84` | `#define cJSON_Invalid` |
-| `cJSON_IsReference` | macro | `include/cJSON.h:94` | `#define cJSON_IsReference` |
-| `cJSON_NULL` | macro | `include/cJSON.h:87` | `#define cJSON_NULL` |
-| `cJSON_Number` | macro | `include/cJSON.h:88` | `#define cJSON_Number` |
-| `cJSON_Object` | macro | `include/cJSON.h:91` | `#define cJSON_Object` |
-| `cJSON_Parse` | function | `include/cJSON.h:152` | `* cJSON_Parse (with cJSON_Delete) and cJSON_Print (with stdlib free, cJSON_Hooks.free_fn, or * cJSON_free as...` |
-| `cJSON_Raw` | macro | `include/cJSON.h:92` | `#define cJSON_Raw` |
-| `cJSON_SetBoolValue` | macro | `include/cJSON.h:324` | `#define cJSON_SetBoolValue(object, boolValue)` |
-| `cJSON_SetIntValue` | macro | `include/cJSON.h:312` | `#define cJSON_SetIntValue(object, number)` |
-| `cJSON_SetNumberValue` | macro | `include/cJSON.h:316` | `#define cJSON_SetNumberValue(object, number)` |
-| `cJSON_String` | macro | `include/cJSON.h:89` | `#define cJSON_String` |
-| `cJSON_StringIsConst` | macro | `include/cJSON.h:95` | `#define cJSON_StringIsConst` |
-| `cJSON_True` | macro | `include/cJSON.h:86` | `#define cJSON_True` |
-| `cJSON__h` | macro | `include/cJSON.h:24` | `#define cJSON__h` |
-| `cJSON_bool` | type_alias | `include/cJSON.h:130` | `typedef int cJSON_bool;` |
-| `next` | variable | `include/cJSON.h:27` | `extern "C" { #endif #if !defined(__WINDOWS__) && \ (defined(WIN32) \|\| defined(WIN64) \|\| defined(_MSC_VER) \|\|...` |
-| `sensitive` | function | `include/cJSON.h:286` | `* sensitive (1) or case insensitive (0) */ CJSON_PUBLIC(cJSON_bool) cJSON_Compare(const cJSON *const a, const cJSON...` |
-| `that` | function | `include/cJSON.h:247` | `* that (item->type & cJSON_StringIsConst) is zero before writing to `item->string` */ CJSON_PUBLIC(cJSON_bool)...` |
-| `CERTIFICATE_PINNING___TOFU_H` | macro | `include/certificate_pinning___tofu.h:2` | `#define CERTIFICATE_PINNING___TOFU_H` |
-| `certificate_pinning___tofu_process` | function | `include/certificate_pinning___tofu.h:4` | `bool certificate_pinning___tofu_process(void);` |
-| `COMMAND_EXECUTION_VIA_EXECVE_H` | macro | `include/command_execution_via_execve.h:2` | `#define COMMAND_EXECUTION_VIA_EXECVE_H` |
-| `command_execution_via_execve_process` | function | `include/command_execution_via_execve.h:4` | `bool command_execution_via_execve_process(void);` |
-| `HKDF_INFO_ENC` | macro | `include/config.c:289` | `#define HKDF_INFO_ENC` |
-| `HKDF_INFO_HMAC` | macro | `include/config.c:290` | `#define HKDF_INFO_HMAC` |
-| `HKDF_SALT` | macro | `include/config.c:288` | `#define HKDF_SALT` |
-| `_POSIX_C_SOURCE` | macro | `include/config.c:13` | `#define _POSIX_C_SOURCE` |
-| `binary_dir` | function | `include/config.c:798` | `static const char *binary_dir(char *out, size_t outsz)` |
-| `bsb_config_load` | function | `include/config.c:655` | `int bsb_config_load(const char *path, bsb_config_t *cfg, char *err, size_t errlen)` |
-| `bsb_config_load_default` | function | `include/config.c:820` | `int bsb_config_load_default(bsb_config_t *cfg, char *err, size_t errlen)` |
-| `bsb_config_sleep_seconds` | function | `include/config.c:853` | `int bsb_config_sleep_seconds(const bsb_config_t *cfg)` |
-| `derive_keys_from_master` | function | `include/config.c:345` | `static void derive_keys_from_master(bsb_config_t *cfg)` |
-| `expect` | function | `include/config.c:156` | `static int expect(const char **pp, const char *end, char c)` |
-| `find_matching_brace` | function | `include/config.c:167` | `static const char *find_matching_brace(const char *p, const char *end)` |
-| `hex_to_bytes` | function | `include/config.c:269` | `static int hex_to_bytes(const char *hex, uint8_t *out, size_t outlen)` |
-| `hkdf_expand` | function | `include/config.c:305` | `static void hkdf_expand(const uint8_t *prk, size_t prk_len, const uint8_t *info, size_t info_len,...` |
-| `hkdf_extract` | function | `include/config.c:299` | `static void hkdf_extract(const uint8_t *salt, size_t salt_len, const uint8_t *ikm, size_t ikm_len...` |
-| `hkdf_sha256` | function | `include/config.c:337` | `static void hkdf_sha256(const uint8_t *ikm, size_t ikm_len, const uint8_t *salt, size_t salt_len,...` |
-| `hmac_sha256` | function | `include/config.c:292` | `static void hmac_sha256(const uint8_t *key, size_t key_len, const uint8_t *data, size_t data_len,...` |
-| `parse_backoff` | function | `include/config.c:620` | `static void parse_backoff(const char *p, const char *end, bsb_config_t *cfg)` |
-| `parse_bof` | function | `include/config.c:586` | `static void parse_bof(const char *p, const char *end, bsb_config_t *cfg)` |
-| `parse_c2` | function | `include/config.c:375` | `static void parse_c2(const char *p, const char *end, bsb_config_t *cfg)` |
-| `parse_crypto` | function | `include/config.c:419` | `static void parse_crypto(const char *p, const char *end, bsb_config_t *cfg)` |
-| `parse_network` | function | `include/config.c:518` | `static void parse_network(const char *p, const char *end, bsb_config_t *cfg)` |
-| `parse_timing` | function | `include/config.c:474` | `static void parse_timing(const char *p, const char *end, bsb_config_t *cfg)` |
-| `read_bool` | function | `include/config.c:137` | `static int read_bool(const char **pp, const char *end, int *out)` |
-| `read_int` | function | `include/config.c:113` | `static int read_int(const char **pp, const char *end, int *out)` |
-| `read_string` | function | `include/config.c:66` | `static int read_string(const char **pp, const char *end, char *out, size_t outsz)` |
-| `skip_value` | function | `include/config.c:203` | `static const char *skip_value(const char *p, const char *end)` |
-| `skip_ws` | function | `include/config.c:56` | `static const char *skip_ws(const char *p, const char *end)` |
-| `slurp` | function | `include/config.c:24` | `static char *slurp(const char *path, size_t *out_len)` |
-| `BSB_AES_KEY_BYTES` | macro | `include/config.h:25` | `#define BSB_AES_KEY_BYTES` |
-| `BSB_AES_KEY_HEX_LEN` | macro | `include/config.h:24` | `#define BSB_AES_KEY_HEX_LEN` |
-| `BSB_CONFIG_H` | macro | `include/config.h:14` | `#define BSB_CONFIG_H` |
-| `BSB_CONFIG_PATH_DEFAULT` | macro | `include/config.h:19` | `#define BSB_CONFIG_PATH_DEFAULT` |
-| `BSB_CONFIG_PATH_ENV` | macro | `include/config.h:20` | `#define BSB_CONFIG_PATH_ENV` |
-| `BSB_MAX_CLIENT_ID` | macro | `include/config.h:23` | `#define BSB_MAX_CLIENT_ID` |
-| `BSB_MAX_URI` | macro | `include/config.h:22` | `#define BSB_MAX_URI` |
-| `BSB_MAX_URL` | macro | `include/config.h:21` | `#define BSB_MAX_URL` |
-| `BSB_MAX_USER_AGENTS` | macro | `include/config.h:26` | `#define BSB_MAX_USER_AGENTS` |
-| `BSB_REPORT_URI_DEFAULT` | macro | `include/config.h:28` | `#define BSB_REPORT_URI_DEFAULT` |
-| `BSB_USER_AGENT_LEN` | macro | `include/config.h:27` | `#define BSB_USER_AGENT_LEN` |
-| `bsb_backoff_config_t` | struct | `include/config.h:70` | `` |
-| `bsb_bof_t` | struct | `include/config.h:64` | `` |
-| `bsb_c2_t` | struct | `include/config.h:30` | `` |
-| `bsb_config_load` | function | `include/config.h:89` | `int bsb_config_load(const char *path, bsb_config_t *cfg, char *err, size_t errlen);` |
-| `bsb_config_load_default` | function | `include/config.h:92` | `int bsb_config_load_default(bsb_config_t *cfg, char *err, size_t errlen);` |
-| `bsb_config_sleep_seconds` | function | `include/config.h:95` | `int bsb_config_sleep_seconds(const bsb_config_t *cfg);` |
-| `bsb_config_t` | struct | `include/config.h:76` | `` |
-| `bsb_crypto_t` | struct | `include/config.h:38` | `` |
-| `bsb_network_t` | struct | `include/config.h:56` | `` |
-| `bsb_timing_t` | struct | `include/config.h:48` | `` |
-| `_POSIX_C_SOURCE` | macro | `include/config_autogen.c:5` | `#define _POSIX_C_SOURCE` |
-| `bsb_config_load` | function | `include/config_autogen.c:375` | `int bsb_config_load(const char *path, bsb_config_t *cfg, char *err, size_t errlen)` |
-| `expect` | function | `include/config_autogen.c:93` | `static int expect(const char **pp, const char *end, char c)` |
-| `find_matching_brace` | function | `include/config_autogen.c:101` | `static const char *find_matching_brace(const char *p, const char *end)` |
-| `hex_to_bytes` | function | `include/config_autogen.c:165` | `static int hex_to_bytes(const char *hex, uint8_t *out, size_t outlen)` |
-| `parse_backoff` | function | `include/config_autogen.c:325` | `static void parse_backoff(const char *p, const char *end, bsb_config_t *cfg)` |
-| `parse_bof` | function | `include/config_autogen.c:300` | `static void parse_bof(const char *p, const char *end, bsb_config_t *cfg)` |
-| `parse_c2` | function | `include/config_autogen.c:177` | `static void parse_c2(const char *p, const char *end, bsb_config_t *cfg)` |
-| `parse_crypto` | function | `include/config_autogen.c:206` | `static void parse_crypto(const char *p, const char *end, bsb_config_t *cfg)` |
-| `parse_network` | function | `include/config_autogen.c:260` | `static void parse_network(const char *p, const char *end, bsb_config_t *cfg)` |
-| `parse_server` | function | `include/config_autogen.c:350` | `static void parse_server(const char *p, const char *end, bsb_config_t *cfg)` |
-| `parse_timing` | function | `include/config_autogen.c:227` | `static void parse_timing(const char *p, const char *end, bsb_config_t *cfg)` |
-| `read_bool` | function | `include/config_autogen.c:85` | `static int read_bool(const char **pp, const char *end, int *out)` |
-| `read_int` | function | `include/config_autogen.c:68` | `static int read_int(const char **pp, const char *end, int *out)` |
-| `read_string` | function | `include/config_autogen.c:40` | `static int read_string(const char **pp, const char *end, char *out, size_t outsz)` |
-| `skip_value` | function | `include/config_autogen.c:123` | `static const char *skip_value(const char *p, const char *end)` |
-| `skip_ws` | function | `include/config_autogen.c:34` | `static const char *skip_ws(const char *p, const char *end)` |
-| `slurp` | function | `include/config_autogen.c:16` | `static char *slurp(const char *path, size_t *out_len)` |
-| `BSB_CONFIG_AUTOGEN_H` | macro | `include/config_autogen.h:6` | `#define BSB_CONFIG_AUTOGEN_H` |
-| `bsb_backoff_t` | struct | `include/config_autogen.h:47` | `` |
-| `bsb_bof_t` | struct | `include/config_autogen.h:42` | `` |
-| `bsb_c2_t` | struct | `include/config_autogen.h:11` | `` |
-| `bsb_config_load` | function | `include/config_autogen.h:69` | `int bsb_config_load(const char *path, bsb_config_t *cfg, char *err, size_t errlen);` |
-| `bsb_config_load_default` | function | `include/config_autogen.h:72` | `int bsb_config_load_default(bsb_config_t *cfg, char *err, size_t errlen);` |
-| `bsb_config_sleep_seconds` | function | `include/config_autogen.h:75` | `int bsb_config_sleep_seconds(const bsb_config_t *cfg);` |
-| `bsb_config_t` | struct | `include/config_autogen.h:57` | `` |
-| `bsb_crypto_t` | struct | `include/config_autogen.h:21` | `` |
-| `bsb_network_t` | struct | `include/config_autogen.h:35` | `` |
-| `bsb_server_t` | struct | `include/config_autogen.h:52` | `` |
-| `bsb_timing_t` | struct | `include/config_autogen.h:28` | `` |
-| `_deep_merge` | function | `include/config_py.py:84` | `def _deep_merge(base, overlay)` |
-| `_derive_keys` | function | `include/config_py.py:65` | `def _derive_keys(master_key_bytes)` |
-| `load_config` | function | `include/config_py.py:94` | `def load_config(path)` |
-| `_deep_merge` | function | `include/config_py_autogen.py:80` | `def _deep_merge(base, overlay)` |
-| `_derive_keys` | function | `include/config_py_autogen.py:59` | `def _derive_keys(master_key_bytes)` |
-| `load_config` | function | `include/config_py_autogen.py:89` | `def load_config(path)` |
-| `CONTAINERIZED_BUILD_` | macro | `include/containerized_build_+_sbom.h:2` | `#define CONTAINERIZED_BUILD_` |
-| `HKDF_KEY_DERIVATION_H` | macro | `include/hkdf_key_derivation.h:2` | `#define HKDF_KEY_DERIVATION_H` |
-| `hkdf_key_derivation_process` | function | `include/hkdf_key_derivation.h:4` | `bool hkdf_key_derivation_process(void);` |
-| `IV_GENERATION_WITH_ENTROPY_VERIFICATION_H` | macro | `include/iv_generation_with_entropy_verification.h:2` | `#define IV_GENERATION_WITH_ENTROPY_VERIFICATION_H` |
-| `iv_generation_with_entropy_verification_process` | function | `include/iv_generation_with_entropy_verification.h:4` | `bool iv_generation_with_entropy_verification_process(void);` |
-| `MUTATION_TESTING_INTEGRATION_H` | macro | `include/mutation_testing_integration.h:2` | `#define MUTATION_TESTING_INTEGRATION_H` |
-| `mutation_testing_integration_process` | function | `include/mutation_testing_integration.h:4` | `bool mutation_testing_integration_process(void);` |
-| `PRE` | macro | `include/pre-commit_+_ci_hardening.h:2` | `#define PRE` |
-| `REPLAY_PROTECTION_H` | macro | `include/replay_protection.h:2` | `#define REPLAY_PROTECTION_H` |
-| `replay_protection_process` | function | `include/replay_protection.h:4` | `bool replay_protection_process(void);` |
-| `SOCKS5___HTTP_PROXY_SUPPORT_H` | macro | `include/socks5___http_proxy_support.h:2` | `#define SOCKS5___HTTP_PROXY_SUPPORT_H` |
-| `socks5___http_proxy_support_process` | function | `include/socks5___http_proxy_support.h:4` | `bool socks5___http_proxy_support_process(void);` |
-| `STRUCTURED_JSONL_LOGGING_H` | macro | `include/structured_jsonl_logging.h:2` | `#define STRUCTURED_JSONL_LOGGING_H` |
-| `structured_jsonl_logging_process` | function | `include/structured_jsonl_logging.h:4` | `bool structured_jsonl_logging_process(void);` |
-| `TLS_CLIENT_CERTIFICATE_AUTHENTICATION_H` | macro | `include/tls_client_certificate_authentication.h:2` | `#define TLS_CLIENT_CERTIFICATE_AUTHENTICATION_H` |
-| `tls_client_certificate_authentication_process` | function | `include/tls_client_certificate_authentication.h:4` | `bool tls_client_certificate_authentication_process(void);` |
-| `UNIFIED_CONFIG_SCHEMA_H` | macro | `include/unified_config_schema.h:2` | `#define UNIFIED_CONFIG_SCHEMA_H` |
-| `unified_config_schema_process` | function | `include/unified_config_schema.h:4` | `bool unified_config_schema_process(void);` |
-| `AT_FDCWD` | macro | `issudo.c:19` | `#define AT_FDCWD` |
-| `BeaconOutput` | function | `issudo.c:11` | `extern void BeaconOutput(int, const char *, int);` |
-| `BeaconPrintf` | function | `issudo.c:10` | `extern void BeaconPrintf(int, const char *, ...);` |
-| `CALLBACK_OUTPUT` | macro | `issudo.c:3` | `#define CALLBACK_OUTPUT` |
-| `NULL` | macro | `issudo.c:2` | `#define NULL` |
-| `SYS_close` | macro | `issudo.c:16` | `#define SYS_close` |
 
 Next: [SYMBOLS_p3.md](SYMBOLS_p3.md)

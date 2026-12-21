@@ -3,6 +3,169 @@ Previous: [SYMBOLS_p3.md](SYMBOLS_p3.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `test_search_order_env_wins` | function | `mutants/tests/test_config.py:98` | `def test_search_order_env_wins()` |
+| `test_search_order_falls_back_to_cwd_default` | function | `mutants/tests/test_config.py:115` | `def test_search_order_falls_back_to_cwd_default()` |
+| `main` | function | `mutants/tests/test_containerized_build_+_sbom_c.c:21` | `int main(void)` |
+| `compile_harness` | function | `mutants/tests/test_crypto.py:27` | `def compile_harness()` |
+| `main` | function | `mutants/tests/test_crypto.py:126` | `def main()` |
+| `run` | function | `mutants/tests/test_crypto.py:50` | `def run(plaintext, key_hex)` |
+| `test_block_boundary` | function | `mutants/tests/test_crypto.py:63` | `def test_block_boundary()` |
+| `test_known_ciphertext` | function | `mutants/tests/test_crypto.py:74` | `def test_known_ciphertext()` |
+| `test_longer_than_block` | function | `mutants/tests/test_crypto.py:68` | `def test_longer_than_block()` |
+| `test_python_can_decrypt_c_ciphertext` | function | `mutants/tests/test_crypto.py:93` | `def test_python_can_decrypt_c_ciphertext()` |
+| `test_short` | function | `mutants/tests/test_crypto.py:59` | `def test_short()` |
+| `TestHKDFKeyDerivation` | class | `mutants/tests/test_hkdf_key_derivation.py:18` | `class TestHKDFKeyDerivation` |
+| `test_placeholder_fails_initially` | method | `mutants/tests/test_hkdf_key_derivation.py:21` | `def test_placeholder_fails_initially(self)` |
+| `main` | function | `mutants/tests/test_hkdf_key_derivation_c.c:21` | `int main(void)` |
+| `test_hkdf_key_derivation_placeholder` | function | `mutants/tests/test_hkdf_key_derivation_c.c:14` | `static void test_hkdf_key_derivation_placeholder(void **state)` |
+| `main` | function | `mutants/tests/test_install_deploy.py:120` | `def main()` |
+| `make_all` | function | `mutants/tests/test_install_deploy.py:23` | `def make_all()` |
+| `run_beacon` | function | `mutants/tests/test_install_deploy.py:29` | `def run_beacon(binary, cwd)` |
+| `test_build_beacon_lands_alongside_config` | function | `mutants/tests/test_install_deploy.py:56` | `def test_build_beacon_lands_alongside_config()` |
+| `test_clean_removes_everything` | function | `mutants/tests/test_install_deploy.py:98` | `def test_clean_removes_everything()` |
+| `test_staged_beacon_runs_from_any_cwd` | function | `mutants/tests/test_install_deploy.py:75` | `def test_staged_beacon_runs_from_any_cwd()` |
+| `test_staged_bofs_are_present` | function | `mutants/tests/test_install_deploy.py:90` | `def test_staged_bofs_are_present()` |
+| `test_staged_files_have_correct_modes` | function | `mutants/tests/test_install_deploy.py:67` | `def test_staged_files_have_correct_modes()` |
+| `TestIVGenerationwithEntropyVerification` | class | `mutants/tests/test_iv_generation_with_entropy_verification.py:18` | `class TestIVGenerationwithEntropyVerification` |
+| `test_placeholder_fails_initially` | method | `mutants/tests/test_iv_generation_with_entropy_verification.py:21` | `def test_placeholder_fails_initially(self)` |
+| `main` | function | `mutants/tests/test_iv_generation_with_entropy_verification_c.c:21` | `int main(void)` |
+| `test_iv_generation_with_entropy_verification_placeholder` | function | `mutants/tests/test_iv_generation_with_entropy_verification_c.c:14` | `static void test_iv_generation_with_entropy_verification_placeholder(void **state)` |
+| `TestMutationTestingIntegration` | class | `mutants/tests/test_mutation_testing_integration.py:18` | `class TestMutationTestingIntegration` |
+| `test_placeholder_fails_initially` | method | `mutants/tests/test_mutation_testing_integration.py:21` | `def test_placeholder_fails_initially(self)` |
+| `main` | function | `mutants/tests/test_mutation_testing_integration_c.c:21` | `int main(void)` |
+| `test_mutation_testing_integration_placeholder` | function | `mutants/tests/test_mutation_testing_integration_c.c:14` | `static void test_mutation_testing_integration_placeholder(void **state)` |
+| `main` | function | `mutants/tests/test_pre-commit_+_ci_hardening_c.c:21` | `int main(void)` |
+| `TestReplayProtection` | class | `mutants/tests/test_replay_protection.py:18` | `class TestReplayProtection` |
+| `test_placeholder_fails_initially` | method | `mutants/tests/test_replay_protection.py:21` | `def test_placeholder_fails_initially(self)` |
+| `main` | function | `mutants/tests/test_replay_protection_c.c:21` | `int main(void)` |
+| `test_replay_protection_placeholder` | function | `mutants/tests/test_replay_protection_c.c:14` | `static void test_replay_protection_placeholder(void **state)` |
+| `TestSOCKS5HTTPProxySupport` | class | `mutants/tests/test_socks5___http_proxy_support.py:18` | `class TestSOCKS5HTTPProxySupport` |
+| `test_placeholder_fails_initially` | method | `mutants/tests/test_socks5___http_proxy_support.py:21` | `def test_placeholder_fails_initially(self)` |
+| `main` | function | `mutants/tests/test_socks5___http_proxy_support_c.c:21` | `int main(void)` |
+| `test_socks5___http_proxy_support_placeholder` | function | `mutants/tests/test_socks5___http_proxy_support_c.c:14` | `static void test_socks5___http_proxy_support_placeholder(void **state)` |
+| `TestStructuredJSONLLogging` | class | `mutants/tests/test_structured_jsonl_logging.py:18` | `class TestStructuredJSONLLogging` |
+| `test_placeholder_fails_initially` | method | `mutants/tests/test_structured_jsonl_logging.py:21` | `def test_placeholder_fails_initially(self)` |
+| `main` | function | `mutants/tests/test_structured_jsonl_logging_c.c:21` | `int main(void)` |
+| `test_structured_jsonl_logging_placeholder` | function | `mutants/tests/test_structured_jsonl_logging_c.c:14` | `static void test_structured_jsonl_logging_placeholder(void **state)` |
+| `TestTLSClientCertificateAuthentication` | class | `mutants/tests/test_tls_client_certificate_authentication.py:18` | `class TestTLSClientCertificateAuthentication` |
+| `test_placeholder_fails_initially` | method | `mutants/tests/test_tls_client_certificate_authentication.py:21` | `def test_placeholder_fails_initially(self)` |
+| `main` | function | `mutants/tests/test_tls_client_certificate_authentication_c.c:21` | `int main(void)` |
+| `test_tls_client_certificate_authentication_placeholder` | function | `mutants/tests/test_tls_client_certificate_authentication_c.c:14` | `static void test_tls_client_certificate_authentication_placeholder(void **state)` |
+| `TestUnifiedConfigSchema` | class | `mutants/tests/test_unified_config_schema.py:18` | `class TestUnifiedConfigSchema` |
+| `test_placeholder_fails_initially` | method | `mutants/tests/test_unified_config_schema.py:21` | `def test_placeholder_fails_initially(self)` |
+| `main` | function | `mutants/tests/test_unified_config_schema_c.c:21` | `int main(void)` |
+| `test_unified_config_schema_placeholder` | function | `mutants/tests/test_unified_config_schema_c.c:14` | `static void test_unified_config_schema_placeholder(void **state)` |
+| `apply_mutation` | function | `scripts/mutation_test_c.py:103` | `def apply_mutation(content, line_num, mutated_line)` |
+| `compile_and_test` | function | `scripts/mutation_test_c.py:111` | `def compile_and_test(mutant_dir, test_name)` |
+| `find_mutable_lines` | function | `scripts/mutation_test_c.py:82` | `def find_mutable_lines(content)` |
+| `main` | function | `scripts/mutation_test_c.py:222` | `def main()` |
+| `run_mutation_test` | function | `scripts/mutation_test_c.py:136` | `def run_mutation_test()` |
+| `should_mutate` | function | `scripts/mutation_test_c.py:73` | `def should_mutate(filepath)` |
+| `async_i_o_for_beacon_process` | function | `src/async_i_o_for_beacon.c:6` | `bool async_i_o_for_beacon_process(void)` |
+| `beacon_heartbeat___health_endpoint_process` | function | `src/beacon_heartbeat___health_endpoint.c:6` | `bool beacon_heartbeat___health_endpoint_process(void)` |
+| `bof_api_versioning_process` | function | `src/bof_api_versioning.c:6` | `bool bof_api_versioning_process(void)` |
+| `bof_path_traversal_hardening_process` | function | `src/bof_path_traversal_hardening.c:6` | `bool bof_path_traversal_hardening_process(void)` |
+| `bof_streaming_` | function | `src/bof_streaming_(large_outputs).c:6` | `bool bof_streaming_(large_outputs)_process(void)` |
+| `c2_rest_api_process` | function | `src/c2_rest_api.c:6` | `bool c2_rest_api_process(void)` |
+| `certificate_pinning___tofu_process` | function | `src/certificate_pinning___tofu.c:6` | `bool certificate_pinning___tofu_process(void)` |
+| `command_execution_via_execve_process` | function | `src/command_execution_via_execve.c:6` | `bool command_execution_via_execve_process(void)` |
+| `hkdf_key_derivation_process` | function | `src/hkdf_key_derivation.c:6` | `bool hkdf_key_derivation_process(void)` |
+| `iv_generation_with_entropy_verification_process` | function | `src/iv_generation_with_entropy_verification.c:6` | `bool iv_generation_with_entropy_verification_process(void)` |
+| `mutation_testing_integration_process` | function | `src/mutation_testing_integration.c:6` | `bool mutation_testing_integration_process(void)` |
+| `replay_protection_process` | function | `src/replay_protection.c:6` | `bool replay_protection_process(void)` |
+| `socks5___http_proxy_support_process` | function | `src/socks5___http_proxy_support.c:6` | `bool socks5___http_proxy_support_process(void)` |
+| `structured_jsonl_logging_process` | function | `src/structured_jsonl_logging.c:6` | `bool structured_jsonl_logging_process(void)` |
+| `tls_client_certificate_authentication_process` | function | `src/tls_client_certificate_authentication.c:6` | `bool tls_client_certificate_authentication_process(void)` |
+| `unified_config_schema_process` | function | `src/unified_config_schema.c:6` | `bool unified_config_schema_process(void)` |
+| `main` | function | `tests/config_harness.c:24` | `int main(void)` |
+| `hex_to_bytes` | function | `tests/crypto_harness.c:12` | `static int hex_to_bytes(const char *hex, unsigned char *out, size_t outlen)` |
+| `main` | function | `tests/crypto_harness.c:27` | `int main(int argc, char **argv)` |
+| `compile_beacon` | function | `tests/test_beacon_build.py:43` | `def compile_beacon()` |
+| `ensure_beacon` | function | `tests/test_beacon_build.py:79` | `def ensure_beacon()` |
+| `have_headers` | function | `tests/test_beacon_build.py:29` | `def have_headers()` |
+| `inspect_binary` | function | `tests/test_beacon_build.py:74` | `def inspect_binary()` |
+| `main` | function | `tests/test_beacon_build.py:132` | `def main()` |
+| `test_beacon_compiles_and_links` | function | `tests/test_beacon_build.py:93` | `def test_beacon_compiles_and_links()` |
+| `test_beacon_exposes_bof_api` | function | `tests/test_beacon_build.py:102` | `def test_beacon_exposes_bof_api()` |
+| `test_beacon_exposes_elf_loader` | function | `tests/test_beacon_build.py:122` | `def test_beacon_exposes_elf_loader()` |
+| `compile_bof` | function | `tests/test_bof_compile.py:21` | `def compile_bof(name)` |
+| `inspect_symbols` | function | `tests/test_bof_compile.py:44` | `def inspect_symbols(obj_path)` |
+| `main` | function | `tests/test_bof_compile.py:118` | `def main()` |
+| `test_compile_all` | function | `tests/test_bof_compile.py:62` | `def test_compile_all()` |
+| `test_export_go` | function | `tests/test_bof_compile.py:71` | `def test_export_go()` |
+| `test_no_libc_leak` | function | `tests/test_bof_compile.py:97` | `def test_no_libc_leak()` |
+| `test_unresolved_beacon_api` | function | `tests/test_bof_compile.py:79` | `def test_unresolved_beacon_api()` |
+| `TestBOFPathTraversalConfig` | class | `tests/test_bof_path_traversal.py:25` | `class TestBOFPathTraversalConfig` |
+| `TestBOFPathTraversalMutationResistance` | class | `tests/test_bof_path_traversal.py:175` | `class TestBOFPathTraversalMutationResistance` |
+| `TestBOFPathTraversalServer` | class | `tests/test_bof_path_traversal.py:36` | `class TestBOFPathTraversalServer` |
+| `test_absolute_path_rejected` | method | `tests/test_bof_path_traversal.py:89` | `def test_absolute_path_rejected(self)` |
+| `test_basename_not_sufficient_protection` | method | `tests/test_bof_path_traversal.py:178` | `def test_basename_not_sufficient_protection(self)` |
+| `test_case_sensitivity_on_linux` | method | `tests/test_bof_path_traversal.py:216` | `def test_case_sensitivity_on_linux(self)` |
+| `test_double_url_encoded_traversal_rejected` | method | `tests/test_bof_path_traversal.py:114` | `def test_double_url_encoded_traversal_rejected(self)` |
+| `test_normal_bof_name_served` | method | `tests/test_bof_path_traversal.py:39` | `def test_normal_bof_name_served(self)` |
+| `test_null_byte_injection_rejected` | method | `tests/test_bof_path_traversal.py:126` | `def test_null_byte_injection_rejected(self)` |
+| `test_path_traversal_multiple_parent_dirs_rejected` | method | `tests/test_bof_path_traversal.py:65` | `def test_path_traversal_multiple_parent_dirs_rejected(self)` |
+| `test_path_traversal_parent_dir_rejected` | method | `tests/test_bof_path_traversal.py:53` | `def test_path_traversal_parent_dir_rejected(self)` |
+| `test_path_traversal_with_subdir_rejected` | method | `tests/test_bof_path_traversal.py:77` | `def test_path_traversal_with_subdir_rejected(self)` |
+| `test_realpath_prefix_check_not_mutated` | method | `tests/test_bof_path_traversal.py:186` | `def test_realpath_prefix_check_not_mutated(self)` |
+| `test_symlink_outside_upload_dir_rejected` | method | `tests/test_bof_path_traversal.py:156` | `def test_symlink_outside_upload_dir_rejected(self)` |
+| `test_unicode_normalization_not_mutated` | method | `tests/test_bof_path_traversal.py:234` | `def test_unicode_normalization_not_mutated(self)` |
+| `test_upload_dir_config_exists` | method | `tests/test_bof_path_traversal.py:28` | `def test_upload_dir_config_exists(self)` |
+| `test_upload_dir_symlink_escape_prevented` | method | `tests/test_bof_path_traversal.py:138` | `def test_upload_dir_symlink_escape_prevented(self)` |
+| `test_url_encoded_traversal_rejected` | method | `tests/test_bof_path_traversal.py:101` | `def test_url_encoded_traversal_rejected(self)` |
+| `test_bof_bss_and_data_remain_writable` | function | `tests/test_bof_writable_sections.py:65` | `def test_bof_bss_and_data_remain_writable(tmp_path)` |
+| `TestC2BeaconBOFIntegration` | class | `tests/test_c2_beacon_bof_integration.py:34` | `class TestC2BeaconBOFIntegration` |
+| `_free_port` | method | `tests/test_c2_beacon_bof_integration.py:76` | `def _free_port(self)` |
+| `_run_server` | method | `tests/test_c2_beacon_bof_integration.py:283` | `def _run_server(self, cfg, state)` |
+| `_wait_for_bof_result` | method | `tests/test_c2_beacon_bof_integration.py:98` | `def _wait_for_bof_result(self, state, client_id, timeout)` |
+| `_wait_for_server_ready` | method | `tests/test_c2_beacon_bof_integration.py:84` | `def _wait_for_server_ready(self, host, port, timeout)` |
+| `_wait_for_server_ready` | method | `tests/test_c2_beacon_bof_integration.py:286` | `def _wait_for_server_ready(self, host, port, timeout)` |
+| `setup_method` | method | `tests/test_c2_beacon_bof_integration.py:37` | `def setup_method(self)` |
+| `teardown_method` | method | `tests/test_c2_beacon_bof_integration.py:71` | `def teardown_method(self)` |
+| `test_beacon_executes_whoami_bof` | method | `tests/test_c2_beacon_bof_integration.py:118` | `def test_beacon_executes_whoami_bof(self)` |
+| `test_c2_beacon_bof_integration` | function | `tests/test_c2_beacon_bof_integration.py:300` | `def test_c2_beacon_bof_integration()` |
+| `_free_port` | function | `tests/test_c2_http_e2e.py:45` | `def _free_port()` |
+| `_recv_response` | function | `tests/test_c2_http_e2e.py:53` | `def _recv_response(sock, timeout)` |
+| `encode` | function | `tests/test_c2_http_e2e.py:288` | `def encode(s)` |
+| `main` | function | `tests/test_c2_http_e2e.py:422` | `def main()` |
+| `test_fragmented_post_is_dispatched_as_http` | function | `tests/test_c2_http_e2e.py:347` | `def test_fragmented_post_is_dispatched_as_http()` |
+| `test_gopher_legacy_still_works` | function | `tests/test_c2_http_e2e.py:192` | `def test_gopher_legacy_still_works()` |
+| `test_http_get_poll_returns_encrypted_command` | function | `tests/test_c2_http_e2e.py:67` | `def test_http_get_poll_returns_encrypted_command()` |
+| `test_http_post_report_writes_log` | function | `tests/test_c2_http_e2e.py:122` | `def test_http_post_report_writes_log()` |
+| `test_http_post_with_url_encoded_b64_payload` | function | `tests/test_c2_http_e2e.py:246` | `def test_http_post_with_url_encoded_b64_payload()` |
+| `main` | function | `tests/test_c2_server.py:145` | `def main()` |
+| `make_state` | function | `tests/test_c2_server.py:41` | `def make_state(tmp)` |
+| `test_bof_not_found` | function | `tests/test_c2_server.py:96` | `def test_bof_not_found()` |
+| `test_bof_serves_existing_file` | function | `tests/test_c2_server.py:103` | `def test_bof_serves_existing_file()` |
+| `test_get_command_empty` | function | `tests/test_c2_server.py:48` | `def test_get_command_empty()` |
+| `test_get_command_queued` | function | `tests/test_c2_server.py:60` | `def test_get_command_queued()` |
+| `test_path_traversal_in_bof_name` | function | `tests/test_c2_server.py:122` | `def test_path_traversal_in_bof_name()` |
+| `test_report_writes_log` | function | `tests/test_c2_server.py:71` | `def test_report_writes_log()` |
+| `test_roundtrip_empty` | function | `tests/test_c2_server.py:131` | `def test_roundtrip_empty()` |
+| `test_roundtrip_text` | function | `tests/test_c2_server.py:138` | `def test_roundtrip_text()` |
+| `test_unknown_selector` | function | `tests/test_c2_server.py:115` | `def test_unknown_selector()` |
+| `Handler` | class | `tests/test_certificate_pinning.py:155` | `class Handler(BaseHTTPRequestHandler)` |
+| `TestCertificatePinningCConfig` | class | `tests/test_certificate_pinning.py:86` | `class TestCertificatePinningCConfig` |
+| `TestCertificatePinningConfig` | class | `tests/test_certificate_pinning.py:23` | `class TestCertificatePinningConfig` |
+| `TestCertificatePinningIntegration` | class | `tests/test_certificate_pinning.py:96` | `class TestCertificatePinningIntegration` |
+| `TestCertificatePinningMutationResistance` | class | `tests/test_certificate_pinning.py:321` | `class TestCertificatePinningMutationResistance` |
+| `_free_port` | method | `tests/test_certificate_pinning.py:106` | `def _free_port(self)` |
+| `_gen_cert_and_pin` | method | `tests/test_certificate_pinning.py:114` | `def _gen_cert_and_pin(self)` |
+| `_run` | function | `tests/test_certificate_pinning.py:171` | `def _run()` |
+| `_run_beacon_with_bof_tls` | method | `tests/test_certificate_pinning.py:181` | `def _run_beacon_with_bof_tls(self, cert_pem, key_pem, pin_hex)` |
+| `_start_tls_server` | method | `tests/test_certificate_pinning.py:149` | `def _start_tls_server(self, port, cert_pem, key_pem, body)` |
+| `do_GET` | method | `tests/test_certificate_pinning.py:156` | `def do_GET(self)` |
+| `log_message` | method | `tests/test_certificate_pinning.py:162` | `def log_message(self)` |
+| `test_beacon_rejects_mismatched_certificate` | method | `tests/test_certificate_pinning.py:293` | `def test_beacon_rejects_mismatched_certificate(self)` |
+| `test_beacon_verifies_pinned_certificate` | method | `tests/test_certificate_pinning.py:282` | `def test_beacon_verifies_pinned_certificate(self)` |
+| `test_c_config_parses_fingerprint_field` | method | `tests/test_certificate_pinning.py:89` | `def test_c_config_parses_fingerprint_field(self)` |
+| `test_config_defaults_to_empty_fingerprint` | method | `tests/test_certificate_pinning.py:73` | `def test_config_defaults_to_empty_fingerprint(self)` |
+| `test_config_loads_empty_fingerprint` | method | `tests/test_certificate_pinning.py:26` | `def test_config_loads_empty_fingerprint(self)` |
+| `test_config_loads_valid_fingerprint` | method | `tests/test_certificate_pinning.py:38` | `def test_config_loads_valid_fingerprint(self)` |
+| `test_config_rejects_invalid_fingerprint_length` | method | `tests/test_certificate_pinning.py:51` | `def test_config_rejects_invalid_fingerprint_length(self)` |
+| `test_config_rejects_non_hex_fingerprint` | method | `tests/test_certificate_pinning.py:62` | `def test_config_rejects_non_hex_fingerprint(self)` |
+| `test_fingerprint_empty_check_not_mutated_to_always_true` | method | `tests/test_certificate_pinning.py:324` | `def test_fingerprint_empty_check_not_mutated_to_always_true(self)` |
+| `test_fingerprint_hex_validation_not_mutated` | method | `tests/test_certificate_pinning.py:334` | `def test_fingerprint_hex_validation_not_mutated(self)` |
 | `test_pin_option_set_only_when_fingerprint_present` | method | `tests/test_certificate_pinning.py:346` | `def test_pin_option_set_only_when_fingerprint_present(self)` |
 | `test_tofu_first_connection_stores_fingerprint` | method | `tests/test_certificate_pinning.py:307` | `def test_tofu_first_connection_stores_fingerprint(self)` |
 | `main` | function | `tests/test_certificate_pinning_c.c:90` | `int main(void)` |

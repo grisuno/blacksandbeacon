@@ -4,14 +4,14 @@
 
 ## Definition
 
-This community groups 6 file(s) rooted at `tests` with dominant language c (cohesion 0.83). Central symbols: `BSB_AES_KEY_BYTES`, `BSB_AES_KEY_HEX_LEN`, `BSB_CONFIG_H`, `BSB_CONFIG_PATH_DEFAULT`, `BSB_CONFIG_PATH_ENV`, `BSB_MAX_CLIENT_ID`, `BSB_MAX_URI`, `BSB_MAX_URL`. Core file: `include/config.c` (28 symbols).
+This community groups 6 file(s) rooted at `tests` with dominant language c (cohesion 0.83). Central symbols: `BSB_AES_KEY_BYTES`, `BSB_AES_KEY_HEX_LEN`, `BSB_CONFIG_H`, `BSB_CONFIG_PATH_DEFAULT`, `BSB_CONFIG_PATH_ENV`, `BSB_MAX_CLIENT_ID`, `BSB_MAX_URI`, `BSB_MAX_URL`. Core file: `include/config.c` (29 symbols).
 
 ## Files
 
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
-| `include/config.c` | c | infrastructure | 28 | no |
-| `include/config.h` | h | infrastructure | 21 | no |
+| `include/config.c` | c | infrastructure | 29 | no |
+| `include/config.h` | h | infrastructure | 22 | no |
 | `mutants/tests/config_harness.c` | c | infrastructure | 1 | no |
 | `tests/config_harness.c` | c | infrastructure | 1 | no |
 | `tests/test_certificate_pinning_c.c` | c | testing | 5 | no |
@@ -42,13 +42,13 @@ This community groups 6 file(s) rooted at `tests` with dominant language c (cohe
 - `parse_timing` (function, `include/config.c:474`) `static void parse_timing(const char *p, const char *end, bsb_config_t *cfg)`
 - `parse_network` (function, `include/config.c:518`) `static void parse_network(const char *p, const char *end, bsb_config_t *cfg)`
 - `parse_bof` (function, `include/config.c:586`) `static void parse_bof(const char *p, const char *end, bsb_config_t *cfg)`
-- `parse_backoff` (function, `include/config.c:620`) `static void parse_backoff(const char *p, const char *end, bsb_config_t *cfg)`
-- `bsb_config_load` (function, `include/config.c:655`) `int bsb_config_load(const char *path, bsb_config_t *cfg, char *err, size_t errle` - } else { p = skip_value(p, end); if (!p) return; } p = skip_ws(p, end); if (p < end && *p == ',') p+
-- `binary_dir` (function, `include/config.c:798`) `static const char *binary_dir(char *out, size_t outsz)` - Return the directory the running binary lives in, or NULL if we cannot resolve it (e.g. on platforms
-- `bsb_config_load_default` (function, `include/config.c:820`) `int bsb_config_load_default(bsb_config_t *cfg, char *err, size_t errlen)`
-- `bsb_config_sleep_seconds` (function, `include/config.c:853`) `int bsb_config_sleep_seconds(const bsb_config_t *cfg)`
+- `parse_stealth` (function, `include/config.c:620`) `static void parse_stealth(const char *p, const char *end, bsb_config_t *cfg)`
+- `parse_backoff` (function, `include/config.c:674`) `static void parse_backoff(const char *p, const char *end, bsb_config_t *cfg)`
+- `bsb_config_load` (function, `include/config.c:709`) `int bsb_config_load(const char *path, bsb_config_t *cfg, char *err, size_t errle` - } else { p = skip_value(p, end); if (!p) return; } p = skip_ws(p, end); if (p < end && *p == ',') p+
+- `binary_dir` (function, `include/config.c:860`) `static const char *binary_dir(char *out, size_t outsz)` - Return the directory the running binary lives in, or NULL if we cannot resolve it (e.g. on platforms
+- `bsb_config_load_default` (function, `include/config.c:882`) `int bsb_config_load_default(bsb_config_t *cfg, char *err, size_t errlen)`
+- `bsb_config_sleep_seconds` (function, `include/config.c:915`) `int bsb_config_sleep_seconds(const bsb_config_t *cfg)`
 - `BSB_CONFIG_H` (macro, `include/config.h:14`) `#define BSB_CONFIG_H`
-- `BSB_CONFIG_PATH_DEFAULT` (macro, `include/config.h:19`) `#define BSB_CONFIG_PATH_DEFAULT`
 
 ## Internal vs External Edges
 
@@ -58,11 +58,11 @@ This community groups 6 file(s) rooted at `tests` with dominant language c (cohe
 ## Connections
 
 - [EXTRACTED] depends_on community 0 <-> 4 (strength 0.9): Extracted import edge crosses communities: include/beacon_common.h imports include/config.h.
-- [INFERRED] duplicates community 4 <-> 24 (strength 0.56): Inferred duplicated scope: communities 4 and 24 share 25 symbols (Jaccard 0.40), e.g. `_POSIX_C_SOURCE`, `bsb_bof_t`, `bsb_c2_t`, `bsb_config_load`, `bsb_config_load_default`, `bsb_config_sleep_seconds`. Candidate for consolidation.
+- [INFERRED] duplicates community 4 <-> 26 (strength 0.55): Inferred duplicated scope: communities 4 and 26 share 25 symbols (Jaccard 0.38), e.g. `_POSIX_C_SOURCE`, `bsb_bof_t`, `bsb_c2_t`, `bsb_config_load`, `bsb_config_load_default`, `bsb_config_sleep_seconds`. Candidate for consolidation.
 
 ## Risks
 
-- [dataflow DEAD_STORE] `include/config.c:810` `binary_dir` `slash`: `slash` assigned at line 810 but never read afterwards.
+- [dataflow DEAD_STORE] `include/config.c:872` `binary_dir` `slash`: `slash` assigned at line 872 but never read afterwards.
 
 ## Open Questions
 

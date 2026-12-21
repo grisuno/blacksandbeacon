@@ -102,6 +102,29 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md), [SYMBOLS_p3.md]
 | `infrastructure` | function | `beacons/v3/beacon.c:8` | `*  * All shared infrastructure (HTTP client, crypto, BOF loader)  * lives in beacon_common.c. Thi...` |
 | `main` | function | `beacons/v3/beacon.c:207` | `int main(void)` |
 | `report_result` | function | `beacons/v3/beacon.c:62` | `static void report_result(const bsb_config_t *cfg, const char *command, const char *output,      ...` |
+| `BSB_BUILD_NONCE` | macro | `beacons/v4/beacon.c:39` | `#define BSB_BUILD_NONCE` |
+| `BSB_MAX_ARGS` | macro | `beacons/v4/beacon.c:44` | `#define BSB_MAX_ARGS` |
+| `BSB_OUTPUT_MAX` | macro | `beacons/v4/beacon.c:43` | `#define BSB_OUTPUT_MAX` |
+| `_GNU_SOURCE` | macro | `beacons/v4/beacon.c:10` | `#define _GNU_SOURCE` |
+| `bsb_hex_decode` | function | `beacons/v4/beacon.c:90` | `static int bsb_hex_decode(const char *hex, uint8_t **out, size_t *out_len)` |
+| `cfg_seal` | function | `beacons/v4/beacon.c:58` | `static void cfg_seal(bsb_config_t *cfg)` |
+| `cfg_unseal` | function | `beacons/v4/beacon.c:67` | `static void cfg_unseal(bsb_config_t *cfg)` |
+| `compile_message` | function | `beacons/v4/beacon.c:204` | `static char *compile_message(const char *fmt, ...)` |
+| `cvm_call` | function | `beacons/v4/beacon.c:267` | `static char *cvm_call(const char *slot, const char *func, char *args_text)` |
+| `cvm_execute` | function | `beacons/v4/beacon.c:214` | `static char *cvm_execute(const bsb_config_t *cfg, const uint8_t *src, size_t len)` |
+| `cvm_list` | function | `beacons/v4/beacon.c:284` | `static char *cvm_list(void)` |
+| `cvm_load` | function | `beacons/v4/beacon.c:243` | `static char *cvm_load(const bsb_config_t *cfg, const char *slot, const uint8_t *src, size_t len)` |
+| `elf_child` | function | `beacons/v4/beacon.c:309` | `static int elf_child(void *arg)` |
+| `elf_job` | struct | `beacons/v4/beacon.c:304` | `` |
+| `execute_bof` | function | `beacons/v4/beacon.c:395` | `static char *execute_bof(const bsb_config_t *cfg, const char *command)` |
+| `execute_command` | function | `beacons/v4/beacon.c:440` | `static char *execute_command(const bsb_config_t *cfg, const char *command)` |
+| `main` | function | `beacons/v4/beacon.c:534` | `int main(int argc, char **argv)` |
+| `on_signal` | function | `beacons/v4/beacon.c:52` | `static void on_signal(int sig)` |
+| `recon_output` | function | `beacons/v4/beacon.c:371` | `static char *recon_output(const bsb_config_t *cfg)` |
+| `report_result` | function | `beacons/v4/beacon.c:130` | `static void report_result(const bsb_config_t *cfg, const char *command, const char *output,      ...` |
+| `run_elf_payload` | function | `beacons/v4/beacon.c:321` | `static char *run_elf_payload(const uint8_t *data, size_t len)` |
+| `sleep_sealed` | function | `beacons/v4/beacon.c:76` | `static void sleep_sealed(bsb_config_t *cfg, int seconds)` |
+| `wipe_state` | function | `beacons/v4/beacon.c:84` | `static void wipe_state(bsb_config_t *cfg)` |
 | `__attribute__` | function | `bof.c:4` | `__attribute__((used)) __attribute__((visibility("default"))) void go(char *args, int alen)` |
 | `go` | function | `bof/cat/bof.c:15` | `void go(char *args, int alen)` |
 | `AT_FDCWD` | macro | `bof/cat/cat.c:18` | `#define AT_FDCWD` |
@@ -473,28 +496,5 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md), [SYMBOLS_p3.md]
 | `cJSON_Parse` | function | `cJSON.h:152` | `* cJSON_Parse (with cJSON_Delete) and cJSON_Print (with stdlib free, cJSON_Hooks.free_fn, or * cJSON_free as...` |
 | `cJSON_Raw` | macro | `cJSON.h:92` | `#define cJSON_Raw` |
 | `cJSON_SetBoolValue` | macro | `cJSON.h:324` | `#define cJSON_SetBoolValue(object, boolValue)` |
-| `cJSON_SetIntValue` | macro | `cJSON.h:312` | `#define cJSON_SetIntValue(object, number)` |
-| `cJSON_SetNumberValue` | macro | `cJSON.h:316` | `#define cJSON_SetNumberValue(object, number)` |
-| `cJSON_String` | macro | `cJSON.h:89` | `#define cJSON_String` |
-| `cJSON_StringIsConst` | macro | `cJSON.h:95` | `#define cJSON_StringIsConst` |
-| `cJSON_True` | macro | `cJSON.h:86` | `#define cJSON_True` |
-| `cJSON__h` | macro | `cJSON.h:24` | `#define cJSON__h` |
-| `cJSON_bool` | type_alias | `cJSON.h:130` | `typedef int cJSON_bool;` |
-| `next` | variable | `cJSON.h:27` | `extern "C" { #endif #if !defined(__WINDOWS__) && \ (defined(WIN32) \|\| defined(WIN64) \|\| defined(_MSC_VER) \|\|...` |
-| `sensitive` | function | `cJSON.h:286` | `* sensitive (1) or case insensitive (0) */ CJSON_PUBLIC(cJSON_bool) cJSON_Compare(const cJSON *const a, const cJSON...` |
-| `that` | function | `cJSON.h:247` | `* that (item->type & cJSON_StringIsConst) is zero before writing to `item->string` */ CJSON_PUBLIC(cJSON_bool)...` |
-| `c_field_name` | function | `config/generate_parsers.py:48` | `def c_field_name(json_name)` |
-| `c_type_from_schema` | function | `config/generate_parsers.py:30` | `def c_type_from_schema(prop, required)` |
-| `generate_c_parser` | function | `config/generate_parsers.py:136` | `def generate_c_parser(schema)` |
-| `generate_c_structs` | function | `config/generate_parsers.py:53` | `def generate_c_structs(schema)` |
-| `generate_python_loader` | function | `config/generate_parsers.py:465` | `def generate_python_loader(schema)` |
-| `load_schema` | function | `config/generate_parsers.py:25` | `def load_schema()` |
-| `main` | function | `config/generate_parsers.py:615` | `def main()` |
-| `ensure_dir` | function | `contract_agent.py:29` | `def ensure_dir(path)` |
-| `extract_contracts` | function | `contract_agent.py:41` | `def extract_contracts(claude_content)` |
-| `git` | function | `contract_agent.py:33` | `def git()` |
-| `git_commit_and_branch` | function | `contract_agent.py:275` | `def git_commit_and_branch(contract_name)` |
-| `main` | function | `contract_agent.py:316` | `def main()` |
-| `make_target` | function | `contract_agent.py:37` | `def make_target(target)` |
 
 Next: [SYMBOLS_p2.md](SYMBOLS_p2.md)

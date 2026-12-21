@@ -256,7 +256,7 @@ Pages: [KB_include.md](KB_include.md), [KB_include_p2.md](KB_include_p2.md)
   - `BSB_CMD_ID_MAX` (macro, line 195) `#define BSB_CMD_ID_MAX`
   - `BSB_CMD_ID_MEMORY` (macro, line 196) `#define BSB_CMD_ID_MEMORY`
 - Depends on: `include/config.h`
-- Imported by: `beacons/v1/beacon.c`, `beacons/v2/beacon.c`, `beacons/v3/beacon.c`, `include/beacon_common.c`, `tests/test_iv_generation_c.c`
+- Imported by: `beacons/v1/beacon.c`, `beacons/v2/beacon.c`, `beacons/v3/beacon.c`, `beacons/v4/beacon.c`, `include/beacon_common.c`, `tests/test_iv_generation_c.c`
 
 ## include/beacon_heartbeat___health_endpoint.h
 - Layer: presentation
@@ -290,211 +290,211 @@ Pages: [KB_include.md](KB_include.md), [KB_include_p2.md](KB_include_p2.md)
   - `BOF_STREAMING_` (macro, line 2) `#define BOF_STREAMING_(LARGE_OUTPUTS)`
 - Imported by: `mutants/src/bof_streaming_(large_outputs).c`, `src/bof_streaming_(large_outputs).c`
 
-## include/c2_rest_api.h
-- Layer: presentation
-- Language: h
-- Symbols:
-  - `c2_rest_api_process` (function, line 4) `bool c2_rest_api_process(void);`
-  - `C2_REST_API_H` (macro, line 2) `#define C2_REST_API_H`
-- Imported by: `mutants/src/c2_rest_api.c`, `src/c2_rest_api.c`
-
-## include/cJSON.c
-- Doc: case_insensitive_strcmp: /* This is a safeguard to prevent copy-pasters from using incompatible...
+## include/bw_io.c
 - Layer: utility
 - Language: c
 - Symbols:
-  - `internal_hooks` (struct, line 158)
-  - `error` (struct, line 89)
-  - `parse_buffer` (struct, line 292)
-  - `printbuffer` (struct, line 485)
-  - `CJSON_PUBLIC` (function, line 96) `CJSON_PUBLIC(const char *) cJSON_GetErrorPtr(void)`
-  - `CJSON_PUBLIC` (function, line 101) `CJSON_PUBLIC(char *) cJSON_GetStringValue(const cJSON *const item)`
-  - `CJSON_PUBLIC` (function, line 111) `CJSON_PUBLIC(double) cJSON_GetNumberValue(const cJSON *const item)`
-  - `CJSON_PUBLIC` (function, line 126) `CJSON_PUBLIC(const char *) cJSON_Version(void)`
-  - `case_insensitive_strcmp` (function, line 135) `static int case_insensitive_strcmp(const unsigned char *string1, const unsigned char *string2)`
-  - `internal_malloc` (function, line 167) `static void *CJSON_CDECL internal_malloc(size_t size)`
-  - `internal_free` (function, line 171) `static void CJSON_CDECL internal_free(void *pointer)`
-  - `internal_realloc` (function, line 175) `static void *CJSON_CDECL internal_realloc(void *pointer, size_t size)`
-  - `cJSON_strdup` (function, line 190) `static unsigned char *cJSON_strdup(const unsigned char *string, const internal_hooks *const hooks)`
-  - `CJSON_PUBLIC` (function, line 211) `CJSON_PUBLIC(void) cJSON_InitHooks(cJSON_Hooks *hooks)`
-  - `cJSON_New_Item` (function, line 243) `static cJSON *cJSON_New_Item(const internal_hooks *const hooks)`
-  - `get_decimal_point` (function, line 282) `static unsigned char get_decimal_point(void)`
-  - `parse_number` (function, line 311) `static cJSON_bool parse_number(cJSON *const item, parse_buffer *const input_buffer)`
-  - `ensure` (function, line 497) `static unsigned char *ensure(printbuffer *const p, size_t needed)`
-  - `update_offset` (function, line 583) `static void update_offset(printbuffer *const buffer)`
-  - `compare_double` (function, line 596) `static cJSON_bool compare_double(double a, double b)`
-  - `print_number` (function, line 603) `static cJSON_bool print_number(const cJSON *const item, printbuffer *const output_buffer)`
-  - `parse_hex4` (function, line 673) `static unsigned parse_hex4(const unsigned char *const input)`
-  - `utf16_literal_to_utf8` (function, line 710) `static unsigned char utf16_literal_to_utf8(const unsigned char *const input_pointer,
-            ...`
-  - `parse_string` (function, line 832) `static cJSON_bool parse_string(cJSON *const item, parse_buffer *const input_buffer)`
-  - `print_string_ptr` (function, line 964) `static cJSON_bool print_string_ptr(const unsigned char *const input,
-                            ...`
-  - `print_string` (function, line 1087) `static cJSON_bool print_string(const cJSON *const item, printbuffer *const p)`
-  - `buffer_skip_whitespace` (function, line 1101) `static parse_buffer *buffer_skip_whitespace(parse_buffer *const buffer)`
-  - `skip_utf8_bom` (function, line 1127) `static parse_buffer *skip_utf8_bom(parse_buffer *const buffer)`
-  - `CJSON_PUBLIC` (function, line 1143) `CJSON_PUBLIC(cJSON *)
-cJSON_ParseWithOpts(const char *value, const char **return_parse_end,
-     ...`
-  - `CJSON_PUBLIC` (function, line 1251) `CJSON_PUBLIC(cJSON *) cJSON_ParseWithLength(const char *value, size_t buffer_length)`
-  - `print` (function, line 1258) `static unsigned char *print(const cJSON *const item, cJSON_bool format,
-                         ...`
-  - `CJSON_PUBLIC` (function, line 1333) `CJSON_PUBLIC(char *) cJSON_PrintUnformatted(const cJSON *item)`
-  - `CJSON_PUBLIC` (function, line 1338) `CJSON_PUBLIC(char *) cJSON_PrintBuffered(const cJSON *item, int prebuffer, cJSON_bool fmt)`
-  - `CJSON_PUBLIC` (function, line 1369) `CJSON_PUBLIC(cJSON_bool)
-cJSON_PrintPreallocated(cJSON *item, char *buffer, const int length, con...`
-  - `parse_value` (function, line 1390) `static cJSON_bool parse_value(cJSON *const item, parse_buffer *const input_buffer)`
-  - `print_value` (function, line 1450) `static cJSON_bool print_value(const cJSON *const item, printbuffer *const output_buffer)`
-  - `parse_array` (function, line 1524) `static cJSON_bool parse_array(cJSON *const item, parse_buffer *const input_buffer)`
-  - `print_array` (function, line 1621) `static cJSON_bool print_array(const cJSON *const item, printbuffer *const output_buffer)`
-  - `parse_object` (function, line 1683) `static cJSON_bool parse_object(cJSON *const item, parse_buffer *const input_buffer)`
-  - `print_object` (function, line 1801) `static cJSON_bool print_object(const cJSON *const item, printbuffer *const output_buffer)`
-  - `get_array_item` (function, line 1937) `static cJSON *get_array_item(const cJSON *array, size_t index)`
-  - `CJSON_PUBLIC` (function, line 1956) `CJSON_PUBLIC(cJSON *) cJSON_GetArrayItem(const cJSON *array, int index)`
-  - `get_object_item` (function, line 1966) `static cJSON *get_object_item(const cJSON *const object, const char *const name,
-                ...`
-  - `CJSON_PUBLIC` (function, line 2003) `CJSON_PUBLIC(cJSON *) cJSON_GetObjectItem(const cJSON *const object, const char *const string)`
-  - `CJSON_PUBLIC` (function, line 2008) `CJSON_PUBLIC(cJSON *)
-cJSON_GetObjectItemCaseSensitive(const cJSON *const object, const char *con...`
-  - `CJSON_PUBLIC` (function, line 2014) `CJSON_PUBLIC(cJSON_bool) cJSON_HasObjectItem(const cJSON *object, const char *string)`
-  - `suffix_object` (function, line 2020) `static void suffix_object(cJSON *prev, cJSON *item)`
-  - `create_reference` (function, line 2027) `static cJSON *create_reference(const cJSON *item, const internal_hooks *const hooks)`
-  - `add_item_to_array` (function, line 2048) `static cJSON_bool add_item_to_array(cJSON *array, cJSON *item)`
-  - `cast_away_const` (function, line 2095) `static void *cast_away_const(const void *string)`
-  - `add_item_to_object` (function, line 2104) `static cJSON_bool add_item_to_object(cJSON *const object, const char *const string,
-             ...`
-  - `CJSON_PUBLIC` (function, line 2143) `CJSON_PUBLIC(cJSON_bool) cJSON_AddItemToObject(cJSON *object, const char *string, cJSON *item)`
-  - `CJSON_PUBLIC` (function, line 2154) `CJSON_PUBLIC(cJSON_bool) cJSON_AddItemReferenceToArray(cJSON *array, cJSON *item)`
-  - `CJSON_PUBLIC` (function, line 2164) `CJSON_PUBLIC(cJSON_bool)
-cJSON_AddItemReferenceToObject(cJSON *object, const char *string, cJSON ...`
-  - `CJSON_PUBLIC` (function, line 2176) `CJSON_PUBLIC(cJSON *) cJSON_AddNullToObject(cJSON *const object, const char *const name)`
-  - `CJSON_PUBLIC` (function, line 2188) `CJSON_PUBLIC(cJSON *) cJSON_AddTrueToObject(cJSON *const object, const char *const name)`
-  - `CJSON_PUBLIC` (function, line 2200) `CJSON_PUBLIC(cJSON *) cJSON_AddFalseToObject(cJSON *const object, const char *const name)`
-  - `CJSON_PUBLIC` (function, line 2212) `CJSON_PUBLIC(cJSON *)
-cJSON_AddBoolToObject(cJSON *const object, const char *const name, const cJ...`
-  - `CJSON_PUBLIC` (function, line 2225) `CJSON_PUBLIC(cJSON *)
-cJSON_AddNumberToObject(cJSON *const object, const char *const name, const ...`
-  - `CJSON_PUBLIC` (function, line 2238) `CJSON_PUBLIC(cJSON *)
-cJSON_AddStringToObject(cJSON *const object, const char *const name, const ...`
-  - `CJSON_PUBLIC` (function, line 2251) `CJSON_PUBLIC(cJSON *)
-cJSON_AddRawToObject(cJSON *const object, const char *const name, const cha...`
-  - `CJSON_PUBLIC` (function, line 2264) `CJSON_PUBLIC(cJSON *) cJSON_AddObjectToObject(cJSON *const object, const char *const name)`
-  - `CJSON_PUBLIC` (function, line 2276) `CJSON_PUBLIC(cJSON *) cJSON_AddArrayToObject(cJSON *const object, const char *const name)`
-  - `CJSON_PUBLIC` (function, line 2288) `CJSON_PUBLIC(cJSON *) cJSON_DetachItemViaPointer(cJSON *parent, cJSON *const item)`
-  - `CJSON_PUBLIC` (function, line 2324) `CJSON_PUBLIC(cJSON *) cJSON_DetachItemFromArray(cJSON *array, int which)`
-  - `CJSON_PUBLIC` (function, line 2334) `CJSON_PUBLIC(void) cJSON_DeleteItemFromArray(cJSON *array, int which)`
-  - `CJSON_PUBLIC` (function, line 2339) `CJSON_PUBLIC(cJSON *) cJSON_DetachItemFromObject(cJSON *object, const char *string)`
-  - `CJSON_PUBLIC` (function, line 2346) `CJSON_PUBLIC(cJSON *) cJSON_DetachItemFromObjectCaseSensitive(cJSON *object, const char *string)`
-  - `CJSON_PUBLIC` (function, line 2353) `CJSON_PUBLIC(void) cJSON_DeleteItemFromObject(cJSON *object, const char *string)`
-  - `CJSON_PUBLIC` (function, line 2358) `CJSON_PUBLIC(void) cJSON_DeleteItemFromObjectCaseSensitive(cJSON *object, const char *string)`
-  - `CJSON_PUBLIC` (function, line 2400) `CJSON_PUBLIC(cJSON_bool)
-cJSON_ReplaceItemViaPointer(cJSON *const parent, cJSON *const item, cJSO...`
-  - `CJSON_PUBLIC` (function, line 2451) `CJSON_PUBLIC(cJSON_bool) cJSON_ReplaceItemInArray(cJSON *array, int which, cJSON *newitem)`
-  - `replace_item_in_object` (function, line 2461) `static cJSON_bool replace_item_in_object(cJSON *object, const char *string, cJSON *replacement,
- ...`
-  - `CJSON_PUBLIC` (function, line 2486) `CJSON_PUBLIC(cJSON_bool)
-cJSON_ReplaceItemInObject(cJSON *object, const char *string, cJSON *newi...`
-  - `CJSON_PUBLIC` (function, line 2492) `CJSON_PUBLIC(cJSON_bool)
-cJSON_ReplaceItemInObjectCaseSensitive(cJSON *object, const char *string...`
-  - `CJSON_PUBLIC` (function, line 2510) `CJSON_PUBLIC(cJSON *) cJSON_CreateTrue(void)`
-  - `CJSON_PUBLIC` (function, line 2521) `CJSON_PUBLIC(cJSON *) cJSON_CreateFalse(void)`
-  - `CJSON_PUBLIC` (function, line 2532) `CJSON_PUBLIC(cJSON *) cJSON_CreateBool(cJSON_bool boolean)`
-  - `CJSON_PUBLIC` (function, line 2543) `CJSON_PUBLIC(cJSON *) cJSON_CreateNumber(double num)`
-  - `CJSON_PUBLIC` (function, line 2568) `CJSON_PUBLIC(cJSON *) cJSON_CreateString(const char *string)`
-  - `CJSON_PUBLIC` (function, line 2585) `CJSON_PUBLIC(cJSON *) cJSON_CreateStringReference(const char *string)`
-  - `CJSON_PUBLIC` (function, line 2597) `CJSON_PUBLIC(cJSON *) cJSON_CreateObjectReference(const cJSON *child)`
-  - `CJSON_PUBLIC` (function, line 2609) `CJSON_PUBLIC(cJSON *) cJSON_CreateArrayReference(const cJSON *child)`
-  - `CJSON_PUBLIC` (function, line 2621) `CJSON_PUBLIC(cJSON *) cJSON_CreateRaw(const char *raw)`
-  - `CJSON_PUBLIC` (function, line 2638) `CJSON_PUBLIC(cJSON *) cJSON_CreateArray(void)`
-  - `CJSON_PUBLIC` (function, line 2649) `CJSON_PUBLIC(cJSON *) cJSON_CreateObject(void)`
-  - `CJSON_PUBLIC` (function, line 2702) `CJSON_PUBLIC(cJSON *) cJSON_CreateFloatArray(const float *numbers, int count)`
-  - `CJSON_PUBLIC` (function, line 2743) `CJSON_PUBLIC(cJSON *) cJSON_CreateDoubleArray(const double *numbers, int count)`
-  - `CJSON_PUBLIC` (function, line 2784) `CJSON_PUBLIC(cJSON *) cJSON_CreateStringArray(const char *const *strings, int count)`
-  - `cJSON_Duplicate_rec` (function, line 2832) `cJSON *cJSON_Duplicate_rec(const cJSON *item, size_t depth, cJSON_bool recurse)`
-  - `skip_oneline_comment` (function, line 2923) `static void skip_oneline_comment(char **input)`
-  - `skip_multiline_comment` (function, line 2937) `static void skip_multiline_comment(char **input)`
-  - `minify_string` (function, line 2951) `static void minify_string(char **input, char **output)`
-  - `CJSON_PUBLIC` (function, line 2977) `CJSON_PUBLIC(void) cJSON_Minify(char *json)`
-  - `CJSON_PUBLIC` (function, line 3027) `CJSON_PUBLIC(cJSON_bool) cJSON_IsInvalid(const cJSON *const item)`
-  - `CJSON_PUBLIC` (function, line 3037) `CJSON_PUBLIC(cJSON_bool) cJSON_IsFalse(const cJSON *const item)`
-  - `CJSON_PUBLIC` (function, line 3047) `CJSON_PUBLIC(cJSON_bool) cJSON_IsTrue(const cJSON *const item)`
-  - `CJSON_PUBLIC` (function, line 3057) `CJSON_PUBLIC(cJSON_bool) cJSON_IsBool(const cJSON *const item)`
-  - `CJSON_PUBLIC` (function, line 3067) `CJSON_PUBLIC(cJSON_bool) cJSON_IsNull(const cJSON *const item)`
-  - `CJSON_PUBLIC` (function, line 3077) `CJSON_PUBLIC(cJSON_bool) cJSON_IsNumber(const cJSON *const item)`
-  - `CJSON_PUBLIC` (function, line 3087) `CJSON_PUBLIC(cJSON_bool) cJSON_IsString(const cJSON *const item)`
-  - `CJSON_PUBLIC` (function, line 3097) `CJSON_PUBLIC(cJSON_bool) cJSON_IsArray(const cJSON *const item)`
-  - `CJSON_PUBLIC` (function, line 3107) `CJSON_PUBLIC(cJSON_bool) cJSON_IsObject(const cJSON *const item)`
-  - `CJSON_PUBLIC` (function, line 3117) `CJSON_PUBLIC(cJSON_bool) cJSON_IsRaw(const cJSON *const item)`
-  - `CJSON_PUBLIC` (function, line 3127) `CJSON_PUBLIC(cJSON_bool)
-cJSON_Compare(const cJSON *const a, const cJSON *const b, const cJSON_bo...`
-  - `cJSON_ArrayForEach` (function, line 3214) `cJSON_ArrayForEach(a_element, a)`
-  - `cJSON_ArrayForEach` (function, line 3230) `cJSON_ArrayForEach(b_element, b)`
-  - `CJSON_PUBLIC` (function, line 3251) `CJSON_PUBLIC(void *) cJSON_malloc(size_t size)`
-  - `CJSON_PUBLIC` (function, line 3256) `CJSON_PUBLIC(void) cJSON_free(void *object)`
-  - `_CRT_SECURE_NO_DEPRECATE` (macro, line 28) `#define _CRT_SECURE_NO_DEPRECATE`
-  - `true` (macro, line 65) `#define true`
-  - `false` (macro, line 70) `#define false`
-  - `isinf` (macro, line 75) `#define isinf(d)`
-  - `isnan` (macro, line 78) `#define isnan(d)`
-  - `NAN` (macro, line 83) `#define NAN`
-  - `NAN` (macro, line 85) `#define NAN`
-  - `internal_malloc` (macro, line 180) `#define internal_malloc`
-  - `internal_free` (macro, line 181) `#define internal_free`
-  - `internal_realloc` (macro, line 182) `#define internal_realloc`
-  - `static_strlen` (macro, line 186) `#define static_strlen(string_literal)`
-  - `can_read` (macro, line 302) `#define can_read(buffer, size)`
-  - `can_access_at_index` (macro, line 304) `#define can_access_at_index(buffer, index)`
-  - `cannot_access_at_index` (macro, line 306) `#define cannot_access_at_index(buffer, index)`
-  - `buffer_at_offset` (macro, line 308) `#define buffer_at_offset(buffer)`
-  - `cjson_min` (macro, line 1256) `#define cjson_min(a, b)`
-- Depends on: `include/cJSON.h`
+  - `bw_memfd_new` (function, line 15) `int bw_memfd_new(const char *name)`
+  - `bw_write_all` (function, line 20) `int bw_write_all(int fd, const void *buf, size_t len)`
+  - `bw_read_fd_all` (function, line 36) `uint8_t *bw_read_fd_all(int fd, size_t *out_len)`
+  - `bw_read_file` (function, line 74) `uint8_t *bw_read_file(const char *path, size_t *out_len)`
+  - `_GNU_SOURCE` (macro, line 2) `#define _GNU_SOURCE`
+- Depends on: `include/bw_io.h`
 
-## include/cJSON.h
-- Doc: cJSON: #define cJSON_Invalid (0) #define cJSON_False (1 << 0) #define cJSON_True (1 << 1)...
+## include/bw_io.h
 - Layer: utility
 - Language: h
 - Symbols:
-  - `cJSON` (struct, line 98)
-  - `cJSON_Hooks` (struct, line 123)
-  - `cJSON_bool` (type_alias, line 130) `typedef int cJSON_bool;`
-  - `cJSON_Parse` (function, line 152) `* cJSON_Parse (with cJSON_Delete) and cJSON_Print (with stdlib free, cJSON_Hooks.free_fn, or * cJSON_free as...`
-  - `cJSON_GetErrorPtr` (function, line 161) `* a pointer to the error so will match cJSON_GetErrorPtr(). */ CJSON_PUBLIC(cJSON *) cJSON_ParseWithOpts(const char...`
-  - `that` (function, line 247) `* that (item->type & cJSON_StringIsConst) is zero before writing to `item->string` */ CJSON_PUBLIC(cJSON_bool)...`
-  - `sensitive` (function, line 286) `* sensitive (1) or case insensitive (0) */ CJSON_PUBLIC(cJSON_bool) cJSON_Compare(const cJSON *const a, const cJSON...`
-  - `next` (variable, line 27) `extern "C" { #endif #if !defined(__WINDOWS__) && \ (defined(WIN32) || defined(WIN64) || defined(_MSC_VER) ||...`
-  - `cJSON__h` (macro, line 24) `#define cJSON__h`
-  - `__WINDOWS__` (macro, line 33) `#define __WINDOWS__`
-  - `CJSON_CDECL` (macro, line 49) `#define CJSON_CDECL`
-  - `CJSON_STDCALL` (macro, line 50) `#define CJSON_STDCALL`
-  - `CJSON_EXPORT_SYMBOLS` (macro, line 54) `#define CJSON_EXPORT_SYMBOLS`
-  - `CJSON_PUBLIC` (macro, line 58) `#define CJSON_PUBLIC(type)`
-  - `CJSON_PUBLIC` (macro, line 60) `#define CJSON_PUBLIC(type)`
-  - `CJSON_PUBLIC` (macro, line 62) `#define CJSON_PUBLIC(type)`
-  - `CJSON_CDECL` (macro, line 65) `#define CJSON_CDECL`
-  - `CJSON_STDCALL` (macro, line 66) `#define CJSON_STDCALL`
-  - `CJSON_PUBLIC` (macro, line 70) `#define CJSON_PUBLIC(type)`
-  - `CJSON_PUBLIC` (macro, line 72) `#define CJSON_PUBLIC(type)`
-  - `CJSON_VERSION_MAJOR` (macro, line 77) `#define CJSON_VERSION_MAJOR`
-  - `CJSON_VERSION_MINOR` (macro, line 78) `#define CJSON_VERSION_MINOR`
-  - `CJSON_VERSION_PATCH` (macro, line 79) `#define CJSON_VERSION_PATCH`
-  - `cJSON_Invalid` (macro, line 84) `#define cJSON_Invalid`
-  - `cJSON_False` (macro, line 85) `#define cJSON_False`
-  - `cJSON_True` (macro, line 86) `#define cJSON_True`
-  - `cJSON_NULL` (macro, line 87) `#define cJSON_NULL`
-  - `cJSON_Number` (macro, line 88) `#define cJSON_Number`
-  - `cJSON_String` (macro, line 89) `#define cJSON_String`
-  - `cJSON_Array` (macro, line 90) `#define cJSON_Array`
-  - `cJSON_Object` (macro, line 91) `#define cJSON_Object`
-  - `cJSON_Raw` (macro, line 92) `#define cJSON_Raw`
-  - `cJSON_IsReference` (macro, line 94) `#define cJSON_IsReference`
-  - `cJSON_StringIsConst` (macro, line 95) `#define cJSON_StringIsConst`
-  - `CJSON_NESTING_LIMIT` (macro, line 136) `#define CJSON_NESTING_LIMIT`
-  - `CJSON_CIRCULAR_LIMIT` (macro, line 142) `#define CJSON_CIRCULAR_LIMIT`
-  - `cJSON_SetIntValue` (macro, line 312) `#define cJSON_SetIntValue(object, number)`
-  - `cJSON_SetNumberValue` (macro, line 316) `#define cJSON_SetNumberValue(object, number)`
-  - `cJSON_SetBoolValue` (macro, line 324) `#define cJSON_SetBoolValue(object, boolValue)`
-  - `cJSON_ArrayForEach` (macro, line 331) `#define cJSON_ArrayForEach(element, array)`
-- Imported by: `include/beacon_common.c`, `include/cJSON.c`
+  - `bw_memfd_new` (function, line 7) `int bw_memfd_new(const char *name);`
+  - `bw_write_all` (function, line 8) `int bw_write_all(int fd, const void *buf, size_t len);`
+  - `bw_read_fd_all` (function, line 9) `uint8_t *bw_read_fd_all(int fd, size_t *out_len);`
+  - `bw_read_file` (function, line 10) `uint8_t *bw_read_file(const char *path, size_t *out_len);`
+  - `BW_IO_H` (macro, line 2) `#define BW_IO_H`
+- Imported by: `beacons/v4/beacon.c`, `include/bw_io.c`, `include/bw_pipeline.c`
+
+## include/bw_jump.S
+- Layer: utility
+- Language: S
+- Symbols:
+  - `bw_elf_jump` (function, line 4)
+
+## include/bw_loader.c
+- Layer: utility
+- Language: c
+- Symbols:
+  - `bw_bof_sym` (struct, line 95)
+  - `bw_now_ns` (function, line 20) `static unsigned long bw_now_ns(void)`
+  - `range_ok` (function, line 27) `static int range_ok(size_t off, size_t size, size_t len)`
+  - `read_fd_all` (function, line 32) `static uint8_t *read_fd_all(int fd, size_t *out_len)`
+  - `bw_print` (function, line 66) `static void bw_print(const char *s, int len)`
+  - `bw_read` (function, line 80) `static int bw_read(char *buf, int len)`
+  - `bw_exit` (function, line 85) `static void bw_exit(int code)`
+  - `bw_now_ns_export` (function, line 90) `static unsigned long bw_now_ns_export(void)`
+  - `bw_bof_sym_lookup` (function, line 108) `static uintptr_t bw_bof_sym_lookup(const char *name)`
+  - `bw_bof_release` (function, line 116) `void bw_bof_release(struct bw_bof_ctx *ctx)`
+  - `bw_bof_load` (function, line 128) `int bw_bof_load(uint8_t *img, size_t len, struct bw_bof_ctx *ctx)`
+  - `bw_bof_load_file` (function, line 354) `int bw_bof_load_file(const char *path, struct bw_bof_ctx *ctx)`
+  - `bw_bof_invoke` (function, line 370) `int bw_bof_invoke(struct bw_bof_ctx *ctx, int argc, char **argv)`
+  - `bw_elf_set_error` (function, line 379) `static void bw_elf_set_error(const char *why)`
+  - `bw_elf_last_error` (function, line 384) `const char *bw_elf_last_error(void)`
+  - `bw_elf_load` (function, line 391) `int bw_elf_load(int fd, uintptr_t *entry_out, uintptr_t *sp_out)`
+  - `_GNU_SOURCE` (macro, line 2) `#define _GNU_SOURCE`
+  - `ELF_FAIL` (macro, line 389) `#define ELF_FAIL(why)`
+- Depends on: `include/bw_loader.h`
+
+## include/bw_loader.h
+- Layer: utility
+- Language: h
+- Symbols:
+  - `bw_bof_ctx` (struct, line 7)
+  - `bw_bof_release` (function, line 16) `void bw_bof_release(struct bw_bof_ctx *ctx);`
+  - `bw_bof_load` (function, line 17) `int bw_bof_load(uint8_t *img, size_t len, struct bw_bof_ctx *ctx);`
+  - `bw_bof_load_file` (function, line 18) `int bw_bof_load_file(const char *path, struct bw_bof_ctx *ctx);`
+  - `bw_bof_invoke` (function, line 19) `int bw_bof_invoke(struct bw_bof_ctx *ctx, int argc, char **argv);`
+  - `bw_elf_load` (function, line 21) `int bw_elf_load(int fd, uintptr_t *entry_out, uintptr_t *sp_out);`
+  - `bw_elf_last_error` (function, line 22) `const char *bw_elf_last_error(void);`
+  - `bw_elf_jump` (function, line 23) `void bw_elf_jump(uintptr_t entry, uintptr_t sp) __attribute__((noreturn));`
+  - `BW_LOADER_H` (macro, line 2) `#define BW_LOADER_H`
+- Imported by: `beacons/v4/beacon.c`, `include/bw_loader.c`
+
+## include/bw_pipeline.c
+- Layer: utility
+- Language: c
+- Symbols:
+  - `wait_child` (function, line 21) `static int wait_child(pid_t pid, int *status)`
+  - `run_tool` (function, line 32) `static int run_tool(int (*fn)(int, char **), int argc, char **argv, int out_fd, int err_fd)`
+  - `run_ld` (function, line 64) `static int run_ld(int in_fd, int out_fd, const char *fmt, int err_fd)`
+  - `bw_pipeline_compile` (function, line 81) `int bw_pipeline_compile(const uint8_t *src, size_t srclen, struct bw_compile *out)`
+  - `bw_compile_free` (function, line 146) `void bw_compile_free(struct bw_compile *c)`
+  - `minigcc_main` (function, line 18) `int minigcc_main(int argc, char **argv);`
+  - `ld_main` (function, line 19) `int ld_main(int argc, char **argv);`
+  - `_GNU_SOURCE` (macro, line 2) `#define _GNU_SOURCE`
+- Depends on: `include/bw_io.h`, `include/bw_pipeline.h`
+
+## include/bw_pipeline.h
+- Layer: utility
+- Language: h
+- Symbols:
+  - `bw_compile` (struct, line 7)
+  - `bw_pipeline_compile` (function, line 19) `int bw_pipeline_compile(const uint8_t *src, size_t srclen, struct bw_compile *out);`
+  - `bw_compile_free` (function, line 20) `void bw_compile_free(struct bw_compile *c);`
+  - `BW_PIPELINE_H` (macro, line 2) `#define BW_PIPELINE_H`
+- Imported by: `beacons/v4/beacon.c`, `include/bw_pipeline.c`
+
+## include/bw_slot.c
+- Layer: utility
+- Language: c
+- Symbols:
+  - `func_name` (function, line 13) `static const char *func_name(CvmState *vm, uint32_t idx)`
+  - `resolve_func` (function, line 24) `static int resolve_func(CvmState *vm, const char *name, uint32_t *out)`
+  - `data_r64` (function, line 45) `static uint64_t data_r64(CvmState *vm, size_t off)`
+  - `data_w64` (function, line 53) `static void data_w64(CvmState *vm, size_t off, uint64_t v)`
+  - `ensure_guest_stack` (function, line 59) `static void ensure_guest_stack(CvmState *vm)`
+  - `reset_frames` (function, line 81) `static void reset_frames(CvmState *vm)`
+  - `call_func` (function, line 90) `static int call_func(CvmState *vm, uint32_t idx, int argc, uint64_t *args, int64_t *ret)`
+  - `find_slot` (function, line 127) `static struct bw_slot *find_slot(struct bw_slot *slots, int max, const char *name)`
+  - `free_slot` (function, line 135) `static struct bw_slot *free_slot(struct bw_slot *slots, int max)`
+  - `slot_release` (function, line 143) `static void slot_release(struct bw_slot *s)`
+  - `bw_slot_load` (function, line 156) `int bw_slot_load(struct bw_slot *slots, int max, const char *name, const uint8_t *data,
+         ...`
+  - `slot_save_globals` (function, line 196) `static int slot_save_globals(struct bw_slot *s, CvmState *vm)`
+  - `bw_slot_call` (function, line 213) `int bw_slot_call(struct bw_slot *slots, int max, const char *name, const char *func, int argc,
+  ...`
+  - `bw_slot_drop` (function, line 286) `int bw_slot_drop(struct bw_slot *slots, int max, const char *name)`
+  - `bw_slot_destroy_all` (function, line 295) `void bw_slot_destroy_all(struct bw_slot *slots, int max)`
+  - `bw_slot_list` (function, line 302) `int bw_slot_list(struct bw_slot *slots, int max, FILE *out)`
+  - `_GNU_SOURCE` (macro, line 2) `#define _GNU_SOURCE`
+- Depends on: `include/bw_slot.h`, `include/bw_stealth.h`
+
+## include/bw_slot.h
+- Layer: utility
+- Language: h
+- Symbols:
+  - `bw_slot` (struct, line 10)
+  - `bw_slot_load` (function, line 21) `int bw_slot_load(struct bw_slot *slots, int max, const char *name, const uint8_t *data, size_t len, char *err...`
+  - `bw_slot_call` (function, line 23) `int bw_slot_call(struct bw_slot *slots, int max, const char *name, const char *func, int argc, uint64_t *args...`
+  - `bw_slot_drop` (function, line 25) `int bw_slot_drop(struct bw_slot *slots, int max, const char *name);`
+  - `bw_slot_destroy_all` (function, line 26) `void bw_slot_destroy_all(struct bw_slot *slots, int max);`
+  - `bw_slot_list` (function, line 27) `int bw_slot_list(struct bw_slot *slots, int max, FILE *out);`
+  - `BW_SLOT_H` (macro, line 2) `#define BW_SLOT_H`
+  - `BW_MAX_SLOTS` (macro, line 8) `#define BW_MAX_SLOTS`
+- Imported by: `beacons/v4/beacon.c`, `include/bw_slot.c`
+
+## include/bw_stealth.c
+- Layer: utility
+- Language: c
+- Symbols:
+  - `raw6` (function, line 36) `static inline long raw6(long n, long a, long b, long c, long d, long e, long f)`
+  - `bw_sc0` (function, line 49) `long bw_sc0(long nr)`
+  - `bw_sc1` (function, line 50) `long bw_sc1(long nr, long a)`
+  - `bw_sc2` (function, line 51) `long bw_sc2(long nr, long a, long b)`
+  - `bw_sc3` (function, line 52) `long bw_sc3(long nr, long a, long b, long c)`
+  - `bw_sc4` (function, line 53) `long bw_sc4(long nr, long a, long b, long c, long d)`
+  - `bw_sc5` (function, line 54) `long bw_sc5(long nr, long a, long b, long c, long d, long e)`
+  - `bw_sc6` (function, line 58) `long bw_sc6(long nr, long a, long b, long c, long d, long e, long f)`
+  - `bw_getrandom` (function, line 63) `int bw_getrandom(void *buf, size_t len)`
+  - `bw_scrub` (function, line 81) `void bw_scrub(void *p, size_t n)`
+  - `bw_harden_process` (function, line 89) `int bw_harden_process(void)`
+  - `bw_wipe_environ` (function, line 100) `void bw_wipe_environ(void)`
+  - `bw_masquerade` (function, line 110) `void bw_masquerade(const char *name, char *argv0)`
+  - `bw_traced` (function, line 125) `int bw_traced(void)`
+  - `bw_self_delete` (function, line 153) `void bw_self_delete(void)`
+  - `rotl32` (function, line 168) `static uint32_t rotl32(uint32_t x, int n)`
+  - `chacha20_block` (function, line 178) `static void chacha20_block(const uint8_t key[32], uint32_t counter, const uint8_t nonce[12],
+    ...`
+  - `bw_seal_init` (function, line 213) `void bw_seal_init(void)`
+  - `bw_seal_random_nonce` (function, line 221) `void bw_seal_random_nonce(uint8_t nonce[8])`
+  - `bw_chacha20_xor` (function, line 229) `void bw_chacha20_xor(uint8_t *p, size_t n, const uint8_t key[32], const uint8_t nonce[12])`
+  - `bw_seal` (function, line 246) `void bw_seal(uint8_t *p, size_t n, const uint8_t nonce8[8])`
+  - `bw_sleep_ms` (function, line 260) `void bw_sleep_ms(unsigned ms)`
+  - `bw_panic` (function, line 271) `void bw_panic(void)`
+  - `environ` (variable, line 34) `extern char **environ;`
+  - `_GNU_SOURCE` (macro, line 2) `#define _GNU_SOURCE`
+  - `SYS_read` (macro, line 16) `#define SYS_read`
+  - `SYS_write` (macro, line 17) `#define SYS_write`
+  - `SYS_open` (macro, line 18) `#define SYS_open`
+  - `SYS_close` (macro, line 19) `#define SYS_close`
+  - `SYS_rt_sigaction` (macro, line 20) `#define SYS_rt_sigaction`
+  - `SYS_rt_sigprocmask` (macro, line 21) `#define SYS_rt_sigprocmask`
+  - `SYS_nanosleep` (macro, line 22) `#define SYS_nanosleep`
+  - `SYS_getpid` (macro, line 23) `#define SYS_getpid`
+  - `SYS_unlink` (macro, line 24) `#define SYS_unlink`
+  - `SYS_readlink` (macro, line 25) `#define SYS_readlink`
+  - `SYS_prctl` (macro, line 26) `#define SYS_prctl`
+  - `SYS_setrlimit` (macro, line 27) `#define SYS_setrlimit`
+  - `SYS_getrandom` (macro, line 28) `#define SYS_getrandom`
+  - `PR_SET_NAME` (macro, line 30) `#define PR_SET_NAME`
+  - `PR_SET_DUMPABLE` (macro, line 31) `#define PR_SET_DUMPABLE`
+  - `PR_SET_NO_NEW_PRIVS` (macro, line 32) `#define PR_SET_NO_NEW_PRIVS`
+  - `QR` (macro, line 170) `#define QR(a, b, c, d)`
+- Depends on: `include/bw_stealth.h`
+
+## include/bw_stealth.h
+- Layer: utility
+- Language: h
+- Symbols:
+  - `bw_sc0` (function, line 7) `long bw_sc0(long nr);`
+  - `bw_sc1` (function, line 8) `long bw_sc1(long nr, long a);`
+  - `bw_sc2` (function, line 9) `long bw_sc2(long nr, long a, long b);`
+  - `bw_sc3` (function, line 10) `long bw_sc3(long nr, long a, long b, long c);`
+  - `bw_sc4` (function, line 11) `long bw_sc4(long nr, long a, long b, long c, long d);`
+  - `bw_sc5` (function, line 12) `long bw_sc5(long nr, long a, long b, long c, long d, long e);`
+  - `bw_sc6` (function, line 13) `long bw_sc6(long nr, long a, long b, long c, long d, long e, long f);`
+  - `bw_getrandom` (function, line 15) `int bw_getrandom(void *buf, size_t len);`
+  - `bw_scrub` (function, line 16) `void bw_scrub(void *p, size_t n);`
+  - `bw_harden_process` (function, line 18) `int bw_harden_process(void);`
+  - `bw_wipe_environ` (function, line 19) `void bw_wipe_environ(void);`
+  - `bw_masquerade` (function, line 20) `void bw_masquerade(const char *name, char *argv0);`
+  - `bw_traced` (function, line 21) `int bw_traced(void);`
+  - `bw_self_delete` (function, line 22) `void bw_self_delete(void);`
+  - `bw_panic` (function, line 23) `void bw_panic(void) __attribute__((noreturn));`
+  - `bw_seal_init` (function, line 25) `void bw_seal_init(void);`
+  - `bw_chacha20_xor` (function, line 26) `void bw_chacha20_xor(uint8_t *p, size_t n, const uint8_t key[32], const uint8_t nonce[12]);`
+  - `bw_seal` (function, line 27) `void bw_seal(uint8_t *p, size_t n, const uint8_t nonce[8]);`
+  - `bw_seal_random_nonce` (function, line 28) `void bw_seal_random_nonce(uint8_t nonce[8]);`
+  - `bw_sleep_ms` (function, line 29) `void bw_sleep_ms(unsigned ms);`
+  - `BW_STEALTH_H` (macro, line 2) `#define BW_STEALTH_H`
+- Imported by: `beacons/v4/beacon.c`, `include/bw_slot.c`, `include/bw_stealth.c`
 
 
 Next: [KB_include_p2.md](KB_include_p2.md)

@@ -20,7 +20,7 @@ generator. Keep this in sync with include/config.c.
 
 ### `load_config`
 
-`function` | [include/config_py.py:94](../../include/config_py.py#L94)
+`function` | [include/config_py.py:102](../../include/config_py.py#L102)
 
 ```python
 def load_config(path)
@@ -63,7 +63,7 @@ DEFAULTS
 
 ### `HKDF_SALT`
 
-`constant` | [include/config_py.py:60](../../include/config_py.py#L60)
+`constant` | [include/config_py.py:68](../../include/config_py.py#L68)
 
 ```python
 HKDF_SALT = b'blacksandbeacon-v2'
@@ -75,7 +75,7 @@ HKDF_SALT = b'blacksandbeacon-v2'
 
 ### `HKDF_INFO_ENC`
 
-`constant` | [include/config_py.py:61](../../include/config_py.py#L61)
+`constant` | [include/config_py.py:69](../../include/config_py.py#L69)
 
 ```python
 HKDF_INFO_ENC = b'enc'
@@ -87,7 +87,7 @@ HKDF_INFO_ENC = b'enc'
 
 ### `HKDF_INFO_HMAC`
 
-`constant` | [include/config_py.py:62](../../include/config_py.py#L62)
+`constant` | [include/config_py.py:70](../../include/config_py.py#L70)
 
 ```python
 HKDF_INFO_HMAC = b'hmac'

@@ -9,6 +9,7 @@
 | `beacons/v1/beacon.c` | - | misc | 4 | 0 |
 | `beacons/v2/beacon.c` | - | misc | 11 | 0 |
 | `beacons/v3/beacon.c` | - | misc | 7 | 0 |
+| `beacons/v4/beacon.c` | - | misc | 23 | 0 |
 | `bof.c` | - | root | 1 | 0 |
 | `bof/cat/bof.c` | - | cat | 1 | 0 |
 | `bof/cat/cat.c` | — LazyOwn RedTeam BOF (Linux/x64) gcc -c -nostdlib -fPIC -m64 -O2 cat.c -o cat.x64.o  Tipos | cat | 12 | 0 |
@@ -39,18 +40,29 @@
 | `include/beacon.h` | Tipos de callback  Estructura para parsing de datos (opcional, para comandos complejos) | include | 13 | 0 |
 | `include/beacon_common.c` | BSB_OLD_LIBCURL_COMPAT: old-toolchain guards applied by bof_delivery. | include | 39 | 0 |
 | `include/beacon_common.c_extraction.h` | - | include | 1 | 2 |
-| `include/beacon_common.h` | http_response_t: -- HTTP response wrapper --- https_request now returns a proper struct instead... | include | 63 | 5 |
+| `include/beacon_common.h` | http_response_t: -- HTTP response wrapper --- https_request now returns a proper struct instead... | include | 63 | 6 |
 | `include/beacon_heartbeat___health_endpoint.h` | - | include | 2 | 2 |
 | `include/bof_api_versioning.h` | - | include | 2 | 2 |
 | `include/bof_path_traversal_hardening.h` | - | include | 2 | 2 |
 | `include/bof_streaming_(large_outputs).h` | - | include | 2 | 2 |
+| `include/bw_io.c` | - | include | 5 | 0 |
+| `include/bw_io.h` | - | include | 5 | 3 |
+| `include/bw_jump.S` | - | include | 1 | 0 |
+| `include/bw_loader.c` | - | include | 18 | 0 |
+| `include/bw_loader.h` | - | include | 9 | 2 |
+| `include/bw_pipeline.c` | - | include | 8 | 0 |
+| `include/bw_pipeline.h` | - | include | 4 | 2 |
+| `include/bw_slot.c` | - | include | 17 | 0 |
+| `include/bw_slot.h` | - | include | 8 | 2 |
+| `include/bw_stealth.c` | - | include | 42 | 0 |
+| `include/bw_stealth.h` | - | include | 21 | 3 |
 | `include/c2_rest_api.h` | - | include | 2 | 2 |
 | `include/cJSON.c` | case_insensitive_strcmp: /* This is a safeguard to prevent copy-pasters from using incompatible... | include | 125 | 0 |
 | `include/cJSON.h` | cJSON: #define cJSON_Invalid (0) #define cJSON_False (1 << 0) #define cJSON_True (1 << 1)... | include | 40 | 2 |
 | `include/certificate_pinning___tofu.h` | - | include | 2 | 2 |
 | `include/command_execution_via_execve.h` | - | include | 2 | 2 |
-| `include/config.c` | slurp: declared in the schema. | include | 28 | 0 |
-| `include/config.h` | bsb_config_load: Load config from path. | include | 21 | 6 |
+| `include/config.c` | slurp: declared in the schema. | include | 29 | 0 |
+| `include/config.h` | bsb_config_load: Load config from path. | include | 22 | 6 |
 | `include/config_autogen.c` | slurp: Auto-generated C config parser from config/schema.json DO NOT EDIT MANUALLY - run... | include | 18 | 0 |
 | `include/config_autogen.h` | bsb_config_load: } bsb_server_t; typedef struct { bsb_c2_t c2; bsb_crypto_t crypto; bsb_timing_t... | include | 12 | 1 |
 | `include/config_py.py` | Python loader for BSB JSON config files. | include | 3 | 8 |

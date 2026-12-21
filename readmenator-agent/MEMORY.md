@@ -2,20 +2,20 @@
 
 > Cross-session context for agents. Sections 1-6 are regenerated from the source tree with zero LLM tokens: declared rules are quoted verbatim with `file:line`, measured baselines come from the scan. Section 7 is written by agents and humans and is preserved across rebuilds.
 
-Generated from 181 files at commit `7f844d638f21`. Read this first, then `readmenator-wiki/index.md`, then `readmenator . ask "<question>"` for anything specific.
+Generated from 193 files at commit `335af700a6d9`. Read this first, then `readmenator-wiki/index.md`, then `readmenator . ask "<question>"` for anything specific.
 
 ## 1. Purpose and domain
 
 - What it is: A Linux C2 beacon with a native in-memory ELF BOF loader, written in (`README.md:3`)
-- Domain vocabulary (term, files): `mutants` (74), `generated` (63), `implementation` (60), `auto` (60), `beacon` (57), `bof` (54), `process` (50), `include` (49), `config` (36), `not` (31), `placeholder` (31), `output` (29), `bdd` (29), `run` (28), `api` (27)
-- Subsystem `legacy`: 20 files, core `cJSON.c`: case_insensitive_strcmp: /* This is a safeguard to prevent copy-pasters from using incompatible...
+- Domain vocabulary (term, files): `mutants` (74), `generated` (63), `include` (60), `implementation` (60), `auto` (60), `beacon` (58), `bof` (57), `process` (52), `config` (36), `not` (31), `placeholder` (31), `output` (30), `run` (30), `bdd` (29), `api` (27)
+- Subsystem `include: cJSON`: 23 files, core `cJSON.c`: case_insensitive_strcmp: /* This is a safeguard to prevent copy-pasters from using incompatible...
 - Subsystem `c2`: 17 files, core `c2/server.py`: Black Sand Beacon C2 Server  Gopher-style command and control server for Black Sand Beacon agents.
 - Subsystem `bof/include`: 8 files, core `bof/desktop_vnc/bof.c`: u32: define DVNC_DEFAULT_SCALE 50 define DVNC_DEFAULT_PORT 5900 define DVNC_MAX_B64 (180 * 1024)...
 - Subsystem `include: aes`: 6 files, core `include/aes.c`: tiny-AES-c (https://github.com/kokke/tiny-AES-c)
 - Subsystem `include: config`: 6 files, core `include/config.c`: slurp: declared in the schema.
+- Subsystem `include: bw_pipeline`: 4 files, core `include/bw_pipeline.c`
+- Subsystem `include: bw_stealth`: 4 files, core `include/bw_stealth.c`
 - Subsystem `mutants/src: async_i_o_for_beacon`: 3 files, core `include/async_i_o_for_beacon.h`
-- Subsystem `mutants/src: beacon_common.c_extraction`: 3 files, core `include/beacon_common.c_extraction.h`
-- Subsystem `mutants/src: beacon_heartbeat___health_endpoint`: 3 files, core `include/beacon_heartbeat___health_endpoint.h`
 - Business rules that the code cannot show live in section 7: record them there.
 
 ## 2. Workflow
@@ -29,10 +29,10 @@ Detected commands:
 - `make beacon-v1` (Makefile)
 - `make beacon-v2` (Makefile)
 - `make beacon-v3` (Makefile)
+- `make beacon-bw` (Makefile)
 - `make all-beacons` (Makefile)
 - `make bofs` (Makefile)
 - `make bof-whoami` (Makefile)
-- `make bof-is_sudo` (Makefile)
 
 Session protocol:
 1. Start: read this file, then `readmenator . fresh` (exit 1 means run `readmenator . --rebuild`).
@@ -59,9 +59,9 @@ Declared:
 - none declared in instruction files (add them to AGENTS.md or record them in section 7)
 
 Measured baseline:
-- c: 93 files, 896 symbols; docstrings on 27% of symbols; functions snake_case (64%); types PascalCase (58%); median file 27 lines, max 3260.
+- c: 99 files, 1010 symbols; docstrings on 24% of symbols; functions snake_case (68%); types PascalCase (55%); median file 27 lines, max 3260.
 - py: 55 files, 418 symbols; docstrings on 66% of symbols; functions snake_case (100%); types PascalCase (100%); median file 141 lines, max 1144.
-- h: 31 files, 335 symbols; docstrings on 16% of symbols; functions snake_case (55%); types PascalCase (10%); median file 6 lines, max 344.
+- h: 36 files, 383 symbols; docstrings on 14% of symbols; functions snake_case (67%); types PascalCase (9%); median file 6 lines, max 344.
 - sh: 2 files, 0 symbols; median file 34 lines, max 34.
 - Tests: 70 files under mutants/tests, tests; follow the existing naming (e.g. `test_async_i_o_for_beacon.py`).
 
@@ -72,7 +72,7 @@ Declared:
 
 Measured baseline:
 - Tests pass: `python -m pytest -q`.
-- Docstring coverage stays at or above 34%.
+- Docstring coverage stays at or above 31%.
 - No new security findings at medium or above (current: 0).
 - No new dependency cycles (current: 0).
 - Files stay under 300 lines where possible (`readmenator . lint`).

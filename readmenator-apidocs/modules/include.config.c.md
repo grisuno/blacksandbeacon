@@ -27,7 +27,7 @@ flowchart LR
 
 ### `bsb_config_load`
 
-`function` | [include/config.c:655](../../include/config.c#L655)
+`function` | [include/config.c:709](../../include/config.c#L709)
 
 ```c
 int bsb_config_load(const char *path, bsb_config_t *cfg, char *err, size_t errlen)
@@ -54,7 +54,7 @@ int bsb_config_load(const char *path, bsb_config_t *cfg, char *err, size_t errle
 
 ### `bsb_config_load_default`
 
-`function` | [include/config.c:820](../../include/config.c#L820)
+`function` | [include/config.c:882](../../include/config.c#L882)
 
 ```c
 int bsb_config_load_default(bsb_config_t *cfg, char *err, size_t errlen)
@@ -72,7 +72,7 @@ Load from BSB_CONFIG env or default path.
 
 **Returns:** `int`
 
-> **Inherited:** Documentation from [`bsb_config_load_default`](#bsb_config_load_default) (include/config.h:92).
+> **Inherited:** Documentation from [`bsb_config_load_default`](#bsb_config_load_default) (include/config.h:103).
 
 *Calls:* [`bsb_config_load`](#bsb_config_load)
 
@@ -82,7 +82,7 @@ Load from BSB_CONFIG env or default path.
 
 ### `bsb_config_sleep_seconds`
 
-`function` | [include/config.c:853](../../include/config.c#L853)
+`function` | [include/config.c:915](../../include/config.c#L915)
 
 ```c
 int bsb_config_sleep_seconds(const bsb_config_t *cfg)
@@ -100,7 +100,7 @@ Returns seconds.
 
 **Returns:** `int`
 
-> **Inherited:** Documentation from [`bsb_config_sleep_seconds`](#bsb_config_sleep_seconds) (include/config.h:95).
+> **Inherited:** Documentation from [`bsb_config_sleep_seconds`](#bsb_config_sleep_seconds) (include/config.h:106).
 
 *Calls:* [`rand`](include.beacon_common.c.md#rand)
 

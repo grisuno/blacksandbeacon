@@ -39,6 +39,6 @@ __attribute__((used)) __attribute__((visibility("default"))) void go(char *args,
 
 *Calls:* [`BeaconPrintf`](beacon.h.md#beaconprintf)
 
-*Called by:* [`BLOCKLEN`](include.aes.c.md#blocklen)
+*Called by:* [`BLOCKLEN`](include.aes.c.md#blocklen), [`bw_elf_jump`](include.bw_loader.h.md#bw_elf_jump), [`bw_panic`](include.bw_stealth.h.md#bw_panic)
 
 ---

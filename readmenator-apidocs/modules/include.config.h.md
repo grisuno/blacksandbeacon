@@ -1,10 +1,10 @@
 # `include/config.h`
 
-> Source: [include/config.h:1](../../include/config.h#L1) | language `h` | coverage 19.0% | [API index](../index.md)
+> Source: [include/config.h:1](../../include/config.h#L1) | language `h` | coverage 18.2% | [API index](../index.md)
 
 ## Contents
 
-- **Structs:** [`bsb_c2_t`](#bsb_c2_t), [`bsb_crypto_t`](#bsb_crypto_t), [`bsb_timing_t`](#bsb_timing_t), [`bsb_network_t`](#bsb_network_t), [`bsb_bof_t`](#bsb_bof_t), [`bsb_backoff_config_t`](#bsb_backoff_config_t), [`bsb_config_t`](#bsb_config_t)
+- **Structs:** [`bsb_c2_t`](#bsb_c2_t), [`bsb_crypto_t`](#bsb_crypto_t), [`bsb_timing_t`](#bsb_timing_t), [`bsb_network_t`](#bsb_network_t), [`bsb_bof_t`](#bsb_bof_t), [`bsb_stealth_t`](#bsb_stealth_t), [`bsb_backoff_config_t`](#bsb_backoff_config_t), [`bsb_config_t`](#bsb_config_t)
 - **Functions:** [`bsb_config_load`](#bsb_config_load), [`bsb_config_load_default`](#bsb_config_load_default), [`bsb_config_sleep_seconds`](#bsb_config_sleep_seconds)
 - **Macros:** [`BSB_CONFIG_PATH_DEFAULT`](#bsb_config_path_default), [`BSB_CONFIG_PATH_ENV`](#bsb_config_path_env), [`BSB_MAX_URL`](#bsb_max_url), [`BSB_MAX_URI`](#bsb_max_uri), [`BSB_MAX_CLIENT_ID`](#bsb_max_client_id), [`BSB_AES_KEY_HEX_LEN`](#bsb_aes_key_hex_len), [`BSB_AES_KEY_BYTES`](#bsb_aes_key_bytes), [`BSB_MAX_USER_AGENTS`](#bsb_max_user_agents), [`BSB_USER_AGENT_LEN`](#bsb_user_agent_len), [`BSB_REPORT_URI_DEFAULT`](#bsb_report_uri_default)
 
@@ -23,6 +23,8 @@ classDiagram
     <<struct>> bsb_network_t
     class bsb_bof_t
     <<struct>> bsb_bof_t
+    class bsb_stealth_t
+    <<struct>> bsb_stealth_t
     class bsb_backoff_config_t
     <<struct>> bsb_backoff_config_t
     class bsb_config_t
@@ -91,11 +93,23 @@ typedef struct
 
 ---
 
+<a id="bsb_stealth_t"></a>
+
+### `bsb_stealth_t`
+
+`struct` | [include/config.h:70](../../include/config.h#L70)
+
+```c
+typedef struct
+```
+
+---
+
 <a id="bsb_backoff_config_t"></a>
 
 ### `bsb_backoff_config_t`
 
-`struct` | [include/config.h:70](../../include/config.h#L70)
+`struct` | [include/config.h:80](../../include/config.h#L80)
 
 ```c
 typedef struct
@@ -107,7 +121,7 @@ typedef struct
 
 ### `bsb_config_t`
 
-`struct` | [include/config.h:76](../../include/config.h#L76)
+`struct` | [include/config.h:86](../../include/config.h#L86)
 
 ```c
 typedef struct
@@ -121,7 +135,7 @@ typedef struct
 
 ### `bsb_config_load`
 
-`function` | [include/config.h:89](../../include/config.h#L89)
+`function` | [include/config.h:100](../../include/config.h#L100)
 
 ```c
 int bsb_config_load(const char *path, bsb_config_t *cfg, char *err, size_t errlen);
@@ -148,7 +162,7 @@ Returns 0 on success, -1 on error. On error, leaves a human-readable message in 
 
 ### `bsb_config_load_default`
 
-`function` | [include/config.h:92](../../include/config.h#L92)
+`function` | [include/config.h:103](../../include/config.h#L103)
 
 ```c
 int bsb_config_load_default(bsb_config_t *cfg, char *err, size_t errlen);
@@ -172,7 +186,7 @@ Load from BSB_CONFIG env or default path.
 
 ### `bsb_config_sleep_seconds`
 
-`function` | [include/config.h:95](../../include/config.h#L95)
+`function` | [include/config.h:106](../../include/config.h#L106)
 
 ```c
 int bsb_config_sleep_seconds(const bsb_config_t *cfg);

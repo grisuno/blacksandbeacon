@@ -69,6 +69,16 @@ typedef struct
 
 typedef struct
 {
+    char masq[64];          /* argv[0]/comm masquerade when non-empty */
+    int self_delete;        /* unlink the on-disk binary at start */
+    int anti_debug;         /* exit when a tracer/preload is observed */
+    int wipe_env;           /* scrub environment after config load */
+    int seal_state;         /* ChaCha20-seal config and derived keys while idle */
+    int compile_in_memory;  /* expose the BlackWraith in-process compiler */
+} bsb_stealth_t;
+
+typedef struct
+{
     int base_seconds; /* initial sleep on failure (default 6) */
     int max_seconds;  /* cap for exponential backoff (default 300) */
 } bsb_backoff_config_t;
@@ -80,6 +90,7 @@ typedef struct
     bsb_timing_t timing;
     bsb_network_t network;
     bsb_bof_t bof;
+    bsb_stealth_t stealth;
     bsb_backoff_config_t backoff;
     char path[512];
 } bsb_config_t;

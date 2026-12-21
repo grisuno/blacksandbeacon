@@ -1,23 +1,24 @@
 {
   "tool": "readmenator",
   "schema_version": 2,
-  "generated_at": "2026-12-20T05:51:10Z",
+  "generated_at": "2026-12-21T02:23:00Z",
   "project_root": ".",
   "project_name": "blacksandbeacon",
-  "git_commit": "7f844d638f21ba8e309038a481dea9cba9313c41",
+  "git_commit": "335af700a6d98a6a7d0e11c9f2f3a0048426c29a",
   "git_branch": "main",
-  "source_fingerprint": "b185193553bb8716f1a0ec610302f505f4ba3a09b3cc3540029cf375d795cda9",
+  "source_fingerprint": "510226f45640ce497e37af07772b905d77708a0f09079a9c0adbb100b8e379ce",
   "freshness_check": "readmenator . fresh  # exit 0 = docs match sources, exit 1 = run: readmenator . --rebuild",
-  "files": 181,
-  "symbols": 1649,
-  "imports": 982,
+  "files": 193,
+  "symbols": 1812,
+  "imports": 1063,
   "calls": 3220,
   "inherits": 2,
-  "resolved_imports": 99,
+  "resolved_imports": 112,
   "security_findings": 0,
   "languages": {
-    "c": 93,
-    "h": 31,
+    "S": 1,
+    "c": 99,
+    "h": 36,
     "py": 55,
     "sh": 2
   },
@@ -25,10 +26,10 @@
     "bof_include": 2,
     "c2": 4,
     "cat": 2,
-    "include": 34,
+    "include": 45,
     "is_sudo": 2,
     "legacy": 6,
-    "misc": 7,
+    "misc": 8,
     "root": 12,
     "src": 19,
     "tests": 22,
@@ -56,28 +57,28 @@
   "documents": [
     {
       "path": "API.md",
-      "lines": 468,
-      "approx_tokens": 12132
+      "lines": 490,
+      "approx_tokens": 12681
     },
     {
       "path": "API_p2.md",
-      "lines": 489,
-      "approx_tokens": 14078
+      "lines": 482,
+      "approx_tokens": 13294
     },
     {
       "path": "API_p3.md",
-      "lines": 156,
-      "approx_tokens": 2437
+      "lines": 303,
+      "approx_tokens": 6237
     },
     {
       "path": "ARCHITECTURE.md",
-      "lines": 244,
-      "approx_tokens": 4989
+      "lines": 268,
+      "approx_tokens": 5387
     },
     {
       "path": "CONCEPTS.md",
       "lines": 120,
-      "approx_tokens": 5157
+      "approx_tokens": 5022
     },
     {
       "path": "GOTCHAS.md",
@@ -86,8 +87,8 @@
     },
     {
       "path": "INDEX.md",
-      "lines": 185,
-      "approx_tokens": 4912
+      "lines": 197,
+      "approx_tokens": 5054
     },
     {
       "path": "KB_bof_include.md",
@@ -107,12 +108,12 @@
     {
       "path": "KB_include.md",
       "lines": 500,
-      "approx_tokens": 9388
+      "approx_tokens": 8263
     },
     {
       "path": "KB_include_p2.md",
-      "lines": 223,
-      "approx_tokens": 3340
+      "lines": 431,
+      "approx_tokens": 7713
     },
     {
       "path": "KB_is_sudo.md",
@@ -126,8 +127,8 @@
     },
     {
       "path": "KB_misc.md",
-      "lines": 149,
-      "approx_tokens": 2247
+      "lines": 179,
+      "approx_tokens": 2814
     },
     {
       "path": "KB_root.md",
@@ -167,22 +168,22 @@
     {
       "path": "SYMBOLS.md",
       "lines": 500,
-      "approx_tokens": 12086
+      "approx_tokens": 12163
     },
     {
       "path": "SYMBOLS_p2.md",
       "lines": 500,
-      "approx_tokens": 13838
+      "approx_tokens": 13650
     },
     {
       "path": "SYMBOLS_p3.md",
       "lines": 500,
-      "approx_tokens": 14551
+      "approx_tokens": 13794
     },
     {
       "path": "SYMBOLS_p4.md",
-      "lines": 176,
-      "approx_tokens": 5576
+      "lines": 339,
+      "approx_tokens": 10695
     },
     {
       "path": "recipes/add-function.md",
