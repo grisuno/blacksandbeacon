@@ -9,6 +9,7 @@
  */
 #define _GNU_SOURCE
 #include "beacon_common.h"
+#include "lb2.h"
 #include "aes.h"
 #include "cJSON.h"
 #include <stdio.h>
@@ -303,8 +304,12 @@ struct MemoryStruct
 
 static size_t WriteMemoryCallback(void *contents, size_t size, size_t nmemb, void *userp)
 {
+    if (size != 0 && nmemb > ((size_t)-1) / size)
+        return 0;
     size_t realsize = size * nmemb;
     struct MemoryStruct *mem = (struct MemoryStruct *)userp;
+    if (realsize > BSB_HTTP_RESPONSE_MAX - mem->size)
+        return 0;
     char *ptr = realloc(mem->memory, mem->size + realsize + 1);
     if (!ptr)
         return 0;
@@ -370,6 +375,8 @@ static char g_bsb_lb2_session[256] = "";
 void bsb_set_lazybeacon_session(const char *session_id)
 {
     if (!session_id)
+        session_id = "";
+    if (session_id[0] && !lb2_session_id_valid(session_id, strlen(session_id)))
         session_id = "";
     snprintf(g_bsb_lb2_session, sizeof(g_bsb_lb2_session), "%s", session_id);
 }

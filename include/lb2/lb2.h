@@ -54,6 +54,7 @@ int lb2_open(const lb2_session_keys_t *keys, int direction,
 void lb2_replay_init(lb2_replay_t *replay);
 uint64_t lb2_random_counter(void);
 int lb2_json_field(const char *json, size_t len, const char *key, const char **val, size_t *val_len);
+int lb2_session_id_valid(const char *id, size_t len);
 
 typedef struct {
     uint64_t counter;

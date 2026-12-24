@@ -61,12 +61,23 @@ static int b64_val(int c) {
     return -1;
 }
 static int base64_decode(const char *in, size_t len, uint8_t *out, size_t out_cap, size_t *out_len) {
-    uint32_t acc = 0; int bits = 0; size_t oi = 0;
+    uint32_t acc = 0;
+    int bits = 0;
+    size_t oi = 0;
+    size_t data_chars = 0;
+    size_t pad = 0;
     for (size_t i = 0; i < len; ++i) {
         int c = (unsigned char)in[i];
-        if (c == '=' || c == '\r' || c == '\n' || c == ' ' || c == '\t') continue;
+        if (c == '\r' || c == '\n' || c == ' ' || c == '\t') continue;
+        if (c == '=') {
+            if (pad >= 2 || data_chars == 0) return -1;
+            pad++;
+            continue;
+        }
+        if (pad) return -1;
         int v = b64_val(c);
         if (v < 0) return -1;
+        data_chars++;
         acc = (acc << 6) | (uint32_t)v;
         bits += 6;
         if (bits >= 8) {
@@ -75,8 +86,23 @@ static int base64_decode(const char *in, size_t len, uint8_t *out, size_t out_ca
             out[oi++] = (uint8_t)((acc >> bits) & 0xffu);
         }
     }
+    if (!data_chars || data_chars % 4 == 1) return -1;
+    size_t expected_pad = (4 - (data_chars % 4)) % 4;
+    if (pad != expected_pad) return -1;
+    if (bits > 0 && (acc & ((1u << bits) - 1u)) != 0) return -1;
     *out_len = oi;
     return 0;
+}
+
+int lb2_session_id_valid(const char *id, size_t len) {
+    if (!id || len == 0 || len >= 256) return 0;
+    for (size_t i = 0; i < len; ++i) {
+        unsigned char c = (unsigned char)id[i];
+        if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') ||
+            (c >= '0' && c <= '9') || c == '-' || c == '_') continue;
+        return 0;
+    }
+    return 1;
 }
 
 static int json_string_field(const char *json, size_t len, const char *key, const char **val, size_t *val_len) {

@@ -93,7 +93,7 @@ static int bsb_lb2_handshake(const bsb_config_t *cfg)
     reply_b64[vlen] = '\0';
     val = NULL;
     vlen = 0;
-    if (lb2_json_field(resp.data, resp.len, "session_id", &val, &vlen) != 0 || vlen == 0 || vlen >= sizeof(sid_buf))
+    if (lb2_json_field(resp.data, resp.len, "session_id", &val, &vlen) != 0 || vlen == 0 || vlen >= sizeof(sid_buf) || !lb2_session_id_valid(val, vlen))
     {
         free(reply_b64);
         free(resp.data);
