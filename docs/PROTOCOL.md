@@ -73,6 +73,20 @@ that token through HKDF-SHA256 (salt `blacksandbeacon-stage-v2`, info
 fetches both endpoints, verifies the tag, and executes the ELF from a
 `memfd`. Details: [STAGING.md](STAGING.md).
 
+## LazyBeacon/2 hybrid transport
+
+New builds use the `lazybeacon/2` envelope: hybrid X25519 + ML-KEM-768
+handshake, HKDF-SHA256 directional keys and AES-256-GCM frames with explicit
+direction, monotonic counter and AAD. The portable protocol lives in
+`include/lb2/`; `beacons/v4/beacon.c` negotiates `/api/beacon/handshake` and
+uses `/api/lazybeacon/poll/<client_id>` + `/api/lazybeacon/report/<client_id>`.
+
+Long-dwell sessions can advance through the epoch ratchet provided by
+`lb2_ratchet_for_session()`, `lb2_ratchet_advance()`, `lb2_ratchet_seal()` and
+`lb2_ratchet_open()`. The ratchet is shared with the Go and Python
+implementations, so stale epochs, replayed message counters, oversized skipped
+windows and bad tags fail closed identically across beacon families.
+
 ## Related
 
 - [BOF_AUTHORING.md](BOF_AUTHORING.md)

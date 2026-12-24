@@ -14,6 +14,7 @@
 #define LB2_MLKEM_CT_BYTES 1088
 #define LB2_REPLAY_WINDOW 1024
 #define LB2_MAX_FRAME (16 * 1024 * 1024)
+#define LB2_RATCHET_MAX_SKIPPED 64
 
 typedef struct {
     uint8_t beacon_to_c2[32];
@@ -53,4 +54,33 @@ int lb2_open(const lb2_session_keys_t *keys, int direction,
 void lb2_replay_init(lb2_replay_t *replay);
 uint64_t lb2_random_counter(void);
 int lb2_json_field(const char *json, size_t len, const char *key, const char **val, size_t *val_len);
+
+typedef struct {
+    uint64_t counter;
+    uint8_t key[32];
+    int used;
+} lb2_ratchet_skipped_t;
+
+typedef struct {
+    uint8_t root_key[32];
+    uint8_t send_chain[32];
+    uint8_t recv_chain[32];
+    uint64_t epoch;
+    uint64_t send_counter;
+    uint64_t recv_counter;
+    int is_responder;
+    lb2_ratchet_skipped_t skipped[LB2_RATCHET_MAX_SKIPPED];
+} lb2_ratchet_t;
+
+int lb2_ratchet_for_session(lb2_ratchet_t *ratchet, const lb2_session_keys_t *keys, int role);
+int lb2_ratchet_init(lb2_ratchet_t *ratchet, const lb2_session_keys_t *keys, int role);
+int lb2_ratchet_advance(lb2_ratchet_t *ratchet);
+int lb2_ratchet_seal(lb2_ratchet_t *ratchet, const uint8_t *plaintext, size_t plaintext_len,
+                     const uint8_t *aad, size_t aad_len,
+                     uint8_t *out, size_t out_cap, size_t *out_len,
+                     uint64_t *epoch_out, uint64_t *counter_out);
+int lb2_ratchet_open(lb2_ratchet_t *ratchet, uint64_t epoch, uint64_t counter,
+                     const uint8_t *blob, size_t blob_len,
+                     const uint8_t *aad, size_t aad_len,
+                     uint8_t *out, size_t out_cap, size_t *out_len);
 #endif

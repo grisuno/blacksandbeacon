@@ -204,15 +204,15 @@ static int aes_gcm_decrypt(const uint8_t key[32], const uint8_t nonce[12],
     return 0;
 }
 
-static void hmac_sha256(const uint8_t *key, size_t key_len,
-                        const uint8_t *msg, size_t msg_len, uint8_t out[32]) {
+static int hmac_sha256(const uint8_t *key, size_t key_len,
+                       const uint8_t *msg, size_t msg_len, uint8_t out[32]) {
     uint8_t k[64];
     memset(k, 0, sizeof(k));
     if (key_len > 64) sha256(k, key, key_len);
     else if (key_len) memcpy(k, key, key_len);
     size_t inner_len = 64 + msg_len;
     uint8_t *inner = (uint8_t *)malloc(inner_len ? inner_len : 1);
-    if (!inner) return;
+    if (!inner) return -1;
     for (int i = 0; i < 64; ++i) inner[i] = (uint8_t)(k[i] ^ 0x36);
     if (msg_len) memcpy(inner + 64, msg, msg_len);
     uint8_t inner_hash[32];
@@ -222,6 +222,39 @@ static void hmac_sha256(const uint8_t *key, size_t key_len,
     for (int i = 0; i < 64; ++i) outer[i] = (uint8_t)(k[i] ^ 0x5c);
     memcpy(outer + 64, inner_hash, 32);
     sha256(out, outer, sizeof(outer));
+    return 0;
+}
+
+static int hkdf_sha256(const uint8_t *ikm, size_t ikm_len,
+                       const uint8_t *salt, size_t salt_len,
+                       const uint8_t *info, size_t info_len,
+                       uint8_t *out, size_t out_len) {
+    if (!ikm || !out || out_len == 0 || out_len > 255u * 32u || info_len > 512) return -1;
+    uint8_t zero_salt[32] = {0};
+    uint8_t prk[32];
+    if (!salt || salt_len == 0) {
+        salt = zero_salt;
+        salt_len = sizeof(zero_salt);
+    }
+    if (hmac_sha256(salt, salt_len, ikm, ikm_len, prk) != 0) return -1;
+    uint8_t t[32];
+    size_t t_len = 0;
+    size_t off = 0;
+    uint32_t counter = 1;
+    uint8_t msg[32 + 512 + 1];
+    while (off < out_len) {
+        size_t msg_len = t_len + info_len + 1;
+        if (t_len) memcpy(msg, t, t_len);
+        if (info_len) memcpy(msg + t_len, info, info_len);
+        msg[msg_len - 1] = (uint8_t)counter;
+        if (hmac_sha256(prk, sizeof(prk), msg, msg_len, t) != 0) return -1;
+        t_len = sizeof(t);
+        size_t take = out_len - off < sizeof(t) ? out_len - off : sizeof(t);
+        memcpy(out + off, t, take);
+        off += take;
+        counter++;
+    }
+    return 0;
 }
 
 static int derive_session_keys(const uint8_t shared_x[32], const uint8_t shared_m[32],
@@ -250,7 +283,7 @@ static int derive_session_keys(const uint8_t shared_x[32], const uint8_t shared_
     memcpy(ikm, shared_x, 32);
     memcpy(ikm + 32, shared_m, 32);
     uint8_t prk[32];
-    hmac_sha256(keys->transcript_hash, 32, ikm, 64, prk);
+    if (hmac_sha256(keys->transcript_hash, 32, ikm, 64, prk) != 0) return -1;
 
     size_t info_len = ki_len + 1 + hello_len + reply_len;
     uint8_t *info = (uint8_t *)malloc(info_len + 64);
@@ -266,12 +299,12 @@ static int derive_session_keys(const uint8_t shared_x[32], const uint8_t shared_
     if (!msg) { free(info); return -1; }
     memcpy(msg, info, info_len);
     msg[info_len] = 0x01;
-    hmac_sha256(prk, 32, msg, info_len + 1, t);
+    if (hmac_sha256(prk, 32, msg, info_len + 1, t) != 0) { free(msg); free(info); return -1; }
     memcpy(keys->beacon_to_c2, t, 32);
     memcpy(msg, t, 32);
     memcpy(msg + 32, info, info_len);
     msg[32 + info_len] = 0x02;
-    hmac_sha256(prk, 32, msg, 32 + info_len + 1, t);
+    if (hmac_sha256(prk, 32, msg, 32 + info_len + 1, t) != 0) { free(msg); free(info); return -1; }
     memcpy(keys->c2_to_beacon, t, 32);
     free(msg);
     free(info);
@@ -417,6 +450,178 @@ int lb2_open(const lb2_session_keys_t *keys, int direction,
     free(aad_buf);
     if (rc != 0) return -1;
     replay_remember(replay, counter);
+    *out_len = ct_len;
+    return 0;
+}
+
+
+static int ratchet_derive_key(const uint8_t secret[32], const uint8_t *info,
+                              size_t info_len, uint8_t out[32]) {
+    static const uint8_t SALT[] = "lazyown-ratchet-v1";
+    return hkdf_sha256(secret, 32, SALT, sizeof(SALT) - 1, info, info_len, out, 32);
+}
+
+static int ratchet_message_key(const uint8_t chain[32], uint64_t counter, uint8_t out[32]) {
+    uint8_t info[8];
+    put_be64(info, counter);
+    return ratchet_derive_key(chain, info, sizeof(info), out);
+}
+
+static int ratchet_next_chain(const uint8_t chain[32], uint8_t out[32]) {
+    static const uint8_t INFO[] = "-next";
+    return ratchet_derive_key(chain, INFO, sizeof(INFO) - 1, out);
+}
+
+static int ratchet_epoch_chain(const uint8_t root[32], const char *label,
+                               uint64_t epoch, uint8_t out[32]) {
+    uint8_t info[64];
+    size_t label_len = strlen(label);
+    if (label_len + 8 > sizeof(info)) return -1;
+    memcpy(info, label, label_len);
+    put_be64(info + label_len, epoch);
+    return ratchet_derive_key(root, info, label_len + 8, out);
+}
+
+static void ratchet_skipped_add(lb2_ratchet_t *r, uint64_t counter, const uint8_t key[32]) {
+    int slot = -1;
+    for (int i = 0; i < LB2_RATCHET_MAX_SKIPPED; ++i) {
+        if (!r->skipped[i].used) {
+            slot = i;
+            break;
+        }
+    }
+    if (slot < 0) {
+        memmove(&r->skipped[0], &r->skipped[1],
+                sizeof(r->skipped[0]) * (LB2_RATCHET_MAX_SKIPPED - 1));
+        slot = LB2_RATCHET_MAX_SKIPPED - 1;
+    }
+    r->skipped[slot].counter = counter;
+    memcpy(r->skipped[slot].key, key, 32);
+    r->skipped[slot].used = 1;
+}
+
+static int ratchet_skipped_take(lb2_ratchet_t *r, uint64_t counter, uint8_t out[32]) {
+    for (int i = 0; i < LB2_RATCHET_MAX_SKIPPED; ++i) {
+        if (r->skipped[i].used && r->skipped[i].counter == counter) {
+            memcpy(out, r->skipped[i].key, 32);
+            r->skipped[i].used = 0;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+static int ratchet_recv_key(lb2_ratchet_t *r, uint64_t epoch, uint64_t counter, uint8_t out[32]) {
+    if (epoch != r->epoch) return -1;
+    if (ratchet_skipped_take(r, counter, out)) return 0;
+    if (counter < r->recv_counter) return -1;
+    if (counter - r->recv_counter > LB2_RATCHET_MAX_SKIPPED) return -1;
+    while (r->recv_counter < counter) {
+        uint8_t key[32], next[32];
+        if (ratchet_message_key(r->recv_chain, r->recv_counter, key) != 0) return -1;
+        ratchet_skipped_add(r, r->recv_counter, key);
+        if (ratchet_next_chain(r->recv_chain, next) != 0) return -1;
+        memcpy(r->recv_chain, next, 32);
+        r->recv_counter++;
+    }
+    if (ratchet_message_key(r->recv_chain, r->recv_counter, out) != 0) return -1;
+    uint8_t next[32];
+    if (ratchet_next_chain(r->recv_chain, next) != 0) return -1;
+    memcpy(r->recv_chain, next, 32);
+    r->recv_counter++;
+    return 0;
+}
+
+int lb2_ratchet_for_session(lb2_ratchet_t *r, const lb2_session_keys_t *keys, int role) {
+    if (!r || !keys) return -1;
+    memset(r, 0, sizeof(*r));
+    r->is_responder = role ? 1 : 0;
+    uint8_t material[64];
+    memcpy(material, keys->beacon_to_c2, 32);
+    memcpy(material + 32, keys->c2_to_beacon, 32);
+    static const uint8_t ROOT_INFO[] = "lazybeacon/2 session keys\x00ratchet-root";
+    if (hkdf_sha256(material, 64, keys->transcript_hash, 32,
+                    ROOT_INFO, sizeof(ROOT_INFO) - 1, r->root_key, 32) != 0) return -1;
+    const char *send_label = r->is_responder ? "lazyown-ratchet-recv" : "lazyown-ratchet-send";
+    const char *recv_label = r->is_responder ? "lazyown-ratchet-send" : "lazyown-ratchet-recv";
+    if (ratchet_epoch_chain(r->root_key, send_label, 0, r->send_chain) != 0) return -1;
+    if (ratchet_epoch_chain(r->root_key, recv_label, 0, r->recv_chain) != 0) return -1;
+    return 0;
+}
+
+int lb2_ratchet_init(lb2_ratchet_t *r, const lb2_session_keys_t *keys, int role) {
+    return lb2_ratchet_for_session(r, keys, role);
+}
+
+int lb2_ratchet_advance(lb2_ratchet_t *r) {
+    if (!r) return -1;
+    uint8_t next_root[32], send_chain[32], recv_chain[32];
+    if (ratchet_epoch_chain(r->root_key, "lazyown-ratchet-root", r->epoch, next_root) != 0) return -1;
+    uint64_t next_epoch = r->epoch + 1;
+    const char *send_label = r->is_responder ? "lazyown-ratchet-recv" : "lazyown-ratchet-send";
+    const char *recv_label = r->is_responder ? "lazyown-ratchet-send" : "lazyown-ratchet-recv";
+    if (ratchet_epoch_chain(next_root, send_label, next_epoch, send_chain) != 0) return -1;
+    if (ratchet_epoch_chain(next_root, recv_label, next_epoch, recv_chain) != 0) return -1;
+    memcpy(r->root_key, next_root, 32);
+    memcpy(r->send_chain, send_chain, 32);
+    memcpy(r->recv_chain, recv_chain, 32);
+    r->epoch = next_epoch;
+    r->send_counter = 0;
+    r->recv_counter = 0;
+    memset(r->skipped, 0, sizeof(r->skipped));
+    return 0;
+}
+
+int lb2_ratchet_seal(lb2_ratchet_t *r, const uint8_t *plaintext, size_t plaintext_len,
+                     const uint8_t *aad, size_t aad_len,
+                     uint8_t *out, size_t out_cap, size_t *out_len,
+                     uint64_t *epoch_out, uint64_t *counter_out) {
+    if (!r || !out || !out_len || (!plaintext && plaintext_len)) return -1;
+    if (plaintext_len > LB2_MAX_FRAME) return -1;
+    size_t need = 12 + plaintext_len + 16;
+    if (out_cap < need) return -1;
+    uint64_t counter = r->send_counter;
+    uint8_t key[32], next[32];
+    if (ratchet_message_key(r->send_chain, counter, key) != 0) return -1;
+    if (ratchet_next_chain(r->send_chain, next) != 0) return -1;
+    memcpy(r->send_chain, next, 32);
+    r->send_counter++;
+    uint8_t nonce[12] = {0};
+    put_be64(nonce + 4, counter);
+    uint8_t *aad_buf = (uint8_t *)malloc(aad_len + 8);
+    if (!aad_buf) return -1;
+    if (aad_len) memcpy(aad_buf, aad, aad_len);
+    put_be64(aad_buf + aad_len, r->epoch);
+    uint8_t tag[16];
+    aes_gcm_encrypt(key, nonce, aad_buf, aad_len + 8, plaintext, plaintext_len, out + 12, tag);
+    free(aad_buf);
+    memcpy(out, nonce, 12);
+    memcpy(out + 12 + plaintext_len, tag, 16);
+    *out_len = need;
+    if (epoch_out) *epoch_out = r->epoch;
+    if (counter_out) *counter_out = counter;
+    return 0;
+}
+
+int lb2_ratchet_open(lb2_ratchet_t *r, uint64_t epoch, uint64_t counter,
+                     const uint8_t *blob, size_t blob_len,
+                     const uint8_t *aad, size_t aad_len,
+                     uint8_t *out, size_t out_cap, size_t *out_len) {
+    if (!r || !blob || !out || !out_len || blob_len < 12 + 16) return -1;
+    size_t ct_len = blob_len - 12 - 16;
+    if (ct_len > LB2_MAX_FRAME || out_cap < ct_len) return -1;
+    uint8_t key[32];
+    if (ratchet_recv_key(r, epoch, counter, key) != 0) return -1;
+    uint8_t *aad_buf = (uint8_t *)malloc(aad_len + 8);
+    if (!aad_buf) return -1;
+    if (aad_len) memcpy(aad_buf, aad, aad_len);
+    put_be64(aad_buf + aad_len, epoch);
+    const uint8_t *nonce = blob;
+    const uint8_t *ct = blob + 12;
+    const uint8_t *tag = ct + ct_len;
+    int rc = aes_gcm_decrypt(key, nonce, aad_buf, aad_len + 8, ct, ct_len, tag, out);
+    free(aad_buf);
+    if (rc != 0) return -1;
     *out_len = ct_len;
     return 0;
 }
