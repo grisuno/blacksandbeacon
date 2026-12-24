@@ -419,7 +419,13 @@ http_response_t https_request_data(const bsb_config_t *cfg, const char *url, con
 #if LIBCURL_VERSION_NUM >= 0x072700
         char pin_buf[128];
         bsb_curl_pin_format(cfg->network.cert_fingerprint_sha256, pin_buf, sizeof(pin_buf));
-        curl_easy_setopt(curl, CURLOPT_PINNEDPUBLICKEY, pin_buf);
+        CURLcode pin_rc = curl_easy_setopt(curl, CURLOPT_PINNEDPUBLICKEY, pin_buf);
+        if (pin_rc != CURLE_OK)
+        {
+            free(chunk.memory);
+            curl_easy_cleanup(curl);
+            return resp;
+        }
 #else
         curl_easy_cleanup(curl);
         return resp;
