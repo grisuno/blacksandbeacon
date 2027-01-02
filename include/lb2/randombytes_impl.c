@@ -14,7 +14,8 @@
 #endif
 
 int PQCLEAN_randombytes(uint8_t *output, size_t n) {
-    if (!output || n == 0) return 0;
+    if (n == 0) return 0;
+    if (!output) return -1;
 #ifdef _WIN32
     NTSTATUS st = BCryptGenRandom(NULL, output, (ULONG)n, BCRYPT_USE_SYSTEM_PREFERRED_RNG);
     return (st == 0) ? 0 : -1;
@@ -26,6 +27,7 @@ int PQCLEAN_randombytes(uint8_t *output, size_t n) {
             if (errno == EINTR) continue;
             break;
         }
+        if (r == 0) break;
         got += (size_t)r;
     }
     if (got == n) return 0;

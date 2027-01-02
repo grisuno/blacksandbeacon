@@ -27,6 +27,20 @@ static void put_be32(uint8_t *p, uint32_t v) {
     p[0] = (uint8_t)(v >> 24); p[1] = (uint8_t)(v >> 16); p[2] = (uint8_t)(v >> 8); p[3] = (uint8_t)v;
 }
 
+static void lb2_wipe(void *ptr, size_t len) {
+    volatile uint8_t *p = (volatile uint8_t *)ptr;
+    while (p && len-- > 0) *p++ = 0;
+}
+
+static int lb2_all_zero(const uint8_t *buf, size_t len) {
+    for (size_t i = 0; i < len; ++i) if (buf[i] != 0) return 0;
+    return 1;
+}
+
+static int lb2_counter_valid(uint64_t v) {
+    return v <= ((1ULL << 63) - 1);
+}
+
 static const char B64[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 static size_t base64_encode(const uint8_t *in, size_t len, char *out, size_t out_cap) {
     size_t need = ((len + 2) / 3) * 4;
@@ -106,29 +120,44 @@ int lb2_session_id_valid(const char *id, size_t len) {
 }
 
 static int json_string_field(const char *json, size_t len, const char *key, const char **val, size_t *val_len) {
+    if (!json || !key || !val || !val_len || len == 0 || len > LB2_MAX_FRAME) return -1;
+    size_t first = 0;
+    while (first < len && (json[first] == ' ' || json[first] == '\t' || json[first] == '\r' || json[first] == '\n')) ++first;
+    size_t last = len;
+    while (last > first && (json[last - 1] == ' ' || json[last - 1] == '\t' || json[last - 1] == '\r' || json[last - 1] == '\n')) --last;
+    if (first >= last || json[first] != '{' || json[last - 1] != '}') return -1;
     size_t klen = strlen(key);
     char pat[128];
     if (klen + 3 >= sizeof(pat)) return -1;
     pat[0] = '"'; memcpy(pat + 1, key, klen); pat[klen + 1] = '"'; pat[klen + 2] = '\0';
-    for (size_t i = 0; i + klen + 2 <= len; ++i) {
+    int found = 0;
+    const char *found_val = NULL;
+    size_t found_len = 0;
+    for (size_t i = first + 1; i + klen + 2 <= last - 1; ++i) {
         if (memcmp(json + i, pat, klen + 2) != 0) continue;
         size_t p = i + klen + 2;
-        while (p < len && (json[p] == ' ' || json[p] == '\t' || json[p] == '\r' || json[p] == '\n')) ++p;
-        if (p >= len || json[p] != ':') continue;
+        while (p < last && (json[p] == ' ' || json[p] == '\t' || json[p] == '\r' || json[p] == '\n')) ++p;
+        if (p >= last || json[p] != ':') continue;
         ++p;
-        while (p < len && (json[p] == ' ' || json[p] == '\t' || json[p] == '\r' || json[p] == '\n')) ++p;
-        if (p >= len || json[p] != '"') return -1;
+        while (p < last && (json[p] == ' ' || json[p] == '\t' || json[p] == '\r' || json[p] == '\n')) ++p;
+        if (p >= last || json[p] != '"') return -1;
         ++p;
         size_t start = p;
-        while (p < len && json[p] != '"') {
-            if (json[p] == '\\') return -1;
+        while (p < last && json[p] != '"') {
+            if (json[p] == '\\' || (unsigned char)json[p] < 0x20) return -1;
             ++p;
         }
-        if (p >= len) return -1;
-        *val = json + start; *val_len = p - start;
-        return 0;
+        if (p >= last) return -1;
+        if (found) return -1; /* duplicate key: fail closed */
+        found = 1;
+        found_val = json + start;
+        found_len = p - start;
+        i = p;
     }
-    return -1;
+    if (!found) return -1;
+    *val = found_val;
+    *val_len = found_len;
+    return 0;
 }
 
 int lb2_json_field(const char *json, size_t len, const char *key, const char **val, size_t *val_len) {
@@ -255,7 +284,7 @@ static int hkdf_sha256(const uint8_t *ikm, size_t ikm_len,
                        const uint8_t *salt, size_t salt_len,
                        const uint8_t *info, size_t info_len,
                        uint8_t *out, size_t out_len) {
-    if (!ikm || !out || out_len == 0 || out_len > 255u * 32u || info_len > 512) return -1;
+    if (!ikm || !out || out_len == 0 || out_len > 255u * 32u || info_len > (1u << 20)) return -1;
     uint8_t zero_salt[32] = {0};
     uint8_t prk[32];
     if (!salt || salt_len == 0) {
@@ -267,19 +296,71 @@ static int hkdf_sha256(const uint8_t *ikm, size_t ikm_len,
     size_t t_len = 0;
     size_t off = 0;
     uint32_t counter = 1;
-    uint8_t msg[32 + 512 + 1];
+    uint8_t *msg = (uint8_t *)malloc(32 + info_len + 1);
+    if (!msg) return -1;
     while (off < out_len) {
         size_t msg_len = t_len + info_len + 1;
         if (t_len) memcpy(msg, t, t_len);
         if (info_len) memcpy(msg + t_len, info, info_len);
         msg[msg_len - 1] = (uint8_t)counter;
-        if (hmac_sha256(prk, sizeof(prk), msg, msg_len, t) != 0) return -1;
+        if (hmac_sha256(prk, sizeof(prk), msg, msg_len, t) != 0) {
+            free(msg);
+            return -1;
+        }
         t_len = sizeof(t);
         size_t take = out_len - off < sizeof(t) ? out_len - off : sizeof(t);
         memcpy(out + off, t, take);
         off += take;
         counter++;
     }
+    free(msg);
+    return 0;
+}
+
+static const char LB2_SERVER_AUTH_DOMAIN[] = "lazybeacon/2 server auth";
+#define LB2_SERVER_AUTH_DOMAIN_LEN (sizeof(LB2_SERVER_AUTH_DOMAIN))
+
+static int server_auth_transcript(const char *hello, size_t hello_len,
+                                  const uint8_t server_x_pub[32],
+                                  const uint8_t mlkem_ct[LB2_MLKEM_CT_BYTES],
+                                  uint8_t **out, size_t *out_len) {
+    static const char PROTO[] = LB2_PROTOCOL_ID;
+    static const char KEM[] = LB2_KEM_SUITE;
+    size_t proto_len = sizeof(PROTO) - 1;
+    size_t kem_len = sizeof(KEM) - 1;
+    /* domain includes trailing NUL, then protocol, NUL, kem, NUL, hello, NUL, xpub, ct */
+    size_t total = LB2_SERVER_AUTH_DOMAIN_LEN + proto_len + 1 + kem_len + 1 +
+                   hello_len + 1 + 32 + LB2_MLKEM_CT_BYTES;
+    uint8_t *buf = (uint8_t *)malloc(total);
+    if (!buf) return -1;
+    size_t o = 0;
+    memcpy(buf + o, LB2_SERVER_AUTH_DOMAIN, LB2_SERVER_AUTH_DOMAIN_LEN); o += LB2_SERVER_AUTH_DOMAIN_LEN;
+    memcpy(buf + o, PROTO, proto_len); o += proto_len;
+    buf[o++] = 0;
+    memcpy(buf + o, KEM, kem_len); o += kem_len;
+    buf[o++] = 0;
+    memcpy(buf + o, hello, hello_len); o += hello_len;
+    buf[o++] = 0;
+    memcpy(buf + o, server_x_pub, 32); o += 32;
+    memcpy(buf + o, mlkem_ct, LB2_MLKEM_CT_BYTES); o += LB2_MLKEM_CT_BYTES;
+    *out = buf; *out_len = o;
+    return 0;
+}
+
+static int server_auth_tag(const uint8_t shared_static[32],
+                           const uint8_t *transcript, size_t transcript_len,
+                           uint8_t tag[32]) {
+    if (!shared_static || lb2_all_zero(shared_static, 32)) return -1;
+    uint8_t salt[32];
+    sha256(salt, (const uint8_t *)LB2_SERVER_AUTH_DOMAIN, LB2_SERVER_AUTH_DOMAIN_LEN);
+    uint8_t key[32];
+    if (hkdf_sha256(shared_static, 32, salt, sizeof(salt),
+                    transcript, transcript_len, key, 32) != 0) return -1;
+    if (hmac_sha256(key, 32, transcript, transcript_len, tag) != 0) {
+        lb2_wipe(key, sizeof(key));
+        return -1;
+    }
+    lb2_wipe(key, sizeof(key));
     return 0;
 }
 
@@ -342,6 +423,7 @@ void lb2_replay_init(lb2_replay_t *r) {
     memset(r, 0, sizeof(*r));
 }
 static int replay_accepts(const lb2_replay_t *r, uint64_t counter) {
+    if (!lb2_counter_valid(counter)) return 0;
     if (!r || !r->initialized) return 1;
     if (counter > r->highest) return 1;
     if (r->highest - counter >= LB2_REPLAY_WINDOW) return 0;
@@ -370,12 +452,43 @@ static void replay_remember(lb2_replay_t *r, uint64_t counter) {
         r->seen[counter % LB2_REPLAY_WINDOW] = 1;
 }
 
+int lb2_server_identity_from_private(lb2_server_identity_t *identity, const uint8_t sk[32]) {
+    if (!identity || !sk || lb2_all_zero(sk, 32)) return -1;
+    memset(identity, 0, sizeof(*identity));
+    memcpy(identity->sk, sk, 32);
+    if (curve25519_donna(identity->pub, identity->sk, LB2_X25519_BASE) != 0) {
+        lb2_wipe(identity, sizeof(*identity));
+        return -1;
+    }
+    if (lb2_all_zero(identity->pub, 32)) {
+        lb2_wipe(identity, sizeof(*identity));
+        return -1;
+    }
+    return 0;
+}
+
+int lb2_server_identity_generate(lb2_server_identity_t *identity) {
+    if (!identity) return -1;
+    uint8_t sk[32];
+    if (randombytes(sk, 32) != 0) return -1;
+    int rc = lb2_server_identity_from_private(identity, sk);
+    lb2_wipe(sk, sizeof(sk));
+    return rc;
+}
+
 int lb2_client_init(lb2_client_t *c) {
     if (!c) return -1;
     memset(c, 0, sizeof(*c));
     if (randombytes(c->x_priv, 32) != 0) return -1;
-    curve25519_donna(c->x_pub, c->x_priv, LB2_X25519_BASE);
-    if (PQCLEAN_MLKEM768_CLEAN_crypto_kem_keypair(c->mlkem_pk, c->mlkem_sk) != 0) return -1;
+    if (curve25519_donna(c->x_pub, c->x_priv, LB2_X25519_BASE) != 0 ||
+        lb2_all_zero(c->x_pub, 32)) {
+        lb2_wipe(c, sizeof(*c));
+        return -1;
+    }
+    if (PQCLEAN_MLKEM768_CLEAN_crypto_kem_keypair(c->mlkem_pk, c->mlkem_sk) != 0) {
+        lb2_wipe(c, sizeof(*c));
+        return -1;
+    }
     return 0;
 }
 
@@ -397,25 +510,69 @@ int lb2_client_hello(lb2_client_t *c, const char **out, size_t *out_len) {
     return 0;
 }
 
-int lb2_client_finish(lb2_client_t *c, const char *reply, size_t reply_len, lb2_session_keys_t *keys) {
-    if (!c || !reply || !keys || c->finished) return -1;
+int lb2_client_finish(lb2_client_t *c, const char *reply, size_t reply_len,
+                      const uint8_t pinned_server_pub[32], lb2_session_keys_t *keys) {
+    if (!c || !reply || !keys || !pinned_server_pub || c->finished) return -1;
+    if (reply_len == 0 || reply_len > 32768) return -1;
+    if (lb2_all_zero(pinned_server_pub, 32)) return -1;
     if (!c->have_hello) {
         const char *h; size_t hl;
         if (lb2_client_hello(c, &h, &hl) != 0) return -1;
     }
     if (!json_field_equals(reply, reply_len, "protocol", LB2_PROTOCOL_ID)) return -1;
     if (!json_field_equals(reply, reply_len, "kem", LB2_KEM_SUITE)) return -1;
-    const char *vx, *vm; size_t lx, lm;
+    const char *vx, *vm, *va; size_t lx, lm, la;
     if (json_string_field(reply, reply_len, "x25519", &vx, &lx) != 0) return -1;
     if (json_string_field(reply, reply_len, "mlkem768", &vm, &lm) != 0) return -1;
-    uint8_t peer_x[32], ct[LB2_MLKEM_CT_BYTES];
+    if (json_string_field(reply, reply_len, "auth", &va, &la) != 0) return -1;
+    uint8_t peer_x[32], ct[LB2_MLKEM_CT_BYTES], auth[32];
     size_t n = 0;
     if (base64_decode(vx, lx, peer_x, sizeof(peer_x), &n) != 0 || n != 32) return -1;
     if (base64_decode(vm, lm, ct, sizeof(ct), &n) != 0 || n != LB2_MLKEM_CT_BYTES) return -1;
-    uint8_t shared_x[32], shared_m[32];
-    curve25519_donna(shared_x, c->x_priv, peer_x);
-    if (PQCLEAN_MLKEM768_CLEAN_crypto_kem_dec(shared_m, ct, c->mlkem_sk) != 0) return -1;
-    if (derive_session_keys(shared_x, shared_m, c->hello, c->hello_len, reply, reply_len, keys) != 0) return -1;
+    if (base64_decode(va, la, auth, sizeof(auth), &n) != 0 || n != 32) return -1;
+    uint8_t shared_x[32], shared_static[32], expected[32];
+    if (curve25519_donna(shared_x, c->x_priv, peer_x) != 0) return -1;
+    if (lb2_all_zero(shared_x, 32)) {
+        lb2_wipe(shared_x, sizeof(shared_x));
+        return -1;
+    }
+    if (curve25519_donna(shared_static, c->x_priv, pinned_server_pub) != 0) {
+        lb2_wipe(shared_x, sizeof(shared_x));
+        return -1;
+    }
+    if (lb2_all_zero(shared_static, 32)) {
+        lb2_wipe(shared_x, sizeof(shared_x));
+        lb2_wipe(shared_static, sizeof(shared_static));
+        return -1;
+    }
+    uint8_t *transcript = NULL; size_t transcript_len = 0;
+    if (server_auth_transcript(c->hello, c->hello_len, peer_x, ct,
+                               &transcript, &transcript_len) != 0) {
+        lb2_wipe(shared_x, sizeof(shared_x));
+        lb2_wipe(shared_static, sizeof(shared_static));
+        return -1;
+    }
+    int tag_rc = server_auth_tag(shared_static, transcript, transcript_len, expected);
+    free(transcript);
+    lb2_wipe(shared_static, sizeof(shared_static));
+    if (tag_rc != 0 || !ct_equal(auth, expected, 32)) {
+        lb2_wipe(shared_x, sizeof(shared_x));
+        lb2_wipe(expected, sizeof(expected));
+        return -1;
+    }
+    lb2_wipe(expected, sizeof(expected));
+    uint8_t shared_m[32];
+    if (PQCLEAN_MLKEM768_CLEAN_crypto_kem_dec(shared_m, ct, c->mlkem_sk) != 0) {
+        lb2_wipe(shared_x, sizeof(shared_x));
+        return -1;
+    }
+    if (derive_session_keys(shared_x, shared_m, c->hello, c->hello_len, reply, reply_len, keys) != 0) {
+        lb2_wipe(shared_x, sizeof(shared_x));
+        lb2_wipe(shared_m, sizeof(shared_m));
+        return -1;
+    }
+    lb2_wipe(shared_x, sizeof(shared_x));
+    lb2_wipe(shared_m, sizeof(shared_m));
     c->finished = 1;
     return 0;
 }
@@ -456,6 +613,7 @@ int lb2_open(const lb2_session_keys_t *keys, int direction,
              uint8_t *out, size_t out_cap, size_t *out_len) {
     if (!keys || !frame || !out || !out_len || (direction != 0 && direction != 1)) return -1;
     if (frame_len < LB2_HEADER_BYTES + LB2_TAG_BYTES) return -1;
+    if (frame_len > LB2_HEADER_BYTES + LB2_MAX_FRAME + LB2_TAG_BYTES) return -1;
     if (memcmp(frame, LB2_MAGIC, 4) != 0 || frame[4] != LB2_VERSION || frame[5] != (uint8_t)direction) return -1;
     size_t ct_len = frame_len - LB2_HEADER_BYTES - LB2_TAG_BYTES;
     if (ct_len > LB2_MAX_FRAME || out_cap < ct_len) return -1;
@@ -508,53 +666,99 @@ static int ratchet_epoch_chain(const uint8_t root[32], const char *label,
     return ratchet_derive_key(root, info, label_len + 8, out);
 }
 
-static void ratchet_skipped_add(lb2_ratchet_t *r, uint64_t counter, const uint8_t key[32]) {
-    int slot = -1;
-    for (int i = 0; i < LB2_RATCHET_MAX_SKIPPED; ++i) {
+static int ratchet_build_aad(int direction, uint64_t epoch, uint64_t counter,
+                             const uint8_t *aad, size_t aad_len,
+                             uint8_t **out, size_t *out_len) {
+    static const char DOMAIN[] = "lazyown-ratchet-v1";
+    size_t domain_len = sizeof(DOMAIN); /* includes trailing NUL */
+    size_t total = domain_len + 1 + 8 + 8 + aad_len;
+    uint8_t *buf = (uint8_t *)malloc(total ? total : 1);
+    if (!buf) return -1;
+    size_t o = 0;
+    memcpy(buf + o, DOMAIN, domain_len); o += domain_len;
+    buf[o++] = (uint8_t)(direction & 0xff);
+    put_be64(buf + o, epoch); o += 8;
+    put_be64(buf + o, counter); o += 8;
+    if (aad_len && aad) memcpy(buf + o, aad, aad_len);
+    *out = buf; *out_len = total;
+    return 0;
+}
+
+static void ratchet_wipe(lb2_ratchet_t *r) {
+    if (!r) return;
+    lb2_wipe(r->root_key, sizeof(r->root_key));
+    lb2_wipe(r->send_chain, sizeof(r->send_chain));
+    lb2_wipe(r->recv_chain, sizeof(r->recv_chain));
+    lb2_wipe(r->skipped, sizeof(r->skipped));
+    r->skipped_count = 0;
+}
+
+static void ratchet_skipped_compact(lb2_ratchet_t *r) {
+    int n = r->skipped_count;
+    if (n < 0) n = 0;
+    if (n > LB2_RATCHET_MAX_SKIPPED) n = LB2_RATCHET_MAX_SKIPPED;
+    for (int i = 0; i < n; ++i) {
         if (!r->skipped[i].used) {
-            slot = i;
-            break;
+            for (int j = i; j + 1 < n; ++j) r->skipped[j] = r->skipped[j + 1];
+            memset(&r->skipped[n - 1], 0, sizeof(r->skipped[0]));
+            n--;
+            i--;
         }
     }
-    if (slot < 0) {
+    r->skipped_count = n;
+}
+
+static int ratchet_skipped_add(lb2_ratchet_t *r, uint64_t counter, const uint8_t key[32]) {
+    if (r->skipped_count >= LB2_RATCHET_MAX_SKIPPED) {
+        lb2_wipe(&r->skipped[0], sizeof(r->skipped[0]));
         memmove(&r->skipped[0], &r->skipped[1],
                 sizeof(r->skipped[0]) * (LB2_RATCHET_MAX_SKIPPED - 1));
-        slot = LB2_RATCHET_MAX_SKIPPED - 1;
+        memset(&r->skipped[LB2_RATCHET_MAX_SKIPPED - 1], 0, sizeof(r->skipped[0]));
+        r->skipped_count = LB2_RATCHET_MAX_SKIPPED - 1;
     }
+    int slot = r->skipped_count;
     r->skipped[slot].counter = counter;
     memcpy(r->skipped[slot].key, key, 32);
     r->skipped[slot].used = 1;
+    r->skipped_count = slot + 1;
+    return 0;
 }
 
 static int ratchet_skipped_take(lb2_ratchet_t *r, uint64_t counter, uint8_t out[32]) {
-    for (int i = 0; i < LB2_RATCHET_MAX_SKIPPED; ++i) {
+    ratchet_skipped_compact(r);
+    for (int i = 0; i < r->skipped_count; ++i) {
         if (r->skipped[i].used && r->skipped[i].counter == counter) {
             memcpy(out, r->skipped[i].key, 32);
-            r->skipped[i].used = 0;
+            lb2_wipe(&r->skipped[i], sizeof(r->skipped[i]));
+            for (int j = i; j + 1 < r->skipped_count; ++j) r->skipped[j] = r->skipped[j + 1];
+            memset(&r->skipped[r->skipped_count - 1], 0, sizeof(r->skipped[0]));
+            r->skipped_count--;
             return 1;
         }
     }
     return 0;
 }
 
-static int ratchet_recv_key(lb2_ratchet_t *r, uint64_t epoch, uint64_t counter, uint8_t out[32]) {
-    if (epoch != r->epoch) return -1;
-    if (ratchet_skipped_take(r, counter, out)) return 0;
-    if (counter < r->recv_counter) return -1;
-    if (counter - r->recv_counter > LB2_RATCHET_MAX_SKIPPED) return -1;
-    while (r->recv_counter < counter) {
-        uint8_t key[32], next[32];
-        if (ratchet_message_key(r->recv_chain, r->recv_counter, key) != 0) return -1;
-        ratchet_skipped_add(r, r->recv_counter, key);
-        if (ratchet_next_chain(r->recv_chain, next) != 0) return -1;
-        memcpy(r->recv_chain, next, 32);
-        r->recv_counter++;
-    }
-    if (ratchet_message_key(r->recv_chain, r->recv_counter, out) != 0) return -1;
-    uint8_t next[32];
-    if (ratchet_next_chain(r->recv_chain, next) != 0) return -1;
-    memcpy(r->recv_chain, next, 32);
-    r->recv_counter++;
+static int ratchet_advance_into(const lb2_ratchet_t *src, lb2_ratchet_t *next) {
+    uint8_t next_root[32], send_chain[32], recv_chain[32];
+    if (ratchet_epoch_chain(src->root_key, "lazyown-ratchet-root", src->epoch, next_root) != 0) return -1;
+    uint64_t next_epoch = src->epoch + 1;
+    const char *send_label = src->is_responder ? "lazyown-ratchet-recv" : "lazyown-ratchet-send";
+    const char *recv_label = src->is_responder ? "lazyown-ratchet-send" : "lazyown-ratchet-recv";
+    if (ratchet_epoch_chain(next_root, send_label, next_epoch, send_chain) != 0) return -1;
+    if (ratchet_epoch_chain(next_root, recv_label, next_epoch, recv_chain) != 0) return -1;
+    *next = *src;
+    memcpy(next->root_key, next_root, 32);
+    memcpy(next->send_chain, send_chain, 32);
+    memcpy(next->recv_chain, recv_chain, 32);
+    next->epoch = next_epoch;
+    next->send_counter = 0;
+    next->recv_counter = 0;
+    memset(next->skipped, 0, sizeof(next->skipped));
+    next->skipped_count = 0;
+    lb2_wipe(next_root, sizeof(next_root));
+    lb2_wipe(send_chain, sizeof(send_chain));
+    lb2_wipe(recv_chain, sizeof(recv_chain));
     return 0;
 }
 
@@ -567,7 +771,11 @@ int lb2_ratchet_for_session(lb2_ratchet_t *r, const lb2_session_keys_t *keys, in
     memcpy(material + 32, keys->c2_to_beacon, 32);
     static const uint8_t ROOT_INFO[] = "lazybeacon/2 session keys\x00ratchet-root";
     if (hkdf_sha256(material, 64, keys->transcript_hash, 32,
-                    ROOT_INFO, sizeof(ROOT_INFO) - 1, r->root_key, 32) != 0) return -1;
+                    ROOT_INFO, sizeof(ROOT_INFO) - 1, r->root_key, 32) != 0) {
+        lb2_wipe(material, sizeof(material));
+        return -1;
+    }
+    lb2_wipe(material, sizeof(material));
     const char *send_label = r->is_responder ? "lazyown-ratchet-recv" : "lazyown-ratchet-send";
     const char *recv_label = r->is_responder ? "lazyown-ratchet-send" : "lazyown-ratchet-recv";
     if (ratchet_epoch_chain(r->root_key, send_label, 0, r->send_chain) != 0) return -1;
@@ -581,20 +789,12 @@ int lb2_ratchet_init(lb2_ratchet_t *r, const lb2_session_keys_t *keys, int role)
 
 int lb2_ratchet_advance(lb2_ratchet_t *r) {
     if (!r) return -1;
-    uint8_t next_root[32], send_chain[32], recv_chain[32];
-    if (ratchet_epoch_chain(r->root_key, "lazyown-ratchet-root", r->epoch, next_root) != 0) return -1;
-    uint64_t next_epoch = r->epoch + 1;
-    const char *send_label = r->is_responder ? "lazyown-ratchet-recv" : "lazyown-ratchet-send";
-    const char *recv_label = r->is_responder ? "lazyown-ratchet-send" : "lazyown-ratchet-recv";
-    if (ratchet_epoch_chain(next_root, send_label, next_epoch, send_chain) != 0) return -1;
-    if (ratchet_epoch_chain(next_root, recv_label, next_epoch, recv_chain) != 0) return -1;
-    memcpy(r->root_key, next_root, 32);
-    memcpy(r->send_chain, send_chain, 32);
-    memcpy(r->recv_chain, recv_chain, 32);
-    r->epoch = next_epoch;
-    r->send_counter = 0;
-    r->recv_counter = 0;
-    memset(r->skipped, 0, sizeof(r->skipped));
+    if (!lb2_counter_valid(r->epoch) || r->epoch >= ((1ULL << 63) - 1)) return -1;
+    lb2_ratchet_t next;
+    if (ratchet_advance_into(r, &next) != 0) return -1;
+    ratchet_wipe(r);
+    *r = next;
+    lb2_wipe(&next, sizeof(next));
     return 0;
 }
 
@@ -604,28 +804,44 @@ int lb2_ratchet_seal(lb2_ratchet_t *r, const uint8_t *plaintext, size_t plaintex
                      uint64_t *epoch_out, uint64_t *counter_out) {
     if (!r || !out || !out_len || (!plaintext && plaintext_len)) return -1;
     if (plaintext_len > LB2_MAX_FRAME) return -1;
+    if (!lb2_counter_valid(r->epoch) || !lb2_counter_valid(r->send_counter)) return -1;
     size_t need = 12 + plaintext_len + 16;
     if (out_cap < need) return -1;
+    uint64_t msg_epoch = r->epoch;
     uint64_t counter = r->send_counter;
     uint8_t key[32], next[32];
     if (ratchet_message_key(r->send_chain, counter, key) != 0) return -1;
-    if (ratchet_next_chain(r->send_chain, next) != 0) return -1;
+    if (ratchet_next_chain(r->send_chain, next) != 0) {
+        lb2_wipe(key, sizeof(key));
+        return -1;
+    }
     memcpy(r->send_chain, next, 32);
     r->send_counter++;
     uint8_t nonce[12] = {0};
     put_be64(nonce + 4, counter);
-    uint8_t *aad_buf = (uint8_t *)malloc(aad_len + 8);
-    if (!aad_buf) return -1;
-    if (aad_len) memcpy(aad_buf, aad, aad_len);
-    put_be64(aad_buf + aad_len, r->epoch);
+    int direction = r->is_responder ? 1 : 0;
+    uint8_t *full_aad = NULL; size_t full_aad_len = 0;
+    if (ratchet_build_aad(direction, msg_epoch, counter, aad, aad_len,
+                          &full_aad, &full_aad_len) != 0) {
+        lb2_wipe(key, sizeof(key));
+        lb2_wipe(next, sizeof(next));
+        return -1;
+    }
     uint8_t tag[16];
-    aes_gcm_encrypt(key, nonce, aad_buf, aad_len + 8, plaintext, plaintext_len, out + 12, tag);
-    free(aad_buf);
+    aes_gcm_encrypt(key, nonce, full_aad, full_aad_len, plaintext, plaintext_len, out + 12, tag);
+    free(full_aad);
+    lb2_wipe(key, sizeof(key));
+    lb2_wipe(next, sizeof(next));
     memcpy(out, nonce, 12);
     memcpy(out + 12 + plaintext_len, tag, 16);
     *out_len = need;
-    if (epoch_out) *epoch_out = r->epoch;
+    if (epoch_out) *epoch_out = msg_epoch;
     if (counter_out) *counter_out = counter;
+    if (r->send_counter >= LB2_RATCHET_ADVANCE_MESSAGES) {
+        if (r->epoch < ((1ULL << 63) - 1)) {
+            if (lb2_ratchet_advance(r) != 0) return -1;
+        }
+    }
     return 0;
 }
 
@@ -636,20 +852,141 @@ int lb2_ratchet_open(lb2_ratchet_t *r, uint64_t epoch, uint64_t counter,
     if (!r || !blob || !out || !out_len || blob_len < 12 + 16) return -1;
     size_t ct_len = blob_len - 12 - 16;
     if (ct_len > LB2_MAX_FRAME || out_cap < ct_len) return -1;
+    if (!lb2_counter_valid(epoch) || !lb2_counter_valid(counter)) return -1;
+    uint8_t expected_nonce[12] = {0};
+    put_be64(expected_nonce + 4, counter);
+    if (!ct_equal(blob, expected_nonce, 12)) return -1;
+    if (epoch != r->epoch && epoch != r->epoch + 1) return -1;
+    if (epoch > r->epoch && r->epoch >= ((1ULL << 63) - 1)) return -1;
+
+    lb2_ratchet_t next = *r;
+    int advanced = 0;
+    if (epoch == r->epoch + 1) {
+        if (ratchet_advance_into(r, &next) != 0) return -1;
+        advanced = 1;
+    }
     uint8_t key[32];
-    if (ratchet_recv_key(r, epoch, counter, key) != 0) return -1;
-    uint8_t *aad_buf = (uint8_t *)malloc(aad_len + 8);
-    if (!aad_buf) return -1;
-    if (aad_len) memcpy(aad_buf, aad, aad_len);
-    put_be64(aad_buf + aad_len, epoch);
+    int have_key = 0;
+    if (ratchet_skipped_take(&next, counter, key)) {
+        have_key = 1;
+    } else {
+        if (counter < next.recv_counter) goto fail;
+        if (counter - next.recv_counter > LB2_RATCHET_MAX_SKIPPED) goto fail;
+        while (next.recv_counter < counter) {
+            uint8_t skipped_key[32], next_chain[32];
+            if (ratchet_message_key(next.recv_chain, next.recv_counter, skipped_key) != 0) goto fail;
+            ratchet_skipped_add(&next, next.recv_counter, skipped_key);
+            lb2_wipe(skipped_key, sizeof(skipped_key));
+            if (ratchet_next_chain(next.recv_chain, next_chain) != 0) goto fail;
+            memcpy(next.recv_chain, next_chain, 32);
+            lb2_wipe(next_chain, sizeof(next_chain));
+            next.recv_counter++;
+        }
+        if (ratchet_message_key(next.recv_chain, next.recv_counter, key) != 0) goto fail;
+        uint8_t next_chain[32];
+        if (ratchet_next_chain(next.recv_chain, next_chain) != 0) goto fail;
+        memcpy(next.recv_chain, next_chain, 32);
+        lb2_wipe(next_chain, sizeof(next_chain));
+        next.recv_counter++;
+        have_key = 1;
+    }
+    if (!have_key) goto fail;
+    int direction = r->is_responder ? 0 : 1;
+    uint8_t *full_aad = NULL; size_t full_aad_len = 0;
+    if (ratchet_build_aad(direction, epoch, counter, aad, aad_len,
+                          &full_aad, &full_aad_len) != 0) goto fail;
     const uint8_t *nonce = blob;
     const uint8_t *ct = blob + 12;
     const uint8_t *tag = ct + ct_len;
-    int rc = aes_gcm_decrypt(key, nonce, aad_buf, aad_len + 8, ct, ct_len, tag, out);
-    free(aad_buf);
-    if (rc != 0) return -1;
+    int rc = aes_gcm_decrypt(key, nonce, full_aad, full_aad_len, ct, ct_len, tag, out);
+    free(full_aad);
+    lb2_wipe(key, sizeof(key));
+    if (rc != 0) goto fail;
+    /* commit after successful authentication */
+    ratchet_wipe(r);
+    *r = next;
+    lb2_wipe(&next, sizeof(next));
     *out_len = ct_len;
+    (void)advanced;
     return 0;
+
+fail:
+    if (have_key) lb2_wipe(key, sizeof(key));
+    lb2_wipe(&next, sizeof(next));
+    return -1;
+}
+
+int lb2_ratchet_seal_frame(lb2_ratchet_t *r, int direction,
+                           const uint8_t *plaintext, size_t plaintext_len,
+                           const uint8_t *aad, size_t aad_len,
+                           uint8_t *out, size_t out_cap, size_t *out_len,
+                           uint64_t *epoch_out, uint64_t *counter_out) {
+    if (!r || !out || !out_len || (direction != 0 && direction != 1)) return -1;
+    int expected = r->is_responder ? 1 : 0;
+    if (direction != expected) return -1;
+    if (!lb2_counter_valid(r->epoch) || !lb2_counter_valid(r->send_counter)) return -1;
+    if (out_cap < LB2_RATCHET_FRAME_HEADER_BYTES + 12 + 16) return -1;
+    if (plaintext_len > LB2_MAX_FRAME) return -1;
+    if (out_cap < LB2_RATCHET_FRAME_HEADER_BYTES + 12 + plaintext_len + 16) return -1;
+    uint8_t header[LB2_RATCHET_FRAME_HEADER_BYTES];
+    memcpy(header, LB2_RATCHET_FRAME_MAGIC, 5);
+    header[5] = LB2_RATCHET_FRAME_VERSION;
+    header[6] = (uint8_t)direction;
+    put_be64(header + 7, r->epoch);
+    put_be64(header + 15, r->send_counter);
+    uint8_t *full_aad = NULL;
+    if (aad_len) {
+        full_aad = (uint8_t *)malloc(sizeof(header) + aad_len);
+        if (!full_aad) return -1;
+        memcpy(full_aad, header, sizeof(header));
+        memcpy(full_aad + sizeof(header), aad, aad_len);
+    } else {
+        full_aad = (uint8_t *)malloc(sizeof(header));
+        if (!full_aad) return -1;
+        memcpy(full_aad, header, sizeof(header));
+    }
+    size_t inner_len = 0;
+    uint64_t epoch = 0, counter = 0;
+    int rc = lb2_ratchet_seal(r, plaintext, plaintext_len,
+                              full_aad, sizeof(header) + aad_len,
+                              out + sizeof(header), out_cap - sizeof(header), &inner_len,
+                              &epoch, &counter);
+    free(full_aad);
+    if (rc != 0) return -1;
+    memcpy(out, header, sizeof(header));
+    *out_len = sizeof(header) + inner_len;
+    if (epoch_out) *epoch_out = epoch;
+    if (counter_out) *counter_out = counter;
+    return 0;
+}
+
+int lb2_ratchet_open_frame(lb2_ratchet_t *r, int expected_direction,
+                           const uint8_t *frame, size_t frame_len,
+                           const uint8_t *aad, size_t aad_len,
+                           uint8_t *out, size_t out_cap, size_t *out_len) {
+    if (!r || !frame || !out || !out_len) return -1;
+    if (expected_direction != 0 && expected_direction != 1) return -1;
+    if (frame_len < LB2_RATCHET_FRAME_HEADER_BYTES + 12 + 16) return -1;
+    if (frame_len > LB2_RATCHET_FRAME_HEADER_BYTES + LB2_MAX_FRAME + 12 + 16) return -1;
+    if (memcmp(frame, LB2_RATCHET_FRAME_MAGIC, 5) != 0) return -1;
+    if (frame[5] != LB2_RATCHET_FRAME_VERSION) return -1;
+    if (frame[6] != (uint8_t)expected_direction) return -1;
+    int expected = r->is_responder ? 0 : 1;
+    if (expected_direction != expected) return -1;
+    uint64_t epoch = get_be64(frame + 7);
+    uint64_t counter = get_be64(frame + 15);
+    if (!lb2_counter_valid(epoch) || !lb2_counter_valid(counter)) return -1;
+    const uint8_t *blob = frame + LB2_RATCHET_FRAME_HEADER_BYTES;
+    size_t blob_len = frame_len - LB2_RATCHET_FRAME_HEADER_BYTES;
+    size_t full_aad_len = LB2_RATCHET_FRAME_HEADER_BYTES + aad_len;
+    uint8_t *full_aad = (uint8_t *)malloc(full_aad_len);
+    if (!full_aad) return -1;
+    memcpy(full_aad, frame, LB2_RATCHET_FRAME_HEADER_BYTES);
+    if (aad_len) memcpy(full_aad + LB2_RATCHET_FRAME_HEADER_BYTES, aad, aad_len);
+    int rc = lb2_ratchet_open(r, epoch, counter, blob, blob_len,
+                              full_aad, full_aad_len, out, out_cap, out_len);
+    free(full_aad);
+    return rc;
 }
 
 uint64_t lb2_random_counter(void) {

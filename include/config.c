@@ -744,7 +744,7 @@ int bsb_config_load(const char *path, bsb_config_t *cfg, char *err, size_t errle
     cfg->stealth.wipe_env = 0;
     cfg->stealth.seal_state = 1;
     cfg->stealth.compile_in_memory = 1;
-    cfg->network.verify_tls = 0;
+    cfg->network.verify_tls = 1;
     cfg->network.count = 0;
     cfg->network.cert_fingerprint_sha256[0] = '\0';
     /* Crypto defaults: zeroed keys, will be set from config or derived */

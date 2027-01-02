@@ -31,7 +31,7 @@ DEFAULTS = {
     },
     "network": {
         "user_agents": [],
-        "verify_tls": False,
+        "verify_tls": True,
         "cert_fingerprint_sha256": "",
     },
     "bof": {

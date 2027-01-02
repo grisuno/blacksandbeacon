@@ -24,7 +24,8 @@
  * output, it is truncated with a marker appended. The operator
  * can increase this via config.json "bof.output_buffer_size". */
 #define BSB_OUTPUT_BUFFER_DEFAULT 65536
-#define BSB_HTTP_RESPONSE_MAX (16U * 1024U * 1024U)
+/* 16 MiB LB2 frame + transport ratchet header (23) + nonce (12) + tag (16). */
+#define BSB_HTTP_RESPONSE_MAX (16U * 1024U * 1024U + 64U)
 #define BSB_OUTPUT_TRUNCATION_MARKER                                                               \
     "\n[OUTPUT TRUNCATED - increase bof.output_buffer_size in config.json]\n"
 

@@ -43,7 +43,12 @@
  *
  * This is, almost, a clean room reimplementation from the curve25519 paper. It
  * uses many of the tricks described therein. Only the crecip function is taken
- * from the sample implementation. */
+ * from the sample implementation.
+ *
+ * Pinned vendored copy for LazyBeacon/2: curve25519_donna() performs a single
+ * Montgomery ladder and always returns 0. Callers MUST therefore check the
+ * returned shared secret for all-zero output (low-order peer points) before
+ * deriving keys; lb2_client_finish() and the ratchet handshake do so. */
 
 #include <string.h>
 #include <stdint.h>

@@ -29,6 +29,8 @@ BOF_CFLAGS  ?= -fPIC -nostdlib -m64 -O2 -Wall -Wextra -fno-builtin
 LDFLAGS     ?= -rdynamic -lcurl -lssl -lcrypto
 TOOLS       ?= $(HOME)/src_note/c/boot/repo
 CVM2        ?= $(TOOLS)/cvm/cvm2
+LB2_SERVER_PUBKEY_HEX ?=
+LB2_DEFS    = -DLB2_SERVER_PUBKEY_HEX=\"$(LB2_SERVER_PUBKEY_HEX)\"
 
 BUILD_DIR   = build
 BOF_OUT     = $(BUILD_DIR)/bof
@@ -80,7 +82,7 @@ BW_SRC      = beacons/v4/beacon.c $(COMMON_SRC) \
               include/bw_stealth.c include/bw_pipeline.c include/bw_slot.c \
               include/bw_io.c include/bw_loader.c include/bw_jump.S
 BW_OBJ      = $(BUILD_DIR)/minigcc.o $(BUILD_DIR)/ld.o
-BW_CFLAGS   = $(CFLAGS) -DCVM_STANDALONE -DCVM_NO_MAIN -I$(CVM2)
+BW_CFLAGS   = $(CFLAGS) -DCVM_STANDALONE -DCVM_NO_MAIN -I$(CVM2) $(LB2_DEFS)
 HAS_BW_TOOLS := $(shell test -f $(TOOLS)/miniGCC/minigcc.c && test -f $(TOOLS)/ld/ld.c && test -f $(CVM2)/cvm.c && echo yes || echo no)
 
 ifeq ($(HAS_BW_TOOLS),yes)
@@ -143,7 +145,7 @@ beacon-v1: $(BEACON_V1)
 
 $(BEACON_V1): beacons/v1/beacon.c $(COMMON_SRC) include/config.h include/aes.h include/cJSON.h | $(BUILD_DIR)
 	$(require-dev-headers)
-	$(CC) $(CFLAGS) $(COMMON_HDR) -I beacons/v1 -o $@ $< $(COMMON_SRC) $(LDFLAGS)
+	$(CC) $(CFLAGS) $(COMMON_HDR) $(LB2_DEFS) -I beacons/v1 -o $@ $< $(COMMON_SRC) $(LDFLAGS)
 
 # build/beacon is the canonical "just run me" artifact. It is a
 # copy of beacon-v1 placed next to a staged config.json so the
@@ -162,13 +164,13 @@ beacon-v2: $(BEACON_V2)
 
 $(BEACON_V2): beacons/v2/beacon.c $(COMMON_SRC) include/config.h include/aes.h include/cJSON.h | $(BUILD_DIR)
 	$(require-dev-headers)
-	$(CC) $(CFLAGS) $(COMMON_HDR) -I beacons/v2 -o $@ $< $(COMMON_SRC) $(LDFLAGS)
+	$(CC) $(CFLAGS) $(COMMON_HDR) $(LB2_DEFS) -I beacons/v2 -o $@ $< $(COMMON_SRC) $(LDFLAGS)
 
 beacon-v3: $(BEACON_V3)
 
 $(BEACON_V3): beacons/v3/beacon.c $(COMMON_SRC) include/config.h include/aes.h include/cJSON.h | $(BUILD_DIR)
 	$(require-dev-headers)
-	$(CC) $(CFLAGS) $(COMMON_HDR) -I beacons/v3 -o $@ $< $(COMMON_SRC) $(LDFLAGS)
+	$(CC) $(CFLAGS) $(COMMON_HDR) $(LB2_DEFS) -I beacons/v3 -o $@ $< $(COMMON_SRC) $(LDFLAGS)
 
 beacon-bw:
 	@if [ "$(HAS_BW_TOOLS)" != "yes" ]; then \
